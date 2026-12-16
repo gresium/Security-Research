@@ -1,30 +1,15 @@
 # Become a Hacker
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed introductory room presents ethical hacking as a structured, authorized process of discovering and explaining weaknesses. It introduces the attacker mindset while emphasizing scope, evidence, and responsible conduct.
 
-## What the room teaches
+## Walkthrough
+1. **Define authorization.** Identify the system, permitted methods, time window, and reporting channel. A public target is not automatically authorized.
+2. **Understand the engagement.** A security tester asks how a system can fail, but must preserve availability and confidentiality while testing.
+3. **Follow a basic methodology.** Reconnaissance gathers context; enumeration identifies services and functionality; validation confirms weaknesses; reporting explains impact and remediation.
+4. **Use evidence, not assumptions.** Record commands, timestamps, responses, and the exact condition that supports a finding. A tool's alert is a lead, not proof.
+5. **Communicate responsibly.** Share findings with the owner through the agreed process, avoid accessing unrelated data, and stop once the objective is met.
+6. **Reflect on defenses.** Each attacker action should map to a control that could prevent, detect, or limit it.
 
-ethical hacking roles, responsible practice, and learning paths. Introduces the basic mindset and workflow of ethical hacking. It connects reconnaissance, identifying weaknesses, and responsible testing in a safe environment.
-
-
-## Tools and how to use them
-
-guided lesson and TryHackMe learning platform.
-
-## Room workflow
-
-1. Read the role descriptions and map each one to the responsibilities and skills described.
-2. Identify the difference between offensive testing, defensive operations, and security engineering from the room examples.
-3. Work through the platform navigation or lab setup task and note how targets are scoped.
-4. For each scenario, decide whether testing is authorized; scope and permission must exist before any probing.
-5. Complete the career/skills questions from the lesson and write down the next learning topic relevant to your goal.
-6. Record room evidence or terms you want to revisit.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/becomeahacker)
+## Takeaway
+Ethical hacking is defined by permission and careful scope, not by the tool used. A useful finding is reproducible, minimally intrusive, and paired with a clear fix.
