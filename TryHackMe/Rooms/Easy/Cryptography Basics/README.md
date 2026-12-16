@@ -14,7 +14,12 @@ CyberChef for provided encodings; room's cipher exercises.
 
 ## Room workflow
 
-1. For each example, identify whether it uses encoding, hashing, symmetric encryption, or asymmetric encryption.\n2. Work the room's cipher task by identifying the likely method from the clue, then use the matching operation/tool provided by the lesson.\n3. For symmetric encryption, record that the same secret key protects and recovers the data; for asymmetric encryption, distinguish public and private keys.\n4. Use CyberChef only on the supplied sample strings and verify decoded output against the expected format.\n5. Explain whether the operation provides confidentiality, integrity, authentication, or merely a representation change.\n6. Record algorithm, input, key (if applicable), and output; never expose real secrets.
+1. For each example, identify whether it uses encoding, hashing, symmetric encryption, or asymmetric encryption.
+2. Work the room's cipher task by identifying the likely method from the clue, then use the matching operation/tool provided by the lesson.
+3. For symmetric encryption, record that the same secret key protects and recovers the data; for asymmetric encryption, distinguish public and private keys.
+4. Use CyberChef only on the supplied sample strings and verify decoded output against the expected format.
+5. Explain whether the operation provides confidentiality, integrity, authentication, or merely a representation change.
+6. Record algorithm, input, key (if applicable), and output; never expose real secrets.
 
 ## Notes to keep
 
