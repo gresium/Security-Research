@@ -1,30 +1,15 @@
 # Logs Fundamentals
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains why logs are essential to security monitoring and investigations. It introduces event sources, timestamps, fields, severity, and basic analysis of system and web-server records.
 
-## What the room teaches
+## Analysis workflow
+1. **Identify the source.** Determine whether a record came from an operating system, application, authentication service, network device, or web server. Each source records different events.
+2. **Parse the format.** Separate timestamp, host, user, event ID, action, source IP, status, and message. Note timezone and field consistency.
+3. **Build a baseline.** Find normal activity for the relevant user or service before flagging an anomaly. A single failed login may be routine; a burst across accounts may not be.
+4. **Filter and correlate.** Search by time range, account, IP, and event type. Correlate authentication with process, network, or application events to reconstruct sequence.
+5. **Assess integrity and retention.** Logs should be centrally collected, time-synchronized, access-controlled, retained appropriately, and monitored for gaps or tampering.
+6. **Write a defensible conclusion.** Preserve the query and relevant records, explain what they prove, and note what cannot be concluded from missing data.
 
-log formats, fields, and basic investigation. Explains why logs are essential evidence for monitoring and incident investigation. It introduces log sources and basic analysis of Windows and web-server records.
-
-
-## Tools and how to use them
-
-provided Linux/Windows/web logs, grep or supplied viewer.
-
-## Room workflow
-
-1. Identify the log source, format, timezone, and fields from the sample.
-2. Search the exact keyword or time range requested with the room viewer or `grep`; preserve surrounding lines for context.
-3. Extract timestamp, source/destination, user, action, and result fields relevant to the event.
-4. Sort or correlate records into a timeline, accounting for timezone differences and repeated events.
-5. Answer task questions with the specific log line(s) supporting the finding.
-6. Note gaps such as missing fields, retention, or clock drift that limit confidence.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/logsfundamentals)
+## Takeaway
+Logs are evidence, not a complete record of reality. Absence of a log event does not prove an action did not occur if collection, retention, or coverage is incomplete.
