@@ -1,30 +1,18 @@
 # OWASP Juice Shop
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed application-security room uses the intentionally vulnerable Juice Shop to practice discovering and validating common web flaws through its challenge interface. The exercises reinforce reconnaissance, input testing, authentication, and evidence-based reporting.
 
-## What the room teaches
+## Tools
+Browser, browser developer tools, Burp Suite Proxy/Repeater, and the Juice Shop score board/challenge descriptions.
 
-hands-on OWASP Top 10 challenges in the intentionally vulnerable shop. Uses the intentionally vulnerable Juice Shop application to practice web security testing. It introduces common web flaws through hands-on challenges.
+## Walkthrough
+1. **Map the application.** Browse major features, inspect requests and client-side assets, and note routes, forms, APIs, and user roles.
+2. **Read the challenge objective.** Treat each challenge as a bounded test case. Identify the likely feature and data flow before sending payloads.
+3. **Capture a baseline request.** Use Proxy and Repeater to replay the relevant request, changing one parameter at a time.
+4. **Test the vulnerability class.** Apply the room's lesson for authentication, access control, injection, XSS, file handling, or other category. Confirm the effect in the application and challenge board.
+5. **Record evidence.** Note request, response, affected object, account context, and the scoreboard confirmation. A challenge completion does not replace a clear explanation of root cause.
+6. **Map defense to flaw.** Recommend server-side authorization, parameterized queries, output encoding, secure session management, or safe upload validation as appropriate.
 
-
-## Tools and how to use them
-
-browser, developer tools, Burp Suite, Juice Shop scoreboard.
-
-## Room workflow
-
-1. Open the room's Juice Shop instance and register/use the account as the task directs.
-2. Read the task challenge text and scoreboard; select one challenge and understand its stated objective before testing.
-3. Inspect normal browser requests in developer tools or Burp, then test the specific input/route involved.
-4. Use a harmless proof in the lab, verify success by the scoreboard notification, and note the evidence.
-5. Link the issue to its vulnerability class and state a secure coding/control fix.
-6. Keep each challenge's steps separate; do not apply payloads to unrelated websites.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/owaspjuiceshop)
+## Safe practice
+Juice Shop is deliberately vulnerable. Keep experiments inside the provided instance and avoid applying challenge payloads to real services.
