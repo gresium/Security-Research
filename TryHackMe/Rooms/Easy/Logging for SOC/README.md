@@ -1,30 +1,15 @@
 # Logging for SOC
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room focuses on which logs security analysts need, how to collect them, and how to correlate events during an investigation. It connects log coverage with detection and response quality.
 
-## What the room teaches
+## Workflow
+1. **Map telemetry to questions.** Authentication logs answer who signed in; process logs show execution; DNS/proxy/firewall logs show connections; application logs show user actions.
+2. **Check log quality.** Verify timestamp/time zone, host identity, user fields, event IDs, and retention. A malformed parser can make valid searches return nothing.
+3. **Search by time and entity.** Start with the alert time and affected user/host, then expand the window. Use a unique identifier where possible to avoid mixing similar accounts.
+4. **Correlate sources.** Build a timeline across endpoint, identity, network, and application logs. Check clock skew and distinguish event time from ingestion time.
+5. **Look for collection gaps.** Missing logs may indicate configuration gaps, retention expiry, or tampering. Do not interpret silence as proof of no activity.
+6. **Improve the detection.** Identify the data source and fields needed to reproduce the alert, then recommend collection and retention improvements.
 
-log source selection, event interpretation, and SOC investigation. Explains how security teams use logs to detect and investigate suspicious activity. It introduces relevant log sources and the process of correlating events.
-
-
-## Tools and how to use them
-
-room log viewer/SIEM and Windows/Linux/web log samples.
-
-## Room workflow
-
-1. Identify the host/application and log type for each sample; check the timestamp format and timezone.
-2. Search for the event fields requested by the task (user, IP, process, URL, status, or event ID).
-3. Filter to the relevant time window, then correlate records across sources to confirm the sequence.
-4. Inspect raw entries for context and note missing coverage or unusual gaps.
-5. Answer using exact log evidence and explain what the event proves versus what it cannot show.
-6. Record a useful detection query or alert condition from the demonstrated pattern.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/windowsloggingforsoc)
+## Evidence
+Save the exact query, time range, source, and matching records. Redact secrets and follow data-retention policy.
