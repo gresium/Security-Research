@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how organizations identify, assess, and treat security risks. It introduces likelihood, impact, and the role of risk-based decisions in security planning.
+risk identification, likelihood/impact, treatment, and ownership. Explains how organizations identify, assess, and treat security risks. It introduces likelihood, impact, and the role of risk-based decisions in security planning.
 
-## Tools and how they are used
 
-TryHackMe's scenario prompts, access-control models, risk matrices, and security design checklists; these rooms are mainly analytical rather than command-line labs.
+## Tools and how to use them
 
-## Suggested room workflow
+room risk register/scenario examples.
 
-Identify the asset and business context, classify the risk or control, compare the available choices, and justify the recommendation using least privilege, impact, and likelihood.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the asset, threat, vulnerability, and plausible consequence in each case.\n2. Estimate likelihood and impact using the room's scale; distinguish inherent risk from residual risk after controls.\n3. Compare treatment choices: mitigate, transfer, avoid, or accept; justify the choice from the scenario.\n4. Assign an owner, action, due date, and verification method for risks requiring treatment.\n5. Complete the questions using the room's matrix and record the rationale, not only the risk score.\n6. Note that acceptance requires an accountable owner and review date.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Risk%20Management%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Risk%20Management%22)
