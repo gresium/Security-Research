@@ -1,30 +1,28 @@
 # Database SQL Basics
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Database SQL Basics](https://tryhackme.com/room/databasesqlbasics)
 
-## What the room teaches
+## What you learn
 
-relational tables, keys, and practical SQL queries. Covers foundational SQL concepts and database querying. It introduces tables, records, and query operations that underpin both application development and database security.
+This beginner room uses a small-business dataset to explain databases, tables, rows, columns, and SQL. Its practical focus is writing a first query to retrieve useful information from structured records.
 
+## Tools
 
-## Tools and how to use them
-
-provided SQL console/database.
+- The interactive SQL workspace provided in the room
+- SQL query editor and the room's sample database
 
 ## Room workflow
 
-1. Inspect the schema and identify table names, columns, primary keys, and relationships.
-2. Use `SELECT * FROM <table>;` to inspect the room's sample records, then select only needed columns.
-3. Filter with `WHERE`, combine conditions with `AND`/`OR`, sort with `ORDER BY`, and limit output if supported.
-4. Use `COUNT`, `GROUP BY`, and a `JOIN` on matching keys for the tasks that require summaries or related records.
-5. Check data types and quote string values correctly.
-6. Answer from the query output and explain the relation used; reserve injection testing for the deliberately vulnerable web rooms.
+1. Complete the database introduction and identify why structured records are easier to search and manage than separate files.
+2. In the table task, distinguish a table from a row (one record) and a column (one attribute). Use the cafe/order example from the room to keep those concepts concrete.
+3. In **Writing Your First SQL Query**, inspect the available table and column names shown by the workspace.
+4. Use a basic `SELECT` query to retrieve the requested columns from the correct table, for example `SELECT column_name FROM table_name;`. Use `SELECT *` only when you need to inspect all fields.
+5. Add the requested filter or sort only if the task asks for it, and verify the result against the displayed rows before answering.
+6. Distinguish this SQL learning exercise from SQL injection: enter valid SQL in the room's query workspace; do not test injection against unrelated applications.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/databasesqlbasics)
+- [Official TryHackMe room](https://tryhackme.com/room/databasesqlbasics)
+- [TryHackMe Software Basics module](https://tryhackme.com/module/software-basics)
