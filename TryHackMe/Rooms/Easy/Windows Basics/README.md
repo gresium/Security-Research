@@ -7,26 +7,24 @@
 
 Introduces the Windows operating system, its interface, files, and core system concepts. It helps learners orient themselves before investigating or administering Windows hosts.
 
-## Tools and how they are used
+## What the room teaches
 
-The provided Windows Server VM, its GUI, File Explorer, Settings, and built-in system/security utilities.
+Introduces the Windows operating system, its interface, files, and core system concepts. It helps learners orient themselves before investigating or administering Windows hosts.
 
-## Suggested room workflow
 
-Follow the onboarding scenario, inspect the requested system settings and files in the VM, and note which Windows feature or administrative tool answers each task.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+Windows lab desktop, File Explorer, Task Manager, Settings.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Use the lab desktop to locate the user profile, common folders, and system directories in File Explorer.\n2. Open Task Manager and identify running processes, resource columns, and startup entries asked about by the task.\n3. Use Settings or Control Panel to inspect the relevant system/account configuration.\n4. Distinguish local user accounts, groups, files, processes, and services based on the room examples.\n5. Complete the questions from the visible system state; do not change settings unless a task explicitly asks.\n6. Note the Windows tool or location that provides each answer.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Windows%20Basics%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Windows%20Basics%22)
