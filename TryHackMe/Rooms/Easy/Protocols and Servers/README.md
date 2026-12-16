@@ -1,31 +1,15 @@
 # Protocols and Servers
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Protocols and Servers](https://tryhackme.com/room/protocolsandservers)
+## Room objective
+This completed room explains common application protocols and how servers provide services over a network. It covers protocol purpose, client/server exchanges, and security risks when credentials or content are sent without protection.
 
-## What you learn
+## Walkthrough
+1. **Map service to protocol.** For each room service, identify its purpose, transport (TCP/UDP), common port, client, and server. Treat port numbers as conventions; verify the protocol from the response.
+2. **Trace the exchange.** Use the room's terminal or packet examples to identify connection setup, request/command, response, and connection close. Note which side initiates each step.
+3. **Review web and name services.** Relate HTTP to browser requests and DNS to hostname resolution. Distinguish name lookup from service communication.
+4. **Examine email protocols.** Identify SMTP's sending role and IMAP/POP3's mailbox-access role. Check whether authentication and message content are protected by TLS.
+5. **Assess plaintext exposure.** If a protocol sends credentials or content unencrypted, a network observer may capture it. Compare with SSH, HTTPS, and TLS-protected mail access.
+6. **Use the lab tools.** Connect only to assigned service endpoints, inspect banners or packet captures, and document commands and responses. Avoid sending real credentials.
 
-The room introduces Telnet, HTTP, FTP, SMTP, POP3, and IMAP through client-server examples. It highlights how plaintext protocols can expose passwords and other data to anyone able to observe the traffic.
-
-## Tools
-
-- TryHackMe AttackBox and attached lab machine
-- Telnet client
-- Browser or `curl` for HTTP
-- FTP and email clients/commands used in the lesson
-- Wireshark only if the task provides traffic to inspect
-
-## Room workflow
-
-1. Start the AttackBox and lab machine. Follow each protocol task in order and connect only to the service and port specified by the room.
-2. In the Telnet task, connect to the lab service and observe the server greeting or prompt. Note that Telnet itself does not encrypt the session.
-3. For HTTP, identify the request line, headers, and response. Compare with HTTPS conceptually: HTTPS carries HTTP over TLS.
-4. In the FTP task, identify the control connection and the commands/responses used to list or retrieve files. Do not expose real credentials; use only room-provided values.
-5. For SMTP, POP3, and IMAP, identify each service's role in sending or retrieving email and follow the task's sample commands or exchange.
-6. For each protocol, note whether authentication or content is sent in cleartext and what a network observer could learn. Use that evidence to explain why secure alternatives are preferred.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/protocolsandservers)
-- [TryHackMe: Protocols and Servers 2](https://tryhackme.com/room/protocolsandservers2)
+## Security takeaway
+Service inventory is the starting point for attack-surface management. Replace plaintext protocols, restrict unnecessary listeners, patch services, and enforce strong authentication and authorization.
