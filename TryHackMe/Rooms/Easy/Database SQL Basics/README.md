@@ -1,28 +1,16 @@
 # Database SQL Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Database SQL Basics](https://tryhackme.com/room/databasesqlbasics)
+## Room objective
+This completed room introduces relational databases, tables, rows, columns, and the SQL statements used to retrieve and manage data. It builds the foundation for understanding how applications query databases and how insecure queries can be abused.
 
-## What you learn
+## Query workflow
+1. **Map the schema.** Identify database, table, columns, data types, primary keys, and relationships from the room's example.
+2. **Read data:** use `SELECT column_list FROM table` and add `WHERE` to filter. Use `ORDER BY` to sort and `LIMIT` to restrict output while exploring.
+3. **Combine conditions.** Apply `AND` and `OR) with parentheses to make precedence explicit. Check whether each condition narrows or broadens the result.
+4. **Aggregate.** Use functions such as `COUNT`, `SUM`, or `AVG` with `GROUP BY` to summarize records. Use `HAVING` for conditions on grouped results.
+5. **Understand joins.** Relate tables using key columns and identify whether a join preserves unmatched rows. Avoid selecting ambiguous columns without table qualifiers.
+6. **Modify data carefully.** Review `INSERT`, `UPDATE`, and `DELETE` concepts. In a real environment, use transactions and restrictive WHERE clauses; an UPDATE/DELETE without a proper condition can affect every row.
+7. **Use parameterized queries in applications.** Never concatenate untrusted user input into SQL text.
 
-This beginner room uses a small-business dataset to explain databases, tables, rows, columns, and SQL. Its practical focus is writing a first query to retrieve useful information from structured records.
-
-## Tools
-
-- The interactive SQL workspace provided in the room
-- SQL query editor and the room's sample database
-
-## Room workflow
-
-1. Complete the database introduction and identify why structured records are easier to search and manage than separate files.
-2. In the table task, distinguish a table from a row (one record) and a column (one attribute). Use the cafe/order example from the room to keep those concepts concrete.
-3. In **Writing Your First SQL Query**, inspect the available table and column names shown by the workspace.
-4. Use a basic `SELECT` query to retrieve the requested columns from the correct table, for example `SELECT column_name FROM table_name;`. Use `SELECT *` only when you need to inspect all fields.
-5. Add the requested filter or sort only if the task asks for it, and verify the result against the displayed rows before answering.
-6. Distinguish this SQL learning exercise from SQL injection: enter valid SQL in the room's query workspace; do not test injection against unrelated applications.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/databasesqlbasics)
-- [TryHackMe Software Basics module](https://tryhackme.com/module/software-basics)
+## Verification
+Predict the expected rows before executing a query, inspect the result, and explain each clause. SQL syntax varies slightly by database engine, so use the room's dialect.
