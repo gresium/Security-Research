@@ -1,23 +1,15 @@
 # Networking Secure Protocols
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Networking Secure Protocols](https://tryhackme.com/room/networkingsecureprotocols)
+## Room objective
+This completed room contrasts insecure plaintext protocols with secure alternatives and explains how encryption and authentication protect data in transit. It covers secure web, email, remote-access, and file-transfer protocols.
 
-## What you learn
+## Walkthrough
+1. **Establish the threat.** Plaintext protocols can expose credentials and content to an observer on the path. Identify what information is transmitted and who could observe it.
+2. **Compare protocol pairs.** Review HTTP/HTTPS, FTP/SFTP or FTPS, Telnet/SSH, and email transport/access protocols such as SMTP, IMAP, and POP3 with their TLS-protected variants.
+3. **Understand TLS's role.** TLS encrypts the channel, checks integrity, and authenticates a server certificate. It does not verify that the website's application logic is safe.
+4. **Inspect a connection.** Use the room's protocol examples or packet view to identify the handshake, certificate, and protected application stream. Do not expect encrypted payloads to be readable in a capture without session keys.
+5. **Check configuration.** Consider certificate validity, hostname match, supported versions/ciphers, and whether credentials are sent before encryption begins.
+6. **Choose the correct mitigation.** Replace insecure protocols, enforce TLS, validate certificates, and disable downgrade paths. For remote administration, use SSH rather than Telnet.
 
-This room examines how TLS, SSH, and VPNs protect network traffic at different layers. It compares secure protocols with plaintext alternatives and explains what encryption can and cannot guarantee.
-
-## Room workflow
-
-1. For each protocol example, identify the communication being protected and the relevant OSI/TCP-IP layer.
-2. Compare the plaintext service with its secure counterpart as described in the lesson; explain which data or credentials an observer could read without encryption.
-3. For TLS, distinguish encryption in transit from server identity verification. A secure connection depends on validating certificates and configuring the protocol correctly.
-4. For SSH, identify how it protects remote administration and why it is preferred to Telnet for interactive shell access.
-5. For VPN scenarios, identify the tunnel endpoints and which traffic is carried through the tunnel; a VPN does not automatically make the destination or endpoint trustworthy.
-6. Use the room's diagrams and knowledge checks to match each threat to the appropriate protection, and note any residual risk.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/networkingsecureprotocols)
-- [TryHackMe Networking module](https://tryhackme.com/module/networking)
+## Notes
+Record the protocol, what it protects, what it does not protect, and the evidence visible in the room. “Encrypted” does not eliminate endpoint compromise, weak authentication, or authorization flaws.
