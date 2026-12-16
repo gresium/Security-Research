@@ -1,25 +1,33 @@
 # File Inclusion, Path Traversal
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [File Inclusion, Path Traversal](https://tryhackme.com/room/filepathtraversal)
 
-## What the room teaches
+## Room objective
 
-directory traversal, PHP wrappers, and LFI impact. Explores file inclusion and path-traversal weaknesses in web applications. It covers traversal, PHP wrappers, and ways vulnerable file access can lead to sensitive-data exposure or code execution.
+A deployable web lab teaching file-inclusion and traversal flaws, PHP wrappers, escaping the application's base directory, and several lab-only paths from local file inclusion to controlled code execution.
 
+## Environment and tools
 
-## Tools and how to use them
+Start the lab machine, wait about three minutes, then visit `http://<MACHINE_IP>` from the AttackBox or a VPN-connected machine. Use a browser and Burp Suite/OWASP ZAP to inspect the page-selection request and change one parameter at a time.
 
-browser, Burp Repeater, lab PHP app.
+## Official task sequence
 
-## Room workflow
+1. **Introduction:** start the VM and review prerequisites (web architecture, PHP, and basic proxy use).
+2. **Web Application Architecture:** identify where the application chooses templates/files and how user input reaches that decision.
+3. **File Inclusion Types:** distinguish path traversal, local file inclusion (LFI), and remote file inclusion (RFI); establish a normal request baseline.
+4. **PHP Wrappers:** follow the task's wrapper examples and observe how PHP stream wrappers change what the vulnerable include reads.
+5. **Base Directory Breakouts:** test the application's configured base directory boundary with the traversal patterns provided in the room.
+6. **LFI2RCE — Session Files:** trace where the lab application stores session data, then follow the task's controlled path from including that artifact to the requested proof.
+7. **LFI2RCE — Log Poisoning:** use only the room's logs and target to understand how attacker-controlled log content can become executable when included.
+8. **LFI2RCE — Wrappers:** complete the final wrapper-based LFI-to-RCE exercise exactly as specified by the room.
+9. **Conclusion:** review impact and remediation.
 
-1. Start the room app and identify the parameter selecting a page/file. Capture a baseline request in Burp.\n2. Test the path handling with the traversal sequences given by the task; vary depth/encoding one change at a time and compare responses.\n3. Use the task's specified file path to confirm local file inclusion; note application errors and returned content.\n4. For PHP wrapper tasks, apply the exact wrapper syntax taught in the room to the lab parameter and inspect the encoded response as directed.\n5. Follow the room's LFI-to-RCE/log/session tasks only on its target and use the supplied paths.\n6. Document root cause and fix: avoid user-controlled paths, constrain canonical paths, disable unnecessary wrappers, and isolate permissions.
+## Evidence and safe handling
 
-## Notes to keep
+For each task, keep the URL/parameter, the supplied test value, the response evidence, and whether the result was file disclosure or code execution. Do not use these techniques outside the assigned TryHackMe VM. Defenses include fixed server-side file mappings, canonicalized path checks, allowlisted templates, least-privilege file access, and disabling unnecessary wrappers.
 
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
+## Source
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22File%20Inclusion%2C%20Path%20Traversal%22)
+[Official TryHackMe room and task list](https://tryhackme.com/room/filepathtraversal)
