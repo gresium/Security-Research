@@ -27,4 +27,4 @@ Record the task, the exact command/request, the result, and the evidence that su
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Splunk%20Basics%20-%20Did%20you%20SIEM%3F%22)
+[Official TryHackMe room](https://tryhackme.com/room/splunkforloganalysis-aoc2025-x8fj2k4rqp)
