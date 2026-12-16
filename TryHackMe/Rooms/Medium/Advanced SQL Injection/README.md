@@ -1,28 +1,36 @@
 # Advanced SQL Injection
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Advanced SQL Injection](https://tryhackme.com/room/advancedsqlinjection)
 
-## What the room teaches
+## Overview
 
-Advanced SQL injection concepts in a controlled web lab, including reasoning about query context, database behavior, and second-order injection. The goal is to understand why unsafe query construction fails and how to verify a finding methodically.
+This room builds on SQL injection fundamentals with second-order injection, filter evasion, out-of-band techniques, automation, and mitigation. Its examples use a lab database and deliberately vulnerable applications. Keep all payload testing in the assigned environment.
 
-## Tools
+## Tools and prerequisites
 
-- **Browser and Burp Suite Repeater:** inspect and replay the application's requests.
-- **sqlmap:** only for the room's tasks that explicitly introduce automated testing; manual reasoning comes first.
-- **TryHackMe target and supplied account/data:** the authorized scope.
+- Browser and Burp Suite Repeater for controlled requests.
+- sqlmap only for the task that introduces automation.
+- An interaction listener such as Burp Collaborator only if the room’s OOB task instructs you to use one.
+- TryHackMe recommends prior SQL injection, SQLMap, OWASP Top 10, and Nmap knowledge.
 
-## Step-by-step workflow
+## Task-by-task workflow
 
-1. Start the target and map the relevant pages, forms, and parameters. Record a normal request and response.
-2. Test a candidate input in Repeater with a harmless quote or delimiter. Look for a changed response, database error, or timing difference; one error alone is not proof.
-3. Determine the input context from the task (string, numeric, or another query position). Use the room's examples to reason about how the query is assembled.
-4. Follow the task's union, blind, or database-specific exercise one question at a time. Change one parameter at a time and preserve the request/response evidence.
-5. For second-order injection, trace where data is first stored and where it is later used. The dangerous query may occur on a different page from the original input.
-6. If instructed to use sqlmap, target only the assigned URL/request and begin with the specified parameter; avoid broad options that modify data.
-7. Record the vulnerable input, observed behavior, database context, and the secure fix: parameterized queries, least-privileged DB accounts, and safe error handling.
+1. **Introduction and quick recap:** identify the difference between in-band, inferential/blind, and out-of-band SQLi. Note whether the application returns data directly, reveals a true/false difference, or requires an external interaction.
+2. **Second-order SQL injection:** the room’s example is a book-review app at `/second/add.php`, with fields including SSN, book name, and author. Trace the value from storage to the later query: the first request may succeed normally, while a later feature triggers the unsafe query.
+3. **Filter evasion:** use the lab’s stated filter and test one transformation at a time. Observe whether the filter is case-sensitive or whether comments/encoding change what reaches the database. Treat any bypass as specific to the demonstrated filter, not a general defense failure.
+4. **Cookie injection:** inspect the task’s cookie-controlled input, preserve the baseline, then alter only the named cookie value and compare the application response.
+5. **Blind/inferential techniques:** where a task uses a boolean or time difference, compare a true condition with a false control. Repeat measurements to rule out ordinary network delay.
+6. **Out-of-band SQLi:** follow the room’s listener/domain setup and wait for the expected DNS or HTTP interaction. Confirm the callback evidence before drawing a conclusion.
+7. **Automation and conclusion:** scope sqlmap to the exact room request and parameter; review the request and detection output. Finish by documenting parameterized queries as the core prevention, plus least-privileged DB accounts and controlled egress.
 
-## Reference
+## Evidence to record
 
-[TryHackMe: Advanced SQL Injection](https://tryhackme.com/room/advancedsqlinjection)
+Save the request, parameter, test condition, response or callback evidence, and database context. For second-order cases, record both where the input was stored and where it was later used.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/advancedsqlinjection)
+- [PortSwigger: SQL injection](https://portswigger.net/web-security/sql-injection)
+- [PortSwigger: Second-order SQL injection](https://portswigger.net/kb/issues/00100210_sql-injection-second-order)
