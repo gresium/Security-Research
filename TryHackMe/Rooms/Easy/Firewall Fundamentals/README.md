@@ -3,30 +3,27 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces firewall rules and how firewalls control network traffic. It covers common firewall behavior and the role of filtering in a defensive architecture.
+Firewall purpose, packet filtering, rule direction, and how policy affects network access.
 
-## Tools and how they are used
+## Tools and how to use them
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+Use the guided firewall diagrams, rule examples, and any supplied lab interface. If the task provides a Linux firewall configuration, inspect it with the specified command (such as `iptables -L -n -v`); use Windows Defender Firewall only when the task specifies a Windows host.
 
-## Suggested room workflow
+## Room workflow
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+1. Identify the firewall type in each task: host-based or network-based, stateful or stateless.
+2. Read a rule from top to bottom and record direction, protocol, source, destination, port, action, and rule order.
+3. For each traffic scenario, match the packet fields to the rule and determine whether it is allowed or denied. Account for default policy and first-match behavior where the lesson describes it.
+4. Compare inbound and outbound filtering; identify whether a rule protects a host, service, or network boundary.
+5. If a lab asks you to inspect rules, use the supplied host and command, record the exact rule and counter/status, and do not change policy unless instructed.
+6. Answer from the rule match and explain the impact of overly broad rules or an exposed management service.
 
-## What to capture in the walkthrough
+## Notes to keep
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+Record the traffic tuple, matched rule, decision, and evidence. Keep any rule changes confined to the TryHackMe lab.
 
-## Research reference
+## Reference
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Firewall%20Fundamentals%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom+%22Firewall+Fundamentals%22)
