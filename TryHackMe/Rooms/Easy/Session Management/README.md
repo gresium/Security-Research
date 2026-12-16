@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how web applications create, maintain, and invalidate user sessions. It covers cookies, session identifiers, and common weaknesses in session handling.
+session creation, cookie/token handling, expiry, and invalidation. Explains how web applications create, maintain, and invalidate user sessions. It covers cookies, session identifiers, and common weaknesses in session handling.
 
-## Tools and how they are used
 
-Browser developer tools and Burp Suite to inspect cookies/tokens and session lifecycle behavior.
+## Tools and how to use them
 
-## Suggested room workflow
+browser developer tools, Burp Suite.
 
-Track a session from login through logout/expiry, compare cookie attributes and token changes, then test the room's assigned session weakness and its remediation.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Sign in to the room app and inspect the session cookie or token in browser storage and the HTTP request.\n2. Record flags such as Secure, HttpOnly, SameSite, path, domain, and expiry.\n3. Use Repeater to compare authenticated and unauthenticated requests; remove or alter the session value only in the lab.\n4. Test logout and expiry according to the task, then verify whether the old session still works.\n5. Follow the room's session-fixation or token exercise only if specified; note the before/after identifier.\n6. Explain mitigations: rotate session IDs after login/privilege change, secure cookie flags, short idle/absolute expiry, and server-side invalidation.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Session%20Management%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Session%20Management%22)
