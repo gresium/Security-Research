@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains why logs are essential evidence for monitoring and incident investigation. It introduces log sources and basic analysis of Windows and web-server records.
+log formats, fields, and basic investigation. Explains why logs are essential evidence for monitoring and incident investigation. It introduces log sources and basic analysis of Windows and web-server records.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+provided Linux/Windows/web logs, grep or supplied viewer.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the log source, format, timezone, and fields from the sample.\n2. Search the exact keyword or time range requested with the room viewer or `grep`; preserve surrounding lines for context.\n3. Extract timestamp, source/destination, user, action, and result fields relevant to the event.\n4. Sort or correlate records into a timeline, accounting for timezone differences and repeated events.\n5. Answer task questions with the specific log line(s) supporting the finding.\n6. Note gaps such as missing fields, retention, or clock drift that limit confidence.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Logs%20Fundamentals%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Logs%20Fundamentals%22)
