@@ -1,30 +1,34 @@
 # Authentication Bypass
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Authentication Bypass](https://tryhackme.com/room/authenticationbypass)
 
-## What the room teaches
+## What you learn
 
-testing login and authorization logic in a web app lab. Introduces weaknesses in login and authentication flows. It demonstrates how implementation mistakes can allow access without valid credentials and what defenders should check.
+The room demonstrates four common authentication weaknesses in a deliberately vulnerable website: username enumeration, brute-force login, a logic flaw, and cookie tampering. Each task shows how a different implementation mistake can expose a restricted area.
 
+## Tools
 
-## Tools and how to use them
-
-browser, Burp Suite Proxy and Repeater.
+- TryHackMe AttackBox and room web application
+- Browser
+- Burp Suite Proxy and Repeater
+- The room-provided username/password lists where specified
 
 ## Room workflow
 
-1. Create a baseline by opening the login flow and capturing the request in Burp. Identify username, password, cookies, and redirect behavior.
-2. Compare valid and invalid login responses for status, length, error text, and session-cookie changes.
-3. Follow the room's specific bypass case (for example, logic/parameter handling or an exposed authenticated route); alter one request element at a time in Repeater.
-4. Confirm access by checking the page or data the task names, not merely a successful HTTP status.
-5. Record the request difference that caused the bypass.
-6. Defensive lesson: server-side authorization on every route, generic login errors, secure session handling, and rate limiting.
+1. Start the lab machine and open the target URL shown in the room. Complete the brief before interacting with the login.
+2. In **Username Enumeration**, submit valid-looking and invalid usernames. Compare the application's responses for differences that reveal whether an account exists.
+3. In **Brute Force**, use the room's supplied lists and the prescribed tool/workflow against the lab login only. Confirm a candidate by successfully authenticating; a response difference alone is not proof.
+4. In **Logic Flaw**, trace the login or account workflow and identify which user-controlled condition can be manipulated. Change one input at a time and verify the resulting access.
+5. In **Cookie Tampering**, inspect the session or identity cookie in the browser/Burp, modify it as the task directs, and verify whether the server improperly trusts the changed value.
+6. For every task, record the exact response or page that confirms the bypass. Do not reuse these techniques against real sites.
 
-## Notes to keep
+## Defensive takeaways
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
+Use generic authentication errors, rate-limit attempts, protect session cookies, and enforce authorization on the server for every restricted action.
 
-## Reference
+## Sources
 
-[Official TryHackMe room](https://tryhackme.com/room/authenticationbypass)
+- [Official TryHackMe room](https://tryhackme.com/room/authenticationbypass)
+- [TryHackMe: Authentication module](https://tryhackme.com/module/authentication)
