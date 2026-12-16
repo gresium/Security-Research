@@ -1,30 +1,15 @@
 # Auditing and Logging
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains audit records, logging controls, and how system activity can be traced to users and events. It focuses on accountability and the quality of evidence used in investigations.
 
-## What the room teaches
+## Walkthrough
+1. **Identify audit requirements.** Determine which actions must be attributable: authentication, privilege changes, data access, configuration changes, and administrative operations.
+2. **Review event content.** A useful record includes actor, action, target, timestamp, outcome, source, and correlation identifier where appropriate.
+3. **Check time and integrity.** Systems need synchronized clocks; logs should be access-controlled, centralized, and protected from alteration.
+4. **Correlate activity.** Link records across identity, host, application, and network sources. Validate that timestamps and identifiers refer to the same activity.
+5. **Investigate gaps.** Look for disabled logging, missing agents, retention limits, and unexpected log clearing. Treat gaps as uncertainty rather than proof of tampering.
+6. **Improve alerting.** Use high-signal rules for privileged or unusual actions and route them to an owner with a response playbook.
 
-audit purpose, event sources, and reliable logging practices. Introduces audit records and logging practices used to track system and user activity. It explains how reliable logs support accountability and investigations.
-
-
-## Tools and how to use them
-
-Windows Event Viewer/PowerShell or supplied audit examples.
-
-## Room workflow
-
-1. Identify which activity needs accountability in each scenario: logon, privilege use, configuration change, or data access.
-2. Select the appropriate source and event fields (time, actor, action, object, result, host).
-3. Inspect the room's sample audit records and correlate them by user and time.
-4. Assess completeness, retention, access protection, and time synchronization.
-5. Answer the questions by citing the event/source that supports the conclusion.
-6. Recommend centralized, tamper-resistant collection and alerting for high-risk events.
-
-## Notes to keep
-
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/auditingandmonitoringse)
+## Notes
+Keep raw event references, query, time range, and interpretation. Audit logs support accountability but should not contain unnecessary sensitive data such as passwords or full tokens.
