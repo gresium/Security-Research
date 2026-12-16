@@ -3,30 +3,26 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces relational databases and SQL queries, including retrieving and filtering records. It explains how applications use SQL to interact with stored data.
+How relational tables are queried with SQL: selecting columns, filtering rows, sorting results, and combining data. The focus is on understanding query structure used by applications and analysts.
 
-## Tools and how they are used
+## Tools
 
-The room's web app, browser/Burp Suite, SQL syntax, and sqlmap only when the room explicitly uses automation.
+- **Room's SQL interface/database:** run the exercises against the provided dataset.
+- **SQL editor/terminal shown by TryHackMe:** use it to submit and inspect queries.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Find the input that reaches a query, determine whether the behavior is error-, boolean-, or time-based, test minimally in the lab, and document the database impact and parameterized-query defense.
+1. Inspect the supplied schema and identify each table's columns and likely primary/foreign keys.
+2. Retrieve all rows from a named table with `SELECT * FROM <table>;`. Replace placeholders with the task's actual table name.
+3. Select only required fields: `SELECT <column1>, <column2> FROM <table>;`.
+4. Filter rows using `WHERE`, for example `SELECT * FROM <table> WHERE <column> = '<value>';`. Use `AND`/`OR` carefully and quote text values.
+5. Sort or limit results with `ORDER BY <column> ASC` and `LIMIT <number>` if the room's database supports those clauses.
+6. Use aggregate functions such as `COUNT(*)`, and group results with `GROUP BY` when a task asks for counts by category.
+7. Join related tables using the matching key: `SELECT ... FROM A JOIN B ON A.<key> = B.<key>;`.
+8. Run each task query, check the returned rows, then submit the answer. Keep SQL injection testing for the separate authorized web-app rooms.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SQL%20Fundamentals%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: SQL Fundamentals](https://tryhackme.com/room/sqlfundamentals)
