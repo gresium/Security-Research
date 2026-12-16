@@ -1,28 +1,39 @@
 # Weaponizing Vulnerabilities
 
-## Room overview
+## Room summary
 
-A vulnerability-research room about how a confirmed flaw can be developed into a reliable, demonstrable impact and how multiple weaknesses may be chained. It emphasizes understanding exploit conditions, proof-of-concept behavior, and responsible impact validation.
+This completed room explores how a vulnerability is discovered, understood, and turned into a controlled demonstration of impact. It introduces exploit concepts and multi-stage exploitation, emphasizing that a finding becomes meaningful when its preconditions and consequences are proven.
 
-## Tools and concepts
+## Tools and research
 
-Room target, browser, Nmap or service enumeration tools as needed, vulnerability databases, Burp Suite or Metasploit when relevant
+- Nmap or the room's enumeration utilities to establish service context
+- Vendor advisories and vulnerability databases to validate affected versions
+- Exploit documentation or source code to understand behavior
+- Burp Suite or Metasploit only where the room target requires them
+- A notes file to preserve evidence and explain the chain
 
-## Workflow
+## Walkthrough
 
-1. Enumerate the target and identify a candidate weakness from observed versions, behavior, and configuration.
-2. Research the vulnerability lifecycle and verify affected versions, prerequisites, and exploit reliability from primary advisories and code.
-3. Analyze the proof of concept before use; identify its inputs, side effects, and required privileges.
-4. Demonstrate only the minimum impact needed in the authorized lab, and keep evidence of each stage if chaining weaknesses.
-5. Explain the exploit chain, the security boundary crossed, and remediation at each contributing weakness.
+### 1. Trace the vulnerability lifecycle
 
-## Notes to capture
+Start with the weakness and affected component. Establish how it was discovered or disclosed, which versions are affected, what prerequisites exist, and whether a patch or mitigation is available. Separate a vulnerability identifier from proof that the specific target is vulnerable.
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+### 2. Understand what an exploit does
 
-## Safety and scope
+Inspect the exploit's inputs, target assumptions, network behavior, privileges required, and side effects. A proof of concept may be unreliable, destructive, or tailored to one configuration. Explain the code or module before running it.
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+### 3. Validate the weakness
+
+Use the room's evidence and target behavior to confirm that the preconditions match. Demonstrate the minimum observable result that proves the issue—such as controlled access or a safe proof of execution—without causing unnecessary changes.
+
+### 4. Consider exploit chaining
+
+The room discusses how individually limited weaknesses can combine. Build a chain as explicit stages: initial condition → first weakness → new access or information → second weakness → final impact. For each transition, identify the evidence and privilege boundary crossed. Do not claim a chain merely because multiple findings exist.
+
+### 5. Complete the practical example
+
+Follow the practical task against the assigned machine. Record the discovery method, exploit choice, required options, observed result, and any failure or retry. If the demonstration depends on a version or configuration, include that condition in the notes.
+
+## Reporting and remediation
+
+Describe the vulnerability, preconditions, reproducible evidence, impact, and confidence. Recommend patching or correcting the root cause; then address any additional weakness that enabled the chain. Keep exploitation limited to the authorized lab and clean up changes where the room requires it.
