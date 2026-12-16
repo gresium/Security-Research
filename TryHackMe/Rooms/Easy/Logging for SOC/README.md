@@ -27,4 +27,4 @@ Record each task number, the command/action, and the evidence behind your answer
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Logging%20for%20SOC%22)
+[Official TryHackMe room](https://tryhackme.com/room/windowsloggingforsoc)
