@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A beginner web room that combines service enumeration and web exploitation in a themed lab. It practices discovering exposed content, using clues, and retrieving evidence from a target.
+web directory discovery, exposed clues, and command execution in a themed lab. A beginner web room that combines service enumeration and web exploitation in a themed lab. It practices discovering exposed content, using clues, and retrieving evidence from a target.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+Nmap, Gobuster, browser, source view, target terminal.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start the target and scan its IP with the room's prescribed Nmap command; identify the web service.\n2. Open the site and inspect page source/comments for usernames or clues.\n3. Enumerate web paths with the room's wordlist and Gobuster; check `robots.txt` and validate discovered paths in the browser.\n4. Use the provided credentials/clues only in the target application or SSH service indicated by the room.\n5. Follow the challenge's intended command-execution route to locate the ingredient files and retrieve only the requested flags.\n6. Save each clue, path, and command in sequence; avoid destructive commands.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Pickle%20Rick%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Pickle%20Rick%22)
