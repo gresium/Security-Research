@@ -1,35 +1,16 @@
 # Linux CLI Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed hands-on room builds terminal fluency: navigating the filesystem, listing and reading files, creating or moving items, searching content, and checking basic system state. These are the everyday commands later used to inspect security-lab targets.
 
-## Room overview
+## Command workflow
+1. **Orient yourself:** run `pwd` to confirm the working directory. Use `ls -la` to see normal and hidden entries, and `file NAME` to identify an unknown file type.
+2. **Navigate:** use `cd DIR`; `cd ..` moves to the parent, while an absolute path starts at `/`. Confirm with `pwd` before any change.
+3. **Read safely:** use `cat` for short files, `less` for long files, and `head`/`tail` to inspect the beginning or end. Avoid assuming a file is text before checking it.
+4. **Manage files:** practice `mkdir`, `cp`, `mv`, and `rm` on the room's scratch files. Understand that `mv` can rename and `rm` removes without a recycle bin.
+5. **Search:** use `find PATH -name 'pattern'` for filenames and `grep -Rni 'term' PATH` for text. Quote patterns with spaces and narrow the search path to avoid noisy output.
+6. **Inspect permissions and identity:** use `whoami`, `id`, and `ls -l` to connect user/group ownership to read, write, and execute permissions.
+7. **Use command help:** consult `man COMMAND` or `COMMAND --help`; options vary, so verify syntax in the lab's installed version.
 
-Introduces everyday Linux terminal commands for navigating files and directories and inspecting system information. It builds familiarity with the command line used in later security labs.
-
-## What the room teaches
-
-Introduces everyday Linux terminal commands for navigating files and directories and inspecting system information. It builds familiarity with the command line used in later security labs.
-
-
-## Tools and how to use them
-
-AttackBox terminal; pwd, ls, cd, cat, less, man, grep.
-
-## Room workflow
-
-1. Open the terminal and use `pwd` to identify the current directory; use `ls -la` to include hidden entries.
-2. Navigate with absolute and relative paths using `cd`; confirm each location with `pwd`.
-3. Inspect text with `cat` or `less`; use `head`/`tail` for selected portions.
-4. Search file contents with `grep -n '<text>' <file>` and locate files with `find <path> -name '<pattern>'`.
-5. Check command help using `man <command>` or `<command> --help`; identify options from the installed version.
-6. Use `whoami`, `id`, `uname -a`, and `ip a` only for the system information the tasks ask for. Record command and output for each answer.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/linuxclibasics)
+## What to record
+Capture the command, current directory, relevant output, and why it answered the task. Distinguish a relative path from an absolute path and note when hidden files or permissions affected the result.
