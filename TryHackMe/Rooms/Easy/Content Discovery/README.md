@@ -1,31 +1,18 @@
 # Content Discovery
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Content Discovery](https://tryhackme.com/room/contentdiscoveryx)
-
-## What you learn
-
-This room covers three ways to find web content that is not linked from a site's main pages: manual discovery, automated wordlist-based discovery, and OSINT. The target is the room's web server; the goal is to identify useful paths and subdomains while keeping requests in scope.
+## Room objective
+This completed web-recon room searches for files, directories, and application resources that are not linked from the visible page. It shows how exposed backups, admin paths, and forgotten content reveal functionality or sensitive information.
 
 ## Tools
+Browser, page source and developer tools, `gobuster` or `ffuf` when the lab provides them, and a focused wordlist.
 
-- Browser and page source / developer tools
-- `curl`
-- Gobuster (or the tool named in the task)
-- The room's supplied wordlists
-- Search engine query syntax for the OSINT task
+## Walkthrough
+1. **Inspect the visible application.** Review links, forms, page source, robots.txt, sitemap files, and response headers. Record known paths before brute forcing.
+2. **Choose a wordlist and scope.** Use the room's target host and a relevant list. Start with a modest thread count to avoid unnecessary load; filter common noise such as 404 responses and wildcard pages.
+3. **Enumerate directories/files.** A typical authorized command is `gobuster dir -u http://MACHINE_IP -w /path/to/wordlist -x php,txt,html`. Adapt extensions and status filters to the task.
+4. **Validate findings.** Visit discovered paths manually and compare status, content length, redirects, and page behavior. A 200 response may be a soft 404; a 403 still confirms a path exists.
+5. **Follow clues.** Use disclosed filenames or application routes to refine later discovery. Keep each enumeration run focused and avoid treating wordlist hits as vulnerabilities automatically.
+6. **Document impact.** Explain what the exposed resource reveals and whether authentication or authorization is missing.
 
-## Room workflow
-
-1. Start the lab and note its `MACHINE_IP` and any hostname specified by the room.
-2. For manual discovery, inspect the website, page source, `robots.txt`, and common files such as `sitemap.xml`. Use `curl -i http://MACHINE_IP/robots.txt` if the task asks you to request it directly.
-3. For automated discovery, use the provided wordlist against the lab host, e.g. `gobuster dir -u http://MACHINE_IP -w <WORDLIST>`. Review status codes and response sizes, then open interesting paths to confirm them.
-4. Where the task covers subdomains or virtual hosts, use the specified domain and wordlist with the relevant Gobuster mode. Preserve the required Host header/domain and exclude wildcard responses as instructed.
-5. For OSINT discovery, use the lesson's search operators (such as `site:` and `filetype:`) and record the query/result that reveals the requested resource.
-6. Keep the discovered path or hostname and the method that found it together; do not brute-force domains outside the lab scope.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/contentdiscoveryx)
-- [Gobuster documentation](https://github.com/OJ/gobuster)
+## Defensive lessons
+Remove unused files, block directory listing, protect administrative routes, and ensure backups/configuration artifacts cannot be downloaded. Monitor enumeration patterns and apply rate controls without relying on them as the sole defense.
