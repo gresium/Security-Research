@@ -1,35 +1,16 @@
 # Putting It All Together
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed consolidation room connects the pre-security foundations: computer components, operating systems, binary/data representation, networks, protocols, and web communication. The goal is to explain an end-to-end system rather than memorize isolated definitions.
 
-## Room overview
+## Integrated walkthrough
+1. **Start with the user and device.** Identify the client computer, its OS, and the application the user runs. Explain how CPU, memory, and storage support that application.
+2. **Trace the destination.** Parse the URL, resolve its hostname with DNS, identify the server address and port, and determine whether the client uses TCP and TLS.
+3. **Follow the web request.** Describe the HTTP method, path, headers, optional body, and any session cookie. The server receives the request, applies application logic, may query a database, and returns a response.
+4. **Interpret the result.** Use HTTP status and response content to distinguish successful processing, redirect, client error, and server error. The browser may then request additional assets.
+5. **Connect data formats.** Explain how text becomes bytes and how binary/hex representations may appear in protocols or logs. Do not confuse Base64 with encryption.
+6. **Apply a security lens.** Identify assets, trust boundaries, authentication and authorization checks, confidentiality/integrity/availability goals, and possible points of failure.
+7. **Write a compact explanation.** For the room's scenario, describe the sequence in order and use evidence from each layer to support the conclusion.
 
-Connects foundational computing and networking concepts into a broader picture. It helps consolidate the ideas introduced across the beginner learning material.
-
-## What the room teaches
-
-Connects foundational computing and networking concepts into a broader picture. It helps consolidate the ideas introduced across the beginner learning material.
-
-
-## Tools and how to use them
-
-lesson diagrams and knowledge checks.
-
-## Room workflow
-
-1. Work through the scenario and identify the user/device, operating system, network, service, and data involved.
-2. Trace the request from application to network and back, naming the protocol and system component at each step.
-3. Apply the room's OS, hardware, addressing, and data-representation concepts to the scenario questions.
-4. For each security issue, identify the affected asset and whether confidentiality, integrity, or availability is at risk.
-5. Answer with the specific concept demonstrated, then review any incorrect task response against the relevant lesson section.
-6. Keep a short glossary of terms that recur in later rooms.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/puttingitalltogether)
+## Takeaway
+Security analysis becomes more reliable when each observation is assigned to the right layer: device/OS, DNS/network, transport, HTTP, application, or data. A failure at one layer can resemble a failure at another, so verify each step.
