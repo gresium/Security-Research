@@ -1,23 +1,15 @@
 # Virtualisation and Containers
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Virtualization and Containers](https://tryhackme.com/room/virtualizationandcontainers)
+## Room objective
+This completed room compares virtual machines and containers, showing how each packages and isolates workloads. It introduces hypervisors, guest operating systems, images, containers, and the operational trade-offs behind each approach.
 
-## What you learn
+## Walkthrough
+1. **Model a virtual machine.** A hypervisor allocates virtual CPU, memory, storage, and network devices to a guest OS. Each VM typically carries its own kernel and operating system.
+2. **Model a container.** A container packages an application and its dependencies while sharing the host kernel. Namespaces and control groups help isolate processes and resources.
+3. **Compare isolation and overhead.** VMs generally provide a stronger boundary through hardware virtualization but use more resources. Containers start quickly and are lightweight, but share the kernel and depend heavily on correct host configuration.
+4. **Distinguish image and runtime.** An image is a template; a container is a running instance. Changes inside a running container may not persist unless stored in a volume or committed through a controlled build.
+5. **Review network and storage.** Identify how each environment receives addresses, exposes ports, and mounts persistent data. An exposed container port can make an internal service reachable.
+6. **Apply to security.** Use trusted, patched images, minimize privileges, avoid unnecessary host mounts, and isolate workloads. Do not treat a container as a complete VM boundary.
 
-The room gives a high-level introduction to virtualization, hypervisors, containers, Docker, and Kubernetes. It explains why organizations use these technologies and how they support resource sharing, isolation, testing, and deployment.
-
-## Room workflow
-
-1. In the virtualization task, explain how a physical host can provide isolated virtual machines with virtual CPU, memory, storage, and networking.
-2. In the hypervisor task, distinguish a Type 1 hypervisor running directly on hardware from a Type 2 hypervisor running on a host operating system.
-3. In the containers task, compare a container with a VM: containers isolate processes while sharing the host kernel.
-4. In the Docker task, identify the roles of an image and a running container, and relate the commands or example shown to deployment.
-5. In the Kubernetes task, identify its role in orchestrating containerized workloads rather than acting as a container image itself.
-6. Use the room's examples to select a technology for each scenario, considering isolation, portability, resource overhead, and scale.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/virtualizationandcontainers)
-- [TryHackMe: Intro to Docker](https://tryhackme.com/room/introtodockerk8pdqk)
+## Notes
+For each room example, record the host, guest/container, kernel boundary, data persistence method, and network exposure. These details determine the practical impact of a compromise.
