@@ -7,26 +7,24 @@
 
 Explains how domain names are resolved and how DNS records support internet services. It introduces common record types and the commands used to query DNS.
 
-## Tools and how they are used
+## What the room teaches
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+Explains how domain names are resolved and how DNS records support internet services. It introduces common record types and the commands used to query DNS.
 
-## Suggested room workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+dig, nslookup, DNS record diagrams.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Use the room's domain in `dig <DOMAIN> A` or `nslookup <DOMAIN>` and identify the returned address.\n2. Query the record types used in the tasks: A/AAAA, CNAME, MX, TXT, NS, and PTR; distinguish what each record represents.\n3. Follow the resolver sequence in the diagrams: client stub, recursive resolver, authoritative server.\n4. For a reverse lookup task, query the supplied IP with `dig -x <IP>`.\n5. Compare TTL and authoritative answer fields when shown; do not treat cached results as proof of current ownership.\n6. Record the exact query, record type, and answer used for each task.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22DNS%20in%20Detail%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22DNS%20in%20Detail%22)
