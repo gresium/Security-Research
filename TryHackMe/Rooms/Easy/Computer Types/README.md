@@ -1,34 +1,15 @@
 # Computer Types
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room surveys personal computers, workstations, servers, mobile devices, embedded systems, and other computing platforms. It explains how intended use, capacity, and environment shape the system's hardware and security needs.
 
-## Room overview
+## Walkthrough
+1. **Classify by role.** Identify whether the device is designed for one user, many simultaneous users, a specialized task, or an embedded control function.
+2. **Compare constraints.** Workstations prioritize interactive performance; servers prioritize availability and concurrent services; mobile devices balance performance, battery, and portability; embedded devices may have limited interfaces and long maintenance lifetimes.
+3. **Map hardware to workload.** Consider CPU, memory, storage, network interfaces, and accelerators. Explain which component limits the room's example workload.
+4. **Connect role to operating system.** The OS and management model often reflect the device's purpose. A server may run without a desktop interface; an embedded device may expose a narrow control surface.
+5. **Assess security implications.** Identify data handled, network exposure, physical access, update availability, and the device's role in a larger system. A small embedded device can still be a critical network entry point.
+6. **Apply the concepts to scenarios.** For each example, justify the computer type using its function and constraints rather than relying on form factor alone.
 
-Surveys common computer categories and their roles, from personal devices to servers and embedded systems. It explains how hardware and intended use affect system design.
-
-## What the room teaches
-
-Surveys common computer categories and their roles, from personal devices to servers and embedded systems. It explains how hardware and intended use affect system design.
-
-
-## Tools and how to use them
-
-guided lesson and device/server examples.
-
-## Room workflow
-
-1. Classify each pictured or described system as a personal computer, server, mobile device, embedded system, or other category using the lesson definitions.
-2. For each example, identify its primary workload, users, and constraints such as power, size, or uptime.
-3. Compare a server with a desktop computer in terms of service delivery, redundancy, and administration.
-4. Complete the task questions using the category and purpose rather than just the device's appearance.
-5. Note one security consideration associated with each type.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/computertypes)
+## Takeaway
+Device category helps anticipate its attack surface and operational needs, but it does not determine security by itself. Inventory, secure configuration, access control, patching, and lifecycle planning remain necessary across all types.
