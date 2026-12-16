@@ -18,7 +18,11 @@ guided lesson and device/server examples.
 
 ## Room workflow
 
-1. Classify each pictured or described system as a personal computer, server, mobile device, embedded system, or other category using the lesson definitions.\n2. For each example, identify its primary workload, users, and constraints such as power, size, or uptime.\n3. Compare a server with a desktop computer in terms of service delivery, redundancy, and administration.\n4. Complete the task questions using the category and purpose rather than just the device's appearance.\n5. Note one security consideration associated with each type.
+1. Classify each pictured or described system as a personal computer, server, mobile device, embedded system, or other category using the lesson definitions.
+2. For each example, identify its primary workload, users, and constraints such as power, size, or uptime.
+3. Compare a server with a desktop computer in terms of service delivery, redundancy, and administration.
+4. Complete the task questions using the category and purpose rather than just the device's appearance.
+5. Note one security consideration associated with each type.
 
 ## Notes to keep
 
