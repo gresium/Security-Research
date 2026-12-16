@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces FlareVM as a Windows environment for malware analysis and reverse engineering. It surveys the included tools and how analysts use them in a controlled lab.
+Windows malware-analysis and reverse-engineering tools. Introduces FlareVM as a Windows environment for malware analysis and reverse engineering. It surveys the included tools and how analysts use them in a controlled lab.
 
-## Tools and how they are used
 
-FlareVM, a Windows malware-analysis environment with a suite of reverse-engineering and triage utilities.
+## Tools and how to use them
 
-## Suggested room workflow
+FlareVM Windows VM; PEStudio, FLOSS, capa, Ghidra, x64dbg, Wireshark as the task specifies.
 
-Use the provided VM to inspect the sample and select tools appropriate to static or dynamic analysis. Keep the sample in the isolated lab and record indicators, observations, and tool output.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Use the isolated FlareVM supplied by the room and copy the provided sample into its analysis workspace. Never execute it on your host.\n2. Begin with static triage: calculate a hash, inspect file type/metadata, and use PEStudio or FLOSS for indicators/strings as the task directs.\n3. Use capa to identify behaviors, then map its rule evidence to the question; use Ghidra for static code review or x64dbg only when a dynamic task explicitly requires it.\n4. If network behavior is examined, keep it in the lab's controlled setup and inspect PCAPs in Wireshark.\n5. Record tool version, sample hash, finding, and evidence location. Treat a tool result as a lead that needs corroboration.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22FlareVM%3A%20Arsenal%20of%20Tools%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22FlareVM%3A%20Arsenal%20of%20Tools%22)
