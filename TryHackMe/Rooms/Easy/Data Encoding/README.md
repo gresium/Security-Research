@@ -7,26 +7,24 @@
 
 Explains how character encodings map numbers to text, including ASCII and Unicode. It also covers why mismatched encodings can produce unreadable text and how encoding issues can affect security.
 
-## Tools and how they are used
+## What the room teaches
 
-Primarily the TryHackMe task page, diagrams, browser, and any provided VM. These foundational tasks do not require a separate offensive tool unless a task explicitly launches one.
+Explains how character encodings map numbers to text, including ASCII and Unicode. It also covers why mismatched encodings can produce unreadable text and how encoding issues can affect security.
 
-## Suggested room workflow
 
-Work through each task in order, use the embedded lab or system monitor if provided, and record the concept, the evidence from the exercise, and the security consequence in your own words.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+CyberChef or Python for provided sample strings.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Read the task's byte sequence and identify whether it is presented as binary, hex, Base64, or text.\n2. Use the matching CyberChef operation or Python bytes conversion to decode only the provided sample.\n3. Compare ASCII's limited character set with Unicode code points and UTF-8's variable-length byte encoding.\n4. If the output is garbled, check whether the bytes are being interpreted with the wrong character encoding.\n5. Distinguish encoding (reversible representation) from encryption (key-based secrecy) and hashing (one-way digest).\n6. Record the input representation, operation, and decoded result used for each answer.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Data%20Encoding%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Data%20Encoding%22)
