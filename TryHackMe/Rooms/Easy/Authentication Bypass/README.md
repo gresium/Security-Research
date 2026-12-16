@@ -14,7 +14,12 @@ browser, Burp Suite Proxy and Repeater.
 
 ## Room workflow
 
-1. Create a baseline by opening the login flow and capturing the request in Burp. Identify username, password, cookies, and redirect behavior.\n2. Compare valid and invalid login responses for status, length, error text, and session-cookie changes.\n3. Follow the room's specific bypass case (for example, logic/parameter handling or an exposed authenticated route); alter one request element at a time in Repeater.\n4. Confirm access by checking the page or data the task names, not merely a successful HTTP status.\n5. Record the request difference that caused the bypass.\n6. Defensive lesson: server-side authorization on every route, generic login errors, secure session handling, and rate limiting.
+1. Create a baseline by opening the login flow and capturing the request in Burp. Identify username, password, cookies, and redirect behavior.
+2. Compare valid and invalid login responses for status, length, error text, and session-cookie changes.
+3. Follow the room's specific bypass case (for example, logic/parameter handling or an exposed authenticated route); alter one request element at a time in Repeater.
+4. Confirm access by checking the page or data the task names, not merely a successful HTTP status.
+5. Record the request difference that caused the bypass.
+6. Defensive lesson: server-side authorization on every route, generic login errors, secure session handling, and rate limiting.
 
 ## Notes to keep
 
