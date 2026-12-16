@@ -1,30 +1,16 @@
 # Introduction to SIEM
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces a Security Information and Event Management platform and how it collects, normalizes, correlates, and alerts on telemetry from multiple sources.
 
-## What the room teaches
+## Walkthrough
+1. **Identify data sources.** Review which endpoints, applications, and network devices send logs and what fields each source contributes.
+2. **Understand ingestion and parsing.** Follow how raw events are collected, timestamped, parsed, and mapped into searchable fields. Incorrect time zones or parsing can invalidate a search.
+3. **Search a time-bounded window.** Use the room's SIEM interface and query language to filter by host, user, event type, or source IP. Start broad enough to find the event, then narrow.
+4. **Correlate events.** Connect authentication, process, network, and application records into a timeline. Confirm that field values refer to the same entity and time basis.
+5. **Review alerts.** Identify rule logic, severity, evidence, and expected response. Validate whether an alert is true positive, false positive, or needs more information.
+6. **Build a useful detection.** Define the suspicious behavior, required data, threshold, suppression, and response action. Avoid a rule that alerts on normal activity without context.
+7. **Consider limitations.** Missing telemetry, retention gaps, and unmonitored assets create blind spots.
 
-centralized event search and alert investigation in a SIEM. Explains how a SIEM centralizes, normalizes, and correlates logs from multiple sources. It introduces alerting and why centralized monitoring helps SOC analysts investigate activity.
-
-
-## Tools and how to use them
-
-room SIEM dashboard and supplied log/event sources.
-
-## Room workflow
-
-1. Open the SIEM lab and identify the index/data source named in the task. Check the available fields and time range first.
-2. Search the exact time window around the alert and filter by host, user, source IP, or event type.
-3. Compare related events across authentication, endpoint, and network sources to build a short timeline.
-4. Inspect the raw event behind each result; normalized fields can omit useful context.
-5. Answer with the event/field that supports each conclusion and distinguish a true positive from a false positive.
-6. Note how query scope, missing logs, and time normalization affect the investigation.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/introtosiem)
+## Takeaway
+A SIEM centralizes evidence and supports detection; it does not automatically understand every event. Good data quality and analyst validation are essential.
