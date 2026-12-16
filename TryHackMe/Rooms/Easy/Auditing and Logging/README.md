@@ -14,7 +14,12 @@ Windows Event Viewer/PowerShell or supplied audit examples.
 
 ## Room workflow
 
-1. Identify which activity needs accountability in each scenario: logon, privilege use, configuration change, or data access.\n2. Select the appropriate source and event fields (time, actor, action, object, result, host).\n3. Inspect the room's sample audit records and correlate them by user and time.\n4. Assess completeness, retention, access protection, and time synchronization.\n5. Answer the questions by citing the event/source that supports the conclusion.\n6. Recommend centralized, tamper-resistant collection and alerting for high-risk events.
+1. Identify which activity needs accountability in each scenario: logon, privilege use, configuration change, or data access.
+2. Select the appropriate source and event fields (time, actor, action, object, result, host).
+3. Inspect the room's sample audit records and correlate them by user and time.
+4. Assess completeness, retention, access protection, and time synchronization.
+5. Answer the questions by citing the event/source that supports the conclusion.
+6. Recommend centralized, tamper-resistant collection and alerting for high-risk events.
 
 ## Notes to keep
 
