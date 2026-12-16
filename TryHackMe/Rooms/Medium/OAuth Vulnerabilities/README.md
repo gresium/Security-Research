@@ -1,25 +1,41 @@
 # OAuth Vulnerabilities
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [OAuth Vulnerabilities](https://tryhackme.com/room/oauthvulnerabilities)
 
-## What the room teaches
+## Room objective
 
-OAuth authorization flow and common implementation flaws. Explains OAuth flows, grant types, and common implementation mistakes. It demonstrates how weaknesses can expose tokens or enable account compromise, and how secure flow validation helps prevent them.
+Understand OAuth 2.0 roles, grant types, and authorization flows, then inspect practical weaknesses involving token theft, OAuth CSRF, and the implicit grant. The final section relates these issues to OAuth 2.1 evolution.
 
+## Tools
 
-## Tools and how to use them
+- **Browser and browser developer tools:** follow redirects and inspect URL fragments, cookies, and storage.
+- **Burp Suite Proxy/Repeater:** capture and compare authorization and callback requests in the room.
+- **Room-provided accounts/application:** use only these test identities and endpoints.
 
-browser, Burp Suite, room's OAuth application and test accounts.
+## Task-by-task workflow
 
-## Room workflow
+1. **Introduction:** identify OAuth as an authorization framework and review the recommended background rooms (Protocols & Servers and How Websites Work).
+2. **Key Concepts:** map the resource owner, client, authorization server, and resource server. Distinguish an access token from a user's password and from an identity assertion.
+3. **OAuth Grant Types:** compare the grants covered in the room and identify the client type and trust assumptions for each.
+4. **How OAuth Flow Works:** capture a normal authorization redirect. Track `client_id`, `redirect_uri`, `response_type`, `scope`, `state`, and the callback response as applicable.
+5. **Identifying OAuth Services:** inspect the room site's login flow and identify the authorization endpoints and roles from the requests.
+6. **Exploiting OAuth — Stealing OAuth Token:** follow the room's token-handling exercise. Identify where the token is exposed and verify which response/location/storage contains it.
+7. **Exploiting OAuth — CSRF in OAuth:** compare the legitimate and modified authorization requests and check how the flow binds a request to the initiating session (for example, through `state`).
+8. **Exploiting OAuth — Implicit Grant Flow:** inspect how the token is returned and where the browser can expose it. Use only the task's lab account and application.
+9. **Other Vulnerabilities and OAuth 2.1:** connect the observed issues to modern flow recommendations and secure redirect/token handling.
+10. **Conclusion:** submit the completion task and record the vulnerable request, observed impact, and corresponding fix.
 
-1. Map the authorization flow: client, authorization server, resource owner, redirect URI, state, and token endpoint.\n2. Capture the room's authorization request and note `client_id`, `redirect_uri`, `response_type`, `scope`, and `state`.\n3. Follow the room's specific vulnerability task by changing only the relevant parameter/redirect or account context in Burp.\n4. Check whether state/PKCE, redirect URI matching, token audience, and account binding behave as expected.\n5. Verify impact using the lab account and record request/response evidence; never use real tokens.\n6. Explain the corresponding secure control: exact redirect allowlists, state/PKCE validation, secure token storage, and proper audience/scope checks.
+## Defensive checks
 
-## Notes to keep
+Use exact redirect URI matching, validate `state`, prefer modern authorization-code flows with PKCE, keep tokens out of unsafe browser storage, validate token audience/scope, and avoid exposing secrets in URLs.
 
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
+## Research boundary
 
-## Reference
+TryHackMe publishes the task titles and learning objectives publicly, while the detailed exercise text is Premium-gated. The steps above follow those task titles and the normal OAuth evidence flow; use the room's current instructions for exact parameters and payloads.
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22OAuth%20Vulnerabilities%22)
+## Sources
+
+- [Official TryHackMe room and task list](https://tryhackme.com/room/oauthvulnerabilities)
+- [TryHackMe Web Application Pentesting path](https://tryhackme.com/path/outline/webapppentesting)
