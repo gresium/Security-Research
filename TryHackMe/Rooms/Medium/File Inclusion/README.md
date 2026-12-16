@@ -1,25 +1,34 @@
 # File Inclusion
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [File Inclusion](https://tryhackme.com/room/fileinc)
 
-## What the room teaches
+## Overview
 
-local/remote file inclusion and path traversal in a web app. Introduces local and remote file-inclusion vulnerabilities and directory traversal. It practices identifying unsafe path handling and understanding how it can expose or execute files.
+The room introduces local file inclusion (LFI), remote file inclusion (RFI), and directory traversal. It uses a deployable web application to show how user-controlled paths can cause unintended files to be read or included.
 
+## Tools and setup
 
-## Tools and how to use them
+- Browser and Burp Suite Repeater.
+- TryHackMe AttackBox or VPN-connected machine.
+- The room target and its supplied files. Do not substitute another host or path.
 
-browser, Burp Repeater, room target and supplied file paths.
+## Task workflow
 
-## Room workflow
+1. **Introduction and architecture:** start the lab and note the target IP. Browse the application and identify whether page content is selected through a URL path or parameter.
+2. **Directory traversal:** establish a normal request, then follow the task’s traversal examples. Compare the response to determine whether the application normalizes or restricts the requested path.
+3. **Local File Inclusion:** identify the file-selection parameter, send the ordinary request to Repeater, and modify only that value using the task’s path. Use the file named by the room and verify disclosure in the response.
+4. **Remote File Inclusion:** where the task covers RFI, determine whether the runtime is configured to retrieve remote resources. Use only the room’s controlled resource and record the server-side response.
+5. **Wrappers and impact:** follow the specific room task that introduces any PHP wrapper. Record the exact wrapper, parameter, and evidence; do not apply wrapper payloads to systems outside the lab.
+6. **Remediation:** avoid constructing filesystem paths from raw input. Prefer fixed server-side identifiers, canonicalize and constrain paths to an approved directory, disable unnecessary remote inclusion, and run the web process with least privilege.
 
-1. Start the target and map pages/parameters that select a file, language, or template. Capture a normal request in Burp.\n2. Replay it unchanged, then alter only the file-selection parameter with the path fragments specified in the task.\n3. Compare response content and errors; confirm the server is including or reading a file rather than merely reflecting input.\n4. Follow the room's LFI/RFI tasks in order; use only the named harmless file or lab proof.\n5. If a task introduces wrappers or log/session artifacts, use the exact provided target paths and document the mechanism.\n6. Explain the fix: fixed server-side mappings, canonical path checks, allowlists, and least privilege.
+## How to document a result
 
-## Notes to keep
+Record the baseline URL, changed parameter, response evidence, and the file or resource accessed. A reflected input string is not enough to establish file inclusion; verify that the server actually returned content from the selected resource.
 
-Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
+## Sources
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22File%20Inclusion%22)
+- [Official TryHackMe room](https://tryhackme.com/room/fileinc)
+- [TryHackMe: Local File Inclusion guide](https://tryhackme.com/resources/blog/lfi)
+- [OWASP: Path Traversal](https://owasp.org/www-community/attacks/Path_Traversal)
