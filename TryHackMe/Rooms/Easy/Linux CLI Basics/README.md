@@ -18,7 +18,12 @@ AttackBox terminal; pwd, ls, cd, cat, less, man, grep.
 
 ## Room workflow
 
-1. Open the terminal and use `pwd` to identify the current directory; use `ls -la` to include hidden entries.\n2. Navigate with absolute and relative paths using `cd`; confirm each location with `pwd`.\n3. Inspect text with `cat` or `less`; use `head`/`tail` for selected portions.\n4. Search file contents with `grep -n '<text>' <file>` and locate files with `find <path> -name '<pattern>'`.\n5. Check command help using `man <command>` or `<command> --help`; identify options from the installed version.\n6. Use `whoami`, `id`, `uname -a`, and `ip a` only for the system information the tasks ask for. Record command and output for each answer.
+1. Open the terminal and use `pwd` to identify the current directory; use `ls -la` to include hidden entries.
+2. Navigate with absolute and relative paths using `cd`; confirm each location with `pwd`.
+3. Inspect text with `cat` or `less`; use `head`/`tail` for selected portions.
+4. Search file contents with `grep -n '<text>' <file>` and locate files with `find <path> -name '<pattern>'`.
+5. Check command help using `man <command>` or `<command> --help`; identify options from the installed version.
+6. Use `whoami`, `id`, `uname -a`, and `ip a` only for the system information the tasks ask for. Record command and output for each answer.
 
 ## Notes to keep
 
