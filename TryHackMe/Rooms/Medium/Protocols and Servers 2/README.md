@@ -14,7 +14,12 @@ room diagrams, supplied PCAP, Wireshark/tcpdump if provided.
 
 ## Room workflow
 
-1. Identify the protocol/service and its client/server roles from the task.\n2. Inspect the supplied exchange or capture and note ports, request/response direction, and whether content is encrypted.\n3. Follow the relevant TCP stream in Wireshark and identify authentication, command, or data-transfer stages when visible.\n4. Compare secure and insecure variants as the room asks; explain what an observer can infer or read.\n5. Answer from the packet fields and protocol sequence, not from port number alone.\n6. Record the protocol, evidence packet/stream, and security implication.
+1. Identify the protocol/service and its client/server roles from the task.
+2. Inspect the supplied exchange or capture and note ports, request/response direction, and whether content is encrypted.
+3. Follow the relevant TCP stream in Wireshark and identify authentication, command, or data-transfer stages when visible.
+4. Compare secure and insecure variants as the room asks; explain what an observer can infer or read.
+5. Answer from the packet fields and protocol sequence, not from port number alone.
+6. Record the protocol, evidence packet/stream, and security implication.
 
 ## Notes to keep
 
