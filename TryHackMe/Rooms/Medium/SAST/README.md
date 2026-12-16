@@ -14,7 +14,12 @@ room source repository/editor and specified SAST tool.
 
 ## Room workflow
 
-1. Open the provided source code or repository at the version named in the task.\n2. Run the room's static analyzer or inspect the flagged code path, keeping the scan scope limited to the supplied project.\n3. For each finding, trace source input to the sensitive sink and identify sanitization/validation or missing authorization.\n4. Review rule, file, and line context; determine whether it is exploitable or a false positive.\n5. Suggest a code-level fix and rerun the scan or inspect the changed path to verify the issue is addressed.\n6. Record tool, finding, evidence, severity, and remediation; note that static analysis does not prove runtime behavior.
+1. Open the provided source code or repository at the version named in the task.
+2. Run the room's static analyzer or inspect the flagged code path, keeping the scan scope limited to the supplied project.
+3. For each finding, trace source input to the sensitive sink and identify sanitization/validation or missing authorization.
+4. Review rule, file, and line context; determine whether it is exploitable or a false positive.
+5. Suggest a code-level fix and rerun the scan or inspect the changed path to verify the issue is addressed.
+6. Record tool, finding, evidence, severity, and remediation; note that static analysis does not prove runtime behavior.
 
 ## Notes to keep
 
