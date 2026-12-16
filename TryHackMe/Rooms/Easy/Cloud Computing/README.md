@@ -1,29 +1,26 @@
 # Cloud Computing
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Cloud Computing Fundamentals](https://tryhackme.com/room/cloudcomputingfundamentals)
 
-## What the room teaches
+## What you learn
 
-cloud service models, deployment, and shared responsibility. Introduces cloud services, deployment models, and the shared-responsibility idea. It explains how cloud infrastructure differs from running systems only on local hardware.
-
-
-## Tools and how to use them
-
-lesson diagrams and provider service examples.
+This introductory room explains why organizations use cloud computing and how cloud services support scalable applications. It introduces service models (IaaS, PaaS, SaaS), deployment models, regions and availability zones, and the difference between elasticity and traditional fixed-capacity infrastructure.
 
 ## Room workflow
 
-1. Classify each service as IaaS, PaaS, or SaaS and identify which layer the customer manages.
-2. Compare public, private, hybrid, and community cloud deployment examples from the room.
-3. For each scenario, divide security responsibilities between provider and customer.
-4. Identify the region/availability-zone or elasticity concept asked about in the lesson.
-5. Complete the knowledge checks by naming the service model and responsible party; record the asset and control involved.
+1. Work through the lesson's cloud-computing scenarios and identify the business need being addressed, such as scaling or reducing the need to maintain physical hardware.
+2. Classify each example as **IaaS**, **PaaS**, or **SaaS** by checking how much of the operating system, runtime, and application the customer manages.
+3. Classify deployment examples as public, private, or hybrid according to who can use and operate the cloud environment.
+4. For region and availability questions, distinguish a geographic region from the isolated availability zones within it.
+5. Answer the knowledge checks from the described scenario: identify what the provider supplies and what the customer still configures or protects.
 
-## Notes to keep
+## Key distinction
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
+Cloud computing describes delivery of computing resources over a network; the service model determines how much of the stack the provider manages. Do not assume moving a workload to the cloud transfers all security responsibility.
 
-## Reference
+## Sources
 
-[Official TryHackMe room](https://tryhackme.com/room/cloudcomputingfundamentals)
+- [Official TryHackMe room](https://tryhackme.com/room/cloudcomputingfundamentals)
+- [TryHackMe Computer Fundamentals module](https://tryhackme.com/module/computer-fundamentals)
