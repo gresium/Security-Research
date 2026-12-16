@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers the steps after port discovery, including service/version detection, OS detection, Nmap scripting, and saving scan results.
+service/version detection, OS guessing, NSE scripts, and scan output. Covers the steps after port discovery, including service/version detection, OS detection, Nmap scripting, and saving scan results.
 
-## Tools and how they are used
 
-Nmap service/version detection (`-sV`), OS detection (`-O`), default scripts (`-sC`), and output saving (`-oN`/`-oA`).
+## Tools and how to use them
 
-## Suggested room workflow
+Nmap on the room AttackBox and assigned host.
 
-Start with discovered ports, identify the services and versions, use the assigned scripts and OS hints, then save results for follow-up enumeration.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start with a port scan and record the open ports. Limit follow-up probes to those ports when possible.\n2. Run `nmap -sV -p <PORTS> <TARGET_IP>` to fingerprint services, then compare version guesses with banners.\n3. Use `-O` only when the task asks for OS detection and the host is reachable enough for fingerprinting.\n4. Use default NSE scripts with `-sC` or the specific safe script named by the room; read script output and its limitations.\n5. Save results with `-oN` or the format requested and answer from the service/script evidence.\n6. Keep scans on the assigned target and avoid intrusive scripts unless the lab explicitly requires them.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Nmap%20Post%20Port%20Scans%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Nmap%20Post%20Port%20Scans%22)
