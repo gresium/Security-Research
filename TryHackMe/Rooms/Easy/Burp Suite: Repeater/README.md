@@ -14,7 +14,12 @@ Burp Proxy and Repeater, room target.
 
 ## Room workflow
 
-1. Set the room browser proxy and visit the target. In Proxy HTTP history, select the request used by the task.\n2. Send it to Repeater, then send the unmodified request once to establish the baseline response.\n3. Change one value at a time (method, parameter, cookie, header, or body) as requested by the task.\n4. Compare status, headers, length, and body after each send; use Burp's response rendering/search to locate relevant content.\n5. If authentication matters, preserve the room session cookie and note when it expires.\n6. Record the minimal request change and response evidence that answers the task; do not test outside the lab.
+1. Set the room browser proxy and visit the target. In Proxy HTTP history, select the request used by the task.
+2. Send it to Repeater, then send the unmodified request once to establish the baseline response.
+3. Change one value at a time (method, parameter, cookie, header, or body) as requested by the task.
+4. Compare status, headers, length, and body after each send; use Burp's response rendering/search to locate relevant content.
+5. If authentication matters, preserve the room session cookie and note when it expires.
+6. Record the minimal request change and response evidence that answers the task; do not test outside the lab.
 
 ## Notes to keep
 
