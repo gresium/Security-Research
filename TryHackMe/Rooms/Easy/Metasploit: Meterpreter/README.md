@@ -1,30 +1,16 @@
 # Metasploit: Meterpreter
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces Meterpreter as an interactive post-exploitation session and practices session management, system discovery, file transfer, and privilege context in a controlled target.
 
-## What the room teaches
+## Walkthrough
+1. **Open the correct session.** List current sessions and interact with the session ID assigned by the room. Verify the target host and user before issuing commands.
+2. **Learn the interface.** Use Meterpreter help and system information commands to understand available functionality. Meterpreter commands differ from shell commands; use `shell` when the room requires the operating-system shell.
+3. **Inspect host context.** Record username, operating system, architecture, and privilege level. Do not assume that an established session is administrator/root.
+4. **Manage the session.** Background a session when switching tasks, return using its ID, and close it when finished. Avoid confusing backgrounding with terminating.
+5. **Transfer or inspect files only as needed.** Follow the room's file-transfer task and verify the destination, size, and integrity. Do not collect unrelated files.
+6. **Complete the room's post-exploitation tasks.** Use the requested commands, capture concise evidence, and explain what each result indicates about access.
+7. **Clean up.** Close sessions and remove artifacts if the room instructs you to do so.
 
-Meterpreter session interaction and post-exploitation concepts. Introduces Meterpreter sessions and common post-exploitation capabilities in a controlled environment. It focuses on understanding session interaction and the evidence these actions may leave.
-
-
-## Tools and how to use them
-
-msfconsole, Meterpreter session on the lab target.
-
-## Room workflow
-
-1. Complete the room's authorized initial access step and list sessions with `sessions -l`.
-2. Interact with the session ID provided by the lab using `sessions -i <ID>` and confirm the target context with `sysinfo` and `getuid`.
-3. Use the specific Meterpreter commands the tasks request; inspect help with `help`.
-4. Distinguish Meterpreter commands from commands executed in the target shell; use `shell` only when required.
-5. Capture requested evidence and avoid persistence, credential collection, or actions not explicitly required by the lab.
-6. Close the session and document the capability and defensive evidence it could leave.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/meterpreter)
+## Takeaway
+A Meterpreter session is a privileged capability whose permissions depend on how it was obtained. Record the session context and use each command only to meet the lab objective.
