@@ -1,25 +1,52 @@
-# IDOR - Santa's Little IDOR
+# IDOR — Santa’s Little IDOR
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe Advent of Cyber 2025  
+**Official room:** [IDOR — Santa’s Little IDOR](https://tryhackme.com/room/idor-aoc2025-zl6MywQid9)
 
-## What the room teaches
+## Overview
 
-broken object-level authorization in a seasonal web app. A seasonal hands-on room about insecure direct object references. It demonstrates how weak authorization checks can expose another user's data and how object-level access controls should be tested.
+This room demonstrates that an identifier’s format does not enforce authorization. The practical sequence examines an account ID, Base64-encoded child IDs, hash-like identifiers, and predictable time-based voucher IDs. A separate optional challenge uses Burp Intruder for controlled enumeration.
 
+## Tools and lab setup
 
-## Tools and how to use them
+- Browser Developer Tools, especially **Network** and **Storage**.
+- Burp Suite / Intruder for the optional enumeration challenge.
+- A Base64 decoder, hash identifier, or UUIDv1 decoder for understanding encoded identifiers.
+- Room target: start the machine and use the supplied lab credentials shown on TryHackMe.
 
-browser and Burp Suite Repeater; room's supplied accounts.
+## Workflow
 
-## Room workflow
+### 1. Establish the authorization model
 
-1. Log in with the room account and open Santa's assigned package/order record. Capture the request in Burp.\n2. Identify the object identifier used by the API or URL (such as package ID or user ID).\n3. Change only the identifier to another value described by the task and replay it.\n4. Compare the response and verify whether the app returns another user's record without authorization.\n5. Follow the room's task sequence for the other object/action checks and record request/response evidence.\n6. Explain the fix: server-side per-object authorization, ownership checks, and non-reliance on hidden or random IDs.
+Distinguish authentication (which account made the request) from authorization (whether that account may access the requested object). Record the object ID and the logged-in user before testing.
 
-## Notes to keep
+### 2. Numeric account reference
 
-Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
+In the room web app, inspect browser Developer Tools → **Network**, reload the dashboard, and inspect the `view_accountinfo` request and response. The official walkthrough describes the test account’s `user_id` as `10`. Change the value in the room’s local-storage `auth_user` entry to `11`, reload, and compare the returned account data. Restore the original value after the demonstration.
 
-## Reference
+### 3. Encoded child reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDOR%20-%20Santa's%20Little%20IDOR%22)
+Open the first child profile and inspect the corresponding Network request. The room demonstrates that a value such as `Mg==` is Base64 for the numeric identifier `2`. Decode the observed value, change only the object identifier in the lab request, and check whether the server enforces ownership.
+
+### 4. Hash-like reference
+
+Inspect the child-edit request and determine whether the opaque value is derived from a predictable input. Identify the encoding/hash using the room’s tools, then verify the derivation against a known room object before testing another one. Encoding or hashing an identifier does not replace a server-side permission check.
+
+### 5. Predictable voucher reference
+
+Inspect the voucher format. The room explains how UUID version 1 incorporates time-related information, which can make a voucher guessable when the generation window is known. Use the date/time window and endpoint in the task only; do not enumerate outside the lab.
+
+### 6. Optional enumeration
+
+The official bonus recommends Burp Intruder for iterating candidate values against the provided endpoint. Send the room request to Intruder, mark only the identifier, use the task’s bounded candidate set, and compare response status, size, and content. Confirm any candidate manually.
+
+## What to record
+
+For each test, note the authenticated identity, endpoint, object identifier before and after, response difference, and whether unauthorized data or an action was exposed. The remediation is an authorization check on every object access, based on the authenticated user and object ownership; random IDs alone are not a fix.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/idor-aoc2025-zl6MywQid9)
+- [OWASP: Insecure Direct Object Reference Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)
+- [Independent room walkthrough](https://kevinovitz.github.io/TryHackMe_Writeups/idor-aoc2025-zl6MywQid9/idor-aoc2025-zl6MywQid9/)
