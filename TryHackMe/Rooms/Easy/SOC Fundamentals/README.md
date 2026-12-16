@@ -27,4 +27,4 @@ Record each task number, the command/action, and the evidence behind your answer
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SOC%20Fundamentals%22)
+[Official TryHackMe room](https://tryhackme.com/room/socfundamentals)
