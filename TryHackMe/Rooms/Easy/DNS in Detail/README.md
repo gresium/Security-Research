@@ -1,35 +1,15 @@
 # DNS in Detail
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains how DNS translates names into records and how resolvers, authoritative servers, and caching work together. It introduces common record types and the commands used to inspect them.
 
-## Room overview
+## Lookup workflow
+1. **Separate the DNS actors.** A stub resolver asks a recursive resolver; the recursive resolver may query root, TLD, and authoritative servers. The authoritative response is the source for a zone's records.
+2. **Query a name:** use `nslookup NAME` or `dig NAME`. Read the answer section, TTL, record type, and responding server. If using `dig`, request a specific type such as `dig example.com MX`.
+3. **Interpret common records:** A maps a name to IPv4; AAAA to IPv6; CNAME aliases a name; MX identifies mail exchangers; NS identifies authoritative servers; TXT stores text used for verification and email policy; PTR supports reverse lookups.
+4. **Understand delegation.** NS and glue information guide a resolver to the correct zone. A CNAME can point elsewhere but has constraints when combined with other records at the same name.
+5. **Use reverse DNS carefully.** PTR records can provide a hostname for an address, but they are not proof of ownership or identity.
+6. **Consider caching.** TTL controls how long resolvers may cache a record. A recent DNS change may not appear everywhere immediately.
 
-Explains how domain names are resolved and how DNS records support internet services. It introduces common record types and the commands used to query DNS.
-
-## What the room teaches
-
-Explains how domain names are resolved and how DNS records support internet services. It introduces common record types and the commands used to query DNS.
-
-
-## Tools and how to use them
-
-dig, nslookup, DNS record diagrams.
-
-## Room workflow
-
-1. Use the room's domain in `dig <DOMAIN> A` or `nslookup <DOMAIN>` and identify the returned address.
-2. Query the record types used in the tasks: A/AAAA, CNAME, MX, TXT, NS, and PTR; distinguish what each record represents.
-3. Follow the resolver sequence in the diagrams: client stub, recursive resolver, authoritative server.
-4. For a reverse lookup task, query the supplied IP with `dig -x <IP>`.
-5. Compare TTL and authoritative answer fields when shown; do not treat cached results as proof of current ownership.
-6. Record the exact query, record type, and answer used for each task.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/dnsindetail)
+## Security notes
+DNS results can support reconnaissance, email configuration review, and service discovery. Validate important conclusions against authoritative data and other evidence. Misconfigured records can expose forgotten services, while TXT records and DNSSEC behavior should be interpreted in their specific context.
