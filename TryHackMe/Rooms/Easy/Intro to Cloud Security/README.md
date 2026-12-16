@@ -14,7 +14,12 @@ room's cloud environment or guided scenarios.
 
 ## Room workflow
 
-1. Identify the cloud asset in each task (identity, storage, compute, network, or data) and its owner.\n2. Map the scenario to a risk such as exposed storage, over-permissioned identity, leaked key, or insecure network rule.\n3. Apply shared-responsibility logic: identify the provider-managed control and the customer configuration that remains their responsibility.\n4. Use only the room's provided console/simulation to inspect the relevant setting; do not alter real cloud resources.\n5. Choose a least-privilege, logging, encryption, or network restriction control that addresses the evidence.\n6. Document the misconfiguration, impact, and remediation.
+1. Identify the cloud asset in each task (identity, storage, compute, network, or data) and its owner.
+2. Map the scenario to a risk such as exposed storage, over-permissioned identity, leaked key, or insecure network rule.
+3. Apply shared-responsibility logic: identify the provider-managed control and the customer configuration that remains their responsibility.
+4. Use only the room's provided console/simulation to inspect the relevant setting; do not alter real cloud resources.
+5. Choose a least-privilege, logging, encryption, or network restriction control that addresses the evidence.
+6. Document the misconfiguration, impact, and remediation.
 
 ## Notes to keep
 
