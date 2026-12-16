@@ -31,4 +31,4 @@ guided lesson and device/server examples.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Computer%20Types%22)
+[Official TryHackMe room](https://tryhackme.com/room/computertypes)
