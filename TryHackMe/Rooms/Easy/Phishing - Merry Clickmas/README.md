@@ -1,35 +1,17 @@
 # Phishing - Merry Clickmas
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed seasonal phishing exercise uses a staged inbox and festive lures to show how attackers disguise requests as routine messages. The task is to inspect message content, identify suspicious links or requests, and make a reasoned decision before interacting.
 
-## Room overview
+## Tools
+Room email interface, browser link preview or address bar, and (where provided) the message-header view. No attachment should be opened outside the lab.
 
-Shows how phishing messages are created and assessed in a controlled exercise. It introduces social engineering, email lures, and common clues defenders use to identify malicious messages.
+## Walkthrough
+1. **Triage the inbox.** Read the sender display name and actual address, subject, greeting, urgency, and requested action. Note mismatches such as a trusted-looking display name paired with an unrelated domain.
+2. **Inspect the message body.** Look for pressure, unusual payment or credential requests, unexpected attachments, spelling/style changes, and claims that bypass normal approval processes. A holiday theme is context, not proof either way.
+3. **Check links safely.** Hover or copy the destination without opening it. Compare the displayed text with the destination hostname, inspect lookalike characters and subdomains, and consider whether the destination is expected for the sender.
+4. **Review headers when available.** Identify sender-related fields and authentication results supplied by the lab. Treat SPF/DKIM/DMARC as evidence about message authorization, not a guarantee that the content is harmless.
+5. **Classify and report.** Select the room's requested phishing or legitimate classification and record the specific indicators supporting it. If the message is suspicious, report it through the simulated process rather than replying or forwarding it casually.
 
-## What the room teaches
-
-Shows how phishing messages are created and assessed in a controlled exercise. It introduces social engineering, email lures, and common clues defenders use to identify malicious messages.
-
-
-## Tools and how to use them
-
-room email client, message headers, URL inspection.
-
-## Room workflow
-
-1. Open each provided email in the room's mail viewer; do not click its links.
-2. Check sender display name versus actual address, reply-to, subject urgency, spelling, and requested action.
-3. Hover or copy each URL to inspect its real destination; compare the visible text and destination domain.
-4. Read headers when provided: inspect Received chain, sending domain, SPF/DKIM/DMARC results, and mismatches.
-5. Classify the message using the room's criteria and report the specific indicators, not just a gut feeling.
-6. For the defense tasks, describe reporting, blocking, and user-verification steps.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/phishing-aoc2025-h2tkye9fzU)
+## Analyst notes
+Keep the message identifier, sender, destination domain, indicators, classification, and evidence. Avoid relying on a single spelling mistake or a single authentication result; combine context, sender identity, link destination, and the requested action.
