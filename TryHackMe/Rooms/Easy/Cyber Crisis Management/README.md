@@ -14,7 +14,12 @@ guided incident scenario and decision points.
 
 ## Room workflow
 
-1. Read the scenario and identify the incident facts, uncertainty, affected services, and business priorities.\n2. Identify who leads incident command and which technical, legal, communications, and executive roles need involvement.\n3. Choose immediate containment actions while weighing evidence preservation and business impact.\n4. Draft clear internal/external communication based on confirmed facts; avoid speculation or premature attribution.\n5. Plan service continuity, recovery criteria, and stakeholder updates as the room requests.\n6. Record each decision, owner, rationale, and the next trigger for reassessment.
+1. Read the scenario and identify the incident facts, uncertainty, affected services, and business priorities.
+2. Identify who leads incident command and which technical, legal, communications, and executive roles need involvement.
+3. Choose immediate containment actions while weighing evidence preservation and business impact.
+4. Draft clear internal/external communication based on confirmed facts; avoid speculation or premature attribution.
+5. Plan service continuity, recovery criteria, and stakeholder updates as the room requests.
+6. Record each decision, owner, rationale, and the next trigger for reassessment.
 
 ## Notes to keep
 
