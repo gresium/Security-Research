@@ -1,30 +1,29 @@
 # JavaScript Essentials
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [JavaScript Essentials](https://tryhackme.com/room/javascriptessentials)
 
-## What the room teaches
+## What you learn
 
-browser-side JavaScript syntax and page behavior. Introduces JavaScript for web pages and explains how it adds interactivity. The room also considers security-relevant behavior such as client-side controls and unsafe script handling.
+This room introduces JavaScript as the language that adds behavior to web pages. It covers core syntax and browser execution, then connects client-side code to security concepts such as user-controlled input and trust boundaries.
 
+## Tools
 
-## Tools and how to use them
-
-browser console, editor in the room.
+- TryHackMe room browser/editor
+- Browser developer console
+- Page source and developer tools
 
 ## Room workflow
 
-1. Read the provided script and identify variables, types, operators, conditionals, loops, and functions.
-2. Use the room's browser console/editor to run small expressions and inspect return values.
-3. Trace the execution order for each task, especially scope and asynchronous behavior if introduced.
-4. Inspect DOM changes or event handlers by following the function called on the page action.
-5. Answer from the code's actual behavior; do not assume client-side validation protects server data.
-6. Record the relevant snippet and output for each task.
+1. Work through the room's JavaScript overview and inspect the example script alongside its HTML page.
+2. For each code question, identify the variable values and types, then trace the operators, conditionals, loops, and functions in execution order.
+3. Run or inspect the example in the browser console. Use the console to check expressions and output rather than guessing how implicit conversions behave.
+4. For event-driven examples, identify the event listener and the function it calls; confirm what changes in the page after the user action.
+5. Inspect where input is read and how it is inserted into the page. Treat browser-side validation as user-interface behavior, not as a security control for server-side data.
+6. Keep the code line and observed output for each answer so conclusions can be reproduced.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/javascriptessentials)
+- [Official TryHackMe room](https://tryhackme.com/room/javascriptessentials)
+- [TryHackMe Web Hacking module](https://tryhackme.com/module/web-hacking)
