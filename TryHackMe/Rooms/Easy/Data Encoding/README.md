@@ -18,7 +18,12 @@ CyberChef or Python for provided sample strings.
 
 ## Room workflow
 
-1. Read the task's byte sequence and identify whether it is presented as binary, hex, Base64, or text.\n2. Use the matching CyberChef operation or Python bytes conversion to decode only the provided sample.\n3. Compare ASCII's limited character set with Unicode code points and UTF-8's variable-length byte encoding.\n4. If the output is garbled, check whether the bytes are being interpreted with the wrong character encoding.\n5. Distinguish encoding (reversible representation) from encryption (key-based secrecy) and hashing (one-way digest).\n6. Record the input representation, operation, and decoded result used for each answer.
+1. Read the task's byte sequence and identify whether it is presented as binary, hex, Base64, or text.
+2. Use the matching CyberChef operation or Python bytes conversion to decode only the provided sample.
+3. Compare ASCII's limited character set with Unicode code points and UTF-8's variable-length byte encoding.
+4. If the output is garbled, check whether the bytes are being interpreted with the wrong character encoding.
+5. Distinguish encoding (reversible representation) from encryption (key-based secrecy) and hashing (one-way digest).
+6. Record the input representation, operation, and decoded result used for each answer.
 
 ## Notes to keep
 
