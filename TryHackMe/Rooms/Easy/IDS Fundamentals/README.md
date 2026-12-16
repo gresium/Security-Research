@@ -1,30 +1,15 @@
 # IDS Fundamentals
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces intrusion detection systems, their data sources, signatures, anomalies, alerts, and the distinction between detection and prevention.
 
-## What the room teaches
+## Walkthrough
+1. **Identify the sensor.** Determine whether the IDS observes network packets, host events, or logs. Placement affects visibility and blind spots.
+2. **Understand detection logic.** Signature rules look for known patterns; anomaly-based detection flags deviations from a baseline. Each can generate false positives or miss novel behavior.
+3. **Review an alert.** Examine timestamp, source/destination, protocol, rule name, severity, and packet or host context. An alert is a lead, not a confirmed incident.
+4. **Validate evidence.** Correlate with endpoint, authentication, DNS, or application logs. Check whether the traffic completed an action or was only attempted.
+5. **Tune carefully.** Suppress only well-understood benign activity and preserve detection coverage. Document rule changes and monitor for missed events.
+6. **Compare IDS and IPS.** IDS primarily detects and alerts; IPS can block inline and therefore carries availability risk if misconfigured.
 
-intrusion detection, signatures, alerts, and IDS/IPS differences. Introduces intrusion detection systems and how they identify suspicious activity. It covers detection concepts, alerts, and the difference between detection and prevention.
-
-
-## Tools and how to use them
-
-room alerts and sample network/signature data.
-
-## Room workflow
-
-1. Identify whether each scenario uses a network IDS, host IDS, or IPS, and whether it only alerts or can block.
-2. Read the supplied alert/signature fields: source, destination, protocol, rule/message, timestamp, and severity.
-3. Compare an alert with the underlying packet/log evidence before classifying it; signatures can produce false positives and miss novel behavior.
-4. If the task supplies rules, map the rule condition to the traffic pattern it detects.
-5. Complete the questions by stating the observed indicator, detection result, and limitation.
-6. Note the tuning or prevention step that would reduce repeat incidents.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/idsfundamentals)
+## Response
+Record alert evidence, confidence, impact, and next investigative step. Effective detection depends on sensor coverage, time synchronization, and analyst validation.
