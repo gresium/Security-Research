@@ -1,25 +1,38 @@
 # Burp Suite: Intruder
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Burp Suite: Intruder](https://tryhackme.com/room/burpsuiteintruder)
 
-## What the room teaches
+## Overview
 
-automated parameterized web requests and response comparison. Introduces Burp Intruder for automating controlled web requests. It covers attack configuration and response analysis for authorized application testing.
+The room teaches how to automate requests with Intruder. It progresses from positions and payloads through the Sniper, Battering Ram, Pitchfork, and Cluster Bomb attack types, then applies them in practical examples and a challenge.
 
+## Tools and setup
 
-## Tools and how to use them
+- Burp Suite with an intercepting proxy configured for the TryHackMe lab browser.
+- The room’s target application and supplied payload lists.
+- Use only the target and request rate allowed by the room.
 
-Burp Proxy, Intruder, room web app and provided wordlist.
+## Task workflow
 
-## Room workflow
+1. **Introduction / What is Intruder:** capture a normal request in Proxy history, right-click it, and choose **Send to Intruder**. Keep the original request as a baseline.
+2. **Positions:** in the Positions tab, review Burp’s automatic markers. Clear them and mark only the parameter value the task asks you to vary. Avoid changing session cookies or unrelated fields.
+3. **Payloads:** load the room’s wordlist or enter the task’s small candidate set. Confirm the payload is inserted into the intended marker.
+4. **Attack types:** choose based on how payloads map to markers:
+   - **Sniper:** one payload set, testing positions in turn.
+   - **Battering Ram:** the same payload is inserted into every marked position.
+   - **Pitchfork:** multiple payload sets advance in parallel, pairing values by position.
+   - **Cluster Bomb:** tries combinations across payload sets; this can create many more requests.
+5. **Practical example and challenge:** launch the attack, compare response status, length, time, and any task-specific grep matches. Inspect outliers in the response pane and replay promising candidates manually.
+6. Record the request, marker positions, attack type, payload list, and response evidence needed for each answer.
 
-1. Capture the room's request in Proxy history and send it to Intruder.\n2. In the Positions tab, clear automatic markers if needed and mark only the parameter the task instructs you to test.\n3. Choose the attack type based on the exercise (Sniper for one payload position, Battering ram/Pitchfork/Cluster bomb only when multiple positions are specified).\n4. Load the supplied payload list and configure only the room-required options; keep request rate controlled.\n5. Start the attack and compare status, length, response time, or grep-match columns to identify an outlier.\n6. Open the candidate response, verify it manually, and record the request/response evidence. Limit traffic to the lab.
+## Interpretation and responsible use
 
-## Notes to keep
+An unusual status code or response length is a lead, not proof. Compare it with the baseline and verify the application behavior. Keep payload counts and request speed low enough for the lab; do not run Intruder against public targets without explicit authorization.
 
-Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
+## Sources
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Burp%20Suite%3A%20Intruder%22)
+- [Official TryHackMe room](https://tryhackme.com/room/burpsuiteintruder)
+- [PortSwigger: Intruder attack types](https://portswigger.net/burp/documentation/desktop/tools/intruder/configure-attack/attack-types)
+- [PortSwigger: Intruder attack results](https://portswigger.net/burp/documentation/desktop/tools/intruder/results)
