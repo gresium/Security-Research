@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces how organizations coordinate during a cyber crisis. It covers roles, communication, decision-making, and continuity under incident pressure.
+organizational decisions, communications, and continuity during a cyber crisis. Introduces how organizations coordinate during a cyber crisis. It covers roles, communication, decision-making, and continuity under incident pressure.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+guided incident scenario and decision points.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the scenario and identify the incident facts, uncertainty, affected services, and business priorities.\n2. Identify who leads incident command and which technical, legal, communications, and executive roles need involvement.\n3. Choose immediate containment actions while weighing evidence preservation and business impact.\n4. Draft clear internal/external communication based on confirmed facts; avoid speculation or premature attribution.\n5. Plan service continuity, recovery criteria, and stakeholder updates as the room requests.\n6. Record each decision, owner, rationale, and the next trigger for reassessment.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Cyber%20Crisis%20Management%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Cyber%20Crisis%20Management%22)
