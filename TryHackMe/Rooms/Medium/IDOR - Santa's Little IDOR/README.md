@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A seasonal hands-on room about insecure direct object references. It demonstrates how weak authorization checks can expose another user's data and how object-level access controls should be tested.
+broken object-level authorization in a seasonal web app. A seasonal hands-on room about insecure direct object references. It demonstrates how weak authorization checks can expose another user's data and how object-level access controls should be tested.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser and Burp Suite Repeater; room's supplied accounts.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Log in with the room account and open Santa's assigned package/order record. Capture the request in Burp.\n2. Identify the object identifier used by the API or URL (such as package ID or user ID).\n3. Change only the identifier to another value described by the task and replay it.\n4. Compare the response and verify whether the app returns another user's record without authorization.\n5. Follow the room's task sequence for the other object/action checks and record request/response evidence.\n6. Explain the fix: server-side per-object authorization, ownership checks, and non-reliance on hidden or random IDs.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDOR%20-%20Santa's%20Little%20IDOR%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDOR%20-%20Santa's%20Little%20IDOR%22)
