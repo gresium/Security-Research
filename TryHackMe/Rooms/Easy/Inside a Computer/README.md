@@ -18,7 +18,11 @@ guided component diagram.
 
 ## Room workflow
 
-1. Label the CPU, RAM, storage, motherboard, power supply, and input/output components in the room diagram.\n2. Trace what happens when a program is launched: storage read, memory allocation, CPU execution, and output.\n3. Distinguish volatile RAM from persistent storage and cache from long-term storage.\n4. Match each task scenario to the component responsible for processing, temporary data, permanent data, or communication.\n5. Answer the room checks from the component role and keep the diagram labels in your notes.
+1. Label the CPU, RAM, storage, motherboard, power supply, and input/output components in the room diagram.
+2. Trace what happens when a program is launched: storage read, memory allocation, CPU execution, and output.
+3. Distinguish volatile RAM from persistent storage and cache from long-term storage.
+4. Match each task scenario to the component responsible for processing, temporary data, permanent data, or communication.
+5. Answer the room checks from the component role and keep the diagram labels in your notes.
 
 ## Notes to keep
 
