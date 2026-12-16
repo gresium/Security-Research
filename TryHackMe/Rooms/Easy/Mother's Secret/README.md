@@ -1,25 +1,33 @@
 # Mother's Secret
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Mother's Secret](https://tryhackme.com/room/codeanalysis)
 
-## What the room teaches
+## Room objective
 
-source-code review and web-app exploitation in the Nostromo scenario. A code-analysis and web-application security challenge set on the Nostromo. You investigate a compromised system and analyze the application before testing its vulnerabilities in the provided lab.
+Investigate the fictional TryHackMe Cargo Star Ship (THMCSS) Nostromo and its compromised computer system, MU-TH-UR 6000. The room combines web-application testing with code analysis. TryHackMe's public room page recommends prior SAST and DAST experience.
 
+## Environment and tools
 
-## Tools and how to use them
+The official setup calls for both an AttackBox (unless using a VPN-connected machine) and the deployable lab machine. Allow approximately 3–4 minutes for the target to boot. Open the target's IP in the lab browser on port 80.
 
-TryHackMe lab web app/source files; browser, Burp Suite, code editor.
+Use the room's provided web application and any source/artifacts exposed by its tasks. Typical investigation tools include a browser, Burp Suite for HTTP requests, and a source editor/search utility if the room provides code. Follow the task's actual artifact/tool instructions; the publicly accessible room page gates later task content behind Premium access, so no unverified exploit chain is asserted here.
 
-## Room workflow
+## Verified setup workflow
 
-1. Start the Nostromo lab and read the scenario/task clues. Identify the app URL and any source code or artifacts supplied.\n2. Browse the application normally; map endpoints, parameters, login behavior, and visible functionality.\n3. Review the provided code to trace input from source to sensitive operation. Search for the vulnerable function/route and determine the exact input validation or authorization flaw.\n4. Reproduce the behavior with a baseline request, then change only the relevant parameter in Burp Repeater.\n5. Verify impact using the room's intended proof and collect the requested evidence/flags.\n6. Document the code-level root cause and a specific fix; keep tests restricted to the Nostromo target.
+1. Start the AttackBox or connect your own machine to the TryHackMe VPN.
+2. Start the Nostromo lab machine and wait for it to finish booting.
+3. Copy the machine IP shown by TryHackMe and browse to `http://<MACHINE_IP>`.
+4. Map the visible application routes and capture normal requests before testing.
+5. When a task provides source code, trace user-controlled input to the sensitive operation, then reproduce the behavior only against this lab. Record both the code path and the HTTP evidence.
+6. Submit answers based on the supplied task evidence. Keep the test within the Nostromo machine and stop it when finished.
 
-## Notes to keep
+## Research boundary
 
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
+The room overview and lab setup are publicly visible, but its detailed tasks are subscription-gated on TryHackMe's page. This README therefore documents the verified objective and setup, rather than inventing task payloads or flags.
 
-## Reference
+## Sources
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Mother's%20Secret%22)
+- [Official TryHackMe room](https://tryhackme.com/room/codeanalysis)
+- [TryHackMe DevSecOps path context](https://tryhackme.com/path/outline/devsecops)
