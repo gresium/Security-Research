@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces major API security risks and how they affect application data and access. It focuses on common API weaknesses and practical ways to assess and mitigate them.
+API endpoint discovery and common API authorization/configuration risks. Introduces major API security risks and how they affect application data and access. It focuses on common API weaknesses and practical ways to assess and mitigate them.
 
-## Tools and how they are used
 
-Burp Suite, browser developer tools, and curl/Postman for API requests; inspect routes, methods, authorization headers, and JSON objects.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Burp Suite, curl/Postman, room API and test accounts.
 
-Enumerate API endpoints, test authentication and object-level access with the lab accounts, compare responses, and map each issue to the relevant OWASP API risk and mitigation.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Map the API routes, methods, parameters, authentication, and object identifiers used by the room app. Capture baseline requests.\n2. Test authorization using the provided roles/accounts: compare access to the same endpoint and object under each identity.\n3. Check the task's API risk categories (especially broken object-level authorization, broken authentication, property-level authorization, resource limits, and security misconfiguration) against observed behavior.\n4. Modify one request field at a time in Repeater and verify impact from the response; do not infer a flaw from a different status code alone.\n5. Record the endpoint, role, object, request, response, and specific OWASP API risk.\n6. Recommend object-level authorization, schema/property allowlists, rate limits, secure authentication, and inventory/version controls.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22OWASP%20API%20Security%20Top%2010%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22OWASP%20API%20Security%20Top%2010%22)
