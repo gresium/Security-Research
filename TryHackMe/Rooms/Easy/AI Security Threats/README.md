@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explores security risks introduced by AI systems and how attackers may exploit them. It covers threat scenarios and defensive responses through TryHackMe's guided AI security exercises.
+AI-system threats and defensive controls. Explores security risks introduced by AI systems and how attackers may exploit them. It covers threat scenarios and defensive responses through TryHackMe's guided AI security exercises.
 
-## Tools and how they are used
 
-The room's browser-based AI agent or investigation interface. AI Forensics uses Ask the Artefacts and may optionally use Velociraptor; other AI rooms use the assigned agents and scenarios.
+## Tools and how to use them
 
-## Suggested room workflow
+guided AI threat scenarios and supplied model/interface.
 
-Identify the model/agent's role, inputs, tool access, and protected data; test the task's security question, then verify output against evidence or stated policy rather than trusting an AI response blindly.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the AI system's purpose, users, data, model, and connected tools from the scenario.\n2. Map each risk to the relevant threat area: prompt injection, sensitive-data disclosure, insecure output handling, training-data poisoning, supply-chain risk, or excessive agency.\n3. Use only the room's provided prompt/model interface to demonstrate the task's specified issue; do not send real private data.\n4. Trace impact from model behavior to the connected application or data, distinguishing a model response from an actual privileged action.\n5. Select mitigations at multiple layers: least-privilege tools, input/output validation, data minimization, human approval, monitoring, and adversarial testing.\n6. Record evidence, limitation, and mitigation for each scenario.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20Security%20Threats%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20Security%20Threats%22)
