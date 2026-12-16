@@ -1,30 +1,18 @@
 # CSRF Introduction
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [CSRF Introduction](https://tryhackme.com/room/csrfintroduction)
-
-## What you learn
-
-This room shows how a malicious page can cause a logged-in user's browser to submit an unwanted state-changing request. The key issue is that browsers automatically attach session cookies, while the vulnerable application does not adequately verify that the request came from its own interface.
+## Room objective
+This completed room introduces cross-site request forgery: an attacker causes a victim's authenticated browser to send an unwanted state-changing request. It focuses on browser credentials, request structure, and defenses.
 
 ## Tools
+Browser, developer tools, and Burp Suite to inspect the room's request and cookie behavior.
 
-- Room website and provided test account
-- Browser with developer tools
-- Burp Suite Proxy / Repeater
-- The supplied external HTML page or lab editor
+## Walkthrough
+1. **Identify the state-changing action.** Capture the normal request used to change a setting or perform the room's action. Record method, parameters, session cookie, and any anti-CSRF token.
+2. **Understand the browser context.** Browsers may attach cookies automatically to requests. CSRF is possible when the application trusts that cookie without verifying that the request was intentionally initiated from its own interface.
+3. **Inspect the defense.** Determine whether the room uses a token, SameSite cookie attribute, Origin/Referer check, or re-authentication. Test the room's demonstrated missing or weak control.
+4. **Reproduce in the lab.** Follow the room's controlled proof-of-concept flow and observe whether the victim session performs the state change. Avoid using a real account or external site.
+5. **Differentiate CSRF from XSS.** CSRF abuses a browser's authenticated request; XSS executes script in the trusted origin. They can combine, but they are distinct vulnerabilities.
+6. **Recommend layered fixes.** Use unpredictable per-session or per-request tokens, SameSite cookies, origin validation, and avoid state changes over GET. Re-authenticate for sensitive operations.
 
-## Room workflow
-
-1. Sign in to the target with the room-provided account. Find the sensitive state-changing action and capture its request in Burp.
-2. Note the HTTP method, endpoint, cookie, content type, and form fields. Check whether the request includes an anti-CSRF token or other request-origin validation.
-3. Use the room's supplied external HTML page to reproduce the request. Keep the destination and account limited to the TryHackMe lab.
-4. While still authenticated in the lab browser, load that page and observe whether the target performs the action.
-5. Confirm the state change in the target application, then compare the forged request with the legitimate one to explain why it succeeded.
-6. Contrast this with the token-protected example: a request lacking a valid token should fail. Explain defenses including unpredictable CSRF tokens, SameSite cookies, and origin validation.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/csrfintroduction)
-- [OWASP Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+## Evidence
+Record the request, browser credential behavior, missing/accepted defense, and resulting state change. A request that merely loads a page does not prove a CSRF impact.
