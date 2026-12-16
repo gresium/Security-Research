@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains confidentiality, integrity, and availability as core security goals. It uses practical examples to show how controls and incidents affect each part of the triad.
+confidentiality, integrity, availability applied to incidents. Explains confidentiality, integrity, and availability as core security goals. It uses practical examples to show how controls and incidents affect each part of the triad.
 
-## Tools and how they are used
 
-Primarily the TryHackMe task page, diagrams, browser, and any provided VM. These foundational tasks do not require a separate offensive tool unless a task explicitly launches one.
+## Tools and how to use them
 
-## Suggested room workflow
+guided scenarios and knowledge checks.
 
-Work through each task in order, use the embedded lab or system monitor if provided, and record the concept, the evidence from the exercise, and the security consequence in your own words.
+## Room workflow
 
-## What to capture in the walkthrough
+1. For each scenario, identify the asset and what happened to its confidentiality, integrity, or availability.\n2. Classify the primary impact; a scenario can affect more than one property.\n3. Match each control in the lesson (access control, hashing, backups, redundancy, encryption) to the property it supports.\n4. Complete the task questions using the scenario evidence and explain why the control fits.\n5. Note trade-offs where a control helps one objective but affects usability or availability.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22The%20CIA%20Triad%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22The%20CIA%20Triad%22)
