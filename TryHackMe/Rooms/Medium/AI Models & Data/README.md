@@ -14,7 +14,12 @@ room's model/data examples and guided interface.
 
 ## Room workflow
 
-1. Identify the model type, training/inference data, users, and deployment context in each task.\n2. Trace how data is collected, labeled, trained, stored, and sent at inference time.\n3. Assess the room's examples for data poisoning, privacy leakage, bias, extraction, or insecure model artifacts.\n4. Use only the provided dataset/model interface to demonstrate the requested risk; avoid uploading private data.\n5. Map mitigations to the lifecycle stage: provenance/validation, access controls, privacy filtering, evaluation, monitoring, and secure storage.\n6. Record which evidence supports the risk and what remains uncertain.
+1. Identify the model type, training/inference data, users, and deployment context in each task.
+2. Trace how data is collected, labeled, trained, stored, and sent at inference time.
+3. Assess the room's examples for data poisoning, privacy leakage, bias, extraction, or insecure model artifacts.
+4. Use only the provided dataset/model interface to demonstrate the requested risk; avoid uploading private data.
+5. Map mitigations to the lifecycle stage: provenance/validation, access controls, privacy filtering, evaluation, monitoring, and secure storage.
+6. Record which evidence supports the risk and what remains uncertain.
 
 ## Notes to keep
 
