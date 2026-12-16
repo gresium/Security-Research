@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how a SIEM centralizes, normalizes, and correlates logs from multiple sources. It introduces alerting and why centralized monitoring helps SOC analysts investigate activity.
+centralized event search and alert investigation in a SIEM. Explains how a SIEM centralizes, normalizes, and correlates logs from multiple sources. It introduces alerting and why centralized monitoring helps SOC analysts investigate activity.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+room SIEM dashboard and supplied log/event sources.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the SIEM lab and identify the index/data source named in the task. Check the available fields and time range first.\n2. Search the exact time window around the alert and filter by host, user, source IP, or event type.\n3. Compare related events across authentication, endpoint, and network sources to build a short timeline.\n4. Inspect the raw event behind each result; normalized fields can omit useful context.\n5. Answer with the event/field that supports each conclusion and distinguish a true positive from a false positive.\n6. Note how query scope, missing logs, and time normalization affect the investigation.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Introduction%20to%20SIEM%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Introduction%20to%20SIEM%22)
