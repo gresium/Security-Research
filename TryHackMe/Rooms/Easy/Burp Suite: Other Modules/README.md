@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Burp Suite modules beyond the core proxy workflow. It shows how specialized tools can support web application testing.
+Burp Suite tools beyond Proxy/Repeater, chosen by the task. Introduces Burp Suite modules beyond the core proxy workflow. It shows how specialized tools can support web application testing.
 
-## Tools and how they are used
 
-Burp Suite Community/Professional, browser proxy settings, Proxy history, and the module named by the room (Repeater, Intruder, or another module).
+## Tools and how to use them
 
-## Suggested room workflow
+Burp Suite, room web application.
 
-Route the lab browser through Burp, capture a request, send it to the relevant module, change one variable at a time, and compare response status, length, and content.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Configure the room browser to use Burp and capture a baseline request.\n2. Identify which module the task is teaching (for example Decoder, Sequencer, Comparer, or Target); open that module and load the supplied data/request.\n3. Apply the task's operation and inspect the resulting output, keeping the original input for comparison.\n4. If a request is needed, send it to the relevant module from Proxy history rather than reconstructing it incorrectly.\n5. Use the result to answer the task and note why this module is useful for that analysis.\n6. Keep traffic limited to the TryHackMe target.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Burp%20Suite%3A%20Other%20Modules%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Burp%20Suite%3A%20Other%20Modules%22)
