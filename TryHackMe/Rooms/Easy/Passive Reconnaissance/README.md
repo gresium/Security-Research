@@ -1,30 +1,30 @@
 # Passive Reconnaissance
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Passive Reconnaissance](https://tryhackme.com/room/passiverecon)
 
-## What the room teaches
+## What you learn
 
-public-source information gathering without directly probing the target. Introduces information gathering from public sources without directly contacting the target. It covers tools and data sources such as WHOIS, DNS lookups, and public internet records.
+The room gathers information from public records and third-party services without directly probing the target. It covers WHOIS, DNS, search engines, social media, and public internet data, and asks you to reason about how each source can support an investigation.
 
+## Tools
 
-## Tools and how to use them
-
-browser, WHOIS/RDAP, DNS lookup tools, search engine.
+- Browser and search engines
+- WHOIS / RDAP lookup
+- `nslookup` or `dig`
+- Public search and internet-record services referenced by the room
 
 ## Room workflow
 
-1. Use only the domain or organization supplied by the room. Begin with its official website and record public names, contact details, and linked domains.
-2. Query WHOIS/RDAP for registration data and note which fields are redacted or privacy-protected.
-3. Use `dig <DOMAIN> A`, `MX`, `NS`, or `TXT` as the task requests; interpret the record rather than assuming it proves active ownership.
-4. Review public certificate transparency or search results only when the room directs you to them; verify findings from more than one source.
-5. Keep a source URL and timestamp for each finding and distinguish confirmed evidence from inference.
-6. Do not scan or contact discovered hosts; that would be active reconnaissance.
+1. Start with the organization or domain supplied by the room. Keep a source URL and the exact query for each finding.
+2. Use WHOIS/RDAP to inspect registration data; note that privacy services or redaction can hide contact details.
+3. Use `nslookup` or `dig` for the requested DNS records (A, MX, NS, TXT, or other types). Interpret the record in context; DNS output alone does not establish that a service is vulnerable.
+4. Use search engines and the room's named public-data sources to find indexed pages, employee/public profile details, and exposed organizational information.
+5. Follow the task's questions about how the gathered information could help an attacker, while distinguishing confirmed facts from assumptions.
+6. Do not connect to, scan, or test the discovered systems. Direct interaction is active reconnaissance and outside this room's passive scope.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/passiverecon)
+- [Official TryHackMe room](https://tryhackme.com/room/passiverecon)
+- [ICANN Lookup](https://lookup.icann.org/en)
