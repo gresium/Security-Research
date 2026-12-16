@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces static application security testing by examining source or compiled code without running the application. It covers findings, triage, and how static analysis fits into development.
+source-code scanning and static finding triage. Introduces static application security testing by examining source or compiled code without running the application. It covers findings, triage, and how static analysis fits into development.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+room source repository/editor and specified SAST tool.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the provided source code or repository at the version named in the task.\n2. Run the room's static analyzer or inspect the flagged code path, keeping the scan scope limited to the supplied project.\n3. For each finding, trace source input to the sensitive sink and identify sanitization/validation or missing authorization.\n4. Review rule, file, and line context; determine whether it is exploitable or a false positive.\n5. Suggest a code-level fix and rerun the scan or inspect the changed path to verify the issue is addressed.\n6. Record tool, finding, evidence, severity, and remediation; note that static analysis does not prove runtime behavior.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SAST%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SAST%22)
