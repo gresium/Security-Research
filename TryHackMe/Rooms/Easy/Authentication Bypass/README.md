@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces weaknesses in login and authentication flows. It demonstrates how implementation mistakes can allow access without valid credentials and what defenders should check.
+testing login and authorization logic in a web app lab. Introduces weaknesses in login and authentication flows. It demonstrates how implementation mistakes can allow access without valid credentials and what defenders should check.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Burp Suite Proxy and Repeater.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Create a baseline by opening the login flow and capturing the request in Burp. Identify username, password, cookies, and redirect behavior.\n2. Compare valid and invalid login responses for status, length, error text, and session-cookie changes.\n3. Follow the room's specific bypass case (for example, logic/parameter handling or an exposed authenticated route); alter one request element at a time in Repeater.\n4. Confirm access by checking the page or data the task names, not merely a successful HTTP status.\n5. Record the request difference that caused the bypass.\n6. Defensive lesson: server-side authorization on every route, generic login errors, secure session handling, and rate limiting.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Authentication%20Bypass%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Authentication%20Bypass%22)
