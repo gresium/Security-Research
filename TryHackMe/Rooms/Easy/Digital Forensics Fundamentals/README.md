@@ -1,30 +1,15 @@
 # Digital Forensics Fundamentals
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces the forensic process: preserving evidence, analyzing artifacts, reconstructing events, and reporting findings with integrity. It distinguishes a forensic copy from the original evidence.
 
-## What the room teaches
+## Workflow
+1. **Define scope and authority.** Identify the device, data sources, questions, and permitted collection. Maintain a record of who handled evidence and when.
+2. **Preserve evidence.** Avoid modifying the original system. Acquire a forensic image or copy using the procedure in the room and calculate a cryptographic hash before and after transfer.
+3. **Analyze a working copy.** Use the room's tools to inspect filesystem metadata, timestamps, browser or system artifacts, and deleted/hidden data where relevant.
+4. **Build a timeline.** Normalize timestamps and time zones, correlate events across sources, and distinguish file creation, modification, access, and log time.
+5. **Validate findings.** Corroborate an artifact with a second source when possible. Record tool version, command, and limitations.
+6. **Report clearly.** State question, method, findings, supporting artifacts, chain of custody, assumptions, and confidence. Separate fact from interpretation.
 
-evidence preservation, acquisition, and artifact examination. Introduces digital forensics processes, evidence acquisition, and analysis. It explains how investigators preserve evidence and use artifacts to reconstruct activity.
-
-
-## Tools and how to use them
-
-Autopsy/FTK Imager or supplied tools and disk/memory artifacts.
-
-## Room workflow
-
-1. Read the case brief and note evidence source, scope, and questions before opening artifacts.
-2. Preserve the original image/capture; use a working copy and record its hash if the task provides one.
-3. Load the supplied evidence in the tool named by the room and confirm the correct timezone and artifact source.
-4. Examine the requested file system, browser, event, or timeline artifacts; use filters/search to narrow results.
-5. Correlate timestamps and sources before concluding what occurred.
-6. Record artifact path, timestamp, tool/query, and conclusion; distinguish evidence from inference.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/digitalforensicsfundamentals)
+## Forensic principle
+Evidence integrity and repeatability matter as much as the technical result. Hashes support integrity checks but do not prove who created a file or what it means.
