@@ -18,7 +18,12 @@ Windows lab desktop, File Explorer, Task Manager, Settings.
 
 ## Room workflow
 
-1. Use the lab desktop to locate the user profile, common folders, and system directories in File Explorer.\n2. Open Task Manager and identify running processes, resource columns, and startup entries asked about by the task.\n3. Use Settings or Control Panel to inspect the relevant system/account configuration.\n4. Distinguish local user accounts, groups, files, processes, and services based on the room examples.\n5. Complete the questions from the visible system state; do not change settings unless a task explicitly asks.\n6. Note the Windows tool or location that provides each answer.
+1. Use the lab desktop to locate the user profile, common folders, and system directories in File Explorer.
+2. Open Task Manager and identify running processes, resource columns, and startup entries asked about by the task.
+3. Use Settings or Control Panel to inspect the relevant system/account configuration.
+4. Distinguish local user accounts, groups, files, processes, and services based on the room examples.
+5. Complete the questions from the visible system state; do not change settings unless a task explicitly asks.
+6. Note the Windows tool or location that provides each answer.
 
 ## Notes to keep
 
