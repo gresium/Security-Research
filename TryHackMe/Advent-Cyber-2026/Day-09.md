@@ -1,29 +1,33 @@
 # Day 09 — Next Door Neighbour
 
 **Room:** Insecure Direct Object References (IDOR)  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I tested whether the Gazette subscriber portal checked that the logged-in user was allowed to view the account requested in the URL.
+I checked whether the Gazette subscriber portal enforced authorization for each account record, or whether changing an identifier in the URL let me read another subscriber's data.
 
-## Investigation notes
+## 1. Start with the account I was allowed to use
 
-After signing in to the training account, I looked at the account URL and found a numeric `user_id` parameter. The page used that value to decide which subscriber record to show. Changing the number loaded a different account, which demonstrated the IDOR: the application accepted a direct object reference without checking authorization for that specific record.
+I signed in using the training account provided by the room and opened its subscriber page. I looked at the URL and noticed a numeric `user_id` value. That value was a direct reference to the record the page requested.
 
-That distinction matters:
+## 2. Change the object reference in the lab
 
-- **Authentication** answers who has signed in.
-- **Authorization** checks whether that user can access the requested object.
+I changed the numeric `user_id` in the URL and loaded the page again. The portal returned a different subscriber record even though I remained signed in as the same training user. That showed the server was using the supplied identifier without checking that this user was allowed to access that particular record.
 
-The portal performed the first check but failed the second. Encoding the ID with Base64 would only disguise it; it would not add access control. Replacing sequential IDs with random values can make guessing harder, but the server still has to verify permission on every request.
+I stayed within the room's supplied portal. The result came from the response showing another record, not just from the fact that the number was easy to change.
 
-## What I took away
+## 3. Identify the missing control
 
-Authorization must be enforced on the server for every object request. A user should only receive records they are entitled to see, regardless of whether an identifier is sequential, encoded, or hard to guess.
+Authentication answers “who is signed in?” Authorization answers “is this signed-in user allowed to see this record?” The portal had an authenticated session, but it did not correctly enforce the second check for the requested object.
+
+Encoding an identifier would only disguise it. Random IDs may make guessing less convenient, but the server must still check permission on every request.
+
+## What I learned
+
+An IDOR is an authorization failure. The server needs to verify access to the specific object requested, regardless of whether its identifier is sequential, encoded, or difficult to guess.
 
 ---
 
