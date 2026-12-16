@@ -1,30 +1,18 @@
 # Enumeration & Brute Force
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explores account enumeration and password-guessing risks in login workflows. It shows how inconsistent responses can reveal valid usernames and why weak rate controls make password attacks more practical.
 
-## What the room teaches
+## Tools
+Browser and Burp Suite Repeater/Intruder in the room environment; a small, approved candidate list supplied by the task.
 
-account enumeration and controlled password-guessing defenses. Covers account enumeration and password-guessing risks in web authentication. It focuses on recognizing weak login protections and the defensive controls that limit abuse.
+## Walkthrough
+1. **Establish a baseline** with a known invalid username/password and record status, response text, length, and timing.
+2. **Compare authentication responses** for the room's test usernames. Look for differences that reveal whether an account exists, but repeat carefully to exclude transient errors.
+3. **Identify the rate controls.** Observe lockout, throttling, CAPTCHA, MFA, and response delay behavior described in the task.
+4. **Run a bounded test** only with the room's approved accounts and wordlist. Configure Intruder positions and payload limits, then monitor results and stop when the exercise condition is met.
+5. **Separate username and password signals.** A valid username response is not a successful login; confirm authentication with the session state and protected resource.
+6. **Document the risk and controls.** Recommend uniform error messages, rate limiting, MFA, breached-password checks, and monitoring for distributed attempts.
 
-
-## Tools and how to use them
-
-browser, Burp Intruder or Hydra only as directed, supplied lab accounts.
-
-## Room workflow
-
-1. Capture the login request and compare responses for a known and unknown username using the room's test accounts.
-2. Note differences in error text, status, response length, timing, and reset behavior that could reveal account validity.
-3. If the lab requires a guessing exercise, use only the supplied wordlist and account/endpoint, with the rate or request limit specified by the task.
-4. Stop once the requested evidence is obtained; avoid broad or high-rate guessing.
-5. Explain defenses: generic responses, throttling, MFA, breached-password screening, and monitoring.
-6. Record exact evidence and task scope.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/enumerationbruteforce)
+## Scope
+Never use credential-guessing against accounts or services outside the lab. Keep attempts low-volume and preserve the exact request and evidence.
