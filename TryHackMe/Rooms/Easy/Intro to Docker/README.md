@@ -1,31 +1,16 @@
 # Intro to Docker
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Intro to Docker](https://tryhackme.com/room/introtodockerk8pdqk)
+## Room objective
+This completed practical room introduces Docker images and containers, the commands used to inspect and run them, and the role of registries, ports, and persistent storage.
 
-## What you learn
+## Command workflow
+1. **Check the Docker environment.** Use `docker version` and `docker info` to understand client/daemon availability and runtime configuration.
+2. **Find and pull an image.** Use the room's registry/image instructions. Prefer explicit tags and trusted sources; `latest` can change over time.
+3. **Inspect before running.** Use `docker image inspect IMAGE` to review metadata and understand the image's exposed ports, environment, and command.
+4. **Start a container.** Use `docker run` with a clear name and only the required options. Port publishing uses host-to-container mapping; verify which interface is exposed and avoid publishing a service broadly unless the lab asks.
+5. **Observe and interact.** Use `docker ps`, `docker logs NAME`, and `docker exec -it NAME sh` to inspect a running container. Understand that exec starts a process inside the existing container.
+6. **Manage lifecycle.** Stop and remove only the room's container. Distinguish a stopped container from a deleted container and understand that ephemeral filesystem changes may be lost.
+7. **Review persistence.** A volume or bind mount stores data outside the container layer. Check mount paths before writing or deleting files.
 
-This hands-on room introduces Docker command syntax, deploying containers from images, building an image with a Dockerfile, and using Docker Compose to orchestrate services. The practical task applies those concepts to a small container workflow.
-
-## Tools
-
-- TryHackMe AttackBox or the room's Linux environment
-- Docker CLI and Docker daemon
-- A terminal and the Dockerfile / Compose files provided in the room
-
-## Room workflow
-
-1. Check that Docker is available with `docker version`. Read the task's supplied files and distinguish the image (build template) from a running container (instance).
-2. Follow the task to pull or use the specified image, then run the requested container. Inspect its state with `docker ps` and `docker ps -a`.
-3. Practise the lifecycle commands the task asks for: start, stop, remove, and inspect the container. Use `docker logs <container>` to examine its output.
-4. Read the provided Dockerfile line by line. Identify the base image, copied files, working directory, and command that runs when a container starts.
-5. Build and tag the image with the task's requested name, then run it and confirm the expected output.
-6. For Compose, inspect the service definitions and use the room's instructed `docker compose` command to bring the application up/down. Note service names and port mappings.
-7. Complete the final practical task using only the room's files and image. Be cautious with privileged mode, host mounts, exposed ports, and secrets in environment variables.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/introtodockerk8pdqk)
-- [Docker documentation: Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
-- [Docker documentation: Compose](https://docs.docker.com/compose/)
+## Security notes
+Run containers as non-root where possible, minimize capabilities, avoid mounting sensitive host paths, and pin trusted images. Containers share the host kernel; Docker access itself can confer powerful host control.
