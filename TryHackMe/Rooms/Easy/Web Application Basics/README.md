@@ -1,29 +1,15 @@
 # Web Application Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Web Application Basics](https://tryhackme.com/room/webapplicationbasics)
+## Room objective
+This completed room covers how web applications are structured and how browsers communicate with them. Tasks build understanding of URLs, requests, responses, methods, status codes, headers, and the application components behind a page.
 
-## What you learn
+## Walkthrough
+1. **Parse a URL.** Identify scheme, hostname, port, path, query, and fragment. Note that a fragment is handled by the browser and is not normally sent in the HTTP request.
+2. **Trace a request.** Use browser developer tools to inspect method, path, headers, cookies, and body. Relate each request to an action such as navigation, form submission, or API call.
+3. **Interpret the response.** Read status, headers, and returned content. Follow redirects and distinguish a successful HTTP response from a successful application operation.
+4. **Understand methods and data.** GET commonly retrieves; POST commonly submits. Query parameters and bodies can both carry user input; neither is inherently safe.
+5. **Identify application components.** A web app may use a browser frontend, web server, application server, API, and database. A page can trigger multiple requests to different components.
+6. **Connect to security.** Client-side validation improves usability but can be bypassed; the server must enforce validation, authentication, and authorization. HTTPS protects transport, not application logic.
 
-This room covers how web applications work in a browser, URL components, HTTP requests and responses, request methods, response codes, and security-relevant headers. The practical task uses a static-site emulator to send GET, POST, and DELETE requests.
-
-## Tools
-
-- TryHackMe room's **View Site** HTTP request emulator
-- Browser and developer tools
-- HTTP request/response examples in the lesson
-
-## Room workflow
-
-1. In the URL task, separate the scheme, host, port, path, query string, and fragment where present.
-2. In the HTTP tasks, read the request line and headers, then identify the server's status code, response headers, and body.
-3. Match common methods to intent: GET retrieves, POST submits/creates, and DELETE removes, while recognizing that a server's actual behavior depends on its implementation.
-4. Review the security-header examples and connect each header to the browser behavior it controls.
-5. Open **View Site** for the practical task. Make a GET request to `/api/users`, then a POST request to `/api/user/2` to change Bob's country from UK to US, and a DELETE request to `/api/user/1` as directed.
-6. Read the emulator response after each request and use the resulting flag only for the matching question. Reset or rerun the simulator if a previous state change affects a later request.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/webapplicationbasics)
-- [MDN: HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
+## Notes
+For each room example, preserve one request/response pair and annotate what each important field does. This gives a foundation for later Burp and vulnerability rooms.
