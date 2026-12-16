@@ -3,30 +3,29 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the OSI and TCP/IP models, IP addressing, and how packets travel across networks. It provides the conceptual base for learning protocols and network security.
+The foundations needed to reason about network traffic: the OSI and TCP/IP models, addressing, packets, and how data moves between devices.
 
-## Tools and how they are used
+## Tools
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+This is primarily a guided learning room. Use the diagrams and interactive questions; no external scanning tools are required. A packet viewer such as Wireshark is useful only if a task supplies traffic to inspect.
 
-## Suggested room workflow
+## Step-by-step study notes
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+1. Work through the networking overview and identify the role of a host, switch, router, and server.
+2. Map encapsulation through the OSI layers: application data is wrapped by transport, network, and link-layer information before transmission; receiving devices unwrap it in reverse.
+3. Compare OSI's seven conceptual layers with TCP/IP's practical layer model. For each task example, name the layer where the protocol or device operates.
+4. Practise distinguishing an IP address (logical network address) from a MAC address (local-link hardware address), and a port number (application/service endpoint).
+5. Trace a simple client-to-server exchange: resolve the destination if needed, route packets between networks, deliver to the correct host, then use the transport port to reach the application.
+6. Answer the room questions using the layer/address distinction, and note which layer changes at each hop versus which information identifies the end-to-end service.
 
-## What to capture in the walkthrough
+## Key checks
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+- Routers forward between IP networks; switches forward frames within a LAN.
+- TCP provides ordered, reliable delivery; UDP has lower overhead without TCP's delivery guarantees.
+- A port identifies a transport-layer service endpoint, not a physical connection.
 
-## Research reference
+## Reference
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Networking%20Concepts%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Networking Concepts](https://tryhackme.com/room/networkingconcepts)
