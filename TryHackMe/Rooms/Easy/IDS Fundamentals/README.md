@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces intrusion detection systems and how they identify suspicious activity. It covers detection concepts, alerts, and the difference between detection and prevention.
+intrusion detection, signatures, alerts, and IDS/IPS differences. Introduces intrusion detection systems and how they identify suspicious activity. It covers detection concepts, alerts, and the difference between detection and prevention.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+room alerts and sample network/signature data.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify whether each scenario uses a network IDS, host IDS, or IPS, and whether it only alerts or can block.\n2. Read the supplied alert/signature fields: source, destination, protocol, rule/message, timestamp, and severity.\n3. Compare an alert with the underlying packet/log evidence before classifying it; signatures can produce false positives and miss novel behavior.\n4. If the task supplies rules, map the rule condition to the traffic pattern it detects.\n5. Complete the questions by stating the observed indicator, detection result, and limitation.\n6. Note the tuning or prevention step that would reduce repeat incidents.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDS%20Fundamentals%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDS%20Fundamentals%22)
