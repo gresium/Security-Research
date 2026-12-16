@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A story-based OSINT investigation combining a damaged envelope, postal-barcode clues, historical newspaper archives, and cross-referencing. The goal is to validate the identity of a person in a historical event from incomplete evidence.
+historical OSINT from a damaged envelope and postal clues. A story-based OSINT investigation combining a damaged envelope, postal-barcode clues, historical newspaper archives, and cross-referencing. The goal is to validate the identity of a person in a historical event from incomplete evidence.
 
-## Tools and how they are used
 
-Google Search and image search, postal-barcode decoding, newspaper archives, historical sources, and translation tools for foreign-language material.
+## Tools and how to use them
 
-## Suggested room workflow
+image inspection, barcode decoding, translation, newspaper archives, search.
 
-Inspect the damaged envelope and clipping, decode the postal clue, locate matching newspaper archives and event details, then cross-reference independent sources before identifying the person.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Inspect the provided envelope image at full resolution and transcribe every legible mark, stamp, date, address fragment, and postal barcode.\n2. Decode the postal barcode using the room's described format/tool; preserve leading zeros and compare with written address clues.\n3. Translate the French text accurately and separate the literal translation from your interpretation.\n4. Search historical newspaper archives for names, dates, locations, and event clues; try spelling variants and translated terms.\n5. Cross-reference the candidate person/event against independent archive records before answering.\n6. Keep URLs, publication dates, and which clue each source confirms; do not rely on one search result.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Letter%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Letter%22)
