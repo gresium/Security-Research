@@ -14,7 +14,12 @@ browser developer console or provided code editor.
 
 ## Room workflow
 
-1. Open the provided script and identify user-controlled values, functions, and DOM operations.\n2. Run the baseline code in the room editor/console and note its output.\n3. Trace each task's function call and input through conditions, loops, and return values.\n4. Where asked, inspect how a value is inserted into the page; distinguish safe text handling from HTML/script interpretation.\n5. Make the requested code change in the lab and rerun to verify behavior.\n6. Note that client-side checks can be changed by users and cannot replace server-side validation.
+1. Open the provided script and identify user-controlled values, functions, and DOM operations.
+2. Run the baseline code in the room editor/console and note its output.
+3. Trace each task's function call and input through conditions, loops, and return values.
+4. Where asked, inspect how a value is inserted into the page; distinguish safe text handling from HTML/script interpretation.
+5. Make the requested code change in the lab and rerun to verify behavior.
+6. Note that client-side checks can be changed by users and cannot replace server-side validation.
 
 ## Notes to keep
 
