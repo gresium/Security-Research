@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces digital forensics processes, evidence acquisition, and analysis. It explains how investigators preserve evidence and use artifacts to reconstruct activity.
+evidence preservation, acquisition, and artifact examination. Introduces digital forensics processes, evidence acquisition, and analysis. It explains how investigators preserve evidence and use artifacts to reconstruct activity.
 
-## Tools and how they are used
 
-Use the lab-provided forensic artifacts and tools. The REMnux environment includes Volatility, YARA, Wireshark, oledump, and INetSim; the AI Forensics room can use its Ask the Artefacts interface and optionally Velociraptor.
+## Tools and how to use them
 
-## Suggested room workflow
+Autopsy/FTK Imager or supplied tools and disk/memory artifacts.
 
-Preserve the original evidence, record hashes or artifact identifiers when provided, examine the relevant logs/files, correlate timestamps and process/network activity, and support conclusions with specific records.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the case brief and note evidence source, scope, and questions before opening artifacts.\n2. Preserve the original image/capture; use a working copy and record its hash if the task provides one.\n3. Load the supplied evidence in the tool named by the room and confirm the correct timezone and artifact source.\n4. Examine the requested file system, browser, event, or timeline artifacts; use filters/search to narrow results.\n5. Correlate timestamps and sources before concluding what occurred.\n6. Record artifact path, timestamp, tool/query, and conclusion; distinguish evidence from inference.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Digital%20Forensics%20Fundamentals%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Digital%20Forensics%20Fundamentals%22)
