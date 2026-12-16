@@ -7,26 +7,24 @@
 
 Explores HTTP requests and responses, methods, status codes, headers, and cookies. The room shows how web traffic can be inspected and how these details matter during web security testing.
 
-## Tools and how they are used
+## What the room teaches
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+Explores HTTP requests and responses, methods, status codes, headers, and cookies. The room shows how web traffic can be inspected and how these details matter during web security testing.
 
-## Suggested room workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+browser developer tools or Burp Suite, curl.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Inspect a normal browser request and identify request line, headers, body, and response status.\n2. Compare GET and POST examples; note where parameters appear and how content type describes a request body.\n3. Read the response status and headers, including `Set-Cookie`, `Location`, and content type when present.\n4. Use `curl -i <URL>` for a room-provided URL to display headers; use `curl -X <METHOD>` only as the task directs.\n5. In Burp or developer tools, compare the browser request with the server response and identify cookies/session state.\n6. Complete each question from the exact method, header, status, or body shown.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22HTTP%20in%20Detail%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22HTTP%20in%20Detail%22)
