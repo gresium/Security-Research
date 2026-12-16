@@ -1,30 +1,16 @@
 # Incident Response Fundamentals
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces the incident-response lifecycle: preparation, detection and analysis, containment, eradication, recovery, and lessons learned. It emphasizes coordination and preserving evidence while reducing harm.
 
-## What the room teaches
+## Response workflow
+1. **Prepare.** Define roles, escalation paths, communication channels, evidence procedures, and available backups before an incident occurs.
+2. **Detect and analyze.** Validate the alert, identify affected assets and accounts, establish a timeline, and assess confidence and impact. Preserve logs and volatile evidence when feasible.
+3. **Contain.** Choose short- and long-term measures such as isolating a host, disabling a credential, or blocking a destination. Consider business continuity and evidence preservation.
+4. **Eradicate.** Remove the root cause—malware, persistence, vulnerable configuration, or compromised credentials—and check for related access.
+5. **Recover.** Restore from trusted backups, validate system integrity, monitor for recurrence, and return services gradually.
+6. **Communicate.** Keep incident facts, decisions, owners, and timestamps in a shared record. Use approved channels and avoid speculation.
+7. **Learn.** Review what enabled the event, which controls worked, and what changes are needed to prevent or detect recurrence.
 
-incident-response lifecycle and evidence-led decisions. Introduces the incident-response lifecycle, from preparation and detection through containment, recovery, and lessons learned. It explains how structured response reduces impact and preserves evidence.
-
-
-## Tools and how to use them
-
-guided incident scenarios and response plan.
-
-## Room workflow
-
-1. Read the incident report and establish what is known, when it happened, and which assets/users are affected.
-2. Map actions to preparation, detection/analysis, containment, eradication, recovery, and lessons learned.
-3. Choose containment proportionate to the evidence while preserving logs and forensic data.
-4. Identify who must be notified and what information should be documented in the scenario.
-5. Complete the tasks with a timeline, decisions, owners, and expected verification of recovery.
-6. Separate confirmed facts from assumptions and record evidence sources.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/incidentresponsefundamentals)
+## Notes
+Distinguish containment from eradication and recovery. A host being disconnected is not proof that the adversary has been removed from the environment.
