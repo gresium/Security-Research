@@ -7,26 +7,24 @@
 
 Connects foundational computing and networking concepts into a broader picture. It helps consolidate the ideas introduced across the beginner learning material.
 
-## Tools and how they are used
+## What the room teaches
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+Connects foundational computing and networking concepts into a broader picture. It helps consolidate the ideas introduced across the beginner learning material.
 
-## Suggested room workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+lesson diagrams and knowledge checks.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Work through the scenario and identify the user/device, operating system, network, service, and data involved.\n2. Trace the request from application to network and back, naming the protocol and system component at each step.\n3. Apply the room's OS, hardware, addressing, and data-representation concepts to the scenario questions.\n4. For each security issue, identify the affected asset and whether confidentiality, integrity, or availability is at risk.\n5. Answer with the specific concept demonstrated, then review any incorrect task response against the relevant lesson section.\n6. Keep a short glossary of terms that recur in later rooms.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Putting%20It%20All%20Together%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Putting%20It%20All%20Together%22)
