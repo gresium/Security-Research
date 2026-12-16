@@ -1,30 +1,18 @@
 # Hydra
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces Hydra for testing login strength against services in an authorized lab. It demonstrates how weak credentials and insufficient rate controls can be abused and how to scope password testing safely.
 
-## What the room teaches
+## Tools and preparation
+Hydra, the room's target service, and the supplied username/password lists. Confirm the correct protocol and login form before running any attempt.
 
-controlled online login testing against the room service. Introduces Hydra as a network login testing tool in an authorized lab. It demonstrates how weak credentials can be tested and why rate limits, MFA, and strong passwords matter.
+## Workflow
+1. **Enumerate the service.** Identify the target host, port, protocol, and authentication endpoint from the room. Confirm reachability with a single connection test.
+2. **Inspect the login behavior.** Determine required fields, failure text, and whether the service uses cookies or CSRF tokens. For web forms, the request syntax must reflect the actual form.
+3. **Select a narrow test set.** Use only the provided accounts and wordlist. Avoid large lists or high concurrency that could lock accounts or overload the lab.
+4. **Configure Hydra accurately.** Specify target, service, username/password source, and failure condition. Verify options before starting; incorrect failure text can make every attempt appear successful.
+5. **Validate a result manually.** Test a recovered credential once through the normal login page and confirm the resulting account. Do not treat tool output alone as proof.
+6. **Explain defenses.** Recommend MFA, rate limiting, progressive delays, account lockout designed to resist denial-of-service, breached-password screening, and monitoring.
 
-
-## Tools and how to use them
-
-Hydra, supplied test target/account and room wordlist.
-
-## Room workflow
-
-1. Read the task for the exact protocol, target IP, port, login endpoint, field names, and allowed wordlist.
-2. Confirm the room host is reachable and identify the service before attempting authentication.
-3. Use the command pattern shown in the task, substituting only its lab values; constrain the username/password list and request rate.
-4. Observe Hydra's success output and verify the credential by logging in once to the room service.
-5. Stop after obtaining the requested proof; avoid running against real services or large unapproved lists.
-6. Record the command, scope, result, and defensive controls: MFA, throttling/lockout, strong password screening, and monitoring.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/hydra)
+## Scope
+Credential testing is permitted only against the assigned room service. Do not reuse the technique against real accounts or external systems.
