@@ -7,26 +7,24 @@
 
 Introduces core computer hardware, including processors, memory, storage, and peripherals. It explains how these components work together when a system runs software.
 
-## Tools and how they are used
+## What the room teaches
 
-Primarily the TryHackMe task page, diagrams, browser, and any provided VM. These foundational tasks do not require a separate offensive tool unless a task explicitly launches one.
+Introduces core computer hardware, including processors, memory, storage, and peripherals. It explains how these components work together when a system runs software.
 
-## Suggested room workflow
 
-Work through each task in order, use the embedded lab or system monitor if provided, and record the concept, the evidence from the exercise, and the security consequence in your own words.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+guided component diagram.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Label the CPU, RAM, storage, motherboard, power supply, and input/output components in the room diagram.\n2. Trace what happens when a program is launched: storage read, memory allocation, CPU execution, and output.\n3. Distinguish volatile RAM from persistent storage and cache from long-term storage.\n4. Match each task scenario to the component responsible for processing, temporary data, permanent data, or communication.\n5. Answer the room checks from the component role and keep the diagram labels in your notes.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Inside%20a%20Computer%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Inside%20a%20Computer%22)
