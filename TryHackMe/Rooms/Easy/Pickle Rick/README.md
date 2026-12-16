@@ -14,7 +14,12 @@ Nmap, Gobuster, browser, source view, target terminal.
 
 ## Room workflow
 
-1. Start the target and scan its IP with the room's prescribed Nmap command; identify the web service.\n2. Open the site and inspect page source/comments for usernames or clues.\n3. Enumerate web paths with the room's wordlist and Gobuster; check `robots.txt` and validate discovered paths in the browser.\n4. Use the provided credentials/clues only in the target application or SSH service indicated by the room.\n5. Follow the challenge's intended command-execution route to locate the ingredient files and retrieve only the requested flags.\n6. Save each clue, path, and command in sequence; avoid destructive commands.
+1. Start the target and scan its IP with the room's prescribed Nmap command; identify the web service.
+2. Open the site and inspect page source/comments for usernames or clues.
+3. Enumerate web paths with the room's wordlist and Gobuster; check `robots.txt` and validate discovered paths in the browser.
+4. Use the provided credentials/clues only in the target application or SSH service indicated by the room.
+5. Follow the challenge's intended command-execution route to locate the ingredient files and retrieve only the requested flags.
+6. Save each clue, path, and command in sequence; avoid destructive commands.
 
 ## Notes to keep
 
