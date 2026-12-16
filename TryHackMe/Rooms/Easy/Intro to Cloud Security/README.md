@@ -1,27 +1,16 @@
 # Intro to Cloud Security
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Intro to Cloud Security](https://tryhackme.com/room/introductiontocloudsecurityc6)
+## Room objective
+This completed room introduces cloud security risks and controls through the cloud shared-responsibility model. It covers how identities, data, network configuration, and service choices affect the security of cloud-hosted resources.
 
-## What you learn
+## Walkthrough
+1. **Identify the cloud service model.** Determine whether the scenario uses IaaS, PaaS, or SaaS. This defines which controls the provider manages and which remain with the customer.
+2. **Map assets and identities.** List data, workloads, service accounts, users, and administrative roles. Identify who can read, modify, deploy, or delete each resource.
+3. **Review common exposure paths.** Check for public storage, overly permissive security groups, exposed management interfaces, default credentials, and unencrypted sensitive data.
+4. **Apply identity controls.** Use MFA, role-based access, short-lived credentials, and least privilege. Avoid using a broad administrator identity for routine automation.
+5. **Protect and monitor data.** Select encryption at rest and in transit, control key access, enable audit logs, and alert on unusual actions or public exposure.
+6. **Plan resilience.** Consider backups, recovery testing, availability zones, and incident response. A backup that has not been restored in a test is not verified recovery.
+7. **Complete the room scenarios.** For each question, state the customer/provider responsibility and the control that addresses the particular risk.
 
-This guided room introduces cloud architecture and security concepts, then applies them to deployment risks, access management, policies, network management, and storage management.
-
-## Room workflow
-
-1. Review the architectural concepts and identify which cloud deployment/service model each scenario describes.
-2. For each security scenario, identify the affected cloud asset and whether the risk comes from identity, network exposure, storage configuration, or policy.
-3. In the access-management task, apply least-privilege reasoning: identify the principal, the resource, and the permissions needed for the task.
-4. In the policy task, distinguish written procedures and guardrails from technical enforcement. Select a control that reduces the stated risk.
-5. In network-management scenarios, examine exposure and segmentation; in storage scenarios, check access permissions and data protection.
-6. Use only the room's guided examples and simulations. For every answer, connect the risk to a concrete control and explain what remains the customer's responsibility.
-
-## Topics covered
-
-Cloud architecture; cloud security concepts; deployment-model risks; identity and access management; policies; network management; storage management; additional cloud-security concepts.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/introductiontocloudsecurityc6)
-- [TryHackMe: Cloud Security Fundamentals](https://tryhackme.com/room/cloudsecurityfundamentals)
+## Takeaway
+Most cloud incidents result from identity or configuration mistakes at the customer-controlled layer. Verify effective permissions and exposure instead of relying on a product's secure-by-default marketing.
