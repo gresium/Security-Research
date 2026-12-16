@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains cross-site request forgery and how a browser can be induced to send an unwanted authenticated request. It covers the role of anti-CSRF protections and secure request design.
+cross-site request forgery and request integrity protections. Explains cross-site request forgery and how a browser can be induced to send an unwanted authenticated request. It covers the role of anti-CSRF protections and secure request design.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Burp Suite, room-provided HTML page.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Sign in to the room's target site using the provided account and inspect the sensitive action request. Record method, cookies, body, and any CSRF token.\n2. Follow the task to create or use the supplied external HTML page that submits the same action; use only the room target and test account.\n3. Load the page in the lab browser while authenticated, then inspect whether the state change occurred.\n4. Compare the request with the legitimate one and identify whether the browser automatically attached cookies and whether a token/origin check was missing.\n5. Confirm the result in the target UI or response.\n6. Explain defenses: anti-CSRF tokens, SameSite cookies, origin checks, and re-authentication for high-impact actions.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22CSRF%20Introduction%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22CSRF%20Introduction%22)
