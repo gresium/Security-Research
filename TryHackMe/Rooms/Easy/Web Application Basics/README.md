@@ -1,30 +1,29 @@
 # Web Application Basics
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Web Application Basics](https://tryhackme.com/room/webapplicationbasics)
 
-## What the room teaches
+## What you learn
 
-web request flow and common application components. Introduces web application structure, HTTP behavior, common components, and basic security concepts. It prepares learners to assess web applications and understand common vulnerability classes.
+This room covers how web applications work in a browser, URL components, HTTP requests and responses, request methods, response codes, and security-relevant headers. The practical task uses a static-site emulator to send GET, POST, and DELETE requests.
 
+## Tools
 
-## Tools and how to use them
-
-browser developer tools, Burp Suite, curl.
+- TryHackMe room's **View Site** HTTP request emulator
+- Browser and developer tools
+- HTTP request/response examples in the lesson
 
 ## Room workflow
 
-1. Browse the room application and map its visible pages, forms, and user-controlled inputs.
-2. Capture a request in developer tools or Burp and identify method, path, parameters, headers, cookies, and body.
-3. Inspect the response status, headers, and content; determine which behavior is server-side and which runs in the browser.
-4. Follow links and submit test data only in the lab to see how input changes the request and response.
-5. Identify authentication/session state and any role-based page behavior.
-6. Use this map as the baseline for later vulnerability tasks; record endpoints and evidence.
+1. In the URL task, separate the scheme, host, port, path, query string, and fragment where present.
+2. In the HTTP tasks, read the request line and headers, then identify the server's status code, response headers, and body.
+3. Match common methods to intent: GET retrieves, POST submits/creates, and DELETE removes, while recognizing that a server's actual behavior depends on its implementation.
+4. Review the security-header examples and connect each header to the browser behavior it controls.
+5. Open **View Site** for the practical task. Make a GET request to `/api/users`, then a POST request to `/api/user/2` to change Bob's country from UK to US, and a DELETE request to `/api/user/1` as directed.
+6. Read the emulator response after each request and use the resulting flag only for the matching question. Reset or rerun the simulator if a previous state change affects a later request.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/webapplicationbasics)
+- [Official TryHackMe room](https://tryhackme.com/room/webapplicationbasics)
+- [MDN: HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Messages)
