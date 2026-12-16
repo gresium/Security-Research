@@ -1,30 +1,15 @@
 # SOC Fundamentals
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains the purpose of a Security Operations Center, common analyst responsibilities, alert triage, escalation, and the relationship between monitoring tools and incident response.
 
-## What the room teaches
+## Analyst workflow
+1. **Receive and prioritize.** Read the alert rule, severity, affected asset, user, and time. Confirm whether the asset is critical and whether the event is still active.
+2. **Validate the signal.** Review raw logs and related telemetry rather than relying on the alert title. Determine whether the event is expected, suspicious, or confirmed malicious.
+3. **Build context.** Search for preceding and following activity, related accounts, host process events, and network connections. Normalize time zones and preserve query results.
+4. **Assess impact and scope.** Identify affected systems and data, privilege level, and possible lateral movement. State known facts separately from hypotheses.
+5. **Respond or escalate.** Follow playbooks for containment and evidence collection. Escalate when impact or uncertainty exceeds the analyst's authority.
+6. **Document closure.** Record evidence, actions, owner, outcome, and follow-up detection or hardening work.
 
-SOC roles, alert triage, escalation, and daily operations. Introduces the purpose and workflow of a security operations center. It covers analyst responsibilities, monitoring, alerts, and escalation.
-
-
-## Tools and how to use them
-
-guided SOC console, alert and log examples.
-
-## Room workflow
-
-1. Review the alert details: source, affected asset, time, detection logic, and severity.
-2. Enrich the alert with the room's related logs or threat-intelligence context; verify that evidence supports the detection.
-3. Decide whether to close as benign, escalate for investigation, or initiate the playbook response.
-4. Record the analyst's reasoning, evidence, priority, and next action.
-5. Follow escalation and communication steps stated by the room; avoid taking containment actions without authorization.
-6. Note how shift handovers, runbooks, and alert tuning support consistent SOC work.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/socfundamentals)
+## SOC measures
+Use meaningful metrics such as time to acknowledge, validate, contain, and recover, while accounting for alert quality. A high alert count is not the same as effective detection.
