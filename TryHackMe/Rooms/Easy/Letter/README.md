@@ -1,25 +1,38 @@
 # Letter
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Letter](https://tryhackme.com/room/letter)
 
-## What the room teaches
+## Room objective
 
-historical OSINT from a damaged envelope and postal clues. A story-based OSINT investigation combining a damaged envelope, postal-barcode clues, historical newspaper archives, and cross-referencing. The goal is to validate the identity of a person in a historical event from incomplete evidence.
+This is a historical OSINT challenge based on three files in a ZIP archive: a damaged envelope, a torn newspaper clipping, and a handwritten French note. Use the clues to find the delivery-address postal code, then identify the full name and age of the person described in the note.
 
+Flag format: `THM{Name_Surname_age}`, with only the first letter of the name and surname capitalized.
 
-## Tools and how to use them
+## Tools
 
-image inspection, barcode decoding, translation, newspaper archives, search.
+- **Archive utility:** list and extract the supplied ZIP.
+- **Image viewer / zoom:** inspect the envelope and clipped newspaper at full resolution.
+- **French-to-English translation:** understand the note and article fragments; retain the French original for searching.
+- **Search engine and newspaper/history archives:** cross-reference dates, names, locations, and the historical event.
+- **Postal-code reference:** verify the address location once identified.
 
-## Room workflow
+## Investigation workflow
 
-1. Inspect the provided envelope image at full resolution and transcribe every legible mark, stamp, date, address fragment, and postal barcode.\n2. Decode the postal barcode using the room's described format/tool; preserve leading zeros and compare with written address clues.\n3. Translate the French text accurately and separate the literal translation from your interpretation.\n4. Search historical newspaper archives for names, dates, locations, and event clues; try spelling variants and translated terms.\n5. Cross-reference the candidate person/event against independent archive records before answering.\n6. Keep URLs, publication dates, and which clue each source confirms; do not rely on one search result.
+1. List and extract the room archive. Keep the original files unchanged; identify the envelope image, newspaper clipping, and note.
+2. Inspect the envelope image at high zoom. Transcribe the visible recipient, organization, postal marks, and address fragments. The first task asks for the delivery postal code; verify it against the inferred French location instead of trusting water-damaged handwriting alone.
+3. Read and translate the handwritten note. Extract relationships and constraints about the person (for example, family relationship, age, and what happened “that day”).
+4. Examine the newspaper clipping. Translate the readable headlines and use dates/names in secondary headlines to establish the publication period. Search distinctive French phrases and the event description, not only broad English terms.
+5. Match the torn article's location, date, and event details to an independent historical source. Use the event to identify the person the note refers to.
+6. Verify the person's full name and age against reliable historical references. The final answer must follow the exact capitalization and underscore format shown by TryHackMe.
+7. Save a small evidence trail: clue from each artifact, search phrase/source, postal-code confirmation, and the source supporting the identity and age.
 
-## Notes to keep
+## Common trap
 
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
+The envelope's damaged handwriting can resemble another number. Resolve the postal code using the address and story context, then confirm with a French postal reference; do not rely on visual resemblance alone.
 
-## Reference
+## Sources
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Letter%22)
+- [Official TryHackMe room and flag format](https://tryhackme.com/room/letter)
+- [Room artifact walkthrough and clue cross-check](https://dev.to/w1hi4/tryhackme-writeup-the-letter-full-osint-walkthrough-1bhc)
