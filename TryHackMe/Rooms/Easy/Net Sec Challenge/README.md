@@ -14,7 +14,12 @@ AttackBox, Nmap, netcat/curl, supplied target.
 
 ## Room workflow
 
-1. Start the target and copy its address. Run the room's instructed Nmap scan and record open ports.\n2. For each open service, connect with the appropriate client (browser/curl for HTTP, `nc` for a simple TCP banner, or the tool named by the task).\n3. Follow the task's clues to inspect service responses and protocol behavior; avoid guessing from port numbers alone.\n4. When a question asks for a value, find it in the actual service response and preserve the command/output.\n5. Correlate the ports and responses to identify the network-security issue the challenge demonstrates.\n6. Stop at the assigned host; do not scan unrelated addresses.
+1. Start the target and copy its address. Run the room's instructed Nmap scan and record open ports.
+2. For each open service, connect with the appropriate client (browser/curl for HTTP, `nc` for a simple TCP banner, or the tool named by the task).
+3. Follow the task's clues to inspect service responses and protocol behavior; avoid guessing from port numbers alone.
+4. When a question asks for a value, find it in the actual service response and preserve the command/output.
+5. Correlate the ports and responses to identify the network-security issue the challenge demonstrates.
+6. Stop at the assigned host; do not scan unrelated addresses.
 
 ## Notes to keep
 
