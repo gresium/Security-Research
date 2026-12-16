@@ -3,30 +3,32 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces packet capture and analysis with Wireshark. It practices filtering traffic, inspecting protocols, and using packet details to understand network behavior.
+How to investigate packet-capture files: identify conversations, filter packets, follow a protocol exchange, and extract evidence from packet details and streams.
 
-## Tools and how they are used
+## Tools
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+- **Wireshark:** opens the provided PCAP, applies display filters, and decodes packet layers.
+- **Provided PCAP files:** the evidence source for the tasks.
 
-## Suggested room workflow
+## Walkthrough workflow
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+1. Download/open the room's capture file in Wireshark. Start with the packet list and note the protocol, source, destination, and information columns.
+2. Use **Statistics → Protocol Hierarchy** to see which protocols appear, and **Statistics → Conversations** to identify the busiest endpoints.
+3. Apply display filters to narrow the capture. Examples: `dns`, `http`, `tcp`, `ip.addr == <IP>`, or `tcp.port == <PORT>`.
+4. Select a relevant packet and expand the middle **Packet Details** pane. Read the Ethernet/IP/TCP or application layer fields to answer questions.
+5. For a TCP conversation, right-click a packet and choose **Follow → TCP Stream**. Check both directions and note any credentials, paths, or transferred text that the task asks you to find.
+6. For HTTP objects, use **File → Export Objects → HTTP** if the capture and task call for recovering a transferred file. Preserve the original capture and record the packet/stream that supports each answer.
+7. Clear or refine the display filter between questions; a filter hides packets from view but does not remove them from the capture.
 
-## What to capture in the walkthrough
+## Useful filter reminders
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+- `dns.qry.name` — DNS query names.
+- `http.request` — HTTP requests.
+- `ip.src == <IP>` / `ip.dst == <IP>` — traffic direction.
+- `tcp.stream eq N` — one TCP stream number.
 
-## Research reference
+## Reference
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Wireshark%3A%20The%20Basics%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Wireshark - The Basics](https://tryhackme.com/room/wireshark)
