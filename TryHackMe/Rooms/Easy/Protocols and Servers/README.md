@@ -1,29 +1,31 @@
 # Protocols and Servers
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Protocols and Servers](https://tryhackme.com/room/protocolsandservers)
 
-## What the room teaches
+## What you learn
 
-application services and the servers that host them. Introduces common application protocols and the servers that provide them. It explores how services communicate and the security implications of using plaintext protocols.
+The room introduces Telnet, HTTP, FTP, SMTP, POP3, and IMAP through client-server examples. It highlights how plaintext protocols can expose passwords and other data to anyone able to observe the traffic.
 
+## Tools
 
-## Tools and how to use them
-
-lesson diagrams; browser/curl or Wireshark if instructed.
+- TryHackMe AttackBox and attached lab machine
+- Telnet client
+- Browser or `curl` for HTTP
+- FTP and email clients/commands used in the lesson
+- Wireshark only if the task provides traffic to inspect
 
 ## Room workflow
 
-1. For each service in the room, write its purpose, client, server, transport, and common port from the lesson.
-2. Trace one client request to the matching server response.
-3. Compare plaintext protocols with protected versions and identify what an observer could read.
-4. If the lab supplies a host, connect only to the named service and use the protocol client specified by the task.
-5. Answer questions with the service role and protocol behavior shown in the lesson.
+1. Start the AttackBox and lab machine. Follow each protocol task in order and connect only to the service and port specified by the room.
+2. In the Telnet task, connect to the lab service and observe the server greeting or prompt. Note that Telnet itself does not encrypt the session.
+3. For HTTP, identify the request line, headers, and response. Compare with HTTPS conceptually: HTTPS carries HTTP over TLS.
+4. In the FTP task, identify the control connection and the commands/responses used to list or retrieve files. Do not expose real credentials; use only room-provided values.
+5. For SMTP, POP3, and IMAP, identify each service's role in sending or retrieving email and follow the task's sample commands or exchange.
+6. For each protocol, note whether authentication or content is sent in cleartext and what a network observer could learn. Use that evidence to explain why secure alternatives are preferred.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/protocolsandservers)
+- [Official TryHackMe room](https://tryhackme.com/room/protocolsandservers)
+- [TryHackMe: Protocols and Servers 2](https://tryhackme.com/room/protocolsandservers2)
