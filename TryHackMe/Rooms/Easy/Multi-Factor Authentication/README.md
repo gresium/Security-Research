@@ -27,4 +27,4 @@ Record each task number, the exact command/action, and supporting evidence. For 
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Multi-Factor%20Authentication%22)
+[Official TryHackMe room](https://tryhackme.com/room/multifactorauthentications)
