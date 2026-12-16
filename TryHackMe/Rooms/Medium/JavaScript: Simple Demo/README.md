@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Provides a practical introduction to JavaScript and the behavior of client-side code. It helps learners understand how scripts affect web applications and where security assumptions can fail.
+JavaScript execution flow and security-relevant client-side behavior. Provides a practical introduction to JavaScript and the behavior of client-side code. It helps learners understand how scripts affect web applications and where security assumptions can fail.
 
-## Tools and how they are used
 
-The lab browser, browser developer tools/console, and the provided JavaScript files or editor.
+## Tools and how to use them
 
-## Suggested room workflow
+browser developer console or provided code editor.
 
-Inspect the page and script, trace how user input reaches DOM or application logic, test the room's cases, and explain which behavior is client-side and which must be enforced server-side.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the provided script and identify user-controlled values, functions, and DOM operations.\n2. Run the baseline code in the room editor/console and note its output.\n3. Trace each task's function call and input through conditions, loops, and return values.\n4. Where asked, inspect how a value is inserted into the page; distinguish safe text handling from HTML/script interpretation.\n5. Make the requested code change in the lab and rerun to verify behavior.\n6. Note that client-side checks can be changed by users and cannot replace server-side validation.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JavaScript%3A%20Simple%20Demo%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JavaScript%3A%20Simple%20Demo%22)
