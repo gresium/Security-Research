@@ -14,7 +14,12 @@ guided lesson and TryHackMe learning platform.
 
 ## Room workflow
 
-1. Read the role descriptions and map each one to the responsibilities and skills described.\n2. Identify the difference between offensive testing, defensive operations, and security engineering from the room examples.\n3. Work through the platform navigation or lab setup task and note how targets are scoped.\n4. For each scenario, decide whether testing is authorized; scope and permission must exist before any probing.\n5. Complete the career/skills questions from the lesson and write down the next learning topic relevant to your goal.\n6. Record room evidence or terms you want to revisit.
+1. Read the role descriptions and map each one to the responsibilities and skills described.
+2. Identify the difference between offensive testing, defensive operations, and security engineering from the room examples.
+3. Work through the platform navigation or lab setup task and note how targets are scoped.
+4. For each scenario, decide whether testing is authorized; scope and permission must exist before any probing.
+5. Complete the career/skills questions from the lesson and write down the next learning topic relevant to your goal.
+6. Record room evidence or terms you want to revisit.
 
 ## Notes to keep
 
