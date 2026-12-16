@@ -14,7 +14,11 @@ lesson diagrams and provider service examples.
 
 ## Room workflow
 
-1. Classify each service as IaaS, PaaS, or SaaS and identify which layer the customer manages.\n2. Compare public, private, hybrid, and community cloud deployment examples from the room.\n3. For each scenario, divide security responsibilities between provider and customer.\n4. Identify the region/availability-zone or elasticity concept asked about in the lesson.\n5. Complete the knowledge checks by naming the service model and responsible party; record the asset and control involved.
+1. Classify each service as IaaS, PaaS, or SaaS and identify which layer the customer manages.
+2. Compare public, private, hybrid, and community cloud deployment examples from the room.
+3. For each scenario, divide security responsibilities between provider and customer.
+4. Identify the region/availability-zone or elasticity concept asked about in the lesson.
+5. Complete the knowledge checks by naming the service model and responsible party; record the asset and control involved.
 
 ## Notes to keep
 
