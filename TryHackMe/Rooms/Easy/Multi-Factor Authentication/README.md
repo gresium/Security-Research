@@ -1,30 +1,15 @@
 # Multi-Factor Authentication
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains MFA, the factor categories, common implementations, and the importance of secure enrollment and recovery. It shows how a second factor reduces the impact of stolen passwords without making accounts invulnerable.
 
-## What the room teaches
+## Walkthrough
+1. **Classify factors.** Knowledge (password/PIN), possession (security key/device), and inherence (biometric) are different factor types. Two passwords are not two factors.
+2. **Compare methods.** Review authenticator codes, push approval, hardware security keys, SMS, and biometrics. Consider phishing resistance, device compromise, recovery, and usability.
+3. **Follow enrollment.** Verify the account owner before registering a factor, bind it securely, and provide recovery codes through a protected channel.
+4. **Test authentication and recovery.** Complete the room's login flow and observe how lost devices are handled. Recovery must not be weaker than normal authentication.
+5. **Assess fatigue and interception.** Push approval can be abused through repeated prompts; SMS can be vulnerable to SIM swapping; codes can be phished. Use number matching or phishing-resistant keys where possible.
+6. **Apply policy.** Require stronger MFA for privileged, remote, and sensitive actions, and monitor factor changes.
 
-MFA factors, enrollment, authentication flow, and recovery risks. Explains how MFA combines multiple authentication factors and why it strengthens account security. It introduces common MFA implementations and the importance of secure enrollment and recovery.
-
-
-## Tools and how to use them
-
-room login/MFA simulation.
-
-## Room workflow
-
-1. Classify each factor as something you know, have, or are; two passwords are still one factor category.
-2. Follow the room's enrollment flow and record the factor and backup/recovery method.
-3. Authenticate with the lab account and observe how the challenge is bound to the login session.
-4. Work through the room's bypass/recovery example only in the simulated target; identify whether the weakness is in enrollment, verification, recovery, or session handling.
-5. Explain why phishing-resistant factors such as FIDO2/WebAuthn resist common OTP relay attacks.
-6. Record the control and failure point shown by each task.
-
-## Notes to keep
-
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/multifactorauthentications)
+## Takeaway
+MFA improves account security when enrollment, authentication, and recovery are all protected. It complements strong unique passwords and conditional access controls.
