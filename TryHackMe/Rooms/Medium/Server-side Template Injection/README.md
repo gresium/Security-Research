@@ -14,7 +14,12 @@ browser, Burp Repeater, lab template-rendering app.
 
 ## Room workflow
 
-1. Identify an input reflected into a rendered page (greeting, name, or template field) and record a normal response.\n2. Submit the room's harmless arithmetic test string for the suspected template engine; check whether it is evaluated or printed literally.\n3. Use the task's engine-identification examples and compare output to determine the template syntax.\n4. Follow the room's escalation steps only against the provided app; stop once the requested proof is collected.\n5. Record input, response, engine clue, and impact.\n6. Defend by treating user input as data, using safe rendering APIs, sandboxing templates, and removing unnecessary template capabilities.
+1. Identify an input reflected into a rendered page (greeting, name, or template field) and record a normal response.
+2. Submit the room's harmless arithmetic test string for the suspected template engine; check whether it is evaluated or printed literally.
+3. Use the task's engine-identification examples and compare output to determine the template syntax.
+4. Follow the room's escalation steps only against the provided app; stop once the requested proof is collected.
+5. Record input, response, engine clue, and impact.
+6. Defend by treating user input as data, using safe rendering APIs, sandboxing templates, and removing unnecessary template capabilities.
 
 ## Notes to keep
 
