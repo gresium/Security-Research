@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how security teams use logs to detect and investigate suspicious activity. It introduces relevant log sources and the process of correlating events.
+log source selection, event interpretation, and SOC investigation. Explains how security teams use logs to detect and investigate suspicious activity. It introduces relevant log sources and the process of correlating events.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+room log viewer/SIEM and Windows/Linux/web log samples.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the host/application and log type for each sample; check the timestamp format and timezone.\n2. Search for the event fields requested by the task (user, IP, process, URL, status, or event ID).\n3. Filter to the relevant time window, then correlate records across sources to confirm the sequence.\n4. Inspect raw entries for context and note missing coverage or unusual gaps.\n5. Answer using exact log evidence and explain what the event proves versus what it cannot show.\n6. Record a useful detection query or alert condition from the demonstrated pattern.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Logging%20for%20SOC%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Logging%20for%20SOC%22)
