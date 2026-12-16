@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers security configuration for Linux systems, including reducing unnecessary exposure and strengthening access controls. It connects system administration choices to practical defense.
+Linux hardening controls for accounts, services, permissions, and logging. Covers security configuration for Linux systems, including reducing unnecessary exposure and strengthening access controls. It connects system administration choices to practical defense.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+Linux lab shell and configuration files specified by the room.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Inspect the host baseline using the room's commands; record OS, users, listening services, and relevant configuration.\n2. Review account authentication and privilege settings; identify default/unused accounts or overly broad sudo access.\n3. Check service exposure, file permissions, updates, firewall, and logging against the lesson's checklist.\n4. Apply only the room-requested configuration changes in the lab, one at a time, and verify the result.\n5. Assess whether each change affects required service availability.\n6. Record finding, hardening action, and verification evidence.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20System%20Hardening%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20System%20Hardening%22)
