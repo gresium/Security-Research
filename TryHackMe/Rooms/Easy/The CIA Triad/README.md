@@ -14,7 +14,11 @@ guided scenarios and knowledge checks.
 
 ## Room workflow
 
-1. For each scenario, identify the asset and what happened to its confidentiality, integrity, or availability.\n2. Classify the primary impact; a scenario can affect more than one property.\n3. Match each control in the lesson (access control, hashing, backups, redundancy, encryption) to the property it supports.\n4. Complete the task questions using the scenario evidence and explain why the control fits.\n5. Note trade-offs where a control helps one objective but affects usability or availability.
+1. For each scenario, identify the asset and what happened to its confidentiality, integrity, or availability.
+2. Classify the primary impact; a scenario can affect more than one property.
+3. Match each control in the lesson (access control, hashing, backups, redundancy, encryption) to the property it supports.
+4. Complete the task questions using the scenario evidence and explain why the control fits.
+5. Note trade-offs where a control helps one objective but affects usability or availability.
 
 ## Notes to keep
 
