@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Meterpreter sessions and common post-exploitation capabilities in a controlled environment. It focuses on understanding session interaction and the evidence these actions may leave.
+Meterpreter session interaction and post-exploitation concepts. Introduces Meterpreter sessions and common post-exploitation capabilities in a controlled environment. It focuses on understanding session interaction and the evidence these actions may leave.
 
-## Tools and how they are used
 
-Metasploit Framework on the AttackBox (`msfconsole`), module search/use/options, sessions, and `msfvenom` only where the task calls for payload generation.
+## Tools and how to use them
 
-## Suggested room workflow
+msfconsole, Meterpreter session on the lab target.
 
-Identify the target service and module from the lab evidence, set and verify required options, execute against the room machine, then inspect the session and document the module and outcome.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Complete the room's authorized initial access step and list sessions with `sessions -l`.\n2. Interact with the session ID provided by the lab using `sessions -i <ID>` and confirm the target context with `sysinfo` and `getuid`.\n3. Use the specific Meterpreter commands the tasks request; inspect help with `help`.\n4. Distinguish Meterpreter commands from commands executed in the target shell; use `shell` only when required.\n5. Capture requested evidence and avoid persistence, credential collection, or actions not explicitly required by the lab.\n6. Close the session and document the capability and defensive evidence it could leave.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Metasploit%3A%20Meterpreter%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Metasploit%3A%20Meterpreter%22)
