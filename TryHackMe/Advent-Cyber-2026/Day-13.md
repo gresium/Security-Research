@@ -1,32 +1,46 @@
 # Day 13 — Neighbourhood Watch
 
 **Room:** SOC fundamentals and SIEM triage  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I followed records from collection through alert triage and prepared an evidence-based hand-off for the next analyst.
+I used the room's SIEM evidence to decide which activity was expected, which controller events needed escalation, and what I could responsibly claim in the hand-off.
 
-## Investigation notes
+## 1. Separate the SOC terms
 
-The room separated the main SOC terms:
+I kept the evidence types distinct while reading the room:
 
-- An **event** is one thing that happened.
+- An **event** is something that happened.
 - A **log** is a stored record of events.
-- A **detection rule** identifies activity worth review.
-- An **alert** is a signal for an analyst to investigate.
-- An **incident** is a confirmed security problem.
+- A **detection rule** identifies activity that may deserve review.
+- An **alert** brings that activity to an analyst's attention.
+- An **incident** is a security problem confirmed through investigation.
 
-I first compared the generator alert with the maintenance schedule. The event matched a planned check, so the alert was closed as expected activity.
+An alert is a lead to investigate; it does not automatically prove an incident.
 
-For the grid controller, I read the timeline in order. The 08:11 update went to an approved destination. At 08:12 a test account signed in, which was useful context but did not identify the person at the keyboard. At 08:13 the controller contacted the unapproved IP `10.10.24.19` three times. At 08:14 its heartbeat stopped. I pinned the repeated connection and the following heartbeat loss, then escalated for further investigation rather than claiming a confirmed attack or naming an actor without evidence.
+## 2. Check the generator alert against the schedule
 
-## What I took away
+I compared the generator alert with the maintenance schedule shown in the room. The timing matched a planned check, so I closed that alert as expected activity. The schedule provided the context that made the event understandable.
 
-A hand-off should separate what the logs show from what I infer. The evidence supported a strong lead; it did not establish who caused the activity or why.
+## 3. Reconstruct the controller timeline
+
+I read the grid-controller entries in time order and pinned the two entries that mattered to the hand-off:
+
+- At **08:13**, the controller contacted the unapproved destination **10.10.24.19** three times.
+- At **08:14**, its heartbeat stopped.
+
+The earlier timeline also showed an approved destination at 08:11 and a test-account sign-in at 08:12. Those details gave context, but the test account did not identify the person at the keyboard.
+
+## 4. Choose an evidence-based action
+
+The unapproved connection followed by the lost heartbeat was enough to escalate for investigation. The evidence did not prove who caused the activity or why, so I did not name an actor or claim a confirmed attack. I kept the observation and the inference separate in the hand-off.
+
+## What I learned
+
+A good SOC hand-off tells the next analyst what happened, when it happened, and what still needs checking. It should preserve the evidence without claiming more than the logs support.
 
 ## Flag
 
