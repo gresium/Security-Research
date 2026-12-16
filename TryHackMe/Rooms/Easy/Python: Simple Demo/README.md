@@ -1,30 +1,29 @@
 # Python: Simple Demo
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Python: Simple Demo](https://tryhackme.com/room/pythonsimpledemo)
 
-## What the room teaches
+## What you learn
 
-a guided small Python program and its execution. Uses a small guided programming exercise to demonstrate how Python code works. It introduces basic logic and shows how simple scripts can automate repetitive tasks.
+This room builds a “Guess the Number” game in stages. The computer selects a number from 1 to 20, the user keeps guessing, and the program reports whether each guess is too high or too low. The tasks introduce variables, conditional statements, and iteration.
 
+## Tools
 
-## Tools and how to use them
-
-room code editor or Python 3 terminal.
+- TryHackMe room terminal / AttackBox
+- Python interpreter
+- `guess_the_number.py`
 
 ## Room workflow
 
-1. Read the starter program before running it and identify its inputs, variables, and expected output.
-2. Run it in the provided Python 3 environment to capture the baseline.
-3. Trace each statement in order; inspect values with temporary `print()` calls if permitted.
-4. Complete the task's requested code change, then rerun and compare actual output with expected behavior.
-5. Check indentation, types, and boundary cases named by the task.
-6. Save the final short script and note which change fixed or produced the result.
+1. Read the task's starter code and run the baseline program with `python guess_the_number.py`.
+2. In the variables task, identify the secret number, current guess, and any counter. Trace how each value changes.
+3. In the conditional-statements task, implement comparisons that report “too high”, “too low”, or a correct guess.
+4. In the iterations task, place the prompt and comparison inside a loop so the user can keep guessing until the correct number is found.
+5. Test with guesses below, above, and equal to the chosen number. Confirm the loop exits on success and that the displayed attempt count matches the run.
+6. Use the room's own values and output for answers; the goal is to understand the program, not to guess a flag from a walkthrough.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/pythonsimpledemo)
+- [Official TryHackMe room](https://tryhackme.com/room/pythonsimpledemo)
+- [TryHackMe Software Basics module](https://tryhackme.com/module/software-basics)
