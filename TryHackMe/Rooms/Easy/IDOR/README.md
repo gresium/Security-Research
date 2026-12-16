@@ -14,7 +14,12 @@ browser, developer tools, Burp Suite Repeater.
 
 ## Room workflow
 
-1. Log into the room using the provided account and open the object/page the task specifies.\n2. Capture the request and identify the object identifier (ID, filename, UUID, or account parameter).\n3. Change only that identifier to another value explicitly supplied or predictable in the lab, then compare the response.\n4. Check whether another user's data or action is returned; a different ID alone is not a finding unless access control fails.\n5. Repeat with the second role/account if the room provides one and record the authorization boundary.\n6. Explain the fix: authorize the current user against the requested object on every server-side operation.
+1. Log into the room using the provided account and open the object/page the task specifies.
+2. Capture the request and identify the object identifier (ID, filename, UUID, or account parameter).
+3. Change only that identifier to another value explicitly supplied or predictable in the lab, then compare the response.
+4. Check whether another user's data or action is returned; a different ID alone is not a finding unless access control fails.
+5. Repeat with the second role/account if the room provides one and record the authorization boundary.
+6. Explain the fix: authorize the current user against the requested object on every server-side operation.
 
 ## Notes to keep
 
