@@ -18,7 +18,12 @@ browser developer tools, DNS lookup, HTTP(S) request.
 
 ## Room workflow
 
-1. Trace a URL from browser input: scheme, hostname, port, path, and query string.\n2. Follow the lesson's DNS resolution example to map the hostname to an IP address.\n3. Open browser developer tools and inspect a page request: method, host, path, status, and response content type.\n4. Distinguish the web server response from browser-side rendering and JavaScript execution.\n5. Compare HTTP with HTTPS and identify where TLS protects the connection.\n6. Answer the tasks by naming which component performs each step: browser/client, DNS resolver, server, or network.
+1. Trace a URL from browser input: scheme, hostname, port, path, and query string.
+2. Follow the lesson's DNS resolution example to map the hostname to an IP address.
+3. Open browser developer tools and inspect a page request: method, host, path, status, and response content type.
+4. Distinguish the web server response from browser-side rendering and JavaScript execution.
+5. Compare HTTP with HTTPS and identify where TLS protects the connection.
+6. Answer the tasks by naming which component performs each step: browser/client, DNS resolver, server, or network.
 
 ## Notes to keep
 
