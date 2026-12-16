@@ -1,28 +1,64 @@
 # John the Ripper: The Basics
 
-## Room overview
+## Room summary
 
-A hands-on introduction to John the Ripper for identifying password hashes, selecting compatible formats, and testing candidate passwords with wordlists and rules. The exercises emphasize matching the hash type to the right cracking mode and interpreting recovered results.
+This completed tool room progresses from hash terminology and setup to cracking basic hashes, Windows authentication hashes, Linux shadow hashes, single-crack mode, custom rules, password-protected ZIP/RAR archives, and SSH private keys.
 
-## Tools and concepts
+## Tools and input files
 
-John the Ripper, unshadow, common wordlists, Linux terminal.
+- John the Ripper
+- `unshadow` for combining supplied passwd and shadow files
+- `zip2john`, `rar2john`, and `ssh2john` converters where required
+- The room's downloaded task archive and wordlist (commonly `rockyou.txt`)
 
-## Workflow
+Work only on the room's downloaded artifacts. Keep originals untouched.
 
-1. Inspect the supplied files and determine whether they contain password hashes, shadow entries, or encrypted archives.
-2. For Unix password files, combine passwd and shadow data with unshadow when the task requires it; keep original evidence unchanged.
-3. Identify likely hash formats from the supplied context and test a narrowly scoped John format rather than relying on guesswork.
-4. Run dictionary or rule-based checks using the provided wordlist, then inspect John’s pot file and show output for recovered credentials.
-5. Explain the difference between a hash and encryption, and recommend unique passwords, strong adaptive hashing, and MFA.
+## Walkthrough
 
-## Notes to capture
+### 1. Establish the hash vocabulary
 
-- Source file and suspected hash format, with evidence.
-- Exact John options, wordlist, and output used.
-- Recovered results and any limitations of the approach.
-- Defensive lessons, including unique passwords and adaptive password hashing.
+Separate hashing from encryption: hashes are one-way digests used for verification, while encryption is reversible with a key. Note that identical plaintexts can produce different password hashes when salts are used. Identify what the exercise supplies before choosing a format.
 
-## Safety and scope
+### 2. Crack basic hashes
 
-Use password-auditing techniques only on the room-provided material or systems for which you have explicit authorization.
+Place the provided digest in a text file and run John with the matching format and wordlist. When the format is unknown, use John’s format identification helpers and the room’s context rather than blindly trying every mode.
+
+```bash
+john --wordlist=/usr/share/wordlists/rockyou.txt --format=<format> hashes.txt
+john --show --format=<format> hashes.txt
+```
+
+A result is not proven until John reports it for the correct input file and format.
+
+### 3. Windows and Linux password hashes
+
+For Windows authentication hashes, use the format and supplied hash data described by the task. For Linux, combine the supplied account and shadow data when needed:
+
+```bash
+unshadow passwd.txt shadow.txt > unshadowed.txt
+john --wordlist=/usr/share/wordlists/rockyou.txt unshadowed.txt
+john --show unshadowed.txt
+```
+
+Record which account a recovered password belongs to; avoid confusing usernames or hash rows.
+
+### 4. Single-crack mode and custom rules
+
+Single mode uses account information as candidate material. Custom rules transform candidate words—for example, by applying case changes, suffixes, or substitutions. Read the rule syntax and test it on the room data; broader rules increase runtime and should be used deliberately.
+
+### 5. Archives and SSH keys
+
+Convert each protected artifact into a John-readable hash before cracking:
+
+```bash
+zip2john protected.zip > zip.hash
+rar2john protected.rar > rar.hash
+ssh2john id_rsa > ssh.hash
+john --wordlist=/usr/share/wordlists/rockyou.txt zip.hash
+```
+
+Use the corresponding converter available in the lab for the archive or key type, then pass the output to John. A cracked archive password unlocks the archive; a cracked SSH-key passphrase protects access to the private key—it is not itself the key.
+
+## Results and lessons
+
+The exercises show why identifying the input format and choosing a suitable wordlist/rule are essential. Cracking success depends on password predictability, hash design, and available compute. Defenses include long unique passwords, salted adaptive password hashing, protecting private keys with strong passphrases, and MFA.
