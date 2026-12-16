@@ -1,37 +1,42 @@
 # Day 14 — The Pickpocket
 
 **Room:** Malware awareness and information stealers  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I learned how an information stealer gets browser-saved passwords and tested the difference between browser storage and a separate password-manager vault.
+I used the room's safe stand-in tool to compare what an information stealer could read from a browser profile with what it could retrieve from a separate, locked password-manager vault.
 
-## Lab notes
+## 1. Inspect browser-saved credentials
 
-An info stealer is malware designed to quietly collect information. It commonly reaches a victim through fake downloads, cracked software, attachments, or malicious links. The room explained why browser-saved passwords are attractive: the browser needs access to the decryption key to autofill them, and malware running as the user may be able to use that same access.
-
-The lab's safe stand-in could be run from its recovered-tool directory:
+The room placed the recovered training tool in `~/recovered-tool`. I entered that directory and ran it against its default browser-password target:
 
 ```bash
 cd ~/recovered-tool
 ./peek-passwords.sh
 ```
 
-It displayed the made-up credentials saved in the practice browser profile. I then tested the password-manager vault:
+The script displayed the made-up credentials saved in the practice browser profile. This showed why browser-saved credentials can be attractive to malware running in the user's session: the browser must be able to access them for autofill.
+
+## 2. Try the separate vault
+
+I pointed the same tool at the password-manager vault:
 
 ```bash
 ./peek-passwords.sh --target vault
 ```
 
-The tool could not retrieve the locked vault's contents.
+The tool did not retrieve the locked vault's contents. That result was different from the browser-profile test: the vault required its own protection rather than being available through the browser's saved-password store.
 
-## What I took away
+## 3. Connect the result to prevention
 
-A password manager, unique passwords, MFA, and careful downloading work together. The vault test returned **nothing** because the separate vault stayed protected. No single habit solves every malware risk, but this blocks the quick browser-password grab shown in the lab.
+An information stealer can arrive through a fake download, cracked software, a malicious attachment, or a link. A password manager does not make a device immune to malware, but a separately protected vault can prevent the simple browser-profile grab shown in the exercise.
+
+## What I learned
+
+Using unique passwords, MFA, careful download habits, and a password manager together reduces the chance that one stolen credential compromises several accounts. The lab tool was a safe demonstration against practice data; I did not use it against real credentials.
 
 ---
 
