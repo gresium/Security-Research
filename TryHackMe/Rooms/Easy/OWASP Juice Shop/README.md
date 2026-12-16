@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Uses the intentionally vulnerable Juice Shop application to practice web security testing. It introduces common web flaws through hands-on challenges.
+hands-on OWASP Top 10 challenges in the intentionally vulnerable shop. Uses the intentionally vulnerable Juice Shop application to practice web security testing. It introduces common web flaws through hands-on challenges.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, developer tools, Burp Suite, Juice Shop scoreboard.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the room's Juice Shop instance and register/use the account as the task directs.\n2. Read the task challenge text and scoreboard; select one challenge and understand its stated objective before testing.\n3. Inspect normal browser requests in developer tools or Burp, then test the specific input/route involved.\n4. Use a harmless proof in the lab, verify success by the scoreboard notification, and note the evidence.\n5. Link the issue to its vulnerability class and state a secure coding/control fix.\n6. Keep each challenge's steps separate; do not apply payloads to unrelated websites.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22OWASP%20Juice%20Shop%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22OWASP%20Juice%20Shop%22)
