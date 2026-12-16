@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces identity lifecycle, authentication, authorization, and access control. It explains how IAM policies help ensure users receive appropriate access.
+identity lifecycle, authentication, authorization, and least privilege. Introduces identity lifecycle, authentication, authorization, and access control. It explains how IAM policies help ensure users receive appropriate access.
 
-## Tools and how they are used
 
-TryHackMe's scenario prompts, access-control models, risk matrices, and security design checklists; these rooms are mainly analytical rather than command-line labs.
+## Tools and how to use them
 
-## Suggested room workflow
+guided IAM policy and access scenarios.
 
-Identify the asset and business context, classify the risk or control, compare the available choices, and justify the recommendation using least privilege, impact, and likelihood.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the subject (user/service), resource, requested action, and policy condition in each scenario.\n2. Separate authentication (who are you?) from authorization (what may you do?).\n3. Apply least privilege and role-based access to choose the minimum required permission.\n4. Trace joiner/mover/leaver changes and identify stale or excessive access.\n5. Complete the tasks by mapping the policy decision to the identity, role, resource, and action.\n6. Note how MFA, lifecycle reviews, privileged access management, and audit logs reduce risk.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Identity%20and%20Access%20Management%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Identity%20and%20Access%20Management%22)
