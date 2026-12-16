@@ -31,4 +31,4 @@ guided component diagram.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Inside%20a%20Computer%22)
+[Official TryHackMe room](https://tryhackme.com/room/insideacomputer)
