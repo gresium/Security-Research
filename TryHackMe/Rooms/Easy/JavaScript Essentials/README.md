@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces JavaScript for web pages and explains how it adds interactivity. The room also considers security-relevant behavior such as client-side controls and unsafe script handling.
+browser-side JavaScript syntax and page behavior. Introduces JavaScript for web pages and explains how it adds interactivity. The room also considers security-relevant behavior such as client-side controls and unsafe script handling.
 
-## Tools and how they are used
 
-The lab browser, browser developer tools/console, and the provided JavaScript files or editor.
+## Tools and how to use them
 
-## Suggested room workflow
+browser console, editor in the room.
 
-Inspect the page and script, trace how user input reaches DOM or application logic, test the room's cases, and explain which behavior is client-side and which must be enforced server-side.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the provided script and identify variables, types, operators, conditionals, loops, and functions.\n2. Use the room's browser console/editor to run small expressions and inspect return values.\n3. Trace the execution order for each task, especially scope and asynchronous behavior if introduced.\n4. Inspect DOM changes or event handlers by following the function called on the page action.\n5. Answer from the code's actual behavior; do not assume client-side validation protects server data.\n6. Record the relevant snippet and output for each task.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JavaScript%20Essentials%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JavaScript%20Essentials%22)
