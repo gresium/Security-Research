@@ -1,30 +1,82 @@
 # Nmap Advanced Port Scans
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Nmap Advanced Port Scans](https://tryhackme.com/room/nmap03)  
+**Estimated time:** 60 minutes
 
-## What the room teaches
+## Overview
 
-Advanced Nmap scan behavior and the packet-level meaning of TCP flags. You compare scan types, learn how firewalls affect results, and practise choosing options for the question being asked.
+This room examines scan types that manipulate TCP flags or alter how probes reach a target. It covers NULL, FIN, Xmas, Maimon, ACK, Window, custom scans, spoofing and decoys, fragmentation, and idle scanning. These methods do not reliably bypass firewalls; their results depend on the target OS, network path, and filtering policy.
 
-## Tools
+## Tools and environment
 
-- **Nmap** on the TryHackMe AttackBox.
-- **Wireshark or tcpdump** when the task asks you to inspect the probes.
-- **Room target only:** scanning techniques here can be noisy; stay within the assigned lab scope.
+- **Nmap** on the TryHackMe AttackBox or a host connected to the lab.
+- **Wireshark** or **tcpdump** for packet-level inspection when useful.
+- Use only the room’s assigned machine and the exact parameters required by each task.
 
-## Step-by-step workflow
+## Task-by-task workflow
 
-1. Start the target and note its IP. Begin with a baseline scan and save output: `nmap -oN baseline.txt <TARGET_IP>`.
-2. Use the task's requested scan type and flags; compare the result with the baseline. Common patterns include SYN scan `-sS`, connect scan `-sT`, UDP scan `-sU`, and ACK scan `-sA`.
-3. For stealth/flag behavior lessons, use the specific scan flags the task names (for example FIN `-sF`, NULL `-sN`, or Xmas `-sX`) and record which ports Nmap calls open|filtered, closed, or filtered.
-4. Control the port set explicitly with `-p <PORTS>`; use `-p-` only when the task requests a full TCP range. Add `-Pn` only when host discovery is blocked and the room directs you to skip it.
-5. Compare responses against expected TCP behavior: SYN/ACK suggests listening, RST suggests closed, and silence or ICMP filtering can leave the state ambiguous. OS/firewall behavior may alter these interpretations.
-6. Use `-sV` and `-sC` only after finding relevant open ports if the task asks for service enumeration.
-7. Record the scan command, target, options, observed states, and how each result answers the question.
+### 1. Introduction
 
-Do not use these scans on public hosts; execute them only on the room machine.
+Establish the distinction between port discovery and the advanced probe behavior covered here. Keep a baseline scan result for comparison.
 
-## Reference
+### 2. TCP NULL, FIN, and Xmas scans
 
-[TryHackMe: Nmap Advanced Port Scans](https://tryhackme.com/room/nmapadvportscan)
+Run the individual scan type specified by the task against the room target:
+
+```bash
+nmap -sN MACHINE_IP
+nmap -sF MACHINE_IP
+nmap -sX MACHINE_IP
+```
+
+These probes send, respectively, no TCP flags, FIN only, or the Xmas combination. On many TCP/IP implementations, a closed port responds with RST while an open port may remain silent; filtered and silent results can therefore appear as `open|filtered`. The behavior is not universal. Record the actual result rather than claiming that silence proves the port is open.
+
+### 3. Maimon scan
+
+Use the task’s Maimon scan and compare its TCP flags and output with the preceding scans:
+
+```bash
+nmap -sM MACHINE_IP
+```
+
+Interpret it as a probe experiment whose result depends on implementation and filtering, not as a guaranteed detection method.
+
+### 4. ACK, Window, and custom scans
+
+The ACK scan is useful for mapping filtering behavior; it does not directly distinguish open from closed ports:
+
+```bash
+nmap -sA MACHINE_IP
+```
+
+Where the room asks, compare with the Window scan (`-sW`) and a custom TCP flag scan (`--scanflags`). Note which ports appear filtered or unfiltered and which response led to that conclusion. Avoid interpreting “unfiltered” as “open.”
+
+### 5. Spoofing and decoys
+
+Follow the room’s controlled lab example for source-address spoofing (`-S`) or decoys (`-D`). These options change packet attribution and may require interface, routing, or privilege settings. A spoofed scan can fail to receive replies because they are routed to the spoofed address; use only the lab target and task values.
+
+### 6. Fragmented packets
+
+Use the fragmentation option only in the exercise that asks for it. Compare the resulting traffic and scan output with the baseline. Fragmentation can be reassembled or blocked by network devices and is not a general firewall bypass.
+
+### 7. Idle (zombie) scan
+
+An idle scan depends on a suitable third-party “zombie” host whose IP ID behavior can be observed. Use the room’s supplied zombie and target values with the task’s `-sI` syntax; do not substitute unrelated hosts. Record the zombie, target, and observed inference, and recognize that modern systems often make this technique unreliable.
+
+### 8. Getting more details and summary
+
+Use the room’s requested verbosity or packet-trace options to explain what Nmap sent and how the target replied. For every result, capture the command, scan type, target, port state, and packet evidence.
+
+## Interpretation reminders
+
+- TCP response patterns vary across operating systems and middleboxes.
+- `open|filtered` is ambiguous; it does not confirm a listening service.
+- An ACK scan’s “unfiltered” result says the probe was not blocked, not that the port is open.
+- Keep all advanced probes inside the assigned TryHackMe lab.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/nmap03)
+- [Nmap Reference Guide: Port Scanning Techniques](https://nmap.org/book/man-port-scanning-techniques.html)
