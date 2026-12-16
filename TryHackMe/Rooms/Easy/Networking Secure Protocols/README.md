@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how encryption and secure alternatives protect network communication. It covers TLS, secure web and email protocols, SSH, and VPN concepts.
+secure network protocols and their plaintext alternatives. Explains how encryption and secure alternatives protect network communication. It covers TLS, secure web and email protocols, SSH, and VPN concepts.
 
-## Tools and how they are used
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+## Tools and how to use them
 
-## Suggested room workflow
+lesson protocol diagrams; Wireshark if a capture is supplied.
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+## Room workflow
 
-## What to capture in the walkthrough
+1. For each service, identify the insecure protocol and its protected counterpart (for example HTTP/HTTPS, FTP/SFTP, Telnet/SSH, or email variants).\n2. Record transport and common port only as stated in the lesson, and note what TLS protects.\n3. Compare encryption in transit with application authentication and endpoint security; TLS does not guarantee a trustworthy site.\n4. If a capture is supplied, filter to the protocol and inspect whether content is readable or protected.\n5. Answer by matching the threat (credential sniffing, tampering, impersonation) to the appropriate protocol/control.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Networking%20Secure%20Protocols%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Networking%20Secure%20Protocols%22)
