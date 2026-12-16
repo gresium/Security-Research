@@ -1,35 +1,18 @@
 # Phishing Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed introductory room explains phishing as a social-engineering attack delivered through email or similar channels. It develops a repeatable method for examining sender identity, message content, embedded links, and attachments without trusting the message's appearance.
 
-## Room overview
+## Tools
+Room-provided email examples, browser, safe URL inspection, and the message-header or attachment details supplied by the exercise.
 
-Covers the mechanics of phishing and how users can be manipulated through email or other messages. It focuses on recognizing suspicious content and understanding the defensive response.
+## Walkthrough
+1. **Start with context.** Ask whether the recipient expected the message and whether the sender normally makes this request. Note urgency, fear, curiosity, authority, or reward as possible manipulation techniques.
+2. **Validate the sender.** Compare display name, full address, domain spelling, and reply-to address. Look for lookalike domains, unrelated free-mail accounts, and mismatches between the claimed organization and actual sender.
+3. **Inspect links before visiting.** Reveal the real URL without clicking, parse the hostname from the full URL, and distinguish the registered domain from misleading subdomains or path text. Consider redirects and shortened links suspicious until verified.
+4. **Assess attachments and requests.** Treat unexpected documents, archives, and executable files as untrusted. Verify an unusual request through a known independent contact method; do not use contact details supplied in the suspicious email.
+5. **Use headers as supporting evidence.** Read the room's authentication and routing clues. A passing sender check does not prove that a message is safe, and a failed check needs interpretation in context.
+6. **Respond and preserve evidence.** Report the message using the intended channel, preserve relevant headers and URLs, and avoid replying or opening content outside the sandbox.
 
-## What the room teaches
-
-Covers the mechanics of phishing and how users can be manipulated through email or other messages. It focuses on recognizing suspicious content and understanding the defensive response.
-
-
-## Tools and how to use them
-
-room email examples, header and URL inspection.
-
-## Room workflow
-
-1. Work through the sample messages and identify the sender, target, requested action, and claimed organization.
-2. Inspect the actual sender address and reply-to field; compare domains carefully.
-3. Examine links and attachments without opening them; record mismatched domains, suspicious file types, and urgency cues.
-4. Review the message headers and authentication results if supplied.
-5. Decide whether to report, delete, or verify through a separate trusted channel, following the task's workflow.
-6. Summarize each classification with evidence and identify the safest response.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/phishingbasics)
+## Decision standard
+Classify using several independent indicators. Record what is observed separately from what is inferred, and explain why the evidence supports the classification. Defenses include user reporting, mail authentication, filtering, MFA, and verified approval workflows.
