@@ -1,38 +1,65 @@
 # Day 15 — Who Turned Out the Lights?
 
 **Room:** Network traffic analysis with Wireshark  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I analysed two captures: a training capture to learn Wireshark and an incident capture to trace the GET Bandits' requests and the blackout.
+I used Wireshark to inspect a training capture, then traced the GET Bandits' HTTP traffic in `blackout.pcapng`. I needed to distinguish normal page requests from the request that triggered the blackout and locate the flag in a later response.
 
-## Training capture
+## 1. Learn the packet list using the training capture
 
-I applied the `http` display filter, then inspected the packet list. **Source** shows where a packet came from; **Destination** shows where it was sent. To read a whole exchange rather than one packet, I selected a request and used **Follow → HTTP Stream**.
+I opened `training.pcapng` in Wireshark and entered this display filter:
 
-The training stream showed the page title and two login attempts. The first was rejected; the accepted request included an HTTP Basic Authorization header. Wireshark decoded the Base64 value into the training credentials. I have not copied those credential values into this public write-up.
+```text
+http.request.uri == "/login"
+```
 
-Base64 is encoding, not encryption. Anyone who can inspect unencrypted HTTP traffic can decode a value sent that way.
+The filter narrowed the packet list to HTTP requests for the login path. I used the packet-list columns to identify the conversation:
 
-## Blackout capture
+- **Source** is the computer that sent the packet.
+- **Destination** is the computer that received it.
+- **Info** summarises the HTTP request or response.
 
-I switched to `blackout.pcapng` and filtered HTTP traffic. The attacker's requests used the User-Agent `GET-Bandits/1.0`. The first `GET /admin` request was not the power-control action, so I followed the relevant later POST stream and inspected its request line and body. The request targeted:
+To see a full exchange, I selected a request and chose **Follow → HTTP Stream**. The stream showed the request and its response together. In the training example, one login attempt was rejected and the next was accepted. The accepted request used an HTTP Basic Authorization header.
+
+The header's Base64 value is encoding, not encryption. Wireshark can decode it because Base64 does not hide the original value. I have left the training credential values out of this public write-up.
+
+## 2. Find the attacker's traffic in the blackout capture
+
+I opened `blackout.pcapng` and filtered for HTTP traffic. I inspected the **User-Agent** request header and found the attacker's identifier:
+
+```text
+GET-Bandits/1.0
+```
+
+Then I filtered for the initial admin-path request and inspected the request details. A `GET /admin` only requested a page; it was not itself the power-control action.
+
+## 3. Follow the request that caused the blackout
+
+I inspected the later request and followed its HTTP stream. The request line showed:
 
 ```text
 POST /admin/blackout
 ```
 
-The successful request also carried a Basic Authorization header. I kept the captured credential value out of this public write-up.
+I checked both the request headers and body in the stream because the path alone does not show all the submitted data. The request used Basic Authorization; I have not copied the captured credential value into this public write-up.
 
-The final flag was in the response to the later check-in request. I filtered for `http.request.uri contains "checkin"`, selected `GET /checkin?id=6`, and followed its HTTP stream to read the response body.
+## 4. Retrieve the flag from the check-in response
 
-## What I took away
+I filtered the capture for check-in requests:
 
-A packet list helps locate the conversation; Follow HTTP Stream reveals the full request and response. I need to distinguish an initial page request from the later action, and inspect both headers and body. Plain HTTP can expose credentials and attacker activity.
+```text
+http.request.uri contains "checkin"
+```
+
+The packet list showed several requests with different `id` values. I selected the relevant later request, `GET /checkin?id=6`, and chose **Follow → HTTP Stream**. I read the response body in the stream, where the room returned the flag.
+
+## What I learned
+
+The packet list helps me find a request; Follow HTTP Stream helps me understand the whole exchange. I need to tell a page request apart from an action request, inspect headers and body, and check the response that follows.
 
 ## Flag
 
