@@ -1,35 +1,15 @@
 # Operating Systems: Introduction
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces an operating system as the layer that coordinates hardware and software. It covers operating-system families, users, processes, memory, storage, filesystems, and the ways people interact with a computer.
 
-## Room overview
+## Walkthrough
+1. **Identify the OS role.** An operating system allocates CPU time and memory, controls devices, provides filesystems, and enforces users and permissions. Connect each room example to one of these responsibilities.
+2. **Compare OS families.** Review desktop, server, mobile, and embedded systems and compare Windows, Linux, macOS, Android, and other examples by their typical role—not just by appearance.
+3. **Understand processes.** A running program becomes a process with an identity, memory, and permissions. Distinguish a program on disk from an executing process and consider why process ownership matters.
+4. **Explore users and access.** Identify how accounts separate activity and how permissions limit access to files and services. Administrative/root accounts can alter system-wide state and should be used sparingly.
+5. **Relate storage and filesystems.** A filesystem organizes persistent files and metadata; memory holds data while programs run. Explain how a file path maps to a location in the OS.
+6. **Compare interaction models.** A graphical interface supports visual navigation; a command-line interface supports precise, scriptable actions. Both ultimately request OS services.
 
-Explains what operating systems do, including managing hardware, users, processes, memory, and filesystems. It also introduces common OS families and the ways users interact with them.
-
-## What the room teaches
-
-Explains what operating systems do, including managing hardware, users, processes, memory, and filesystems. It also introduces common OS families and the ways users interact with them.
-
-
-## Tools and how to use them
-
-guided lesson diagrams and OS interfaces.
-
-## Room workflow
-
-1. For each system example, identify the OS's role in managing processor time, memory, files, devices, and users.
-2. Distinguish user applications from operating-system services and the kernel.
-3. Compare desktop, server, mobile, and embedded OS examples from the lesson.
-4. Match the task's examples to process, memory, filesystem, driver, or access-control responsibilities.
-5. Complete the knowledge checks using those distinctions.
-6. Record the system component responsible and why.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/operatingsystemsintroduction)
+## Security connection
+The OS is a critical security boundary. Updates, least privilege, secure configuration, logging, and backups protect its components and data. When investigating a host, first identify the OS and context because commands, paths, and security controls vary.
