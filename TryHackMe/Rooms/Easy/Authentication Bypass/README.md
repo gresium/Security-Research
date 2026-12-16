@@ -1,34 +1,18 @@
 # Authentication Bypass
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Authentication Bypass](https://tryhackme.com/room/authenticationbypass)
-
-## What you learn
-
-The room demonstrates four common authentication weaknesses in a deliberately vulnerable website: username enumeration, brute-force login, a logic flaw, and cookie tampering. Each task shows how a different implementation mistake can expose a restricted area.
+## Room objective
+This completed web-security room examines weaknesses that let an unauthenticated or lower-privileged user reach protected functionality. It distinguishes authentication (who are you?) from authorization (what may you do?).
 
 ## Tools
+Browser, developer tools, and Burp Suite Proxy/Repeater for capturing and replaying the room's HTTP requests.
 
-- TryHackMe AttackBox and room web application
-- Browser
-- Burp Suite Proxy and Repeater
-- The room-provided username/password lists where specified
+## Walkthrough
+1. **Establish a normal baseline.** Test the public page, a valid login, and a failed login. Record status codes, redirects, response bodies, and cookies.
+2. **Map the authentication flow.** Identify login endpoints, session cookie creation, logout, password reset, and any client-side checks. Determine which server request actually establishes the session.
+3. **Inspect access control.** Request a protected page without a cookie, then with a low-privilege session. Change one parameter at a time and verify whether the server checks identity and role on each request.
+4. **Test the room's bypass cases.** Follow the specific logic flaw demonstrated by the task—such as trusting a client-controlled value, weak session handling, or an incomplete server-side check. Use Repeater to replay the request and compare with the baseline.
+5. **Confirm impact.** Verify access to the protected resource through a fresh request, not merely a visible page state. Record which check failed and what data/action became available.
+6. **Recommend a fix.** Enforce authentication and authorization server-side, bind session state securely, invalidate sessions appropriately, and avoid using client-controlled role or identity values.
 
-## Room workflow
-
-1. Start the lab machine and open the target URL shown in the room. Complete the brief before interacting with the login.
-2. In **Username Enumeration**, submit valid-looking and invalid usernames. Compare the application's responses for differences that reveal whether an account exists.
-3. In **Brute Force**, use the room's supplied lists and the prescribed tool/workflow against the lab login only. Confirm a candidate by successfully authenticating; a response difference alone is not proof.
-4. In **Logic Flaw**, trace the login or account workflow and identify which user-controlled condition can be manipulated. Change one input at a time and verify the resulting access.
-5. In **Cookie Tampering**, inspect the session or identity cookie in the browser/Burp, modify it as the task directs, and verify whether the server improperly trusts the changed value.
-6. For every task, record the exact response or page that confirms the bypass. Do not reuse these techniques against real sites.
-
-## Defensive takeaways
-
-Use generic authentication errors, rate-limit attempts, protect session cookies, and enforce authorization on the server for every restricted action.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/authenticationbypass)
-- [TryHackMe: Authentication module](https://tryhackme.com/module/authentication)
+## Notes
+Do not conflate a login error difference with a bypass. Keep the raw request, changed field, response evidence, and effective privilege level.
