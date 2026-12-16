@@ -14,7 +14,12 @@ room's system diagrams and threat-model worksheet.
 
 ## Room workflow
 
-1. Define the system scope, users, external dependencies, and important assets from the scenario.\n2. Draw or annotate data flows and trust boundaries between components.\n3. Identify entry points and threats using the room's method (such as STRIDE); tie each threat to a specific component/flow.\n4. Estimate impact and likelihood, then prioritize rather than listing every theoretical issue equally.\n5. Choose mitigations and assign where they belong (design, code, identity, network, monitoring).\n6. Revisit the model after controls and note remaining residual risk.
+1. Define the system scope, users, external dependencies, and important assets from the scenario.
+2. Draw or annotate data flows and trust boundaries between components.
+3. Identify entry points and threats using the room's method (such as STRIDE); tie each threat to a specific component/flow.
+4. Estimate impact and likelihood, then prioritize rather than listing every theoretical issue equally.
+5. Choose mitigations and assign where they belong (design, code, identity, network, monitoring).
+6. Revisit the model after controls and note remaining residual risk.
 
 ## Notes to keep
 
