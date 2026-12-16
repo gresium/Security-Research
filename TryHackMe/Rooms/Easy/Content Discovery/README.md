@@ -14,7 +14,11 @@ Gobuster or room-prescribed tool, browser, curl.
 
 ## Room workflow
 
-1. Start the room website and note its base URL. Browse visible links and inspect page source/robots.txt for clues.\n2. Use the task's wordlist and command against the lab host, for example `gobuster dir -u http://<TARGET> -w <WORDLIST>`.\n3. Compare status codes and response lengths; confirm likely paths in the browser or with `curl -i`.\n4. Check discovered directories for linked files and clues, staying within the target.\n5. Record the exact command, wordlist, discovered path, and evidence relevant to each question.
+1. Start the room website and note its base URL. Browse visible links and inspect page source/robots.txt for clues.
+2. Use the task's wordlist and command against the lab host, for example `gobuster dir -u http://<TARGET> -w <WORDLIST>`.
+3. Compare status codes and response lengths; confirm likely paths in the browser or with `curl -i`.
+4. Check discovered directories for linked files and clues, staying within the target.
+5. Record the exact command, wordlist, discovered path, and evidence relevant to each question.
 
 ## Notes to keep
 
