@@ -1,34 +1,15 @@
 # Inside a Computer
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed hardware introduction explains how the processor, memory, storage, motherboard, and peripherals work together when a computer runs software. It connects component roles to performance and basic troubleshooting.
 
-## Room overview
+## Walkthrough
+1. **Follow power and startup.** The system firmware initializes hardware and hands control to a bootloader, which starts the operating system. Distinguish firmware from the OS and from applications.
+2. **Trace instruction execution.** The CPU fetches and executes instructions. Cores can work in parallel; clock rate alone does not describe total performance.
+3. **Distinguish memory and storage.** RAM is fast working memory that is generally volatile; SSD/HDD storage retains files when power is off. Applications and data are loaded from storage into memory as needed.
+4. **Understand the motherboard and buses.** The board connects CPU, memory, storage, and peripherals. Data moves over interfaces with different speeds and purposes.
+5. **Map peripherals.** Input devices provide data, output devices present results, and network adapters connect the system to other machines.
+6. **Use the component model for troubleshooting.** A slow application may be CPU-bound, memory-constrained, storage-limited, or waiting on the network. Observe symptoms before replacing components.
 
-Introduces core computer hardware, including processors, memory, storage, and peripherals. It explains how these components work together when a system runs software.
-
-## What the room teaches
-
-Introduces core computer hardware, including processors, memory, storage, and peripherals. It explains how these components work together when a system runs software.
-
-
-## Tools and how to use them
-
-guided component diagram.
-
-## Room workflow
-
-1. Label the CPU, RAM, storage, motherboard, power supply, and input/output components in the room diagram.
-2. Trace what happens when a program is launched: storage read, memory allocation, CPU execution, and output.
-3. Distinguish volatile RAM from persistent storage and cache from long-term storage.
-4. Match each task scenario to the component responsible for processing, temporary data, permanent data, or communication.
-5. Answer the room checks from the component role and keep the diagram labels in your notes.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/insideacomputer)
+## Security connection
+Hardware supports the security controls above it: firmware updates, secure boot, encryption keys, and trusted execution features. Physical access can bypass many software assumptions, so device handling and disk encryption are part of a complete security posture.
