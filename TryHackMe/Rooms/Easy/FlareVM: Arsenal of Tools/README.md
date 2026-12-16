@@ -14,7 +14,11 @@ FlareVM Windows VM; PEStudio, FLOSS, capa, Ghidra, x64dbg, Wireshark as the task
 
 ## Room workflow
 
-1. Use the isolated FlareVM supplied by the room and copy the provided sample into its analysis workspace. Never execute it on your host.\n2. Begin with static triage: calculate a hash, inspect file type/metadata, and use PEStudio or FLOSS for indicators/strings as the task directs.\n3. Use capa to identify behaviors, then map its rule evidence to the question; use Ghidra for static code review or x64dbg only when a dynamic task explicitly requires it.\n4. If network behavior is examined, keep it in the lab's controlled setup and inspect PCAPs in Wireshark.\n5. Record tool version, sample hash, finding, and evidence location. Treat a tool result as a lead that needs corroboration.
+1. Use the isolated FlareVM supplied by the room and copy the provided sample into its analysis workspace. Never execute it on your host.
+2. Begin with static triage: calculate a hash, inspect file type/metadata, and use PEStudio or FLOSS for indicators/strings as the task directs.
+3. Use capa to identify behaviors, then map its rule evidence to the question; use Ghidra for static code review or x64dbg only when a dynamic task explicitly requires it.
+4. If network behavior is examined, keep it in the lab's controlled setup and inspect PCAPs in Wireshark.
+5. Record tool version, sample hash, finding, and evidence location. Treat a tool result as a lead that needs corroboration.
 
 ## Notes to keep
 
