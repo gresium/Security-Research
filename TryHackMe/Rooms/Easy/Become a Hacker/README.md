@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the basic mindset and workflow of ethical hacking. It connects reconnaissance, identifying weaknesses, and responsible testing in a safe environment.
+ethical hacking roles, responsible practice, and learning paths. Introduces the basic mindset and workflow of ethical hacking. It connects reconnaissance, identifying weaknesses, and responsible testing in a safe environment.
 
-## Tools and how they are used
 
-Primarily the TryHackMe task page, diagrams, browser, and any provided VM. These foundational tasks do not require a separate offensive tool unless a task explicitly launches one.
+## Tools and how to use them
 
-## Suggested room workflow
+guided lesson and TryHackMe learning platform.
 
-Work through each task in order, use the embedded lab or system monitor if provided, and record the concept, the evidence from the exercise, and the security consequence in your own words.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the role descriptions and map each one to the responsibilities and skills described.\n2. Identify the difference between offensive testing, defensive operations, and security engineering from the room examples.\n3. Work through the platform navigation or lab setup task and note how targets are scoped.\n4. For each scenario, decide whether testing is authorized; scope and permission must exist before any probing.\n5. Complete the career/skills questions from the lesson and write down the next learning topic relevant to your goal.\n6. Record room evidence or terms you want to revisit.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Become%20a%20Hacker%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Become%20a%20Hacker%22)
