@@ -32,4 +32,4 @@ CyberChef or Python for provided sample strings.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Data%20Encoding%22)
+[Official TryHackMe room](https://tryhackme.com/room/dataencoding)
