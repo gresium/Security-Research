@@ -32,4 +32,4 @@ room email client, message headers, URL inspection.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Phishing%20-%20Merry%20Clickmas%22)
+[Official TryHackMe room](https://tryhackme.com/room/phishing-aoc2025-h2tkye9fzU)
