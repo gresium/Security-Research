@@ -1,31 +1,36 @@
 # Day 01 — Who's Home?
 
 **Room:** Windows user accounts and event logs  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-The first lab introduced Windows as an investigation source. The task was to check who had access to the workstation and use account and log information to identify activity that did not fit.
+I checked the Windows workstation's accounts and security history to understand who could use it and what account activity had taken place. I used the account list for the current state and Security events for the history.
 
-## Investigation notes
+## 1. Check the accounts on the workstation
 
-I started with the local account list and compared the accounts with the story and expected users. A Windows account can exist for a legitimate reason, so the account name alone is not enough to call it suspicious. The useful questions are who created it, when it was used, and whether those actions match the system's normal activity.
+I opened the local user and group management view and reviewed the local accounts. I treated this as an inventory, not as proof that an account was malicious. An account can be legitimate even if its name is unfamiliar, so I used the event log to look for evidence of when it appeared and whether it had logged in.
 
-I then used **Event Viewer** to look at the Windows Security log. The event IDs that mattered were:
+## 2. Review the Security log
 
-- **4720** — a user account was created.
-- **4624** — a logon succeeded.
+In **Event Viewer**, I opened **Windows Logs → Security**. I filtered the log by event ID instead of reading every entry:
 
-The account list gave me the current state; the event log gave me part of the history behind it. Putting those together made it possible to distinguish an existing user from a newly created or unexpectedly used account.
+- **4720** records a user account creation.
+- **4624** records a successful logon.
 
-## What I took away
+For event 4720, I checked the account name and the event time. For event 4624, I checked the account and the logon details to see which user had signed in. The event record is more useful than the event ID alone: I read the details pane to identify the subject and target account.
 
-Windows logs are much more useful when I filter for a specific event type instead of scrolling through everything. Account creation and successful logon events are a good starting point when investigating who is using a machine.
+## 3. Compare current state with history
 
-The main lesson was to check evidence before changing anything. First establish which account is out of place, then take the action the lab asks for.
+I compared the account list with the account-creation and successful-logon records. The account list answered “what accounts exist now?”; event 4720 helped answer “when was an account created?”; event 4624 showed successful use. I used those together to decide which activity the room wanted me to investigate.
+
+I did not treat a successful logon by itself as proof of compromise. The useful finding came from matching the account and event details to the scenario.
+
+## What I learned
+
+Filtering by event ID makes a large Security log manageable. Current account state and historical events answer different questions, so I need both before deciding whether an account or logon is unusual.
 
 ---
 
