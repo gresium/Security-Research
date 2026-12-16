@@ -3,30 +3,26 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Gobuster for directory, file, subdomain, and virtual-host enumeration. It covers wordlists and interpreting results during authorized reconnaissance.
+Using Gobuster to discover web paths, subdomains, and virtual hosts in an authorized lab. The room explains how wordlists and response codes help distinguish useful findings from noise.
 
-## Tools and how they are used
+## Tools
 
-Gobuster and a wordlist from the AttackBox. The room covers directory/file (`dir`), DNS subdomain (`dns`), and virtual-host (`vhost`) enumeration.
+- **Gobuster** on the AttackBox.
+- **Room target URL/domain** and any wordlist provided by TryHackMe.
+- **curl/browser:** validate a discovered path or host.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Set the lab URL or domain, select the relevant Gobuster mode and wordlist, inspect status codes and discovered names, then validate findings in a browser or with a focused request.
+1. Start the target and confirm the supplied URL is reachable. Record the exact host and protocol.
+2. Find the room wordlist path with `ls /usr/share/wordlists` or use the file specified by the task.
+3. Enumerate directories/files: `gobuster dir -u http://<TARGET> -w <WORDLIST>`. Add `-x <EXTENSIONS>` only when the task requests extensions.
+4. Review status codes and response sizes. Open likely hits in the browser or check with `curl -i http://<TARGET>/<PATH>`; filter common false positives only after confirming the server's baseline response.
+5. For DNS enumeration, use the task's domain and mode: `gobuster dns -d <DOMAIN> -w <WORDLIST>`. For virtual hosts, use `gobuster vhost -u http://<DOMAIN> -w <WORDLIST>`.
+6. Validate each result manually, record the exact command and useful path/host, and answer the room tasks from the returned evidence.
+7. Keep scans within the TryHackMe target. Excessively large wordlists slow the lab and create unnecessary traffic.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Gobuster%3A%20The%20Basics%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Gobuster - The Basics](https://tryhackme.com/room/gobusterbasics)
