@@ -3,30 +3,26 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces sqlmap as a tool for testing SQL injection in authorized environments. It covers target assessment and how automated testing can reveal database query weaknesses.
+Using sqlmap to validate SQL injection in a deliberately vulnerable application. The room introduces request targeting, parameter selection, database fingerprinting, and controlled enumeration.
 
-## Tools and how they are used
+## Tools
 
-The room's web app, browser/Burp Suite, SQL syntax, and sqlmap only when the room explicitly uses automation.
+- **sqlmap** on the AttackBox.
+- **Browser/Burp Suite:** find and save the exact request and identify the candidate parameter.
+- **TryHackMe target:** the only permitted target for these commands.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Find the input that reaches a query, determine whether the behavior is error-, boolean-, or time-based, test minimally in the lab, and document the database impact and parameterized-query defense.
+1. Start the room machine and browse the application. Identify the page that accepts a record ID or other input, then save a baseline request.
+2. Test the identified URL and parameter only: `sqlmap -u 'http://<TARGET>/<PATH>?<PARAM>=<VALUE>' -p <PARAM> --batch`. Replace placeholders with the room's actual values.
+3. Read the output to determine whether the parameter is injectable and which database is detected. Do not treat a tool's generic warning as proof; check the injection result.
+4. If the task asks for database names, use `--dbs`; for a chosen database, use `-D <DB> --tables`; for a chosen table, use `-D <DB> -T <TABLE> --columns`.
+5. Retrieve only the room data the task requests, with `--dump` scoped to the named table if instructed. Avoid destructive options such as `--dump-all`, `--os-shell`, or write operations.
+6. Correlate the tool output with the exact request and answer the questions. Record the parameter, injection type/database, and evidence.
+7. Defensive lesson: use prepared statements, least-privileged database credentials, and generic client-facing errors.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SQLMap%3A%20The%20Basics%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: SQLMap - The Basics](https://tryhackme.com/room/sqlmap)
