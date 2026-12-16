@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces information gathering from public sources without directly contacting the target. It covers tools and data sources such as WHOIS, DNS lookups, and public internet records.
+public-source information gathering without directly probing the target. Introduces information gathering from public sources without directly contacting the target. It covers tools and data sources such as WHOIS, DNS lookups, and public internet records.
 
-## Tools and how they are used
 
-WHOIS, `dig`, `nslookup`, public DNS data, certificate-transparency search, and public sources such as DNSDumpster; no direct probing is needed for passive collection.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, WHOIS/RDAP, DNS lookup tools, search engine.
 
-Start with the domain, collect registration and DNS records, pivot to public subdomain and certificate data, and cross-check each result. Separate passive evidence from any later active test.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Use only the domain or organization supplied by the room. Begin with its official website and record public names, contact details, and linked domains.\n2. Query WHOIS/RDAP for registration data and note which fields are redacted or privacy-protected.\n3. Use `dig <DOMAIN> A`, `MX`, `NS`, or `TXT` as the task requests; interpret the record rather than assuming it proves active ownership.\n4. Review public certificate transparency or search results only when the room directs you to them; verify findings from more than one source.\n5. Keep a source URL and timestamp for each finding and distinguish confirmed evidence from inference.\n6. Do not scan or contact discovered hosts; that would be active reconnaissance.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Passive%20Reconnaissance%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Passive%20Reconnaissance%22)
