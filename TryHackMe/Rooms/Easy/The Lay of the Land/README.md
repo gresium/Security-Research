@@ -14,7 +14,12 @@ Windows VM, Command Prompt/PowerShell, built-in system utilities.
 
 ## Room workflow
 
-1. Connect to the room's Windows host using its supplied access details.\n2. Establish identity and privileges with `whoami` and `whoami /priv`; inspect OS/hostname with `systeminfo` or the task's command.\n3. Enumerate network configuration with `ipconfig /all`, routes with `route print`, and connections with `netstat -ano` as asked.\n4. Inspect users/groups and running processes using the task's built-in utilities; note service names, paths, and account context.\n5. Gather findings first; do not modify settings or attempt escalation unless a later task explicitly asks.\n6. Keep a table of command, output, and the security-relevant fact it reveals.
+1. Connect to the room's Windows host using its supplied access details.
+2. Establish identity and privileges with `whoami` and `whoami /priv`; inspect OS/hostname with `systeminfo` or the task's command.
+3. Enumerate network configuration with `ipconfig /all`, routes with `route print`, and connections with `netstat -ano` as asked.
+4. Inspect users/groups and running processes using the task's built-in utilities; note service names, paths, and account context.
+5. Gather findings first; do not modify settings or attempt escalation unless a later task explicitly asks.
+6. Keep a table of command, output, and the security-relevant fact it reveals.
 
 ## Notes to keep
 
