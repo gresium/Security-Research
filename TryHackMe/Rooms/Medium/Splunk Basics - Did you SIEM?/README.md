@@ -14,7 +14,12 @@ Splunk Search & Reporting, indexed room logs, SPL.
 
 ## Room workflow
 
-1. Open Splunk and select the index/time range provided by the task; begin with a broad search such as `index=<INDEX>`.\n2. Inspect available fields and raw events. Filter by source IP, URI, status code, or User-Agent as tasks specify.\n3. Use SPL commands such as `stats count by <field>`, `timechart`, and `sort` to summarize bursts and build a timeline.\n4. Trace directory enumeration, login attempts, and suspicious web requests across the relevant sources.\n5. Verify each conclusion by opening raw events and checking timestamps and fields.\n6. Record each SPL query and evidence; account for timezone and missing fields.
+1. Open Splunk and select the index/time range provided by the task; begin with a broad search such as `index=<INDEX>`.
+2. Inspect available fields and raw events. Filter by source IP, URI, status code, or User-Agent as tasks specify.
+3. Use SPL commands such as `stats count by <field>`, `timechart`, and `sort` to summarize bursts and build a timeline.
+4. Trace directory enumeration, login attempts, and suspicious web requests across the relevant sources.
+5. Verify each conclusion by opening raw events and checking timestamps and fields.
+6. Record each SPL query and evidence; account for timezone and missing fields.
 
 ## Notes to keep
 
