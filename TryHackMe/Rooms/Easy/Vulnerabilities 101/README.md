@@ -14,7 +14,12 @@ guided examples, CVE/CVSS references if provided.
 
 ## Room workflow
 
-1. Read each scenario and identify the weakness, affected asset, attacker precondition, and possible impact.\n2. Distinguish a vulnerability from a threat, exploit, and risk.\n3. Use the room's severity model to weigh exploitability and impact; do not treat a CVSS score as the whole business risk.\n4. Map the vulnerability to a mitigation and a way to verify the fix.\n5. Complete the questions with the correct term and evidence from the scenario.\n6. Record any CVE or version data exactly as given by the room.
+1. Read each scenario and identify the weakness, affected asset, attacker precondition, and possible impact.
+2. Distinguish a vulnerability from a threat, exploit, and risk.
+3. Use the room's severity model to weigh exploitability and impact; do not treat a CVSS score as the whole business risk.
+4. Map the vulnerability to a mitigation and a way to verify the fix.
+5. Complete the questions with the correct term and evidence from the scenario.
+6. Record any CVE or version data exactly as given by the room.
 
 ## Notes to keep
 
