@@ -1,30 +1,15 @@
 # AI Security Threats
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces threats created or amplified by AI systems and demonstrates how defenders can use AI safely. It covers AI-assisted phishing, deepfakes, social engineering, and security risks in AI/ML components.
 
-## What the room teaches
+## Walkthrough
+1. **Connect the foundations.** Review how training data, algorithms, neural networks, and LLMs influence model behavior. Identify where the system's inputs and outputs come from.
+2. **Assess AI-enhanced social engineering.** Examine room examples for personalization, scale, and language quality. Identify the underlying trust manipulation rather than relying on poor grammar as the only clue.
+3. **Assess synthetic media.** Evaluate deepfake claims using provenance and independent verification. Visual or audio artifacts alone are not conclusive.
+4. **Threat-model AI integration.** Identify sensitive data, user inputs, model endpoints, retrieval sources, tools, and downstream actions. Consider prompt injection, disclosure, poisoning, and misuse.
+5. **Use AI defensively.** Apply it to summarize or classify provided artifacts, then validate each claim against evidence. Do not send secrets or let the model take unreviewed actions.
+6. **Build mitigations.** Use identity verification, user awareness, content provenance, least privilege, input/output controls, monitoring, and human approval.
 
-AI-system threats and defensive controls. Explores security risks introduced by AI systems and how attackers may exploit them. It covers threat scenarios and defensive responses through TryHackMe's guided AI security exercises.
-
-
-## Tools and how to use them
-
-guided AI threat scenarios and supplied model/interface.
-
-## Room workflow
-
-1. Identify the AI system's purpose, users, data, model, and connected tools from the scenario.
-2. Map each risk to the relevant threat area: prompt injection, sensitive-data disclosure, insecure output handling, training-data poisoning, supply-chain risk, or excessive agency.
-3. Use only the room's provided prompt/model interface to demonstrate the task's specified issue; do not send real private data.
-4. Trace impact from model behavior to the connected application or data, distinguishing a model response from an actual privileged action.
-5. Select mitigations at multiple layers: least-privilege tools, input/output validation, data minimization, human approval, monitoring, and adversarial testing.
-6. Record evidence, limitation, and mitigation for each scenario.
-
-## Notes to keep
-
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/aisecuritythreats)
+## Practical lesson
+AI changes the speed and scale of familiar threats and introduces model-specific attack surfaces. Defenses need to cover the whole system, not only the model.
