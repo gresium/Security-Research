@@ -1,35 +1,16 @@
 # HTTP in Detail
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed protocol room examines the structure of HTTP requests and responses, methods, status codes, headers, cookies, and how web clients and servers exchange data.
 
-## Room overview
+## Practical analysis workflow
+1. **Capture a request.** Use the room's browser developer tools or Burp Proxy. Record method, path, query parameters, headers, cookies, and body. Do not omit the Host header or content type when reproducing a request.
+2. **Read the response.** Separate status line, headers, and body. A 2xx indicates a successful response class, 3xx a redirect, 4xx a client-side issue, and 5xx a server-side failure; inspect the exact code and context.
+3. **Compare methods.** GET typically retrieves data; POST submits data; PUT/PATCH update; DELETE requests removal. Actual behavior depends on server implementation, so test in the room rather than assuming a method is safe.
+4. **Inspect headers.** Review Host, User-Agent, Accept, Content-Type, Authorization, Cache-Control, and security headers. Headers affect routing, content interpretation, caching, and browser protections.
+5. **Understand cookies.** Track Set-Cookie in a response and Cookie in later requests. Note Secure, HttpOnly, SameSite, expiration, and scope attributes; a cookie often represents a session but should not be treated as authorization by itself.
+6. **Replay carefully.** Send the captured request to Repeater and change one element at a time. Compare server status, response length, redirects, and body to understand the effect.
+7. **Relate HTTP to HTTPS.** TLS protects transport; it does not correct insecure application logic or authorization.
 
-Explores HTTP requests and responses, methods, status codes, headers, and cookies. The room shows how web traffic can be inspected and how these details matter during web security testing.
-
-## What the room teaches
-
-Explores HTTP requests and responses, methods, status codes, headers, and cookies. The room shows how web traffic can be inspected and how these details matter during web security testing.
-
-
-## Tools and how to use them
-
-browser developer tools or Burp Suite, curl.
-
-## Room workflow
-
-1. Inspect a normal browser request and identify request line, headers, body, and response status.
-2. Compare GET and POST examples; note where parameters appear and how content type describes a request body.
-3. Read the response status and headers, including `Set-Cookie`, `Location`, and content type when present.
-4. Use `curl -i <URL>` for a room-provided URL to display headers; use `curl -X <METHOD>` only as the task directs.
-5. In Burp or developer tools, compare the browser request with the server response and identify cookies/session state.
-6. Complete each question from the exact method, header, status, or body shown.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/httpindetail)
+## Evidence to record
+Include the raw request/response relevant to the task, redacting tokens and personal data. Explain which protocol element answered each question and how the result would matter in a security review.
