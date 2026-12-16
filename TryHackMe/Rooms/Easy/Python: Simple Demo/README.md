@@ -14,7 +14,12 @@ room code editor or Python 3 terminal.
 
 ## Room workflow
 
-1. Read the starter program before running it and identify its inputs, variables, and expected output.\n2. Run it in the provided Python 3 environment to capture the baseline.\n3. Trace each statement in order; inspect values with temporary `print()` calls if permitted.\n4. Complete the task's requested code change, then rerun and compare actual output with expected behavior.\n5. Check indentation, types, and boundary cases named by the task.\n6. Save the final short script and note which change fixed or produced the result.
+1. Read the starter program before running it and identify its inputs, variables, and expected output.
+2. Run it in the provided Python 3 environment to capture the baseline.
+3. Trace each statement in order; inspect values with temporary `print()` calls if permitted.
+4. Complete the task's requested code change, then rerun and compare actual output with expected behavior.
+5. Check indentation, types, and boundary cases named by the task.
+6. Save the final short script and note which change fixed or produced the result.
 
 ## Notes to keep
 
