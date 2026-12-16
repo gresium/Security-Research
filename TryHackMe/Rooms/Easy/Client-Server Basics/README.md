@@ -1,35 +1,15 @@
 # Client-Server Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room teaches the request/response model used by web, email, file-sharing, and other network services. It explains how clients initiate requests and servers listen on ports and return results.
 
-## Room overview
+## Walkthrough
+1. **Identify the roles.** A client requests a resource or operation; a server provides a service. The same computer can act as a client for one connection and a server for another.
+2. **Trace a request.** Identify the client address and ephemeral source port, the server address and listening port, the protocol, and the application data. Use a browser or a simple network tool from the room to observe the exchange.
+3. **Understand ports.** IP addresses identify hosts; transport ports identify services or processes. A well-known port is only a convention—verify the actual service rather than assuming based on the port number.
+4. **Distinguish protocols.** TCP provides a reliable ordered stream; UDP sends datagrams without the same connection guarantees. The application protocol defines how the data is interpreted.
+5. **Observe response and failure.** A timeout, refusal, DNS failure, and application error are different conditions. Match the observed failure to name resolution, routing, transport, or server behavior.
+6. **Relate to security.** An exposed listener increases attack surface. Authentication, authorization, encryption, patching, and network filtering operate at different layers.
 
-Explains how clients request services from servers and how those systems exchange data. It introduces the request-response model used by websites and many network applications.
-
-## What the room teaches
-
-Explains how clients request services from servers and how those systems exchange data. It introduces the request-response model used by websites and many network applications.
-
-
-## Tools and how to use them
-
-browser, curl, simple HTTP request inspection.
-
-## Room workflow
-
-1. Identify the client and server in each scenario and state which side initiates the connection.
-2. Trace a room example from request to response, including destination address, service/port, and application data.
-3. Use browser developer tools or `curl -i <provided URL>` to inspect a sample request and response.
-4. Distinguish the server's response from client-side display or processing.
-5. Explain what changes when the client is behind NAT or when a proxy/load balancer sits between client and server.
-6. Answer each task by mapping its component to the client, intermediary, or server role.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/clientserverbasics)
+## Lab notes
+For each exchange, record source/destination, port, protocol, request, response, and the conclusion. Do not treat “port open” as proof that a service is vulnerable or that authentication has been bypassed.
