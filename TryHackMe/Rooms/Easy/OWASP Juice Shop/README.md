@@ -14,7 +14,12 @@ browser, developer tools, Burp Suite, Juice Shop scoreboard.
 
 ## Room workflow
 
-1. Open the room's Juice Shop instance and register/use the account as the task directs.\n2. Read the task challenge text and scoreboard; select one challenge and understand its stated objective before testing.\n3. Inspect normal browser requests in developer tools or Burp, then test the specific input/route involved.\n4. Use a harmless proof in the lab, verify success by the scoreboard notification, and note the evidence.\n5. Link the issue to its vulnerability class and state a secure coding/control fix.\n6. Keep each challenge's steps separate; do not apply payloads to unrelated websites.
+1. Open the room's Juice Shop instance and register/use the account as the task directs.
+2. Read the task challenge text and scoreboard; select one challenge and understand its stated objective before testing.
+3. Inspect normal browser requests in developer tools or Burp, then test the specific input/route involved.
+4. Use a harmless proof in the lab, verify success by the scoreboard notification, and note the evidence.
+5. Link the issue to its vulnerability class and state a secure coding/control fix.
+6. Keep each challenge's steps separate; do not apply payloads to unrelated websites.
 
 ## Notes to keep
 
