@@ -1,35 +1,16 @@
 # How Websites Work
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room follows a browser request through DNS, network transport, web servers, application logic, and the response rendered to the user. It distinguishes static and dynamic content and introduces the infrastructure behind modern websites.
 
-## Room overview
+## Request walkthrough
+1. **Start with a URL.** Separate scheme, hostname, port, path, query string, and fragment. The browser uses the scheme to choose a protocol and the hostname to locate a server.
+2. **Resolve the name.** DNS translates a hostname into an IP address. A browser may use cached results, so name resolution and the subsequent network connection are separate steps.
+3. **Establish transport and security.** The client connects to the server's address and port. HTTPS adds TLS to protect confidentiality and integrity in transit and authenticate the server certificate.
+4. **Send an HTTP request.** The browser includes a method, path, headers, and possibly a body. Cookies may carry session state. The server processes the request and can call application code or databases.
+5. **Receive and render the response.** The server returns a status code, headers, and content. The browser parses HTML and may make additional requests for CSS, JavaScript, images, and APIs.
+6. **Distinguish static and dynamic behavior.** Static files can be returned directly; dynamic pages are generated from code and data. A visible page can therefore depend on several services and trust boundaries.
+7. **Trace a practical example.** Use the room's browser/developer tools to observe requests, responses, resource hosts, and status codes. Relate each request to the page feature that triggered it.
 
-Explains the main components behind a website, including clients, servers, DNS, HTTP, and web content. It gives a foundation for understanding how browsers request and display pages.
-
-## What the room teaches
-
-Explains the main components behind a website, including clients, servers, DNS, HTTP, and web content. It gives a foundation for understanding how browsers request and display pages.
-
-
-## Tools and how to use them
-
-browser developer tools, DNS lookup, HTTP(S) request.
-
-## Room workflow
-
-1. Trace a URL from browser input: scheme, hostname, port, path, and query string.
-2. Follow the lesson's DNS resolution example to map the hostname to an IP address.
-3. Open browser developer tools and inspect a page request: method, host, path, status, and response content type.
-4. Distinguish the web server response from browser-side rendering and JavaScript execution.
-5. Compare HTTP with HTTPS and identify where TLS protects the connection.
-6. Answer the tasks by naming which component performs each step: browser/client, DNS resolver, server, or network.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/howwebsiteswork)
+## Security perspective
+Every additional endpoint, dependency, cookie, and API expands the attack surface. Use HTTPS, secure cookies, server-side authorization, input validation, and careful dependency management. A browser interface is not proof that the server enforces a rule.
