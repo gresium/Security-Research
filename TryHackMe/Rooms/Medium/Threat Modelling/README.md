@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces structured threat modelling to identify assets, trust boundaries, threats, and mitigations. It helps turn system design information into prioritized security actions.
+assets, trust boundaries, threat enumeration, and mitigations. Introduces structured threat modelling to identify assets, trust boundaries, threats, and mitigations. It helps turn system design information into prioritized security actions.
 
-## Tools and how they are used
 
-Threat-model diagrams, STRIDE, OWASP LLM Top 10, and MITRE ATLAS where the room focuses on AI.
+## Tools and how to use them
 
-## Suggested room workflow
+room's system diagrams and threat-model worksheet.
 
-Map assets and data flows, mark trust boundaries, identify threats against each component, prioritize impact/likelihood, and map mitigations to the threat rather than listing generic controls.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Define the system scope, users, external dependencies, and important assets from the scenario.\n2. Draw or annotate data flows and trust boundaries between components.\n3. Identify entry points and threats using the room's method (such as STRIDE); tie each threat to a specific component/flow.\n4. Estimate impact and likelihood, then prioritize rather than listing every theoretical issue equally.\n5. Choose mitigations and assign where they belong (design, code, identity, network, monitoring).\n6. Revisit the model after controls and note remaining residual risk.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Threat%20Modelling%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Threat%20Modelling%22)
