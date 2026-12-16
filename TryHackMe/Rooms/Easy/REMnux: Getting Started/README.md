@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the REMnux toolkit and its role in malware analysis. It familiarizes learners with a Linux-based environment and tools used to inspect suspicious files.
+safe malware triage in the REMnux analysis environment. Introduces the REMnux toolkit and its role in malware analysis. It familiarizes learners with a Linux-based environment and tools used to inspect suspicious files.
 
-## Tools and how they are used
 
-REMnux VM tools named by TryHackMe include Volatility, YARA, Wireshark, oledump, and INetSim.
+## Tools and how to use them
 
-## Suggested room workflow
+REMnux tools such as file, hashes, strings, YARA, oledump, Wireshark, INetSim as tasked.
 
-Inspect suspicious files safely in the isolated VM, use the relevant document or memory-analysis tool, simulate network services with INetSim when needed, and save indicators and evidence without opening malware on a personal host.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Work only with the room's supplied sample in the isolated REMnux environment. Do not run unknown files on your host.\n2. Identify the file with `file <sample>` and calculate a hash with `sha256sum <sample>`; compare against any room reference.\n3. Extract static clues with `strings` or the specific tool introduced in the task.\n4. Use YARA or oledump only for the relevant rule/Office-file task; preserve command output and identify the matched artifact.\n5. For network-behavior exercises, use the room's isolated INetSim/network setup and inspect traffic with Wireshark.\n6. Summarize evidence and keep dynamic analysis isolated; do not connect malware to the public internet.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22REMnux%3A%20Getting%20Started%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22REMnux%3A%20Getting%20Started%22)
