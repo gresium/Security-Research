@@ -1,32 +1,58 @@
 # Offensive Security Intro
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**TryHackMe room:** [Offensive Security Intro](https://tryhackme.com/room/offensivesecurityintro)
 
-## Room overview
+## Objective
 
-Introduces ethical hacking through a guided web application exercise. The room focuses on attacker thinking, finding exposed pages, and understanding how a weakness can affect a system.
+Use a simulated FakeBank website to see how an ethical hacker finds an exposed page and demonstrates its impact. The target is the room's fake banking application only.
 
-## Tools and how they are used
+## Tools
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+- **TryHackMe simulated desktop and browser:** interact with FakeBank.
+- **Terminal and Dirb:** enumerate web paths that are not linked from the visible site.
 
-## Suggested room workflow
+## Walkthrough
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+### 1. Think like a hacker
 
-## What to capture in the walkthrough
+Read the opening scenario and identify the term for legally simulating an attack to find weaknesses: **penetration testing**.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+### 2. Open FakeBank
 
-## Research reference
+Start the room's simulated desktop. FakeBank opens in the browser. Inspect the page and note the account number shown for the lab account: **8881**.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Offensive%20Security%20Intro%22)
+### 3. Find hidden pages with Dirb
 
-## Personal walkthrough
+Open the terminal in the simulated desktop and run:
 
-*Add your exact steps and findings after we work through the room.*
+```bash
+dirb http://fakebank.thm
+```
+
+Dirb checks the site for common directory and page names. In its output, lines beginning with `+` indicate paths it found. The room already identifies `/images`; record the other discovered path, then open it in the browser.
+
+### 4. Demonstrate the exposed admin function
+
+Browse to:
+
+```text
+http://fakebank.thm/bank-transfer
+```
+
+Use the lab account number **8881** and deposit **$2,000 or more**. Return to the account page and confirm that the balance is now positive. The green confirmation text is the room's final answer.
+
+## Why this works
+
+The application left a sensitive admin page reachable at a predictable, unlinked path and failed to enforce authorization on the transfer function. Finding a hidden URL is not itself a security flaw; the issue is that the page allowed an unauthorized action.
+
+## Defensive takeaway
+
+Do not rely on hiding URLs. Require server-side authentication and authorization for administrative actions, validate every transfer, and log sensitive operations. Restrict directory discovery findings by fixing the access control that exposes the function.
+
+## Notes from my run
+
+- Target: `fakebank.thm`
+- Enumeration command: `dirb http://fakebank.thm`
+- Hidden admin path: `/bank-transfer`
+- Result / flag: add the exact green confirmation text you saw in your own run.
