@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers foundational SQL concepts and database querying. It introduces tables, records, and query operations that underpin both application development and database security.
+relational tables, keys, and practical SQL queries. Covers foundational SQL concepts and database querying. It introduces tables, records, and query operations that underpin both application development and database security.
 
-## Tools and how they are used
 
-The room's web app, browser/Burp Suite, SQL syntax, and sqlmap only when the room explicitly uses automation.
+## Tools and how to use them
 
-## Suggested room workflow
+provided SQL console/database.
 
-Find the input that reaches a query, determine whether the behavior is error-, boolean-, or time-based, test minimally in the lab, and document the database impact and parameterized-query defense.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Inspect the schema and identify table names, columns, primary keys, and relationships.\n2. Use `SELECT * FROM <table>;` to inspect the room's sample records, then select only needed columns.\n3. Filter with `WHERE`, combine conditions with `AND`/`OR`, sort with `ORDER BY`, and limit output if supported.\n4. Use `COUNT`, `GROUP BY`, and a `JOIN` on matching keys for the tasks that require summaries or related records.\n5. Check data types and quote string values correctly.\n6. Answer from the query output and explain the relation used; reserve injection testing for the deliberately vulnerable web rooms.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Database%20SQL%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Database%20SQL%20Basics%22)
