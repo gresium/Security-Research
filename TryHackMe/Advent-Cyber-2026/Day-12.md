@@ -1,30 +1,37 @@
 # Day 12 — Last Cookie Standing
 
 **Room:** Race conditions  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I tested whether the incident portal could issue more investigation tokens than its rule allowed when several requests arrived at nearly the same time.
+I tested whether the incident portal could issue duplicate investigation tokens when several requests tried to update the same report close together.
 
-## Method
+## 1. Understand the normal operation
 
-I compared a normal, sequential request with a group of concurrent requests. The portal was supposed to check the report's token state and then update it. If those steps are separate, multiple requests may all read the same old state before any request records its update.
+The portal was supposed to check a report's token state and then update it. If the check and update happen as separate operations, two requests can both read the same old state before either one saves its change.
 
-The room's supplied test script sent requests concurrently:
+That short interval between reading and updating shared state is where the race can happen.
+
+## 2. Run the room's concurrent test
+
+I ran the supplied script:
 
 ```bash
 python3 race_test.py
 ```
 
-I compared the returned statuses and token values, then checked the portal's token history. Duplicate tokens for the same report showed that the check and update had not been handled atomically.
+The script sent the requests close together. I compared the returned statuses and token values, then checked the portal's token history. The room's result showed duplicate tokens for the same report, demonstrating that the operation had not been handled as one indivisible update.
 
-## What I took away
+## 3. Compare with sequential behaviour
 
-Race conditions depend on timing and shared state. A result can be inconsistent even when each individual request looks valid. Critical operations need to be atomic or protected by synchronization and server-side state checks.
+A sequential request gives the application time to record one update before the next request checks the state. Concurrent requests can overlap, so both may pass a check based on the same stale value. The issue is not that either request is malformed; it is that the shared state changes at the wrong time relative to the checks.
+
+## What I learned
+
+A race condition depends on timing and shared state. Critical operations should use an atomic database transaction, locking, or another server-side mechanism that prevents two requests from both acting on stale state.
 
 ---
 
