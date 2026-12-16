@@ -1,25 +1,36 @@
 # Hammer
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Hammer](https://tryhackme.com/room/hammer)
 
-## What the room teaches
+## Overview
 
-web application enumeration and authentication testing in the assigned lab. A medium-difficulty practical web room focused on enumerating and exploiting a target application. It combines reconnaissance, authentication testing, and exploitation in a controlled lab.
+Hammer is a one-task web challenge about bypassing authentication and achieving code execution in a deliberately vulnerable target. Independent write-ups corroborate the attack chain: reconnaissance, exposed log information, password-reset OTP handling, then JWT key selection and authorization flaws. Treat those details as a cross-check; confirm every step against the live room because infrastructure and files can change.
 
+## Tools
 
-## Tools and how to use them
+- Nmap for the room host’s exposed services.
+- Browser and Burp Suite Repeater for HTTP requests, response comparisons, and headers.
+- Gobuster or ffuf if the room’s reconnaissance requires content discovery.
+- A JWT decoder and signing utility for inspecting the token behavior demonstrated by the room.
+- The assigned TryHackMe target only.
 
-browser, Nmap, Burp Suite, target host.
+## Investigation workflow
 
-## Room workflow
+1. **Reconnaissance:** start the machine and scan only its assigned IP. Record open ports, service versions, and the web application’s port. Browse the site and inspect source, links, and error responses.
+2. **Content discovery:** enumerate likely application paths at a controlled rate. Validate each result manually. The published walkthroughs report a developer-related note and an exposed log path; verify these in your instance before relying on them.
+3. **Authentication and recovery:** inspect the login and password-reset flows in Burp. Compare normal and invalid responses. If the task’s reset flow uses a one-time code, observe how rate limiting is applied and whether the client can influence the identifier used for throttling.
+4. **JWT analysis:** after authenticating, inspect the token header and claims. Determine which fields control key selection and authorization, then follow the room’s evidence to verify the weakness. Do not reuse tokens or keys outside this target.
+5. **Impact verification:** use only the room’s command-execution feature and the proof requested by TryHackMe. Record the request, response, and final identity/flag evidence; stop once the lab objective is confirmed.
+6. **Remediation:** rate-limit OTP attempts server-side by account and source, avoid trusting spoofable forwarding headers, protect logs and key files, select signing keys from a fixed server-side configuration, and enforce authorization on every command action.
 
-1. Start the room machine and record its IP and the task's scope.\n2. Enumerate only the assigned host using the room's Nmap instructions; note web ports and service details.\n3. Browse the site, inspect source and linked paths, and capture login/API requests in Burp.\n4. Follow each task's explicit clue to test the relevant authentication or application behavior; compare baseline and modified responses.\n5. Verify access or vulnerability using the evidence requested by the room. Do not assume a technique or payload from the title; the task wording controls the next step.\n6. Keep a chronological record of discoveries, requests, and fixes. Stop at the lab target.
+## Evidence log
 
-## Notes to keep
+Keep a chronological record of ports, paths, request changes, response differences, token fields, and proof. A successful status code alone does not prove the bypass; confirm the authenticated role and the requested room objective.
 
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
+## Sources
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Hammer%22)
+- [Official TryHackMe room](https://tryhackme.com/room/hammer)
+- [Independent detailed walkthrough](https://classroom.anir0y.in/post/thm-room-hammer/)
+- [Second independent walkthrough](https://afiqers.my/writeups/thm/hammer.html)
