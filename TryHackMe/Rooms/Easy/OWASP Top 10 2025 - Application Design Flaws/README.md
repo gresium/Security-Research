@@ -1,28 +1,35 @@
-# OWASP Top 10 2025 - Application Design Flaws
+# OWASP Top 10 2025: Application Design Flaws
 
-## Room overview
+## Room summary
 
-The second OWASP Top 10 2025 room focuses on security weaknesses created by application architecture and design decisions. It teaches learners to identify missing trust boundaries and controls before implementation details obscure the root cause.
+This completed room examines four OWASP Top 10 2025 categories through application-design scenarios and practical exercises: A02 Security Misconfiguration, A03 Software Supply Chain Failures, A06 Insecure Design, and A10 Mishandling of Exceptional Conditions.
 
-## Tools and concepts
+## Practical environment and tools
 
-Room scenarios, browser, architecture or data-flow notes; Burp Suite if the exercise includes a running application
+Start the room's practical VM and access the application from the AttackBox or a VPN-connected browser. Use the browser's developer tools or Burp Suite to inspect requests and responses. The focus is on why the design or configuration creates risk, not on collecting flags alone.
 
-## Workflow
+## Walkthrough
 
-1. Identify assets, actors, entry points, trust boundaries, and security assumptions in each scenario.
-2. Trace sensitive data and privileged actions across components; mark where a control should be enforced.
-3. Compare the design against least privilege, secure defaults, separation of duties, and defence in depth.
-4. Validate the suspected flaw with the supplied scenario or application evidence without exceeding the lab scope.
-5. Propose a design-level fix and describe how a test or review could prevent regression.
+### 1. A02: Security Misconfiguration
 
-## Notes to capture
+Review the exposed application behavior and configuration clues supplied by the task. Look for unsafe defaults, unnecessary functionality, excessive information disclosure, and controls that are absent or inconsistent. Verify the effect from the application's response rather than assuming a setting is vulnerable because it looks unusual.
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+### 2. A03: Software Supply Chain Failures
 
-## Safety and scope
+Trace the dependencies, packages, services, or models the application trusts. Determine how the component is obtained, versioned, and verified. Explain how a compromised or unmaintained dependency can affect the application even if its own source code is correct.
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+### 3. A06: Insecure Design
+
+Identify the intended workflow and its trust boundaries. Ask what security property is missing from the design—for example, whether a sensitive action has a server-side authorization check or whether a workflow permits an unsafe state transition. Propose a design control before implementation-level patches.
+
+### 4. A10: Mishandling of Exceptional Conditions
+
+Exercise the room's error and edge-case behavior. Observe how invalid states, failed dependencies, unexpected input, or timeouts are handled. Check whether the application fails safely or exposes sensitive details, bypasses controls, or leaves data inconsistent.
+
+### 5. Consolidate the findings
+
+For each scenario, record the precondition, observed behavior, security impact, and a design or configuration fix. Distinguish a root-cause control from a compensating control such as monitoring.
+
+## Key takeaway
+
+These categories often arise from architectural decisions and operational processes. Secure defaults, dependency verification, explicit trust boundaries, and safe error handling should be designed and reviewed before deployment.
