@@ -7,26 +7,24 @@
 
 Shows how computers represent numbers and other data using bits and binary. It connects binary and hexadecimal representations to the way information is stored and processed.
 
-## Tools and how they are used
+## What the room teaches
 
-Primarily the TryHackMe task page, diagrams, browser, and any provided VM. These foundational tasks do not require a separate offensive tool unless a task explicitly launches one.
+Shows how computers represent numbers and other data using bits and binary. It connects binary and hexadecimal representations to the way information is stored and processed.
 
-## Suggested room workflow
 
-Work through each task in order, use the embedded lab or system monitor if provided, and record the concept, the evidence from the exercise, and the security consequence in your own words.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+calculator or Python REPL for conversions.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Convert the task's binary values to decimal by summing powers of two; convert decimal to binary by repeated division or place values.\n2. Group binary digits into nibbles to convert to hexadecimal.\n3. Practise hex-to-decimal and decimal-to-hex conversion on the room examples.\n4. Count bits/bytes and distinguish bit, byte, and common storage units.\n5. If allowed, verify arithmetic in Python with `int('1010', 2)` and `format(10, 'b')`; show your manual method for the task.\n6. Check each answer for leading zeros and the requested base.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Data%20Representation%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Data%20Representation%22)
