@@ -1,30 +1,30 @@
 # IDOR
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [IDOR](https://tryhackme.com/room/idor)
 
-## What the room teaches
+## What you learn
 
-broken object-level authorization in a web application. Explains insecure direct object references and broken object-level authorization. It practices testing whether changing an identifier exposes another user's data or actions.
+The room explains insecure direct object references as a broken access-control flaw. It works through plaintext, encoded, hashed, and unpredictable object identifiers, where to look for them, and a final practical example accessing another user's data.
 
+## Tools
 
-## Tools and how to use them
-
-browser, developer tools, Burp Suite Repeater.
+- TryHackMe web application and provided account
+- Browser and developer tools
+- Burp Suite Proxy and Repeater
+- Encoding/decoding utilities where the task calls for them
 
 ## Room workflow
 
-1. Log into the room using the provided account and open the object/page the task specifies.
-2. Capture the request and identify the object identifier (ID, filename, UUID, or account parameter).
-3. Change only that identifier to another value explicitly supplied or predictable in the lab, then compare the response.
-4. Check whether another user's data or action is returned; a different ID alone is not a finding unless access control fails.
-5. Repeat with the second role/account if the room provides one and record the authorization boundary.
-6. Explain the fix: authorize the current user against the requested object on every server-side operation.
+1. In the introductory example, identify the object reference in the URL, request body, or API call. Confirm what record the application returns for your own account.
+2. In the encoded-ID task, determine the encoding from the observed value, decode it, and test the corresponding object reference only in the room.
+3. In the hashed-ID task, compare known identifiers and use the supplied examples to understand whether the hash is predictable or reversible; do not assume a hash is encryption.
+4. In the unpredictable-ID task, inspect other places the application may disclose a reference, such as links, responses, or related records. A hard-to-guess ID still requires authorization checks.
+5. In the final practical task, capture the request in Burp and vary the object identifier within the lab. Verify whether the server returns data that belongs to another user.
+6. Record the affected object, changed parameter, and evidence of unauthorized access. The security fix is an ownership/permission check on every object operation, regardless of identifier format.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/idor)
+- [Official TryHackMe room](https://tryhackme.com/room/idor)
+- [OWASP API Security: Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
