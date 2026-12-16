@@ -18,7 +18,12 @@ Linux terminal, Bash, help pages.
 
 ## Room workflow
 
-1. Open Bash and identify the current shell with `echo $SHELL`; compare it with the current process using `ps -p $$`.\n2. Practise quoting, variables, pipes, redirection, and exit status in the room terminal.\n3. Run commands with arguments and use `command --help` or `man command` to understand options.\n4. Chain the room's requested commands with pipes only after confirming each command's output.\n5. If the task asks for a script, create the small script in the lab, add the required shebang, make it executable with `chmod +x`, and run it.\n6. Capture the exact output and explain how shell input/output or process behavior answers the task.
+1. Open Bash and identify the current shell with `echo $SHELL`; compare it with the current process using `ps -p $$`.
+2. Practise quoting, variables, pipes, redirection, and exit status in the room terminal.
+3. Run commands with arguments and use `command --help` or `man command` to understand options.
+4. Chain the room's requested commands with pipes only after confirming each command's output.
+5. If the task asks for a script, create the small script in the lab, add the required shebang, make it executable with `chmod +x`, and run it.
+6. Capture the exact output and explain how shell input/output or process behavior answers the task.
 
 ## Notes to keep
 
