@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how MFA combines multiple authentication factors and why it strengthens account security. It introduces common MFA implementations and the importance of secure enrollment and recovery.
+MFA factors, enrollment, authentication flow, and recovery risks. Explains how MFA combines multiple authentication factors and why it strengthens account security. It introduces common MFA implementations and the importance of secure enrollment and recovery.
 
-## Tools and how they are used
 
-The lab web application, browser developer tools, and Burp Suite to inspect enrollment, OTP, recovery, and verification requests.
+## Tools and how to use them
 
-## Suggested room workflow
+room login/MFA simulation.
 
-Follow the full authentication flow, observe where each factor is checked, test only the weaknesses asked by the task, and record the control that blocks replay or bypass.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Classify each factor as something you know, have, or are; two passwords are still one factor category.\n2. Follow the room's enrollment flow and record the factor and backup/recovery method.\n3. Authenticate with the lab account and observe how the challenge is bound to the login session.\n4. Work through the room's bypass/recovery example only in the simulated target; identify whether the weakness is in enrollment, verification, recovery, or session handling.\n5. Explain why phishing-resistant factors such as FIDO2/WebAuthn resist common OTP relay attacks.\n6. Record the control and failure point shown by each task.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Multi-Factor%20Authentication%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Multi-Factor%20Authentication%22)
