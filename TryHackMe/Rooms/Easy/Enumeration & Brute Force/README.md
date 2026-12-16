@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers account enumeration and password-guessing risks in web authentication. It focuses on recognizing weak login protections and the defensive controls that limit abuse.
+account enumeration and controlled password-guessing defenses. Covers account enumeration and password-guessing risks in web authentication. It focuses on recognizing weak login protections and the defensive controls that limit abuse.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Burp Intruder or Hydra only as directed, supplied lab accounts.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Capture the login request and compare responses for a known and unknown username using the room's test accounts.\n2. Note differences in error text, status, response length, timing, and reset behavior that could reveal account validity.\n3. If the lab requires a guessing exercise, use only the supplied wordlist and account/endpoint, with the rate or request limit specified by the task.\n4. Stop once the requested evidence is obtained; avoid broad or high-rate guessing.\n5. Explain defenses: generic responses, throttling, MFA, breached-password screening, and monitoring.\n6. Record exact evidence and task scope.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Enumeration%20%26%20Brute%20Force%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Enumeration%20%26%20Brute%20Force%22)
