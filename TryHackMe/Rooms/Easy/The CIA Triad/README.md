@@ -1,22 +1,15 @@
 # The CIA Triad
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [The CIA Triad](https://tryhackme.com/room/theciatriad)
+## Room objective
+This completed room applies Confidentiality, Integrity, and Availability to systems and data. The CIA triad is a way to describe security goals and evaluate how an incident or control affects an organization.
 
-## What you learn
+## Walkthrough
+1. **Identify the asset.** Determine whether the scenario concerns personal information, a transaction, a service, or a critical record.
+2. **Test confidentiality.** Ask who is allowed to see the data and whether an unauthorized disclosure occurred. Encryption, access control, and data minimization support confidentiality.
+3. **Test integrity.** Ask whether the data or system state can be changed without authorization and whether changes can be detected. Hashes, signatures, permissions, and audit trails support integrity.
+4. **Test availability.** Ask whether authorized users can access the service when needed. Redundancy, backups, capacity planning, and recovery processes support availability.
+5. **Map impact.** Many incidents affect multiple goals. Ransomware, for example, can impair availability and integrity, and may also involve data disclosure.
+6. **Select controls.** Choose controls for the actual failure, then explain residual risk. A backup helps recovery but does not prevent data disclosure.
 
-This room teaches confidentiality, integrity, and availability, then tests the concepts with a hands-on scenario. The triad helps describe what security property an incident affects and which protection would reduce that impact.
-
-## Room workflow
-
-1. Read the scenario and identify the information or service that matters.
-2. Ask whether the incident exposes information (**confidentiality**), changes or corrupts it (**integrity**), or prevents legitimate use (**availability**).
-3. Identify all affected properties if the scenario has more than one impact, then select the primary one asked for.
-4. Match controls to the objective: access control and encryption support confidentiality; hashes and change controls can help integrity; backups and redundancy support availability.
-5. Complete the hands-on exercise using the details in the room and explain the evidence behind the classification.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/theciatriad)
-- [TryHackMe Principles of Security](https://tryhackme.com/room/principlesofsecurity)
+## Security notes
+CIA is a classification aid, not a complete risk assessment. Consider authenticity, accountability, privacy, and safety where the scenario requires them. State the affected goal and evidence rather than labeling every incident “a CIA breach.”
