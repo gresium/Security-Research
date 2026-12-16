@@ -1,35 +1,15 @@
 # Windows Command Line
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room teaches practical use of Windows Command Prompt (`cmd.exe`) to inspect a remote Windows VM. Tasks cover system details, network configuration, filesystem navigation, processes, and basic power commands.
 
-## Room overview
+## Connection and task flow
+1. **Connect to the room machine** using the supplied method and credentials. On first SSH connection, verify the target address and accept the host key only for the lab machine. Do not reuse lab credentials elsewhere.
+2. **System information:** run `ver` and `systeminfo); use the hostname, OS version, and hardware fields requested by the task. Long output can be paged with `more`.
+3. **Network troubleshooting:** run `ipconfig /all`, `ping`, `tracert`, and `nslookup) as appropriate. Interpret each command correctly: DNS resolution, route discovery, and ICMP reachability test different things.
+4. **Filesystem operations:** use `cd`, `dir`, `tree`, `mkdir`, `type`, `copy`, `move), and `del`. Use `/?` for parameters and verify the working directory before changing or deleting files.
+5. **Processes:** `tasklist` lists running processes; `tasklist /FI "imagename eq notepad.exe"` filters by image. A PID can be passed to `taskkill` for the task requested by the exercise.
+6. **Power actions:** review the room's restart, shutdown, and abort options; understand the effect before running them on a connected machine.
 
-Practices Windows command-line tools for navigating the filesystem and querying the operating system. The focus is on using commands efficiently instead of relying only on the graphical interface.
-
-## What the room teaches
-
-Practices Windows command-line tools for navigating the filesystem and querying the operating system. The focus is on using commands efficiently instead of relying only on the graphical interface.
-
-
-## Tools and how to use them
-
-Windows command prompt, PowerShell, built-in help.
-
-## Room workflow
-
-1. Identify the required shell and open it in the lab.
-2. Work through the requested filesystem commands: `cd`, `dir`, `type`, and `findstr` in CMD, or `Set-Location`, `Get-ChildItem`, `Get-Content`, and `Select-String` in PowerShell.
-3. Use `whoami`, `ipconfig`, and `systeminfo` only for the specific user/network/system fields requested.
-4. Practise command output redirection and pipes as shown in the task; verify the resulting file or output.
-5. Use `/?` or `Get-Help` when syntax is unclear.
-6. Submit answers from the lab output and note whether each command is CMD- or PowerShell-specific.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/windowscommandline)
+## Notes
+Keep the full command syntax where quotes or switches matter. Treat output as host-specific evidence, and remember that a remote VM may suppress ping or differ from a local Windows installation.
