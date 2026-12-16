@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A medium-difficulty practical web room focused on enumerating and exploiting a target application. It combines reconnaissance, authentication testing, and exploitation in a controlled lab.
+web application enumeration and authentication testing in the assigned lab. A medium-difficulty practical web room focused on enumerating and exploiting a target application. It combines reconnaissance, authentication testing, and exploitation in a controlled lab.
 
-## Tools and how they are used
 
-The TryHackMe AttackBox and the room's deployed target. Begin with browser-based reconnaissance; use only tools the room tasks direct you to use.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Nmap, Burp Suite, target host.
 
-Follow the single challenge task, note the target and each clue, validate the relevant weakness against the lab service, and record evidence for the final result. The public page does not expose enough task detail to name more tools confidently.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start the room machine and record its IP and the task's scope.\n2. Enumerate only the assigned host using the room's Nmap instructions; note web ports and service details.\n3. Browse the site, inspect source and linked paths, and capture login/API requests in Burp.\n4. Follow each task's explicit clue to test the relevant authentication or application behavior; compare baseline and modified responses.\n5. Verify access or vulnerability using the evidence requested by the room. Do not assume a technique or payload from the title; the task wording controls the next step.\n6. Keep a chronological record of discoveries, requests, and fixes. Stop at the lab target.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Hammer%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Hammer%22)
