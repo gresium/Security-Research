@@ -2,7 +2,7 @@
 
 **Difficulty:** Medium  
 **Platform:** TryHackMe  
-**Official room:** [OWASP API Security Top 10](https://tryhackme.com/room/owaspapisecuritytop10)
+**Official room:** [OWASP API Security Top 10](https://tryhackme.com/room/owaspapisecuritytop105w)
 
 ## Overview
 
@@ -30,6 +30,6 @@ The OWASP API Top 10 is an awareness taxonomy, not a complete penetration-testin
 
 ## Sources
 
-- [Official TryHackMe room](https://tryhackme.com/room/owaspapisecuritytop10)
+- [Official TryHackMe room](https://tryhackme.com/room/owaspapisecuritytop105w)
 - [OWASP API Security Top 10, 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
 - [OWASP API Security Developer Guide](https://devguide.owasp.org/en/07-training-education/07-api-top-ten/)
