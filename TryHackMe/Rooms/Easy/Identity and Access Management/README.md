@@ -14,7 +14,12 @@ guided IAM policy and access scenarios.
 
 ## Room workflow
 
-1. Identify the subject (user/service), resource, requested action, and policy condition in each scenario.\n2. Separate authentication (who are you?) from authorization (what may you do?).\n3. Apply least privilege and role-based access to choose the minimum required permission.\n4. Trace joiner/mover/leaver changes and identify stale or excessive access.\n5. Complete the tasks by mapping the policy decision to the identity, role, resource, and action.\n6. Note how MFA, lifecycle reviews, privileged access management, and audit logs reduce risk.
+1. Identify the subject (user/service), resource, requested action, and policy condition in each scenario.
+2. Separate authentication (who are you?) from authorization (what may you do?).
+3. Apply least privilege and role-based access to choose the minimum required permission.
+4. Trace joiner/mover/leaver changes and identify stale or excessive access.
+5. Complete the tasks by mapping the policy decision to the identity, role, resource, and action.
+6. Note how MFA, lifecycle reviews, privileged access management, and audit logs reduce risk.
 
 ## Notes to keep
 
