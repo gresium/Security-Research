@@ -14,7 +14,12 @@ guided SDLC scenario, requirements/review/test artifacts.
 
 ## Room workflow
 
-1. Map the project stages shown in the room: requirements, design, implementation, testing, release, and maintenance.\n2. Add a security activity at each relevant stage (abuse cases/threat model, secure design review, code review, SAST/DAST, dependency checks, release controls, monitoring).\n3. For each scenario, identify when the weakness should have been prevented or detected.\n4. Choose a remediation workflow that assigns an owner and verifies the fix before release.\n5. Answer with the lifecycle stage, activity, and evidence from the scenario.\n6. Record how continuous feedback reduces late fixes and security debt.
+1. Map the project stages shown in the room: requirements, design, implementation, testing, release, and maintenance.
+2. Add a security activity at each relevant stage (abuse cases/threat model, secure design review, code review, SAST/DAST, dependency checks, release controls, monitoring).
+3. For each scenario, identify when the weakness should have been prevented or detected.
+4. Choose a remediation workflow that assigns an owner and verifies the fix before release.
+5. Answer with the lifecycle stage, activity, and evidence from the scenario.
+6. Record how continuous feedback reduces late fixes and security debt.
 
 ## Notes to keep
 
