@@ -14,7 +14,12 @@ browser, Burp Intruder or Hydra only as directed, supplied lab accounts.
 
 ## Room workflow
 
-1. Capture the login request and compare responses for a known and unknown username using the room's test accounts.\n2. Note differences in error text, status, response length, timing, and reset behavior that could reveal account validity.\n3. If the lab requires a guessing exercise, use only the supplied wordlist and account/endpoint, with the rate or request limit specified by the task.\n4. Stop once the requested evidence is obtained; avoid broad or high-rate guessing.\n5. Explain defenses: generic responses, throttling, MFA, breached-password screening, and monitoring.\n6. Record exact evidence and task scope.
+1. Capture the login request and compare responses for a known and unknown username using the room's test accounts.
+2. Note differences in error text, status, response length, timing, and reset behavior that could reveal account validity.
+3. If the lab requires a guessing exercise, use only the supplied wordlist and account/endpoint, with the rate or request limit specified by the task.
+4. Stop once the requested evidence is obtained; avoid broad or high-rate guessing.
+5. Explain defenses: generic responses, throttling, MFA, breached-password screening, and monitoring.
+6. Record exact evidence and task scope.
 
 ## Notes to keep
 
