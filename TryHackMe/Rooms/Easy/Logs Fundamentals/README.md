@@ -14,7 +14,12 @@ provided Linux/Windows/web logs, grep or supplied viewer.
 
 ## Room workflow
 
-1. Identify the log source, format, timezone, and fields from the sample.\n2. Search the exact keyword or time range requested with the room viewer or `grep`; preserve surrounding lines for context.\n3. Extract timestamp, source/destination, user, action, and result fields relevant to the event.\n4. Sort or correlate records into a timeline, accounting for timezone differences and repeated events.\n5. Answer task questions with the specific log line(s) supporting the finding.\n6. Note gaps such as missing fields, retention, or clock drift that limit confidence.
+1. Identify the log source, format, timezone, and fields from the sample.
+2. Search the exact keyword or time range requested with the room viewer or `grep`; preserve surrounding lines for context.
+3. Extract timestamp, source/destination, user, action, and result fields relevant to the event.
+4. Sort or correlate records into a timeline, accounting for timezone differences and repeated events.
+5. Answer task questions with the specific log line(s) supporting the finding.
+6. Note gaps such as missing fields, retention, or clock drift that limit confidence.
 
 ## Notes to keep
 
