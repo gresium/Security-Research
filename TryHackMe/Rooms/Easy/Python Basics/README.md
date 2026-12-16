@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Python variables, data types, conditionals, loops, functions, and simple scripts. It provides a programming foundation that can later support automation and security tooling.
+Python syntax, data types, control flow, and functions. Introduces Python variables, data types, conditionals, loops, functions, and simple scripts. It provides a programming foundation that can later support automation and security tooling.
 
-## Tools and how they are used
 
-TryHackMe's in-browser Python editor or the supplied Python environment; core constructs include variables, conditionals, loops, functions, data structures, and file operations.
+## Tools and how to use them
 
-## Suggested room workflow
+Python 3 interpreter or room editor.
 
-Complete each small code task, run it, inspect output, and explain the change that produced the result. Keep code snippets minimal and reproducible.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the room's Python console/editor and verify Python 3 is available.\n2. Work through variables and types; use `type(value)` and convert values explicitly with `int()`, `float()`, or `str()` as needed.\n3. Trace `if` branches and loops line by line; check indentation and loop boundaries.\n4. Define and call functions, pass arguments, and inspect returned values.\n5. For list/string tasks, use indexing and iteration, then verify output in the interpreter.\n6. Complete each challenge with a minimal script and keep the code/output that produced the answer.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Python%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Python%20Basics%22)
