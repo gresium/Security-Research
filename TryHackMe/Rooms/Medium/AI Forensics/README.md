@@ -14,7 +14,12 @@ room investigation interface, supplied host records/artefacts, optional Velocira
 
 ## Room workflow
 
-1. Read the handover and extract its claims, hosts, accounts, and time range. Treat every claim as a lead, not a verified fact.\n2. Search the room's host records/artifacts for each claim; use the assistant's “Ask the Artefacts” workflow if present and ask narrow, evidence-focused questions.\n3. Validate each answer by opening the underlying artifact/event and noting its source, timestamp, and host.\n4. Build a timeline and identify evidence that confirms or contradicts the handover.\n5. If using optional Velociraptor, run only the room's collection/query against the provided endpoint and verify results in the artifact view.\n6. Submit conclusions with citations to artifacts; note AI uncertainty and any evidence not found.
+1. Read the handover and extract its claims, hosts, accounts, and time range. Treat every claim as a lead, not a verified fact.
+2. Search the room's host records/artifacts for each claim; use the assistant's “Ask the Artefacts” workflow if present and ask narrow, evidence-focused questions.
+3. Validate each answer by opening the underlying artifact/event and noting its source, timestamp, and host.
+4. Build a timeline and identify evidence that confirms or contradicts the handover.
+5. If using optional Velociraptor, run only the room's collection/query against the provided endpoint and verify results in the artifact view.
+6. Submit conclusions with citations to artifacts; note AI uncertainty and any evidence not found.
 
 ## Notes to keep
 
