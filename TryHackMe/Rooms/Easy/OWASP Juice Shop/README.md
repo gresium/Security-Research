@@ -27,4 +27,4 @@ Record each task number, command/action, and supporting evidence. Use only the r
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22OWASP%20Juice%20Shop%22)
+[Official TryHackMe room](https://tryhackme.com/room/owaspjuiceshop)
