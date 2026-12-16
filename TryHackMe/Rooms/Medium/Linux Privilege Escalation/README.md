@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Teaches how to assess a Linux host for misconfigurations that could allow a low-privileged user to gain elevated access. It covers enumeration and common escalation paths in a lab.
+Linux host enumeration for misconfigurations and privilege boundaries. Teaches how to assess a Linux host for misconfigurations that could allow a low-privileged user to gain elevated access. It covers enumeration and common escalation paths in a lab.
 
-## Tools and how they are used
 
-Linux shell enumeration (`id`, `sudo -l`, `find`, `getcap`, `uname -a`), plus the room's scripts such as LinPEAS when provided and reference material like GTFOBins.
+## Tools and how to use them
 
-## Suggested room workflow
+SSH, shell commands, sudo, find, system/process tools; linPEAS only if tasked.
 
-Enumerate identity, sudo rights, SUID/capabilities, cron, writable files, and kernel context; validate one lead at a time and explain the misconfiguration that enables escalation.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Connect to the room with its supplied low-privileged account. Run `id`, `whoami`, `hostname`, and `uname -a` to establish context.\n2. Enumerate sudo rights with `sudo -l`, users/groups, SUID files, capabilities, writable paths, cron jobs, and running services using the task's commands.\n3. Check each finding against the room's evidence: version, permissions, ownership, and whether the current account can actually use it.\n4. Follow the relevant escalation path introduced by the task; keep proof and flags within the target.\n5. Avoid changing unrelated files or persistence.\n6. Explain the misconfiguration and remediation (least privilege, safe permissions, patched software, restricted sudo, and service hardening).
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20Privilege%20Escalation%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20Privilege%20Escalation%22)
