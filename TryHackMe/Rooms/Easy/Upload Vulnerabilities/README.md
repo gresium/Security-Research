@@ -1,30 +1,18 @@
 # Upload Vulnerabilities
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room examines risks in file-upload features, including weak extension/content checks, unsafe storage paths, and server-side execution. It practices analyzing the request and verifying the effect in a controlled application.
 
-## What the room teaches
+## Tools
+Browser, Burp Suite Proxy/Repeater, file metadata tools such as `file`, and the room-provided test files.
 
-web upload validation and safe handling. Explores risks in file-upload features, including unsafe file types and insufficient validation. It covers how upload controls can be tested and what protections reduce the risk.
+## Walkthrough
+1. **Map the feature.** Upload an ordinary allowed file and capture the request. Record multipart field names, filename, content type, size limits, and server response.
+2. **Inspect server validation.** Determine whether the application checks extension, MIME type, file signature, content, and authorization. Client-side restrictions can be bypassed, so observe server behavior.
+3. **Test the room's allowed variations.** Change one property at a time—filename, extension, content type, or file body—and compare acceptance/rejection. Use only the harmless test files supplied or created for the lab.
+4. **Trace storage and retrieval.** Determine whether uploads are renamed, stored outside the web root, served as downloads, or executed by the server. Verify the path and behavior before claiming code execution.
+5. **Assess impact.** Consider overwrite, stored XSS, path traversal, malware hosting, or server-side execution only when the observed behavior supports it.
+6. **Recommend layered defenses.** Allowlist formats, inspect file signatures, generate server-side names, enforce size limits, store outside executable web paths, and serve with safe content-disposition headers.
 
-
-## Tools and how to use them
-
-browser, Burp Suite, room's upload form.
-
-## Room workflow
-
-1. Open the upload feature and capture a normal allowed-file request. Record extension, MIME type, filename, size, and server response.
-2. Use only the benign test files supplied or requested in the room to check client-side versus server-side validation.
-3. Modify one property at a time in Burp (filename, content type, or extension) as the task directs; verify where the uploaded file is stored and whether it is served or executed.
-4. Confirm impact only with the room's harmless proof; do not upload malware or target other systems.
-5. Record the validation gap and evidence.
-6. Defenses: allowlisted types, content/signature checks, random storage names outside webroot, size limits, and no execution permission.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/uploadvulns)
+## Evidence
+Keep the original and modified request and the exact server response. Do not upload destructive files or test outside the room.
