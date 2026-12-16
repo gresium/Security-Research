@@ -1,29 +1,46 @@
 # Windows PowerShell
 
-## Room overview
+## Room summary
 
-An introductory room on PowerShell, the Windows command-line shell and scripting environment. It covers command structure, filesystem navigation, pipelines, filtering and sorting, system and network discovery, real-time analysis, and basic scripting.
+This completed beginner room introduces PowerShell as both an interactive shell and scripting language. It progresses through basic syntax and cmdlets, filesystem tasks, object pipelines, system and network information, real-time analysis, and scripting.
 
-## Tools and concepts
+## Environment and command style
 
-Windows PowerShell, Windows test machine or room terminal, cmdlets, objects and pipelines, variables, scripts.
+Use the room's Windows machine or embedded terminal. PowerShell cmdlets typically use a `Verb-Noun` form and return objects, so pipelines can filter structured properties rather than parsing plain text.
 
-## Workflow
+## Walkthrough
 
-1. Start the assigned environment and identify the PowerShell version and current user context.
-2. Practice basic cmdlets and inspect their help; note the verb-noun naming convention and how parameters change behavior.
-3. Navigate directories and inspect or manage files using PowerShell commands, confirming paths before modifying anything.
-4. Use pipelines to filter and sort command output, paying attention to PowerShell passing objects rather than plain text alone.
-5. Query system and network information, then use the room’s real-time analysis tasks to correlate process and service details.
-6. Review the introductory scripting exercise, explain each statement, and record safe ways to validate scripts before execution.
+### 1. PowerShell basics
 
-## Notes to capture
+Open the shell and inspect command help with `Get-Help`; use `Get-Command` to discover cmdlets. Practice commands such as `Get-Location`, `Get-ChildItem`, and `Set-Location`. Confirm the current directory before reading or changing files.
 
-- Useful cmdlets, parameters, and help commands.
-- Examples showing pipeline input and output.
-- System and network information commands practiced.
-- Script behavior, assumptions, and safe execution habits.
+### 2. Files and directories
 
-## Safety and scope
+Navigate the supplied filesystem, list items, and inspect file contents with PowerShell's built-in commands. Use variables to store paths and results. Prefer explicit paths in scripts so the result does not depend on the current working directory.
 
-Run commands only in the provided lab environment. Treat scripts as executable code and inspect them before running.
+### 3. Pipeline, filtering, and sorting
+
+Pass command output to another cmdlet with `|`. For example:
+
+```powershell
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 5
+Get-Service | Where-Object Status -eq 'Running'
+```
+
+Understand that the pipeline passes objects with properties. Use `Select-Object`, `Where-Object`, and `Sort-Object` to shape the output.
+
+### 4. System and network information
+
+Use the room's commands to inspect operating-system details, processes, services, interfaces, and network configuration. Record which cmdlet or property answers each question and distinguish local configuration from remote connectivity tests.
+
+### 5. Real-time system analysis
+
+Observe process and service state, then correlate findings. A process name alone is not proof of malicious activity; validate its path, account, parent process, and behavior against the room context.
+
+### 6. Scripting
+
+Review the provided script line by line. Identify variables, parameters, conditions, loops, and pipeline behavior. Test small changes in the lab and verify output. Do not run unknown scripts blindly.
+
+## Takeaway
+
+PowerShell is useful for administration, automation, and security investigation. Cmdlet help, object-aware pipelines, explicit paths, and careful script review make its output more reliable and safer to use.
