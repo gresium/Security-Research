@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers security practices for network devices such as routers and switches. It focuses on reducing exposed management access, strengthening configuration, and protecting network infrastructure.
+hardening routers, switches, firewalls, and network management planes. Covers security practices for network devices such as routers and switches. It focuses on reducing exposed management access, strengthening configuration, and protecting network infrastructure.
 
-## Tools and how they are used
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+## Tools and how to use them
 
-## Suggested room workflow
+guided configuration examples and room network diagrams.
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify each network device's role and management plane/data plane in the scenario.\n2. Review the supplied configuration for default credentials, exposed management services, insecure protocols, unused ports, and overly broad ACLs.\n3. Apply the room's hardening checklist: unique admin credentials, SSH/HTTPS management, least-privilege roles, firmware updates, secure SNMP, and restricted management networks.\n4. Check VPN and segmentation settings in the scenarios; ensure monitoring/logging is enabled.\n5. Verify the change against the task's expected secure state and consider operational impact.\n6. Record each finding, configuration evidence, and recommended fix.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Network%20Device%20Hardening%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Network%20Device%20Hardening%22)
