@@ -18,7 +18,12 @@ browser, curl, simple HTTP request inspection.
 
 ## Room workflow
 
-1. Identify the client and server in each scenario and state which side initiates the connection.\n2. Trace a room example from request to response, including destination address, service/port, and application data.\n3. Use browser developer tools or `curl -i <provided URL>` to inspect a sample request and response.\n4. Distinguish the server's response from client-side display or processing.\n5. Explain what changes when the client is behind NAT or when a proxy/load balancer sits between client and server.\n6. Answer each task by mapping its component to the client, intermediary, or server role.
+1. Identify the client and server in each scenario and state which side initiates the connection.
+2. Trace a room example from request to response, including destination address, service/port, and application data.
+3. Use browser developer tools or `curl -i <provided URL>` to inspect a sample request and response.
+4. Distinguish the server's response from client-side display or processing.
+5. Explain what changes when the client is behind NAT or when a proxy/load balancer sits between client and server.
+6. Answer each task by mapping its component to the client, intermediary, or server role.
 
 ## Notes to keep
 
