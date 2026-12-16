@@ -1,35 +1,18 @@
 # Linux Shells
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces Linux shell environments and the command interpreter used to interact with an operating system. It builds on terminal navigation and focuses on how shell commands, processes, variables, and scripts fit together.
 
-## Room overview
+## Tools and concepts
+Linux terminal, Bash or the shell provided by the room, command help, environment variables, pipes, redirection, and simple scripts.
 
-Explains shell environments and common shell usage. The room builds practical command-line confidence for interacting with Linux systems.
+## Walkthrough
+1. **Identify the shell.** Inspect the current user and shell environment, then distinguish the terminal emulator (the interface) from the shell (the program interpreting commands).
+2. **Run commands and inspect exit status.** Execute the room's basic commands, observe stdout and stderr, and check `$?` immediately after a command when success or failure matters.
+3. **Use variables and expansion.** Assign a variable, reference it with `$`, and compare quoted and unquoted values. Single quotes preserve literal text; double quotes allow variable expansion.
+4. **Combine commands.** Use pipes to pass stdout to another program and redirection to save output. Understand the difference between `>` (overwrite), `>>` (append), and `2>` (stderr).
+5. **Inspect processes and environment.** Use the room's shell commands to see the current user, working directory, and running commands. These details explain why a command behaves differently across accounts or directories.
+6. **Read and run a simple script.** Inspect each line before execution, identify the interpreter and arguments, and use the room's execution method. Verify the script's output rather than assuming it ran correctly.
 
-## What the room teaches
-
-Explains shell environments and common shell usage. The room builds practical command-line confidence for interacting with Linux systems.
-
-
-## Tools and how to use them
-
-Linux terminal, Bash, help pages.
-
-## Room workflow
-
-1. Open Bash and identify the current shell with `echo $SHELL`; compare it with the current process using `ps -p $$`.
-2. Practise quoting, variables, pipes, redirection, and exit status in the room terminal.
-3. Run commands with arguments and use `command --help` or `man command` to understand options.
-4. Chain the room's requested commands with pipes only after confirming each command's output.
-5. If the task asks for a script, create the small script in the lab, add the required shebang, make it executable with `chmod +x`, and run it.
-6. Capture the exact output and explain how shell input/output or process behavior answers the task.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/linuxshells)
+## Key distinction
+A shell can be interactive or non-interactive. Security work often uses both: interactive shells for investigation and scripts for repeatable automation. Treat shell input as executable and quote untrusted values carefully.
