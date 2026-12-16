@@ -1,30 +1,16 @@
 # Identity and Access Management
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains how organizations manage digital identities, authentication, authorization, lifecycle, and access reviews. It connects account governance to least privilege and auditability.
 
-## What the room teaches
+## Walkthrough
+1. **Identify principals and resources.** List human users, service accounts, groups, applications, and the data/actions they can access.
+2. **Separate identity from authentication and authorization.** Identity names the principal; authentication proves control of it; authorization determines permitted actions.
+3. **Follow the lifecycle.** Provision access for a business need, change it when roles change, and promptly deprovision it when no longer needed.
+4. **Apply least privilege.** Use role/group-based access, avoid standing admin rights, and use just-in-time elevation for sensitive tasks.
+5. **Strengthen authentication.** Require MFA for privileged and remote access, protect recovery methods, and use strong credential policies.
+6. **Review and monitor.** Periodically recertify access, monitor privileged actions, and remove stale accounts, keys, and tokens.
+7. **Consider service identities.** Scope tokens, rotate secrets, store them in a vault, and avoid interactive use of service accounts.
 
-identity lifecycle, authentication, authorization, and least privilege. Introduces identity lifecycle, authentication, authorization, and access control. It explains how IAM policies help ensure users receive appropriate access.
-
-
-## Tools and how to use them
-
-guided IAM policy and access scenarios.
-
-## Room workflow
-
-1. Identify the subject (user/service), resource, requested action, and policy condition in each scenario.
-2. Separate authentication (who are you?) from authorization (what may you do?).
-3. Apply least privilege and role-based access to choose the minimum required permission.
-4. Trace joiner/mover/leaver changes and identify stale or excessive access.
-5. Complete the tasks by mapping the policy decision to the identity, role, resource, and action.
-6. Note how MFA, lifecycle reviews, privileged access management, and audit logs reduce risk.
-
-## Notes to keep
-
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/iaaaidm)
+## Evidence
+For a scenario, record user, role, resource, requested action, policy decision, and audit event. IAM is effective only when permissions are enforced at the resource.
