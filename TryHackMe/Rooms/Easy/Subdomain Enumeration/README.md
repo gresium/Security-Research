@@ -14,7 +14,12 @@ DNS tools, certificate/search sources, Gobuster if the task uses it.
 
 ## Room workflow
 
-1. Record the base domain and scope stated by the task.\n2. Use passive sources or the provided wordlist first; keep the source of each candidate.\n3. Where requested, run the room's DNS enumeration command against the lab domain, such as `gobuster dns -d <DOMAIN> -w <WORDLIST>`.\n4. Validate a candidate by resolving it with `dig <SUBDOMAIN> A` and by visiting it only if the room explicitly authorizes active validation.\n5. Distinguish a wildcard DNS response from a real discovered host by checking the baseline behavior.\n6. Report verified subdomains with the method and evidence.
+1. Record the base domain and scope stated by the task.
+2. Use passive sources or the provided wordlist first; keep the source of each candidate.
+3. Where requested, run the room's DNS enumeration command against the lab domain, such as `gobuster dns -d <DOMAIN> -w <WORDLIST>`.
+4. Validate a candidate by resolving it with `dig <SUBDOMAIN> A` and by visiting it only if the room explicitly authorizes active validation.
+5. Distinguish a wildcard DNS response from a real discovered host by checking the baseline behavior.
+6. Report verified subdomains with the method and evidence.
 
 ## Notes to keep
 
