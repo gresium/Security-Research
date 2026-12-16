@@ -1,30 +1,15 @@
 # Vulnerabilities 101
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room defines vulnerabilities and explains how to identify, assess, and remediate them. It distinguishes a weakness in a system from the threat actor or event that could exploit it and from the resulting risk.
 
-## What the room teaches
+## Assessment workflow
+1. **Identify the asset and version.** Record product, version, configuration, exposure, and business role. A version string alone may be inaccurate.
+2. **Find candidate weaknesses.** Use the room's references or scanner results to identify relevant advisories. Confirm affected versions and prerequisites from authoritative sources.
+3. **Validate safely.** Check whether the weakness is present using a non-destructive test in the authorized lab. A scanner finding can be a false positive.
+4. **Assess impact.** Determine confidentiality, integrity, and availability consequences, required privileges, attack complexity, and exposure. Use CVSS as one input, not a complete business-risk decision.
+5. **Prioritize remediation.** Consider exploit availability, internet exposure, asset criticality, compensating controls, and patch feasibility.
+6. **Verify the fix.** Apply the patch or configuration change, then repeat the same check and confirm the vulnerable condition is removed.
 
-vulnerability, exploit, impact, severity, and remediation concepts. Introduces what vulnerabilities are, how they are discovered, and how they can be exploited. It explains impact, severity, and the importance of remediation.
-
-
-## Tools and how to use them
-
-guided examples, CVE/CVSS references if provided.
-
-## Room workflow
-
-1. Read each scenario and identify the weakness, affected asset, attacker precondition, and possible impact.
-2. Distinguish a vulnerability from a threat, exploit, and risk.
-3. Use the room's severity model to weigh exploitability and impact; do not treat a CVSS score as the whole business risk.
-4. Map the vulnerability to a mitigation and a way to verify the fix.
-5. Complete the questions with the correct term and evidence from the scenario.
-6. Record any CVE or version data exactly as given by the room.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/vulnerabilities101)
+## Vocabulary
+A vulnerability is the weakness; a threat is the potential cause of harm; risk combines likelihood and impact. A CVE identifies a publicly catalogued issue but does not prove that a particular host is affected.
