@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A code-analysis and web-application security challenge set on the Nostromo. You investigate a compromised system and analyze the application before testing its vulnerabilities in the provided lab.
+source-code review and web-app exploitation in the Nostromo scenario. A code-analysis and web-application security challenge set on the Nostromo. You investigate a compromised system and analyze the application before testing its vulnerabilities in the provided lab.
 
-## Tools and how they are used
 
-AttackBox terminal, browser, and the provided web application/source code. Burp Suite or curl can be used to inspect requests when the task requires it.
+## Tools and how to use them
 
-## Suggested room workflow
+TryHackMe lab web app/source files; browser, Burp Suite, code editor.
 
-Start the VM, reach the application on its assigned address, map the application and code paths, identify the flaw, then validate its impact only within the room target.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start the Nostromo lab and read the scenario/task clues. Identify the app URL and any source code or artifacts supplied.\n2. Browse the application normally; map endpoints, parameters, login behavior, and visible functionality.\n3. Review the provided code to trace input from source to sensitive operation. Search for the vulnerable function/route and determine the exact input validation or authorization flaw.\n4. Reproduce the behavior with a baseline request, then change only the relevant parameter in Burp Repeater.\n5. Verify impact using the room's intended proof and collect the requested evidence/flags.\n6. Document the code-level root cause and a specific fix; keep tests restricted to the Nostromo target.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Mother's%20Secret%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Mother's%20Secret%22)
