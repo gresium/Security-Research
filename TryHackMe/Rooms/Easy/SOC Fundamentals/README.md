@@ -14,7 +14,12 @@ guided SOC console, alert and log examples.
 
 ## Room workflow
 
-1. Review the alert details: source, affected asset, time, detection logic, and severity.\n2. Enrich the alert with the room's related logs or threat-intelligence context; verify that evidence supports the detection.\n3. Decide whether to close as benign, escalate for investigation, or initiate the playbook response.\n4. Record the analyst's reasoning, evidence, priority, and next action.\n5. Follow escalation and communication steps stated by the room; avoid taking containment actions without authorization.\n6. Note how shift handovers, runbooks, and alert tuning support consistent SOC work.
+1. Review the alert details: source, affected asset, time, detection logic, and severity.
+2. Enrich the alert with the room's related logs or threat-intelligence context; verify that evidence supports the detection.
+3. Decide whether to close as benign, escalate for investigation, or initiate the playbook response.
+4. Record the analyst's reasoning, evidence, priority, and next action.
+5. Follow escalation and communication steps stated by the room; avoid taking containment actions without authorization.
+6. Note how shift handovers, runbooks, and alert tuning support consistent SOC work.
 
 ## Notes to keep
 
