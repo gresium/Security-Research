@@ -14,7 +14,12 @@ guided AI threat scenarios and supplied model/interface.
 
 ## Room workflow
 
-1. Identify the AI system's purpose, users, data, model, and connected tools from the scenario.\n2. Map each risk to the relevant threat area: prompt injection, sensitive-data disclosure, insecure output handling, training-data poisoning, supply-chain risk, or excessive agency.\n3. Use only the room's provided prompt/model interface to demonstrate the task's specified issue; do not send real private data.\n4. Trace impact from model behavior to the connected application or data, distinguishing a model response from an actual privileged action.\n5. Select mitigations at multiple layers: least-privilege tools, input/output validation, data minimization, human approval, monitoring, and adversarial testing.\n6. Record evidence, limitation, and mitigation for each scenario.
+1. Identify the AI system's purpose, users, data, model, and connected tools from the scenario.
+2. Map each risk to the relevant threat area: prompt injection, sensitive-data disclosure, insecure output handling, training-data poisoning, supply-chain risk, or excessive agency.
+3. Use only the room's provided prompt/model interface to demonstrate the task's specified issue; do not send real private data.
+4. Trace impact from model behavior to the connected application or data, distinguishing a model response from an actual privileged action.
+5. Select mitigations at multiple layers: least-privilege tools, input/output validation, data minimization, human approval, monitoring, and adversarial testing.
+6. Record evidence, limitation, and mitigation for each scenario.
 
 ## Notes to keep
 
