@@ -1,31 +1,36 @@
 # Day 08 — Behind Every Door
 
 **Room:** Web directory brute-forcing  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I enumerated the Wareville Gazette website to find paths that were not linked from its homepage, then followed the exposed configuration to the staff dashboard.
+I used Gobuster against the authorised Wareville Gazette target to discover paths that were not linked from its homepage, then inspected the room's exposed configuration and dashboard.
 
-## Method
+## 1. Run the directory scan
 
-Directory brute-forcing checks a web server against a wordlist of likely paths. A path can be unlinked and still accessible if the server has not restricted it.
-
-In the lab, Gobuster was used against the authorized target:
+I used the target IP supplied by the lab and a wordlist of common path names:
 
 ```bash
 gobuster dir -u http://<MACHINE_IP> \
   -w /usr/share/wordlists/dirb/common.txt -x env
 ```
 
-The wordlist supplied candidate directory and file names. The `-x env` option also checked for files with the `.env` extension. I reviewed the discovered paths, opened the exposed configuration file, and used the lab's provided information to reach the Gazette staff dashboard.
+Here, `-u` sets the target URL, `-w` points to the candidate wordlist, and `-x env` also tests names ending in `.env`. Gobuster requests each candidate path and reports responses that may indicate a resource exists.
 
-## What I took away
+## 2. Review the results
 
-A hidden path is not access control. Exposed configuration files can disclose sensitive values, so secrets should not be placed in publicly served directories. On an authorized assessment, directory discovery should be followed by careful review of each result rather than blind use of whatever a scan finds.
+I reviewed the discovered paths rather than assuming every response was useful. A path not linked from a homepage can still be reached directly if the server permits it. The room's results led me to an exposed configuration file.
+
+## 3. Follow the room's evidence
+
+I inspected the exposed configuration and used the information provided by the lab to reach the Gazette staff dashboard. The security issue was that configuration information was being served from a location a visitor could request.
+
+## What I learned
+
+A hidden URL is not access control. Sensitive configuration should not be placed in a public web directory, and a scan result needs to be reviewed carefully before deciding what it means.
 
 ---
 
