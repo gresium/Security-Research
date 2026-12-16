@@ -1,25 +1,35 @@
 # Water Bottle
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Water Bottle](https://tryhackme.com/room/waterbottle)
 
-## What the room teaches
+## Room objective
 
-OSINT geolocation and business identification from partial clues. An OSINT investigation: identify a former water-refilling station and its contact number from a remembered location and a partial phone-number clue. The workflow relies on geographic pivots and public web research, not exploiting a server.
+This is a one-question OSINT investigation. The author remembers using a water-refilling station until 2014, but not its name or phone number. A new water-refilling business now occupies its former location near Boni Avenue. The original station's contact number is 12 digits and begins with `63922`.
 
+The requested flag format is `THM{lowercase_stationname_12digitnumber}`.
 
-## Tools and how to use them
+## Tools
 
-map imagery, web search, public directories/social pages.
+- **Google or another search engine:** search public business listings, indexed pages, and local references.
+- **Maps and street imagery:** narrow the search to the part of Boni Avenue described by the room and compare present-day businesses with the former location.
+- **Public directories/social pages:** corroborate a candidate's historic name and phone number.
+- **Research notes:** preserve URLs and distinguish confirmed details from guesses.
 
-## Room workflow
+## Investigation workflow
 
-1. Start with the remembered location clue near Boni Avenue; locate the area on a map and identify plausible streets/intersections without assuming the business name.\n2. Search public map listings and street imagery for water-refilling stations in the narrowed area. Record candidate names and exact location evidence.\n3. Pivot from the partial phone prefix (63922...) through public business listings and indexed pages; do not publish or contact unrelated personal numbers.\n4. Cross-check the candidate's name/location/phone across independent public sources and the room's clue.\n5. Submit only when the location and contact-number clues agree; keep source links and confidence notes.\n6. This is an OSINT task: no scanning or exploitation is involved.
+1. Extract the two independent clues from the room: the **location** (near Boni Avenue, at the site of a newer refill station) and the **partial phone number** (`63922...`).
+2. Use map search and street imagery to identify the present-day water-refilling business at plausible locations along Boni Avenue. Do not assume that the current business is the answer; it is a geographic pivot to the former site.
+3. Search the current business name and address alongside terms such as “water refilling station,” “formerly,” and the older time clue (used until 2014). Check public directories and archived/indexed pages for previous occupants.
+4. For each candidate former station, search the name together with the `63922` prefix. Philippine mobile numbers may appear in different formatting, so compare the digits after normalizing spaces, punctuation, and any leading international prefix.
+5. Cross-check both required fields independently: the station must match the location history, and its number must be 12 digits beginning `63922`. Do not submit a number merely because its prefix matches.
+6. Format the result exactly as `THM{stationname_number}`, with the station name lowercase and the number unbroken. Keep the public source links that support the name and number.
 
-## Notes to keep
+## Scope and reliability
 
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
+This task is public-source research, not a technical attack. Do not call or message unrelated numbers. A map pin alone does not prove a historical tenant; corroborate the business identity and contact number.
 
-## Reference
+## Source
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Water%20Bottle%22)
+[Official TryHackMe room](https://tryhackme.com/room/waterbottle)
