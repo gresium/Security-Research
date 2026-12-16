@@ -1,31 +1,83 @@
 # Tcpdump: The Basics
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Tcpdump: The Basics](https://tryhackme.com/room/tcpdump)  
+**Estimated time:** 60 minutes
 
-## What the room teaches
+## Overview
 
-Capturing and inspecting network traffic from a terminal. You practise selecting an interface, narrowing packets with capture filters, and reading or saving PCAP evidence.
+The room teaches how to capture packets, save them to a PCAP, write capture filters, and control how packets are displayed in the terminal. Tcpdump uses the libpcap library for packet capture.
 
-## Tools
+## Tools and environment
 
-- **tcpdump:** command-line packet capture and PCAP reader.
-- **AttackBox terminal and room network/capture:** use the interface or capture file specified in the task.
+- **Tcpdump** in the TryHackMe lab terminal.
+- **AttackBox** and the room lab machine, if needed. The official page lists SSH credentials `user / THM123` for the provided terminal environment.
+- Use only the room’s interface and target. Live capture commonly requires elevated privileges.
 
-## Walkthrough workflow
+## Task-by-task workflow
 
-1. List available interfaces with `ip a` or `tcpdump -D`. Use the interface named by the room.
-2. View a short live capture: `sudo tcpdump -i <INTERFACE> -nn`. The `-nn` option avoids resolving addresses and port numbers to names.
-3. Limit the capture to a protocol or host, for example `sudo tcpdump -i <INTERFACE> -nn host <IP>` or `sudo tcpdump -i <INTERFACE> -nn port 53`.
-4. Capture packets to a file: `sudo tcpdump -i <INTERFACE> -nn -w capture.pcap`. Stop with Ctrl+C when the task's traffic has been generated.
-5. Read the saved file: `tcpdump -nn -r capture.pcap`. Add a filter after the filename when the question asks for specific packets.
-6. Use verbose output (`-v`, `-vv`) when you need more protocol fields. Use `-A` or `-X` only when the task needs readable payload bytes.
-7. Record the exact filter and the packet evidence behind each answer. Capture only in the provided lab.
+### 1. Introduction
 
-## Filter syntax
+Start the lab machine and open its terminal. Confirm the tool and interface names before capturing. The room assumes basic familiarity with TCP/IP and recommends the networking rooms as preparation.
 
-Tcpdump uses **capture filters** (BPF), which select packets during capture or file reading. Examples include `host <IP>`, `src host <IP>`, `port 80`, and `tcp`. These differ from Wireshark display-filter syntax.
+### 2. Basic packet capture
 
-## Reference
+List interfaces, then capture on the interface specified by the task:
 
-[TryHackMe: Tcpdump - The Basics](https://tryhackme.com/room/tcpdump)
+```bash
+sudo tcpdump -D
+sudo tcpdump -i <INTERFACE> -nn
+```
+
+Use `-nn` to keep addresses and ports numeric. Stop a live capture with Ctrl+C. Save packets rather than printing them when the task requires a PCAP:
+
+```bash
+sudo tcpdump -i <INTERFACE> -nn -w capture.pcap
+tcpdump -nn -r capture.pcap
+```
+
+### 3. Filtering expressions
+
+Tcpdump uses BPF capture-filter syntax. Filter by host, source/destination, port, or protocol, for example:
+
+```bash
+sudo tcpdump -i <INTERFACE> -nn host <IP>
+sudo tcpdump -i <INTERFACE> -nn src host <IP>
+sudo tcpdump -i <INTERFACE> -nn port 53
+sudo tcpdump -i <INTERFACE> -nn tcp
+```
+
+Use the exact filter expressions requested in the exercise and compare the filtered count or packets with the unfiltered capture.
+
+### 4. Advanced filtering
+
+Combine expressions with parentheses and Boolean operators where the task asks. For example, a capture filter can select TCP traffic to or from one host and a chosen port:
+
+```bash
+sudo tcpdump -i <INTERFACE> -nn 'host <IP> and tcp port <PORT>'
+```
+
+Quote expressions so the shell passes the full filter to tcpdump. Keep BPF syntax distinct from Wireshark display filters.
+
+### 5. Displaying packets
+
+Read a saved capture and adjust output detail only as needed:
+
+```bash
+tcpdump -nn -r capture.pcap
+tcpdump -nn -vv -r capture.pcap
+tcpdump -nn -A -r capture.pcap
+tcpdump -nn -X -r capture.pcap
+```
+
+Verbose modes show more decoded fields. ASCII or hex payload display can expose application data in an authorized capture; use it only when required by the question and treat captured credentials as sensitive.
+
+### 6. Conclusion and evidence log
+
+For each answer, record the command, interface or file, filter expression, and packet evidence. This makes it clear whether a result came from live traffic or a saved PCAP.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/tcpdump)
+- [Tcpdump manual](https://www.tcpdump.org/manpages/tcpdump.1.html)
