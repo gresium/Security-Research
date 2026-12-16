@@ -7,26 +7,24 @@
 
 Introduces command-line interaction on Windows and the commands used to inspect files and system state. It builds the foundation for later Windows administration and security tasks.
 
-## Tools and how they are used
+## What the room teaches
 
-Windows Command Prompt and PowerShell, using built-in commands such as `dir`, `cd`, `type`, `findstr`, `systeminfo`, and `ipconfig` when relevant.
+Introduces command-line interaction on Windows and the commands used to inspect files and system state. It builds the foundation for later Windows administration and security tasks.
 
-## Suggested room workflow
 
-Use built-in commands to inspect files and host configuration, record which shell is being used, and compare command output with the room's questions.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+Windows Command Prompt or PowerShell in the room.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Open the command interface specified by the room and identify whether it is CMD or PowerShell.\n2. Navigate with `cd`, list files with `dir` (CMD) or `Get-ChildItem` (PowerShell), and inspect text with `type`/`Get-Content`.\n3. Query identity with `whoami` and system details with `systeminfo` or the task's PowerShell cmdlet.\n4. Search the specified directory or file using `findstr` in CMD or `Select-String` in PowerShell.\n5. Use built-in help (`command /?` or `Get-Help`) to confirm syntax.\n6. Record the command and output that supports each task answer; keep the two shells' syntax distinct.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Windows%20CLI%20Basics%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Windows%20CLI%20Basics%22)
