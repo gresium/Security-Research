@@ -14,7 +14,12 @@ Docker CLI in the provided lab.
 
 ## Room workflow
 
-1. Check Docker availability with `docker version` and list running containers using `docker ps`.\n2. Inspect local images with `docker images`; distinguish an image template from a running container.\n3. Follow the task to run the specified container/image; use only the image and options provided by TryHackMe.\n4. Inspect its status/logs with `docker ps -a` and `docker logs <CONTAINER>`.\n5. If asked to enter a container, use `docker exec -it <CONTAINER> sh` (or the shell installed in that image).\n6. Note exposed ports, mounted volumes, and environment settings; explain the risk of excessive privilege or sensitive host mounts.
+1. Check Docker availability with `docker version` and list running containers using `docker ps`.
+2. Inspect local images with `docker images`; distinguish an image template from a running container.
+3. Follow the task to run the specified container/image; use only the image and options provided by TryHackMe.
+4. Inspect its status/logs with `docker ps -a` and `docker logs <CONTAINER>`.
+5. If asked to enter a container, use `docker exec -it <CONTAINER> sh` (or the shell installed in that image).
+6. Note exposed ports, mounted volumes, and environment settings; explain the risk of excessive privilege or sensitive host mounts.
 
 ## Notes to keep
 
