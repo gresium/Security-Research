@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces JSON Web Tokens and the role of signing and claims in web authentication. It explores common implementation mistakes and how to assess token handling.
+JWT structure, claims, signatures, and validation errors. Introduces JSON Web Tokens and the role of signing and claims in web authentication. It explores common implementation mistakes and how to assess token handling.
 
-## Tools and how they are used
 
-Browser developer tools and Burp Suite to inspect JWTs; decode header/payload locally and verify signing/validation behavior without exposing real tokens.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Burp Suite, jwt.io only for non-sensitive lab tokens.
 
-Capture the lab token, inspect its claims and algorithm, test the room's assigned validation weakness, and record how the server should validate issuer, audience, expiry, and signature.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Capture the room's authenticated request and locate the JWT, if one is used.\n2. Decode the three segments (header, payload, signature) and note that Base64URL decoding does not verify the signature.\n3. Inspect claims such as issuer, audience, subject, and expiry; compare with the task's expected values.\n4. Follow the room's specific validation flaw exercise using only its test token and target; change one claim/header at a time in Repeater.\n5. Verify whether the server accepts the altered token and what access changes; do not treat a decoded token as trusted.\n6. Record the vulnerability and fixes: strict algorithm allowlist, signature verification, claim validation, short expiry, and secure key management.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JWT%20Security%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JWT%20Security%22)
