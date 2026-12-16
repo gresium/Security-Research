@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-An OSINT investigation: identify a former water-refilling station and its contact number from a remembered location and a partial phone-number clue. The workflow relies on geographic pivots and public web research, not exploiting a server.
+OSINT geolocation and business identification from partial clues. An OSINT investigation: identify a former water-refilling station and its contact number from a remembered location and a partial phone-number clue. The workflow relies on geographic pivots and public web research, not exploiting a server.
 
-## Tools and how they are used
 
-Google Search, Google Maps/Street View, public business listings, and phone-number searches; this is an OSINT task, not a machine exploitation lab.
+## Tools and how to use them
 
-## Suggested room workflow
+map imagery, web search, public directories/social pages.
 
-Use the partial phone number and remembered location as pivots, identify the newer business at the site, then search historical/local records to verify the previous station name and contact number.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start with the remembered location clue near Boni Avenue; locate the area on a map and identify plausible streets/intersections without assuming the business name.\n2. Search public map listings and street imagery for water-refilling stations in the narrowed area. Record candidate names and exact location evidence.\n3. Pivot from the partial phone prefix (63922...) through public business listings and indexed pages; do not publish or contact unrelated personal numbers.\n4. Cross-check the candidate's name/location/phone across independent public sources and the room's clue.\n5. Submit only when the location and contact-number clues agree; keep source links and confidence notes.\n6. This is an OSINT task: no scanning or exploitation is involved.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Water%20Bottle%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Water%20Bottle%22)
