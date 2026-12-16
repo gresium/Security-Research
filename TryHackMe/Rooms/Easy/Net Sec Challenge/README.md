@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Applies beginner network-security knowledge through practical challenges. It reinforces traffic analysis and the interpretation of network evidence.
+practical network service enumeration and protocol clues. Applies beginner network-security knowledge through practical challenges. It reinforces traffic analysis and the interpretation of network evidence.
 
-## Tools and how they are used
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+## Tools and how to use them
 
-## Suggested room workflow
+AttackBox, Nmap, netcat/curl, supplied target.
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start the target and copy its address. Run the room's instructed Nmap scan and record open ports.\n2. For each open service, connect with the appropriate client (browser/curl for HTTP, `nc` for a simple TCP banner, or the tool named by the task).\n3. Follow the task's clues to inspect service responses and protocol behavior; avoid guessing from port numbers alone.\n4. When a question asks for a value, find it in the actual service response and preserve the command/output.\n5. Correlate the ports and responses to identify the network-security issue the challenge demonstrates.\n6. Stop at the assigned host; do not scan unrelated addresses.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Net%20Sec%20Challenge%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Net%20Sec%20Challenge%22)
