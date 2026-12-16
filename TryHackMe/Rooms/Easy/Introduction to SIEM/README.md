@@ -14,7 +14,12 @@ room SIEM dashboard and supplied log/event sources.
 
 ## Room workflow
 
-1. Open the SIEM lab and identify the index/data source named in the task. Check the available fields and time range first.\n2. Search the exact time window around the alert and filter by host, user, source IP, or event type.\n3. Compare related events across authentication, endpoint, and network sources to build a short timeline.\n4. Inspect the raw event behind each result; normalized fields can omit useful context.\n5. Answer with the event/field that supports each conclusion and distinguish a true positive from a false positive.\n6. Note how query scope, missing logs, and time normalization affect the investigation.
+1. Open the SIEM lab and identify the index/data source named in the task. Check the available fields and time range first.
+2. Search the exact time window around the alert and filter by host, user, source IP, or event type.
+3. Compare related events across authentication, endpoint, and network sources to build a short timeline.
+4. Inspect the raw event behind each result; normalized fields can omit useful context.
+5. Answer with the event/field that supports each conclusion and distinguish a true positive from a false positive.
+6. Note how query scope, missing logs, and time normalization affect the investigation.
 
 ## Notes to keep
 
