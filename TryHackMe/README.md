@@ -54,6 +54,15 @@ Try-Hackme-Labs/
 
 ---
 
+## Advent of Cyber
+
+| Year | Progress | Write-ups |
+|------|:--------:|-----------|
+| 2025 | 24 / 24 completed | [Advent of Cyber 2025](Advent-of-Cyber/2025/README.md) |
+| 2026 | 16 / 24 completed | [Advent of Cyber 2026](Advent-of-Cyber/2026/README.md) |
+
+---
+
 ##  Core Toolset
 
 | Category | Tools |
