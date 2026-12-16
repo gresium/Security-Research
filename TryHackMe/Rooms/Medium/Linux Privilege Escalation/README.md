@@ -1,25 +1,34 @@
 # Linux Privilege Escalation
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Linux Privilege Escalation](https://tryhackme.com/room/linprivesc)
 
-## What the room teaches
+## Overview
 
-Linux host enumeration for misconfigurations and privilege boundaries. Teaches how to assess a Linux host for misconfigurations that could allow a low-privileged user to gain elevated access. It covers enumeration and common escalation paths in a lab.
+The room provides an intentionally misconfigured Debian host for practicing Linux privilege escalation. Work methodically from host and account enumeration to the specific weakness demonstrated in each task. Verify that a candidate is usable by the current account before attempting it.
 
+## Tools
 
-## Tools and how to use them
+- SSH and a shell on the assigned Debian machine.
+- Linux built-in tools such as `id`, `sudo`, `find`, `ps`, and file-permission utilities.
+- LinPEAS only if the room or your own enumeration plan calls for it; review automated findings manually.
 
-SSH, shell commands, sudo, find, system/process tools; linPEAS only if tasked.
+## Workflow
 
-## Room workflow
+1. **Connect and establish context:** use only the room credentials. Record `whoami`, `id`, `hostname`, `uname -a`, and the current directory.
+2. **Inspect privileges:** run `sudo -l` as permitted and review group membership, readable files, writable paths, scheduled tasks, services, and SUID/capability findings.
+3. **Validate each lead:** note the file owner, mode, version, and whether the current user can influence the relevant executable, script, or configuration. A suspicious item alone is not an escalation path.
+4. **Follow the task’s technique:** the room presents techniques as separate exercises. Use its provided hints and commands, changing only what is necessary in the disposable VM.
+5. **Verify the result:** confirm the effective identity with `id` or `whoami` and collect the requested flag/evidence.
+6. **Explain prevention:** apply least privilege, correct file ownership and permissions, restrict sudo rules, patch vulnerable software, and secure scheduled jobs/services.
 
-1. Connect to the room with its supplied low-privileged account. Run `id`, `whoami`, `hostname`, and `uname -a` to establish context.\n2. Enumerate sudo rights with `sudo -l`, users/groups, SUID files, capabilities, writable paths, cron jobs, and running services using the task's commands.\n3. Check each finding against the room's evidence: version, permissions, ownership, and whether the current account can actually use it.\n4. Follow the relevant escalation path introduced by the task; keep proof and flags within the target.\n5. Avoid changing unrelated files or persistence.\n6. Explain the misconfiguration and remediation (least privilege, safe permissions, patched software, restricted sudo, and service hardening).
+## Notes
 
-## Notes to keep
+Keep a record of the exact enumeration command, finding, proof of exploitability, and remediation. Avoid persistence or changes unrelated to the challenge.
 
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
+## Sources
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20Privilege%20Escalation%22)
+- [Official TryHackMe room](https://tryhackme.com/room/linprivesc)
+- [GTFOBins: Unix binaries that can be misused](https://gtfobins.github.io/)
+- [TryHackMe community walkthrough index](https://github.com/Cajac/TryHackMe-Writeups/blob/main/Walkthroughs/Medium/Linux_Privilege_Escalation.md)
