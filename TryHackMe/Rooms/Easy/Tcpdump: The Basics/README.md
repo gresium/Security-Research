@@ -3,30 +3,29 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces command-line packet capture with tcpdump. It covers selecting interfaces, filtering traffic, and saving or reviewing captures for investigation.
+Capturing and inspecting network traffic from a terminal. You practise selecting an interface, narrowing packets with capture filters, and reading or saving PCAP evidence.
 
-## Tools and how they are used
+## Tools
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+- **tcpdump:** command-line packet capture and PCAP reader.
+- **AttackBox terminal and room network/capture:** use the interface or capture file specified in the task.
 
-## Suggested room workflow
+## Walkthrough workflow
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+1. List available interfaces with `ip a` or `tcpdump -D`. Use the interface named by the room.
+2. View a short live capture: `sudo tcpdump -i <INTERFACE> -nn`. The `-nn` option avoids resolving addresses and port numbers to names.
+3. Limit the capture to a protocol or host, for example `sudo tcpdump -i <INTERFACE> -nn host <IP>` or `sudo tcpdump -i <INTERFACE> -nn port 53`.
+4. Capture packets to a file: `sudo tcpdump -i <INTERFACE> -nn -w capture.pcap`. Stop with Ctrl+C when the task's traffic has been generated.
+5. Read the saved file: `tcpdump -nn -r capture.pcap`. Add a filter after the filename when the question asks for specific packets.
+6. Use verbose output (`-v`, `-vv`) when you need more protocol fields. Use `-A` or `-X` only when the task needs readable payload bytes.
+7. Record the exact filter and the packet evidence behind each answer. Capture only in the provided lab.
 
-## What to capture in the walkthrough
+## Filter syntax
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+Tcpdump uses **capture filters** (BPF), which select packets during capture or file reading. Examples include `host <IP>`, `src host <IP>`, `port 80`, and `tcp`. These differ from Wireshark display-filter syntax.
 
-## Research reference
+## Reference
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Tcpdump%3A%20The%20Basics%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Tcpdump - The Basics](https://tryhackme.com/room/tcpdump)
