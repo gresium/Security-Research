@@ -1,28 +1,75 @@
 # SQL Fundamentals
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [SQL Fundamentals](https://tryhackme.com/room/sqlfundamentals)  
+**Estimated time:** 120 minutes
 
-## What the room teaches
+## Overview
 
-How relational tables are queried with SQL: selecting columns, filtering rows, sorting results, and combining data. The focus is on understanding query structure used by applications and analysts.
+This beginner room covers database terminology and types before introducing SQL. Its tasks move through database and table statements, CRUD operations, clauses, operators, and functions. The examples below are syntax reminders; use the schema and exact values provided by each room question.
 
-## Tools
+## Tools and environment
 
-- **Room's SQL interface/database:** run the exercises against the provided dataset.
-- **SQL editor/terminal shown by TryHackMe:** use it to submit and inspect queries.
+- The SQL interface/database provided by the room.
+- No external database client is needed unless the room explicitly asks for one.
 
-## Step-by-step workflow
+## Task-by-task workflow
 
-1. Inspect the supplied schema and identify each table's columns and likely primary/foreign keys.
-2. Retrieve all rows from a named table with `SELECT * FROM <table>;`. Replace placeholders with the task's actual table name.
-3. Select only required fields: `SELECT <column1>, <column2> FROM <table>;`.
-4. Filter rows using `WHERE`, for example `SELECT * FROM <table> WHERE <column> = '<value>';`. Use `AND`/`OR` carefully and quote text values.
-5. Sort or limit results with `ORDER BY <column> ASC` and `LIMIT <number>` if the room's database supports those clauses.
-6. Use aggregate functions such as `COUNT(*)`, and group results with `GROUP BY` when a task asks for counts by category.
-7. Join related tables using the matching key: `SELECT ... FROM A JOIN B ON A.<key> = B.<key>;`.
-8. Run each task query, check the returned rows, then submit the answer. Keep SQL injection testing for the separate authorized web-app rooms.
+### 1. Introduction
 
-## Reference
+Review what a database stores and how a DBMS manages it. SQL is the language used to query and modify relational database data. The room is suitable for beginners; Linux fundamentals are helpful but not required.
 
-[TryHackMe: SQL Fundamentals](https://tryhackme.com/room/sqlfundamentals)
+### 2. Databases 101
+
+Identify the difference between a database, a table, a row/record, and a column/field. Use the room’s descriptions to distinguish relational databases from other database types; do not assume every database uses SQL.
+
+### 3. SQL
+
+Understand the basic query shape:
+
+```sql
+SELECT column_name
+FROM table_name;
+```
+
+Use `SELECT *` only when the question asks for all columns. Match table and column names exactly as shown in the room.
+
+### 4. Database and table statements
+
+Follow the task’s database and table examples. Common operations include selecting a database, listing tables, and describing a table’s columns. Use the syntax and DBMS specified by the lesson because commands differ between database systems.
+
+### 5. CRUD operations
+
+CRUD means Create, Read, Update, and Delete. In SQL these commonly map to `INSERT`, `SELECT`, `UPDATE`, and `DELETE`. Read the target table and `WHERE` condition carefully before any update or delete in a lab exercise.
+
+### 6. Clauses
+
+Apply clauses in the order and combination requested:
+
+```sql
+SELECT column_name
+FROM table_name
+WHERE condition
+ORDER BY column_name ASC
+LIMIT 10;
+```
+
+`WHERE` filters rows, `ORDER BY` sorts results, and `LIMIT` caps returned rows where supported.
+
+### 7. Operators
+
+Use comparison operators such as `=`, `!=`, `>`, and `<`, and combine conditions with `AND`, `OR`, or `NOT`. Parenthesize mixed conditions so the intended logic is unambiguous. Quote text values and leave numeric values unquoted when appropriate.
+
+### 8. Functions
+
+Use the function required by the question. Common examples include `COUNT(*)`, `SUM(column)`, `AVG(column)`, `MIN(column)`, and `MAX(column)`. When grouping results, include the non-aggregated selected columns in `GROUP BY`.
+
+### 9. Conclusion
+
+Check the returned rows before submitting an answer. Keep the exact query and relevant output as evidence. Treat SQL modification statements as lab-only operations.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/sqlfundamentals)
+- [SQL tutorial: SELECT statements](https://www.w3schools.com/sql/sql_select.asp)
