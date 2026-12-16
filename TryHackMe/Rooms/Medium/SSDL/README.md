@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the secure software development lifecycle and how security activities fit into each development phase. It covers integrating security requirements, reviews, testing, and remediation.
+security activities across the software development lifecycle. Introduces the secure software development lifecycle and how security activities fit into each development phase. It covers integrating security requirements, reviews, testing, and remediation.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+guided SDLC scenario, requirements/review/test artifacts.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Map the project stages shown in the room: requirements, design, implementation, testing, release, and maintenance.\n2. Add a security activity at each relevant stage (abuse cases/threat model, secure design review, code review, SAST/DAST, dependency checks, release controls, monitoring).\n3. For each scenario, identify when the weakness should have been prevented or detected.\n4. Choose a remediation workflow that assigns an owner and verifies the fix before release.\n5. Answer with the lifecycle stage, activity, and evidence from the scenario.\n6. Record how continuous feedback reduces late fixes and security debt.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SSDL%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SSDL%22)
