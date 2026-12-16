@@ -1,26 +1,15 @@
 # Cloud Computing
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Cloud Computing Fundamentals](https://tryhackme.com/room/cloudcomputingfundamentals)
+## Room objective
+This completed room introduces cloud service models, deployment models, elasticity, and shared responsibility. It explains how organizations consume compute, storage, and platform services without operating every physical component themselves.
 
-## What you learn
+## Walkthrough
+1. **Identify the service model.** Infrastructure as a Service provides configurable compute/network/storage; Platform as a Service manages more of the runtime; Software as a Service delivers a complete application. Responsibility shifts as abstraction increases.
+2. **Compare deployment models.** Public, private, hybrid, and community cloud describe who uses and operates the environment. They do not automatically determine whether the environment is secure.
+3. **Understand elasticity and measured service.** Cloud resources can scale and are billed by usage. This improves flexibility but makes identity controls, budgets, and monitoring important.
+4. **Apply shared responsibility.** The provider secures the underlying cloud infrastructure; the customer remains responsible for areas such as identities, data, configurations, and workloads according to the service model.
+5. **Assess a scenario.** Identify the data, identity, network, and service under discussion, then determine who configures and monitors each control.
+6. **Connect security controls.** Use least privilege, strong authentication, encryption, logging, backups, and configuration review. Misconfigured storage or overly broad access can expose data even when the provider's infrastructure is operating correctly.
 
-This introductory room explains why organizations use cloud computing and how cloud services support scalable applications. It introduces service models (IaaS, PaaS, SaaS), deployment models, regions and availability zones, and the difference between elasticity and traditional fixed-capacity infrastructure.
-
-## Room workflow
-
-1. Work through the lesson's cloud-computing scenarios and identify the business need being addressed, such as scaling or reducing the need to maintain physical hardware.
-2. Classify each example as **IaaS**, **PaaS**, or **SaaS** by checking how much of the operating system, runtime, and application the customer manages.
-3. Classify deployment examples as public, private, or hybrid according to who can use and operate the cloud environment.
-4. For region and availability questions, distinguish a geographic region from the isolated availability zones within it.
-5. Answer the knowledge checks from the described scenario: identify what the provider supplies and what the customer still configures or protects.
-
-## Key distinction
-
-Cloud computing describes delivery of computing resources over a network; the service model determines how much of the stack the provider manages. Do not assume moving a workload to the cloud transfers all security responsibility.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/cloudcomputingfundamentals)
-- [TryHackMe Computer Fundamentals module](https://tryhackme.com/module/computer-fundamentals)
+## Takeaway
+Cloud is an operating model, not a security guarantee. Always identify the exact service and responsibility boundary before deciding which control is missing.
