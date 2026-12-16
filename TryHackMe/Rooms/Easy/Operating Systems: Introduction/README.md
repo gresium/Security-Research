@@ -7,26 +7,24 @@
 
 Explains what operating systems do, including managing hardware, users, processes, memory, and filesystems. It also introduces common OS families and the ways users interact with them.
 
-## Tools and how they are used
+## What the room teaches
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+Explains what operating systems do, including managing hardware, users, processes, memory, and filesystems. It also introduces common OS families and the ways users interact with them.
 
-## Suggested room workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+guided lesson diagrams and OS interfaces.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. For each system example, identify the OS's role in managing processor time, memory, files, devices, and users.\n2. Distinguish user applications from operating-system services and the kernel.\n3. Compare desktop, server, mobile, and embedded OS examples from the lesson.\n4. Match the task's examples to process, memory, filesystem, driver, or access-control responsibilities.\n5. Complete the knowledge checks using those distinctions.\n6. Record the system component responsible and why.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Operating%20Systems%3A%20Introduction%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Operating%20Systems%3A%20Introduction%22)
