@@ -1,30 +1,18 @@
 # Passive Reconnaissance
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Passive Reconnaissance](https://tryhackme.com/room/passiverecon)
-
-## What you learn
-
-The room gathers information from public records and third-party services without directly probing the target. It covers WHOIS, DNS, search engines, social media, and public internet data, and asks you to reason about how each source can support an investigation.
+## Room objective
+This completed room practices gathering information about a target from public sources without directly probing the target's systems. It covers domain ownership, DNS data, public web records, and search-engine research.
 
 ## Tools
+WHOIS, `nslookup` or `dig`, search engines, certificate-transparency and internet-record sources referenced by the room. Use only data about the assigned or authorized target.
 
-- Browser and search engines
-- WHOIS / RDAP lookup
-- `nslookup` or `dig`
-- Public search and internet-record services referenced by the room
+## Investigation workflow
+1. **Define scope.** Record the exact domain and organization. Avoid treating similarly named domains or subsidiaries as automatically in scope.
+2. **Review registration information.** Query WHOIS and extract registrar, creation/expiry dates, and nameservers. Privacy redaction is common; missing registrant details are not evidence of wrongdoing.
+3. **Inspect DNS.** Query A/AAAA, MX, NS, and TXT records. Record values and TTLs; correlate subdomains or mail providers with other evidence.
+4. **Search public sources.** Use targeted search operators and public certificate or indexed-file sources. Keep the query, date, and source so another analyst can reproduce the result.
+5. **Correlate findings.** Verify that an IP, subdomain, or technology actually relates to the target. A shared hosting IP or stale page may belong to another customer or old infrastructure.
+6. **Produce a scoped inventory.** Separate verified facts, likely leads, and unverified assumptions. Passive discovery does not authorize active scanning.
 
-## Room workflow
-
-1. Start with the organization or domain supplied by the room. Keep a source URL and the exact query for each finding.
-2. Use WHOIS/RDAP to inspect registration data; note that privacy services or redaction can hide contact details.
-3. Use `nslookup` or `dig` for the requested DNS records (A, MX, NS, TXT, or other types). Interpret the record in context; DNS output alone does not establish that a service is vulnerable.
-4. Use search engines and the room's named public-data sources to find indexed pages, employee/public profile details, and exposed organizational information.
-5. Follow the task's questions about how the gathered information could help an attacker, while distinguishing confirmed facts from assumptions.
-6. Do not connect to, scan, or test the discovered systems. Direct interaction is active reconnaissance and outside this room's passive scope.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/passiverecon)
-- [ICANN Lookup](https://lookup.icann.org/en)
+## Reporting
+Include the source and observation date for each finding. Minimize personal data and stop when information is unrelated to the authorized objective.
