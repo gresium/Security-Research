@@ -14,7 +14,12 @@ CAPA CLI, provided sample executable, REMnux/FlareVM as supplied.
 
 ## Room workflow
 
-1. Use the sample file provided by TryHackMe; do not execute it. Record its filename and hash if the task asks.\n2. Run CAPA against the sample using the room's command (commonly `capa <file>`).\n3. Read the report by capability namespace (anti-analysis, communication, persistence, collection, or execution) and follow the rule/source references.\n4. Use the task's filter or output format to locate the requested capability and corroborate it in CAPA's evidence.\n5. Treat a capability match as evidence of code behavior, not proof that it executed.\n6. Record the match, related function/rule, and confidence/limitations.
+1. Use the sample file provided by TryHackMe; do not execute it. Record its filename and hash if the task asks.
+2. Run CAPA against the sample using the room's command (commonly `capa <file>`).
+3. Read the report by capability namespace (anti-analysis, communication, persistence, collection, or execution) and follow the rule/source references.
+4. Use the task's filter or output format to locate the requested capability and corroborate it in CAPA's evidence.
+5. Treat a capability match as evidence of code behavior, not proof that it executed.
+6. Record the match, related function/rule, and confidence/limitations.
 
 ## Notes to keep
 
