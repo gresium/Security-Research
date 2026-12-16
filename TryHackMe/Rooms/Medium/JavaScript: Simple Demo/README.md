@@ -27,4 +27,4 @@ Record the task, the exact command/request, the result, and the evidence that su
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22JavaScript%3A%20Simple%20Demo%22)
+[Official TryHackMe room](https://tryhackme.com/room/javascriptsimpledemo)
