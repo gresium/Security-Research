@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces dynamic application security testing against a running application. It explains what DAST can detect, how to interpret findings, and where it fits in a secure development process.
+testing a running web application and triaging dynamic findings. Introduces dynamic application security testing against a running application. It explains what DAST can detect, how to interpret findings, and where it fits in a secure development process.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+room application, browser, Burp Suite or specified DAST scanner.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Confirm the room's target URL, test account, and permitted scope; use the lab app only.\n2. Browse the application to build a sitemap and authenticate if the task requires it.\n3. Configure the room's scanner/test tool for the target and crawl only in-scope routes; avoid destructive or high-volume checks.\n4. Review findings one by one, reproduce the request manually, and distinguish confirmed vulnerabilities from scanner false positives.\n5. Record endpoint, input, response evidence, impact, and severity rationale.\n6. Retest after the room's proposed fix and note DAST limitations such as code paths it cannot reach.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22DAST%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22DAST%22)
