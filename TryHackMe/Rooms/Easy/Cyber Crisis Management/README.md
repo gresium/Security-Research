@@ -1,30 +1,16 @@
 # Cyber Crisis Management
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room addresses the organizational response to a major cyber crisis. It focuses on decision-making, roles, communications, business continuity, and coordination when technical response intersects with business impact.
 
-## What the room teaches
+## Crisis workflow
+1. **Activate the response structure.** Confirm incident severity, decision authority, technical lead, legal/privacy contacts, communications owner, and business stakeholders.
+2. **Establish a shared situation picture.** Record verified facts, affected services, current impact, open questions, and next update time. Mark assumptions clearly.
+3. **Set priorities.** Protect life/safety, contain ongoing harm, preserve critical evidence, and maintain essential services. Document trade-offs and who approved them.
+4. **Coordinate communications.** Use approved internal and external channels. Keep messages factual, consistent, audience-appropriate, and reviewed by the responsible functions.
+5. **Manage continuity and recovery.** Identify workarounds, recovery dependencies, backup integrity, and criteria for restoring systems. Avoid reconnecting unvalidated hosts.
+6. **Track decisions and actions.** Maintain a time-stamped decision log with owner, rationale, and outcome.
+7. **Conduct the post-crisis review.** Identify control gaps, process delays, and improvements with owners and dates.
 
-organizational decisions, communications, and continuity during a cyber crisis. Introduces how organizations coordinate during a cyber crisis. It covers roles, communication, decision-making, and continuity under incident pressure.
-
-
-## Tools and how to use them
-
-guided incident scenario and decision points.
-
-## Room workflow
-
-1. Read the scenario and identify the incident facts, uncertainty, affected services, and business priorities.
-2. Identify who leads incident command and which technical, legal, communications, and executive roles need involvement.
-3. Choose immediate containment actions while weighing evidence preservation and business impact.
-4. Draft clear internal/external communication based on confirmed facts; avoid speculation or premature attribution.
-5. Plan service continuity, recovery criteria, and stakeholder updates as the room requests.
-6. Record each decision, owner, rationale, and the next trigger for reassessment.
-
-## Notes to keep
-
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/cybercrisismanagement)
+## Takeaway
+Crisis management is not only technical containment. Clear authority, reliable facts, and coordinated communications prevent a technical incident from becoming a wider organizational failure.
