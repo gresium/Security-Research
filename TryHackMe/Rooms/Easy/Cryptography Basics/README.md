@@ -1,30 +1,15 @@
 # Cryptography Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces cryptographic goals and the difference between encoding, hashing, encryption, and digital signatures. It uses basic tools and examples to show how keys and algorithms protect information.
 
-## What the room teaches
+## Walkthrough
+1. **Classify the operation.** Encoding changes representation; hashing creates a one-way digest; encryption protects confidentiality and is reversible with a key; a signature provides authenticity and integrity verification.
+2. **Compare symmetric and asymmetric cryptography.** Symmetric encryption uses one shared secret key. Asymmetric cryptography uses a public/private key pair and supports key exchange and signatures.
+3. **Work through a cipher example.** Identify plaintext, ciphertext, algorithm, and key. Decrypt only when the correct key and mode are known; a successful-looking output may still be wrong.
+4. **Inspect hashes.** Use a command such as `sha256sum FILE` to calculate an integrity digest. Hashes do not hide the file and cannot be reversed to recover arbitrary plaintext.
+5. **Review key handling.** A strong algorithm cannot compensate for exposed, reused, or weak keys. Store private keys securely and rotate compromised secrets.
+6. **Apply TLS concepts.** Understand that TLS combines certificates, asymmetric methods, and symmetric session encryption to secure a connection.
 
-encryption, decryption, keys, and cryptographic goals. Introduces encryption, decryption, keys, and common cryptographic goals. It distinguishes ways data can be protected and prepares learners for more specific cryptography topics.
-
-
-## Tools and how to use them
-
-CyberChef for provided encodings; room's cipher exercises.
-
-## Room workflow
-
-1. For each example, identify whether it uses encoding, hashing, symmetric encryption, or asymmetric encryption.
-2. Work the room's cipher task by identifying the likely method from the clue, then use the matching operation/tool provided by the lesson.
-3. For symmetric encryption, record that the same secret key protects and recovers the data; for asymmetric encryption, distinguish public and private keys.
-4. Use CyberChef only on the supplied sample strings and verify decoded output against the expected format.
-5. Explain whether the operation provides confidentiality, integrity, authentication, or merely a representation change.
-6. Record algorithm, input, key (if applicable), and output; never expose real secrets.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/cryptographybasics)
+## Notes
+Record algorithm, key type, intended security property, and assumptions. Do not describe Base64 as encryption or a hash as encrypted data.
