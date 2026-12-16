@@ -32,4 +32,4 @@ guided lesson diagrams and OS interfaces.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Operating%20Systems%3A%20Introduction%22)
+[Official TryHackMe room](https://tryhackme.com/room/operatingsystemsintroduction)
