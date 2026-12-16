@@ -18,7 +18,12 @@ dig, nslookup, DNS record diagrams.
 
 ## Room workflow
 
-1. Use the room's domain in `dig <DOMAIN> A` or `nslookup <DOMAIN>` and identify the returned address.\n2. Query the record types used in the tasks: A/AAAA, CNAME, MX, TXT, NS, and PTR; distinguish what each record represents.\n3. Follow the resolver sequence in the diagrams: client stub, recursive resolver, authoritative server.\n4. For a reverse lookup task, query the supplied IP with `dig -x <IP>`.\n5. Compare TTL and authoritative answer fields when shown; do not treat cached results as proof of current ownership.\n6. Record the exact query, record type, and answer used for each task.
+1. Use the room's domain in `dig <DOMAIN> A` or `nslookup <DOMAIN>` and identify the returned address.
+2. Query the record types used in the tasks: A/AAAA, CNAME, MX, TXT, NS, and PTR; distinguish what each record represents.
+3. Follow the resolver sequence in the diagrams: client stub, recursive resolver, authoritative server.
+4. For a reverse lookup task, query the supplied IP with `dig -x <IP>`.
+5. Compare TTL and authoritative answer fields when shown; do not treat cached results as proof of current ownership.
+6. Record the exact query, record type, and answer used for each task.
 
 ## Notes to keep
 
