@@ -14,7 +14,12 @@ guided incident scenarios and response plan.
 
 ## Room workflow
 
-1. Read the incident report and establish what is known, when it happened, and which assets/users are affected.\n2. Map actions to preparation, detection/analysis, containment, eradication, recovery, and lessons learned.\n3. Choose containment proportionate to the evidence while preserving logs and forensic data.\n4. Identify who must be notified and what information should be documented in the scenario.\n5. Complete the tasks with a timeline, decisions, owners, and expected verification of recovery.\n6. Separate confirmed facts from assumptions and record evidence sources.
+1. Read the incident report and establish what is known, when it happened, and which assets/users are affected.
+2. Map actions to preparation, detection/analysis, containment, eradication, recovery, and lessons learned.
+3. Choose containment proportionate to the evidence while preserving logs and forensic data.
+4. Identify who must be notified and what information should be documented in the scenario.
+5. Complete the tasks with a timeline, decisions, owners, and expected verification of recovery.
+6. Separate confirmed facts from assumptions and record evidence sources.
 
 ## Notes to keep
 
