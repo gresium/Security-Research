@@ -1,30 +1,15 @@
 # REMnux: Getting Started
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces REMnux, a Linux toolkit environment for malware and document analysis. It familiarizes learners with the workspace and the types of utilities available for static and dynamic investigation.
 
-## What the room teaches
+## Walkthrough
+1. **Start the REMnux environment** provided by the room and identify its desktop, terminal, shared folders, and snapshot/reset options.
+2. **Inventory the tool categories.** Locate utilities for file identification, strings, hashing, document analysis, network simulation, and malware triage. Use help/man pages to understand safe operation.
+3. **Inspect a sample statically.** Calculate a hash, identify file type, extract strings or metadata, and look for indicators without executing the artifact.
+4. **Use network-analysis tools in an isolated context.** Where the room demonstrates simulated services, confirm the sample cannot reach the public internet and record the traffic generated.
+5. **Practice a repeatable workflow.** Preserve the original, make a working copy, log commands and outputs, and use snapshots to return to a clean state.
+6. **Summarize findings.** Separate static indicators from observed runtime behavior, include tool versions, and state what remains unknown.
 
-safe malware triage in the REMnux analysis environment. Introduces the REMnux toolkit and its role in malware analysis. It familiarizes learners with a Linux-based environment and tools used to inspect suspicious files.
-
-
-## Tools and how to use them
-
-REMnux tools such as file, hashes, strings, YARA, oledump, Wireshark, INetSim as tasked.
-
-## Room workflow
-
-1. Work only with the room's supplied sample in the isolated REMnux environment. Do not run unknown files on your host.
-2. Identify the file with `file <sample>` and calculate a hash with `sha256sum <sample>`; compare against any room reference.
-3. Extract static clues with `strings` or the specific tool introduced in the task.
-4. Use YARA or oledump only for the relevant rule/Office-file task; preserve command output and identify the matched artifact.
-5. For network-behavior exercises, use the room's isolated INetSim/network setup and inspect traffic with Wireshark.
-6. Summarize evidence and keep dynamic analysis isolated; do not connect malware to the public internet.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/remnuxgettingstarted)
+## Safety
+REMnux is an analysis environment, not a guarantee that malware is harmless. Keep samples isolated, disable unintended shared folders/network paths, and never execute unknown files on a host machine.
