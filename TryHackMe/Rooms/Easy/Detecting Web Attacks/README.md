@@ -1,52 +1,102 @@
 # Detecting Web Attacks
 
 **Difficulty:** Easy  
+**Estimated time:** 60 minutes  
 **Platform:** TryHackMe  
-**Room:** [Detecting Web Attacks](https://tryhackme.com/room/detectingwebattacks)
+**Official room:** [Detecting Web Attacks](https://tryhackme.com/room/detectingwebattacks)
 
-## What the room teaches
+## Room objective
 
-This SOC investigation covers common web attacks, access-log detection, packet-level investigation, and web application firewalls. In the TryBankMe scenario, correlate the web server's `access.log` with the user's `traffic.pcap` to reconstruct directory fuzzing, a login brute-force, and SQL injection. Access logs can reveal request paths, status codes, timing, and User-Agent strings, while packet captures can expose request bodies and database traffic that the logs omit.
+Investigate a breach at the fictional TryBankMe service by correlating a web server access log with a packet capture. The room moves from client-side and server-side attack concepts to log analysis, Wireshark analysis, and a simple WAF rule.
 
-## Tools and what they do
+The lab files are on the desktop of the deployed room machine:
 
-- **Desktop text editor / terminal:** open the supplied `access.log`; search and compare entries by timestamp, path, status code, response size, and User-Agent.
-- **CyberChef (URL Decode) or a local decoder:** decode an encoded SQLi value copied from the log without changing the original evidence.
-- **Wireshark:** inspect `traffic.pcap`; display filters narrow packets, and **Follow Stream** reconstructs a conversation.
-- **TryHackMe desktop files:** the room supplies the log and packet capture. Analyze those files rather than generating attacks against another system.
+- `access.log` — request metadata, including timestamp, path, status, response size, referrer, and User-Agent.
+- `traffic.pcap` — captured HTTP traffic, including form bodies and responses that are absent from the access log.
 
-## Room walkthrough
+## Tools
 
-### 1. Read the access log and reconstruct the sequence
+- **TryHackMe lab desktop:** contains the two investigation artifacts.
+- **Text editor / terminal:** inspect `access.log`; `head`, `tail`, and text search help narrow the file.
+- **Wireshark:** filter HTTP packets, inspect request fields, and reconstruct request/response pairs with **Follow → HTTP Stream**.
+- **URL decoder:** decode the `q` query value logged for the SQL injection request. Decode once and preserve punctuation.
 
-1. Open `access.log` from the desktop. Keep the original unchanged.
-2. Read entries chronologically. Note the client IP, timestamp, method/path, status, response size, referrer, and User-Agent.
-3. Find the directory-fuzzing burst: repeated requests for different paths, often with many 404s and some 200 responses. The User-Agent on those lines answers the directory-fuzzing question.
-4. Continue forward in time to the repeated login submissions. The page is the path receiving the burst of login attempts; compare status/size changes to identify the successful request and redirect.
-5. For the SQLi question, search the log for **`changeusername.php`**. The task asks for the payload submitted to that form. Copy the complete parameter value from that request and URL-decode it once (CyberChef's **URL Decode**, or Python `urllib.parse.unquote()`). Preserve punctuation, quotes, and spaces exactly.
-6. The room's teaching example also mentions SQLi against a `/search` form. That is an example attack sequence; it is not the endpoint named in the investigation question. Use the actual TryBankMe log evidence for `changeusername.php`.
+## Task-by-task walkthrough
 
-### 2. Continue the investigation in Wireshark
+### Task 1 — Introduction
 
-1. Open the desktop file `traffic.pcap` in Wireshark.
-2. Start with the display filter `http` to inspect web requests and responses. Sort by time and follow the same attack sequence you identified in the log.
-3. To find the successful brute-force credential, inspect the login POST request/response sequence. Right-click a relevant packet and select **Follow → HTTP Stream**; inspect the request body and correlate the successful response with the log's redirect/status change.
-4. For the stolen database flag, look for the MySQL exchange as well as HTTP. Try the Wireshark display filter `mysql`; if the dissector does not label it, use `tcp.port == 3306` and inspect the conversation.
-5. Right-click a packet in the database conversation and use **Follow → TCP Stream** (or **Follow → MySQL Stream** if available). Read the client query and server response; the flag is in the database result returned in that conversation, not necessarily in the HTTP stream.
-6. If a stream shows no flag, return to the packet list and choose the MySQL/database conversation associated with the SQLi timeline. Confirm the query and result packets belong to the same TCP conversation and inspect the opposite stream direction too.
-7. Record the stream number and packet evidence for the recovered password and flag.
+Read the objectives and prerequisites, start the lab machine, and submit the acknowledgment. The practical work uses basic web attack concepts, access-log reading, and packet inspection.
 
-### 3. Understand the detection and visibility limits
+### Task 2 — Client-side attacks
 
-- Access logs can show request metadata and often GET query strings, but usually do **not** contain POST bodies or the full database result.
-- Packet captures can show HTTP bodies and database protocol exchanges when they are unencrypted and captured.
-- XSS executes in a user's browser; server-side access logs may not show what the script did in that browser.
-- A WAF can inspect web requests and apply signature, reputation, and rate-limit rules. A User-Agent block is only one indicator and can be evaded by changing the string.
+The task distinguishes attacks against a user's behavior or device from attacks against a server. It introduces XSS, CSRF, and clickjacking, and explains why server logs and network captures may not show what happens inside a victim's browser.
 
-## Evidence checklist
+For the questions, use the class name given in the opening definition, then the abbreviation of the attack the room explicitly calls the most common client-side attack.
 
-For each answer, keep the log line or packet/stream that proves it. Decode the SQLi payload once, and do not substitute a guess based on the room's illustrative `/search` example for the actual `changeusername.php` evidence.
+### Task 3 — Server-side attacks
 
-## Reference
+This section covers attacks against a web server, application code, or backend, including brute force, SQL injection, and command injection. The question about abusing forms to dump database contents refers to SQL injection.
 
-[Official TryHackMe room page](https://tryhackme.com/room/detectingwebattacks)
+### Task 4 — Log-based detection
+
+1. Open `access.log` from the desktop. In a terminal, you can use:
+   ```bash
+   cd ~/Desktop
+   head -n 20 access.log
+   tail -n 20 access.log
+   ```
+2. Read the entries in timestamp order. Each line records fields such as client IP, timestamp, method/path, status code, response size, referrer, and User-Agent.
+3. **Directory fuzzing:** near the beginning, find the burst of GET requests from one client to many different paths. Repeated 404s mixed with successful responses indicate path discovery. Read the User-Agent at the end of those lines; the room's investigation data identifies it as `FFUF v2.1.0`.
+4. **Brute force:** find the repeated POST requests with a different User-Agent. The page being attacked is `login.php`. A changed response followed by a 302 redirect to `/account` marks the successful login; the access log does not show the submitted password.
+5. **SQL injection:** near the end, find the request to `/account/changeusername.php`. Copy the value of its `q=` parameter and URL-decode it once. The complete decoded payload in the room is:
+   ```text
+   %' OR '1'='1
+   ```
+
+**Important path distinction:** `/search` appears in the room's earlier illustrative attack example. It is not the endpoint used by the TryBankMe investigation question. For the actual log question, inspect `/account/changeusername.php` and its `q` parameter.
+
+### Task 5 — Network-based detection
+
+1. Open `traffic.pcap` in Wireshark.
+2. To narrow the capture to HTTP requests, use:
+   ```wireshark
+   http
+   ```
+   For the login submissions specifically, use:
+   ```wireshark
+   http.request.method == "POST"
+   ```
+3. Locate the POST to `/login.php` that receives a 302 response redirecting to `/account`. Right-click that request or its matching response and choose **Follow → HTTP Stream**. Read the request body in the same stream; the successful password is `astrongpassword123`.
+4. To inspect the SQLi result, locate the HTTP request to `/account/changeusername.php` carrying the encoded `q` value from Task 4. Follow **that request's** HTTP stream and inspect the server response.
+5. In the returned table, find the row whose username is `flag`; the flag is in that row's email field. Do not search for a `/search` request, and do not assume unrelated adjacent packets belong to this exchange. Use the stream tied to `changeusername.php`.
+6. If you see no flag, return to the packet list, clear the filter, find the `changeusername.php` request by URI, and follow its matching HTTP stream. The response body may be compressed; Wireshark normally decodes HTTP content automatically. Confirm you are viewing the server-to-client response, not only the request.
+
+The password written in the illustrative attack sequence is not the answer to this investigation. Use the credential in the successful login stream from the supplied PCAP.
+
+### Task 6 — Web Application Firewall
+
+A WAF examines and filters web requests before they reach the application. The task asks for a rule matching a User-Agent and blocking the request. Use the two-line structure shown in the room, replacing the sample value with `BotTHM`:
+
+```text
+IF User-Agent CONTAINS "BotTHM"
+THEN block
+```
+
+The lesson also discusses reputation checks, custom application rules, rate limiting, and challenge-response controls. A User-Agent rule alone is not reliable because an attacker can change that string.
+
+### Task 7 — Conclusion
+
+Complete the final confirmation and check that the room progress reaches 100%.
+
+## Investigation notes
+
+- Access logs can show request metadata and logged query strings, but usually omit POST bodies and response contents.
+- Packet captures can reveal HTTP form data and server responses that are unavailable in access logs.
+- Correlate by timestamp, endpoint, client, and response behavior; packet rows beside each other are not automatically the same application transaction.
+- Preserve each answer's evidence: the log line, HTTP request, matching response, or decoded database row.
+
+## Sources
+
+- [Official TryHackMe room and task instructions](https://tryhackme.com/room/detectingwebattacks)
+- [TryHackMe Detecting Web Attacks walkthrough — task-by-task artifact locations](https://trustcyber.ca/tryhackme/detectingwebattacks/)
+- [Independent packet-analysis walkthrough](https://jameskaois.com/posts/tryhackme-detecting-web-attacks-room-walkthrough/)
