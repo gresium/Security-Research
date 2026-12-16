@@ -3,30 +3,26 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains XML external entity injection and how unsafe XML parsing can disclose files or trigger server-side requests. It covers parser behavior and secure configuration.
+XML external entity injection occurs when an unsafe XML parser resolves attacker-controlled external entities. The room demonstrates how XML features can expose files or make server-side requests, and how parser configuration prevents it.
 
-## Tools and how they are used
+## Tools
 
-Burp Suite or browser requests to the lab app and an XML parser target; inspect XML input and entity resolution behavior.
+- **Browser and Burp Suite Repeater:** inspect and edit the XML body sent to the lab endpoint.
+- **curl:** send a reproduced lab request if the task calls for it.
+- **TryHackMe target:** use only the supplied application and task paths.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Locate XML input, test the room's controlled entity cases, observe whether local/external entities resolve, and document parser hardening and input-validation defenses.
+1. Start the target and locate the feature that accepts XML, such as a form, API request, or document upload.
+2. Intercept the request. Confirm the content type and inspect the XML structure and fields expected by the application.
+3. Replay the ordinary request in Repeater to establish a baseline response.
+4. In the lab exercise, add the entity declaration and reference exactly as the task instructs. Begin with a harmless local test and observe whether the parser expands it.
+5. For file disclosure or SSRF tasks, use only the specific file or internal endpoint named in the room. Compare the response and preserve the evidence that the entity was resolved.
+6. Identify whether the parser's behavior exposes local data, causes an outbound request, or returns data out-of-band; answer each question from the demonstrated result.
+7. Defensive lesson: disable DTD/external entity processing, use a hardened parser, validate expected XML structure, and restrict server egress.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22XXE%20Injection%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: XXE Injection](https://tryhackme.com/room/xxeinjection)
