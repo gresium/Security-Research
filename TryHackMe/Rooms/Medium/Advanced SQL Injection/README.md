@@ -3,30 +3,26 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Builds on SQL injection fundamentals with more complex techniques and database behavior. It practices identifying injection points and understanding the impact of unsafe query construction.
+Advanced SQL injection concepts in a controlled web lab, including reasoning about query context, database behavior, and second-order injection. The goal is to understand why unsafe query construction fails and how to verify a finding methodically.
 
-## Tools and how they are used
+## Tools
 
-The room's web app, browser/Burp Suite, SQL syntax, and sqlmap only when the room explicitly uses automation.
+- **Browser and Burp Suite Repeater:** inspect and replay the application's requests.
+- **sqlmap:** only for the room's tasks that explicitly introduce automated testing; manual reasoning comes first.
+- **TryHackMe target and supplied account/data:** the authorized scope.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Find the input that reaches a query, determine whether the behavior is error-, boolean-, or time-based, test minimally in the lab, and document the database impact and parameterized-query defense.
+1. Start the target and map the relevant pages, forms, and parameters. Record a normal request and response.
+2. Test a candidate input in Repeater with a harmless quote or delimiter. Look for a changed response, database error, or timing difference; one error alone is not proof.
+3. Determine the input context from the task (string, numeric, or another query position). Use the room's examples to reason about how the query is assembled.
+4. Follow the task's union, blind, or database-specific exercise one question at a time. Change one parameter at a time and preserve the request/response evidence.
+5. For second-order injection, trace where data is first stored and where it is later used. The dangerous query may occur on a different page from the original input.
+6. If instructed to use sqlmap, target only the assigned URL/request and begin with the specified parameter; avoid broad options that modify data.
+7. Record the vulnerable input, observed behavior, database context, and the secure fix: parameterized queries, least-privileged DB accounts, and safe error handling.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Advanced%20SQL%20Injection%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Advanced SQL Injection](https://tryhackme.com/room/advancedsqlinjection)
