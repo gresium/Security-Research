@@ -1,28 +1,38 @@
 # The Building Blocks of AI
 
-## Room overview
+## Room summary
 
-An introductory AI and machine-learning room that explains core concepts behind modern AI systems, including models, training data, neural networks, and large language models. It prepares learners to reason about how AI systems work before studying their security risks.
+This completed introductory room explains AI and machine learning, the categories of learning algorithms, neural networks and deep learning, and how large language models fit into the broader picture. It is the entry point for the TryHackMe AI Security path and includes guided interactions with the room's AI agents.
 
-## Tools and concepts
+## Walkthrough
 
-Room text and exercises; no specialist security tooling
+### 1. Establish the vocabulary
 
-## Workflow
+Distinguish AI as the broad field from machine learning, where a system learns patterns from data. Deep learning uses multi-layer neural networks. An LLM is a model trained to process and generate language; it predicts likely token sequences rather than reasoning exactly like a person.
 
-1. Distinguish artificial intelligence, machine learning, deep learning, and generative AI using the room’s examples.
-2. Trace the basic lifecycle from training data to model behavior and generated output.
-3. Identify the roles of neural networks, tokens, and prompts at a high level.
-4. Connect data quality and model behavior to security and privacy concerns.
-5. Write a short glossary in your own words and note what the room leaves outside its introductory scope.
+### 2. Review the room's AI-agent platform
 
-## Notes to capture
+Use the provided agent interface to follow the room's explanation and answer its prompts. Treat the agent as a teaching interface: verify its explanations against the task material and keep notes in your own words.
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+### 3. Classify machine-learning tasks
 
-## Safety and scope
+For each mission, identify the learning setup and justify it:
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+- **Supervised:** examples include labels or correct answers.
+- **Unsupervised:** the system finds patterns in unlabelled data.
+- **Semi-supervised:** a small labelled set guides learning over more unlabelled data.
+- **Reinforcement:** actions receive rewards or penalties from an environment.
+
+The important step is explaining why the scenario fits the category, not memorizing a label.
+
+### 4. Trace a neural network's flow
+
+In the guided classification exercise, describe raw input features at the input layer, identify patterns combined in hidden layers, and select an output classification. The exercise illustrates that learned weights connect nodes and influence the model's output.
+
+### 5. Connect the foundations to security
+
+Relate data quality and model behavior to security: contaminated training data can shift behavior, sensitive data can appear in outputs, and model integrations can expose new attack surfaces. These are starting concepts for the subsequent AI-security rooms, not a complete threat model.
+
+## Key notes
+
+Keep definitions for AI, ML, deep learning, neural network, model, training data, token, and LLM. For each example, write the input, what the model learns or processes, and the output. This makes later threat analysis easier.
