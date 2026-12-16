@@ -1,28 +1,38 @@
-# OWASP Top 10 2025 - IAAA Failures
+# OWASP Top 10 2025: IAAA Failures
 
-## Room overview
+## Room summary
 
-The first OWASP Top 10 2025 learning room examines identification, authentication, authorization, and accountability failures. It focuses on how identity and access-control weaknesses create exploitable paths and how to recognize safer design.
+This completed room covers the OWASP Top 10 2025 categories connected to Identity, Authentication, Authorisation, and Accountability: A01 Broken Access Control, A07 Authentication Failures, and A09 Logging & Alerting Failures. Its practical challenges demonstrate how failures at these layers can expose other users' data or hide malicious activity.
 
-## Tools and concepts
+## Tools and setup
 
-Room-provided web application, browser, Burp Suite where HTTP requests need inspection
+Start the practical VM and use the AttackBox or a VPN-connected browser. Burp Suite is useful for capturing and changing HTTP requests. Use only the accounts, records, and target provided in the room.
 
-## Workflow
+## Walkthrough
 
-1. Map the user roles, login flow, session behavior, and actions available to each identity.
-2. Test authentication and authorization separately: a valid login does not prove a user is allowed to perform every action.
-3. Inspect object identifiers and role-sensitive requests for access-control gaps using only the room accounts and data.
-4. Review accountability evidence such as audit events and determine whether sensitive actions can be attributed.
-5. For each finding, record preconditions, impact, evidence, and a control such as server-side authorization checks or secure session handling.
+### 1. Model IAAA
 
-## Notes to capture
+Keep the sequence clear:
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+1. **Identity:** which account or service is acting?
+2. **Authentication:** how is that identity proved?
+3. **Authorisation:** what may it do?
+4. **Accountability:** can the action be recorded and attributed?
 
-## Safety and scope
+A failure earlier in the chain can undermine later controls.
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+### 2. A01: Broken Access Control
+
+Log in with the room account and inspect normal requests for user IDs, record IDs, and role-sensitive actions. Replay a request in Burp after changing only the object identifier or action. Check whether the server authorizes the current user on every request; do not rely on the interface hiding a button.
+
+### 3. A07: Authentication Failures
+
+Review registration, login, and session behavior in the practical. Test the room's supplied identity edge cases and observe whether the server canonicalizes usernames consistently. Compare failed and successful login responses without inferring account existence from one signal alone. Record what the session cookie does after authentication.
+
+### 4. A09: Logging and alerting failures
+
+Perform the permitted room actions and inspect the available records or responses for whether security-relevant events are logged and alerted on. Consider whether the event contains an actor, action, target, timestamp, and outcome. A log entry without detection or actionable context may not support timely response.
+
+## Findings and defenses
+
+Authorization must be enforced server-side for each object and action. Authentication should use robust credential and session controls. Logging should record meaningful events, protect log integrity, and feed alerts for high-risk activity. The room connects these controls: identify the actor, verify the identity, authorize the action, and preserve evidence of what occurred.
