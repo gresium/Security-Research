@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces encryption, decryption, keys, and common cryptographic goals. It distinguishes ways data can be protected and prepares learners for more specific cryptography topics.
+encryption, decryption, keys, and cryptographic goals. Introduces encryption, decryption, keys, and common cryptographic goals. It distinguishes ways data can be protected and prepares learners for more specific cryptography topics.
 
-## Tools and how they are used
 
-The room's browser-based exercises, CyberChef, and command-line crypto utilities only where specified. Focus on encoding versus hashing versus encryption and key operations.
+## Tools and how to use them
 
-## Suggested room workflow
+CyberChef for provided encodings; room's cipher exercises.
 
-Classify the input and the cryptographic operation first, use the matching tool or provided parameters, then verify the result and explain what security property the method provides.
+## Room workflow
 
-## What to capture in the walkthrough
+1. For each example, identify whether it uses encoding, hashing, symmetric encryption, or asymmetric encryption.\n2. Work the room's cipher task by identifying the likely method from the clue, then use the matching operation/tool provided by the lesson.\n3. For symmetric encryption, record that the same secret key protects and recovers the data; for asymmetric encryption, distinguish public and private keys.\n4. Use CyberChef only on the supplied sample strings and verify decoded output against the expected format.\n5. Explain whether the operation provides confidentiality, integrity, authentication, or merely a representation change.\n6. Record algorithm, input, key (if applicable), and output; never expose real secrets.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Cryptography%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Cryptography%20Basics%22)
