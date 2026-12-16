@@ -1,29 +1,23 @@
 # Networking Secure Protocols
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Networking Secure Protocols](https://tryhackme.com/room/networkingsecureprotocols)
 
-## What the room teaches
+## What you learn
 
-secure network protocols and their plaintext alternatives. Explains how encryption and secure alternatives protect network communication. It covers TLS, secure web and email protocols, SSH, and VPN concepts.
-
-
-## Tools and how to use them
-
-lesson protocol diagrams; Wireshark if a capture is supplied.
+This room examines how TLS, SSH, and VPNs protect network traffic at different layers. It compares secure protocols with plaintext alternatives and explains what encryption can and cannot guarantee.
 
 ## Room workflow
 
-1. For each service, identify the insecure protocol and its protected counterpart (for example HTTP/HTTPS, FTP/SFTP, Telnet/SSH, or email variants).
-2. Record transport and common port only as stated in the lesson, and note what TLS protects.
-3. Compare encryption in transit with application authentication and endpoint security; TLS does not guarantee a trustworthy site.
-4. If a capture is supplied, filter to the protocol and inspect whether content is readable or protected.
-5. Answer by matching the threat (credential sniffing, tampering, impersonation) to the appropriate protocol/control.
+1. For each protocol example, identify the communication being protected and the relevant OSI/TCP-IP layer.
+2. Compare the plaintext service with its secure counterpart as described in the lesson; explain which data or credentials an observer could read without encryption.
+3. For TLS, distinguish encryption in transit from server identity verification. A secure connection depends on validating certificates and configuring the protocol correctly.
+4. For SSH, identify how it protects remote administration and why it is preferred to Telnet for interactive shell access.
+5. For VPN scenarios, identify the tunnel endpoints and which traffic is carried through the tunnel; a VPN does not automatically make the destination or endpoint trustworthy.
+6. Use the room's diagrams and knowledge checks to match each threat to the appropriate protection, and note any residual risk.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/networkingsecureprotocols)
+- [Official TryHackMe room](https://tryhackme.com/room/networkingsecureprotocols)
+- [TryHackMe Networking module](https://tryhackme.com/module/networking)
