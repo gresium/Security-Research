@@ -27,4 +27,4 @@ Record each task, exact command/request, result, and evidence. Use only the room
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Windows%20Privilege%20Escalation%22)
+[Official TryHackMe room](https://tryhackme.com/room/windowsprivesc20)
