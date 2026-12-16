@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Hydra as a network login testing tool in an authorized lab. It demonstrates how weak credentials can be tested and why rate limits, MFA, and strong passwords matter.
+controlled online login testing against the room service. Introduces Hydra as a network login testing tool in an authorized lab. It demonstrates how weak credentials can be tested and why rate limits, MFA, and strong passwords matter.
 
-## Tools and how they are used
 
-THC Hydra and the lab's supplied service/wordlist. Use the protocol module and exact target parameters specified by the room; only test the assigned machine.
+## Tools and how to use them
 
-## Suggested room workflow
+Hydra, supplied test target/account and room wordlist.
 
-Confirm the service and authorized account scope, use the room's credential list with a controlled rate, interpret successful versus failed responses, and explain defenses such as MFA, throttling, and strong passwords.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the task for the exact protocol, target IP, port, login endpoint, field names, and allowed wordlist.\n2. Confirm the room host is reachable and identify the service before attempting authentication.\n3. Use the command pattern shown in the task, substituting only its lab values; constrain the username/password list and request rate.\n4. Observe Hydra's success output and verify the credential by logging in once to the room service.\n5. Stop after obtaining the requested proof; avoid running against real services or large unapproved lists.\n6. Record the command, scope, result, and defensive controls: MFA, throttling/lockout, strong password screening, and monitoring.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Hydra%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Hydra%22)
