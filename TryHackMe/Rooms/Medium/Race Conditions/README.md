@@ -1,30 +1,35 @@
-# Race Conditions
+# Race Conditions Challenge
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Race Conditions Challenge](https://tryhackme.com/room/raceconditions)
 
-## What the room teaches
+## What you learn
 
-timing-dependent file access races in SUID programs. Explains race conditions that occur when application behavior depends on the timing of concurrent requests. It practices identifying timing-sensitive flaws and understanding their impact.
+This hands-on Linux challenge contains three independent vulnerable SUID programs in the `walk`, `run`, and `sprint` home directories. Each program has source code and a protected flag. The objective is to understand the check/use timing flaw in each program and retrieve the corresponding flag inside the authorized VM.
 
+## Tools
 
-## Tools and how to use them
-
-SSH terminal, C source files, gcc, shell scripts, supplied room VM.
+- TryHackMe lab VM
+- SSH client
+- Linux shell, `ls`, `cat`, and file-permission inspection
+- The supplied C source and vulnerable binaries
+- Compiler or scripting tools only if the challenge instructions require them
 
 ## Room workflow
 
-1. Connect to the room VM with the provided credentials (`race` / `car` if still shown by the room) and read the instructions/source before running anything.
-2. Inspect the three challenge directories under `/home/walk`, `/home/run`, and `/home/sprint`; identify the vulnerable SUID program and the relevant check/use sequence.
-3. Read each C source file and understand the intended file/permission check before compiling or running the challenge.
-4. Follow the room task for each race: create the required file/symlink condition, run the provided program or loop, and observe when the check/use timing can be changed.
-5. Retrieve only the task's authorized proof/flag and note which race condition succeeded.
-6. Explain mitigations such as atomic operations, safe file descriptors, privilege dropping, and avoiding check-then-use path patterns.
+1. Start the VM, allow several minutes for it to initialize, then connect with the room credentials: username `race`, password `car`.
+2. Inspect `/home/walk`, `/home/run`, and `/home/sprint`. For each challenge, compare the source file, binary permissions, and protected flag permissions before attempting the race.
+3. Begin with Walk as recommended by the room. Trace the program's file check and subsequent file use; identify the interval in which a path or file can change.
+4. Follow the challenge's prescribed method to trigger the timing window. Keep the attempt confined to the challenge binary and its files; avoid modifying unrelated system paths.
+5. Repeat the source-to-behavior analysis separately for Run and Sprint. They are independent challenges, so a successful method for one should not be assumed to work for the others.
+6. Read each flag only after the corresponding challenge binary grants the intended access. Record which directory produced each answer.
 
-## Notes to keep
+## Defensive lesson
 
-Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
+Avoid check-then-use operations on attacker-controlled paths. Use safe file-descriptor based operations, atomic primitives, and appropriate privilege reduction so path changes cannot redirect a privileged program between validation and use.
 
-## Reference
+## Sources
 
-[Official TryHackMe room](https://tryhackme.com/room/raceconditionsattacks)
+- [Official TryHackMe challenge](https://tryhackme.com/room/raceconditions)
+- [OWASP: Race Conditions](https://owasp.org/www-community/pages/vulnerabilities/race_conditions)
