@@ -7,26 +7,24 @@
 
 Explains the main components behind a website, including clients, servers, DNS, HTTP, and web content. It gives a foundation for understanding how browsers request and display pages.
 
-## Tools and how they are used
+## What the room teaches
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+Explains the main components behind a website, including clients, servers, DNS, HTTP, and web content. It gives a foundation for understanding how browsers request and display pages.
 
-## Suggested room workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+browser developer tools, DNS lookup, HTTP(S) request.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Trace a URL from browser input: scheme, hostname, port, path, and query string.\n2. Follow the lesson's DNS resolution example to map the hostname to an IP address.\n3. Open browser developer tools and inspect a page request: method, host, path, status, and response content type.\n4. Distinguish the web server response from browser-side rendering and JavaScript execution.\n5. Compare HTTP with HTTPS and identify where TLS protects the connection.\n6. Answer the tasks by naming which component performs each step: browser/client, DNS resolver, server, or network.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22How%20Websites%20Work%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22How%20Websites%20Work%22)
