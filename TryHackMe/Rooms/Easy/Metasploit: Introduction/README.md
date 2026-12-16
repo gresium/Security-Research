@@ -14,7 +14,12 @@ msfconsole and the room's intentionally vulnerable target.
 
 ## Room workflow
 
-1. Start `msfconsole` in the AttackBox and use `help` or `search <term>` to locate the module the task names.\n2. Read the module information and required options with `info` and `show options` before running it.\n3. Set only the room target values (`RHOSTS`, `RPORT`, and any required local callback setting) from the task instructions.\n4. Confirm the module and target are correct, then run the lab exercise with `check` if supported and `run`/`exploit` as instructed.\n5. Inspect the resulting session with `sessions -l` and interact only with the room target.\n6. Record module name, options, outcome, and evidence. Do not use modules against public or unapproved hosts.
+1. Start `msfconsole` in the AttackBox and use `help` or `search <term>` to locate the module the task names.
+2. Read the module information and required options with `info` and `show options` before running it.
+3. Set only the room target values (`RHOSTS`, `RPORT`, and any required local callback setting) from the task instructions.
+4. Confirm the module and target are correct, then run the lab exercise with `check` if supported and `run`/`exploit` as instructed.
+5. Inspect the resulting session with `sessions -l` and interact only with the room target.
+6. Record module name, options, outcome, and evidence. Do not use modules against public or unapproved hosts.
 
 ## Notes to keep
 
