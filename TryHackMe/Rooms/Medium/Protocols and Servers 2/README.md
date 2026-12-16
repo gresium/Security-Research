@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Builds on common network protocol knowledge and explores secure communication and protocol attack scenarios. It focuses on how encryption and protocol design affect traffic analysis.
+protocol behavior and server interactions in network traffic. Builds on common network protocol knowledge and explores secure communication and protocol attack scenarios. It focuses on how encryption and protocol design affect traffic analysis.
 
-## Tools and how they are used
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+## Tools and how to use them
 
-## Suggested room workflow
+room diagrams, supplied PCAP, Wireshark/tcpdump if provided.
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the protocol/service and its client/server roles from the task.\n2. Inspect the supplied exchange or capture and note ports, request/response direction, and whether content is encrypted.\n3. Follow the relevant TCP stream in Wireshark and identify authentication, command, or data-transfer stages when visible.\n4. Compare secure and insecure variants as the room asks; explain what an observer can infer or read.\n5. Answer from the packet fields and protocol sequence, not from port number alone.\n6. Record the protocol, evidence packet/stream, and security implication.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Protocols%20and%20Servers%202%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Protocols%20and%20Servers%202%22)
