@@ -3,30 +3,26 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains how cryptographic hashes create fixed-length representations of data. It covers integrity checking, password storage, and why hashes differ from encryption.
+Cryptographic hash functions, integrity verification, and password-hash concepts. A hash is a one-way digest, not encryption: it has no key that reverses it.
 
-## Tools and how they are used
+## Tools
 
-The room's browser-based exercises, CyberChef, and command-line crypto utilities only where specified. Focus on encoding versus hashing versus encryption and key operations.
+- **sha256sum / md5sum:** calculate local file digests for integrity comparisons.
+- **John the Ripper or an approved hash-identification utility:** used only in the room's supplied password-hash exercises.
+- **Provided hashes and wordlists:** use the lab's data, not real account hashes.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Classify the input and the cryptographic operation first, use the matching tool or provided parameters, then verify the result and explain what security property the method provides.
+1. Read the task's definition of a hash and distinguish hashing from encryption and encoding.
+2. Calculate a digest for a sample file using `sha256sum <FILE>`. Change one byte and hash it again to observe the avalanche effect.
+3. Compare two digests to verify whether files match; matching hashes are evidence of integrity, subject to the algorithm's collision properties.
+4. For a supplied password hash, identify its format using the clues or tool the room teaches. Do not assume the hash type from its length alone.
+5. If the task asks you to recover a lab password, use the provided wordlist with the instructed tool. For John, the general pattern is `john --wordlist=<WORDLIST> <HASH_FILE>`, then `john --show <HASH_FILE>`.
+6. Explain why a password hash should be salted and processed with a password-hashing algorithm such as Argon2id, scrypt, bcrypt, or PBKDF2 rather than a fast general-purpose digest.
+7. Record the algorithm, input, output, and answer evidence for each task.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Hashing%20Basics%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Hashing Basics](https://tryhackme.com/room/hashingbasics)
