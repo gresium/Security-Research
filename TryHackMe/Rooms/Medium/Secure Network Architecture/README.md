@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces how to design network architecture with security controls built into the layout. It covers segmentation, trust boundaries, and placement of protective systems to reduce the impact of compromise.
+segmentation, trust boundaries, and placement of network security controls. Introduces how to design network architecture with security controls built into the layout. It covers segmentation, trust boundaries, and placement of protective systems to reduce the impact of compromise.
 
-## Tools and how they are used
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+## Tools and how to use them
 
-## Suggested room workflow
+room topology diagrams and architecture scenarios.
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify assets, user groups, trust zones, external connections, and critical data flows in the diagram.\n2. Draw trust boundaries and note where traffic crosses between zones.\n3. Place controls from the task (firewalls, VPN gateways, IDS/IPS, proxies, jump hosts) to enforce the required flows and block unnecessary paths.\n4. Apply least privilege to inter-zone rules and separate management access from user traffic.\n5. Check resilience and monitoring: avoid single points of failure, log allowed/denied flows, and plan secure remote access.\n6. Explain how the revised layout limits lateral movement and what trade-offs it introduces.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Secure%20Network%20Architecture%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Secure%20Network%20Architecture%22)
