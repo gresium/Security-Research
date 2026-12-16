@@ -1,25 +1,36 @@
 # Prototype Pollution
 
 **Difficulty:** Medium  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Prototype Pollution](https://tryhackme.com/room/prototypepollution)
 
-## What the room teaches
+## Room objective
 
-unsafe JavaScript object property merging and prototype inheritance. Explains how attacker-controlled properties can alter JavaScript object prototypes. It explores exploitation paths such as property injection, XSS, or denial of service, alongside mitigations.
+Explore JavaScript prototype pollution in a vulnerable social-media application. The room covers how prototype inheritance works, client-side XSS, property injection, denial of service, automation, and mitigations.
 
+## Environment and tools
 
-## Tools and how to use them
+1. Start the AttackBox (or connect through the TryHackMe VPN) and the lab VM.
+2. Wait 1–2 minutes after the machine reports ready so the app's initialization scripts finish.
+3. Open the target web app and use the browser's developer tools/Burp Suite to inspect requests and responses.
+4. Use only the room application and its test data.
 
-browser/devtools, Burp Repeater, room's Node.js/web target.
+## Task-by-task workflow
 
-## Room workflow
+1. **Introduction:** read the objective and connect to the vulnerable social-media app.
+2. **Essential Recap:** refresh JavaScript object properties, prototype inheritance, and how an object's property lookup can fall back to its prototype.
+3. **How it Works:** compare a normal object with the shared prototype in the task's example. Identify the unsafe merge/assignment path that lets untrusted properties affect other objects.
+4. **Exploitation — XSS:** follow the room's client-side exercise. Trace the polluted property to the DOM/rendering behavior and verify the effect in the lab browser.
+5. **Exploitation — Property Injection:** inspect the affected application behavior and identify which property/value is inherited or injected. Confirm the impact from the application's response rather than assuming every pollution is exploitable.
+6. **Exploitation — Denial of Service:** complete the room's controlled DoS demonstration only on the local lab app. Record the input and observable failure; do not reuse it against external services.
+7. **Automating the Process:** use the automation method/tool introduced by the room against the lab endpoint and compare its results with your manual test.
+8. **Mitigation Measures:** review how to avoid unsafe recursive merges, validate schemas, reject dangerous keys, and use safe object construction. Verify the proposed mitigation blocks the polluted property without breaking normal functionality.
+9. **Conclusion:** complete the room and preserve the key request/response evidence.
 
-1. Inspect the room's JavaScript/request handling and locate the object that merges user-controlled JSON or query parameters.\n2. Establish baseline behavior with an ordinary property and record the response.\n3. Follow the task to test a prototype-related property in the lab input; observe whether inherited values affect an object or application behavior.\n4. Trace impact to the room's demonstrated sink (such as authorization logic, XSS, or denial of service) before claiming exploitability.\n5. Use only the provided target and task payloads; record exact input and output.\n6. Mitigate with safe merge logic, schema validation, null-prototype objects, and blocking dangerous keys such as `__proto__` where appropriate.
+## What makes a finding meaningful
 
-## Notes to keep
+Prototype pollution is a root cause, not necessarily the final impact. Document the polluted property, affected object, reachable sink, and demonstrated consequence (XSS, property injection, or denial of service).
 
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
+## Source
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Prototype%20Pollution%22)
+[Official TryHackMe room and task list](https://tryhackme.com/room/prototypepollution)
