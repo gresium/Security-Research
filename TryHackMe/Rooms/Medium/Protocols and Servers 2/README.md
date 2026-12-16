@@ -27,4 +27,4 @@ Record the task, the exact command/request, the result, and the evidence that su
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Protocols%20and%20Servers%202%22)
+[Official TryHackMe room](https://tryhackme.com/room/protocolsandservers2)
