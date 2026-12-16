@@ -14,7 +14,12 @@ room log viewer/SIEM and Windows/Linux/web log samples.
 
 ## Room workflow
 
-1. Identify the host/application and log type for each sample; check the timestamp format and timezone.\n2. Search for the event fields requested by the task (user, IP, process, URL, status, or event ID).\n3. Filter to the relevant time window, then correlate records across sources to confirm the sequence.\n4. Inspect raw entries for context and note missing coverage or unusual gaps.\n5. Answer using exact log evidence and explain what the event proves versus what it cannot show.\n6. Record a useful detection query or alert condition from the demonstrated pattern.
+1. Identify the host/application and log type for each sample; check the timestamp format and timezone.
+2. Search for the event fields requested by the task (user, IP, process, URL, status, or event ID).
+3. Filter to the relevant time window, then correlate records across sources to confirm the sequence.
+4. Inspect raw entries for context and note missing coverage or unusual gaps.
+5. Answer using exact log evidence and explain what the event proves versus what it cannot show.
+6. Record a useful detection query or alert condition from the demonstrated pattern.
 
 ## Notes to keep
 
