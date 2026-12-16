@@ -1,30 +1,37 @@
 # Day 02 — Key Under the Mat
 
 **Room:** Password security  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-This room looked at why weak or reused passwords are easy to compromise and how to protect accounts even if a password is exposed.
+I worked through the room's PassSec activities to understand why passwords are guessable, how password reuse spreads the impact of a breach, and what an extra authentication factor changes.
 
-## Lab notes
+## 1. Compare password choices
 
-The room's PassSec challenges demonstrated several sides of password security. A password that is common, short, or based on predictable personal details is a much better guessing target than a long, unique passphrase. Adding length increases the number of possible combinations substantially; replacing a couple of letters with symbols does not make a predictable password safe.
+The exercises showed that password safety depends on how difficult a choice is to guess, not on whether it looks complicated at first glance. A short word with a predictable number or symbol substitution can still be included in a password list. A longer, unique passphrase gives an attacker many more possibilities to search.
 
-I also reviewed the difference between authentication factors:
+The practical distinction I kept in mind was:
 
-- Something I know, such as a password.
-- Something I have, such as an authenticator app or security key.
-- Something I am, such as a fingerprint.
+- Length and unpredictability increase the work needed to guess a password.
+- Reusing a password means one leaked login can put other accounts at risk.
+- A password manager can generate and store a different password for each service.
 
-Multi-factor authentication uses more than one category. That means a stolen password alone may not be enough to access the account. A password manager helps by generating and storing unique passwords so that one breached site does not expose all of my accounts.
+## 2. Separate authentication factors
 
-## What I took away
+I sorted authentication methods by what they represent:
 
-A strong password matters, but password strength is only one part of account security. Unique passwords prevent reuse from turning one breach into several, and MFA adds another barrier when a password is stolen.
+- **Something I know:** a password or PIN.
+- **Something I have:** an authenticator device, app, or security key.
+- **Something I am:** a biometric such as a fingerprint.
+
+MFA means using evidence from more than one category. Two passwords are still both “something I know”; they are not two different factors.
+
+## What I learned
+
+A unique password protects accounts from password reuse, and MFA can stop a stolen password from being enough on its own. The sensible workflow is to use a password manager for unique credentials and enable MFA wherever it is available.
 
 ---
 
