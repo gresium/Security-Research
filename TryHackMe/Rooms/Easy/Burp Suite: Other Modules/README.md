@@ -1,30 +1,15 @@
 # Burp Suite: Other Modules
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room surveys Burp Suite modules beyond the core Proxy/Repeater loop and shows how specialized features support authorized web testing.
 
-## What the room teaches
+## Workflow
+1. **Scope the target.** Add only the lab host to Burp's target scope. This reduces accidental requests to unrelated domains.
+2. **Choose a module for a question.** Review the module's purpose and required inputs before running it. A scanner, decoder, comparer, or sequencer answers different questions.
+3. **Use Decoder for transformations.** Decode or encode a captured value only after identifying its representation. Keep the original value and avoid treating encoding as encryption.
+4. **Use Comparer for controlled differences.** Compare two responses or values to locate meaningful changes. Ensure the requests differ in only the intended variable.
+5. **Use Sequencer or scanner features as directed.** Interpret results as evidence requiring validation; automated findings may be false positives and scans can generate load.
+6. **Save and explain output.** Record the target, configuration, selected feature, and relevant finding. Do not include session tokens or secrets in a shared report.
 
-Burp Suite tools beyond Proxy/Repeater, chosen by the task. Introduces Burp Suite modules beyond the core proxy workflow. It shows how specialized tools can support web application testing.
-
-
-## Tools and how to use them
-
-Burp Suite, room web application.
-
-## Room workflow
-
-1. Configure the room browser to use Burp and capture a baseline request.
-2. Identify which module the task is teaching (for example Decoder, Sequencer, Comparer, or Target); open that module and load the supplied data/request.
-3. Apply the task's operation and inspect the resulting output, keeping the original input for comparison.
-4. If a request is needed, send it to the relevant module from Proxy history rather than reconstructing it incorrectly.
-5. Use the result to answer the task and note why this module is useful for that analysis.
-6. Keep traffic limited to the TryHackMe target.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/burpsuiteom)
+## Practical note
+Burp modules work best when paired with a clear hypothesis. Capture and understand the baseline request first, then use the tool to answer a specific question.
