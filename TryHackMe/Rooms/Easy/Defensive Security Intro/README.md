@@ -7,26 +7,24 @@
 
 Introduces defensive security and the work of security operations teams. It covers monitoring, alert handling, and the controls defenders use to reduce and investigate attacks.
 
-## Tools and how they are used
+## What the room teaches
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+Introduces defensive security and the work of security operations teams. It covers monitoring, alert handling, and the controls defenders use to reduce and investigate attacks.
 
-## Suggested room workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Tools and how to use them
 
-## What to capture in the walkthrough
+room dashboard, event timeline, alert details.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Room workflow
 
-## Research reference
+1. Start the guided SOC simulation and read the alert summary before opening artifacts.\n2. Identify the affected user, host, time window, and alert rule.\n3. Review the associated event/log records; separate observed evidence from assumptions.\n4. Build a short timeline and determine whether the activity is benign, suspicious, or confirmed malicious using the room evidence.\n5. Choose the response/escalation option requested by the task and explain the evidence behind it.\n6. Note the control that could prevent or detect the activity and what additional log source would help.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Defensive%20Security%20Intro%22)
+## Notes to keep
 
-## Personal walkthrough
+- Record each task number, the exact command or interface action, and the evidence that supports your answer.
+- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
 
-*Add your exact steps and findings after we work through the room.*
+## Reference
+
+[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Defensive%20Security%20Intro%22)
