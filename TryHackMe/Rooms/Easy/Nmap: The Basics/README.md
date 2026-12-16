@@ -3,30 +3,33 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Nmap and its role in network discovery and service enumeration. It covers basic scan options and how to interpret results in an authorized lab.
+A beginner lab on host discovery, port scanning, and reading Nmap's output. The point is to identify reachable services and use scan options deliberately, rather than treating a port list as the final result.
 
-## Tools and how they are used
+## Tools
 
-Nmap on the AttackBox or an authorized lab VM; terminal and the Nmap reference page. Focus on target syntax, common options, and reading host/port output.
+- **Nmap** on the TryHackMe AttackBox or your own lab machine: sends probes and reports host/port state, service versions, and selected script results.
+- **TryHackMe target machine:** the only authorized scan target for this room.
 
-## Suggested room workflow
+## Walkthrough workflow
 
-Set the lab target, run a basic scan, inspect which hosts and ports respond, then compare how scan options change the result. Record the exact command, target scope, and interpretation.
+1. Start the room's target and wait until TryHackMe reports it is ready. Copy its IP address.
+2. Check reachability with `ping -c 4 <TARGET_IP>`. A missing ping reply does not prove the host is down; ICMP may be filtered.
+3. Scan the lab target's common ports: `nmap <TARGET_IP>`. Note open, closed, and filtered states.
+4. Scan every TCP port when the task calls for it: `nmap -p- <TARGET_IP>`. If a port is found, inspect it directly with `nmap -p <PORT> -sV <TARGET_IP>`.
+5. Use `-sV` to request service/version detection and `-sC` for Nmap's default scripts when the room asks for service detail: `nmap -sC -sV -p <PORTS> <TARGET_IP>`.
+6. Save useful output with `nmap -oN scan.txt <TARGET_IP>`. Compare the command options with the output and answer the room tasks from evidence.
 
-## What to capture in the walkthrough
+## How to read the results
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+- **open:** a service accepted a connection.
+- **closed:** the host responded, but no service is listening on that port.
+- **filtered:** probes did not establish whether the port is open, often because of a firewall.
+- Service/version detection is a best-effort fingerprint, not proof of the exact software build.
 
-## Research reference
+Only scan the target supplied by the room. Replace placeholders such as `<TARGET_IP>` and `<PORTS>` with the room's values.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Nmap%3A%20The%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Nmap - The Basics](https://tryhackme.com/room/nmap)
