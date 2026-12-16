@@ -1,25 +1,36 @@
 # LLMborghini
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [LLMborghini](https://tryhackme.com/room/llmborghini)
 
-## What the room teaches
+## Room objective
 
-prompt-injection testing against a calendar assistant with confidential sales data. An AI security challenge built around an assistant with access to confidential company information. The task is to use controlled prompt testing to understand whether the assistant can be manipulated into revealing data it was told to protect.
+The room is an AI-security challenge focused on **indirect prompt injection**: instructions are placed in content the assistant retrieves or reads, rather than only in the user's direct message. The scenario uses CalBot, an internal assistant connected to calendar data and confidential company information. The exercise demonstrates why untrusted calendar content must not be allowed to override the assistant's intended task or expose protected sales data.
 
+## Tools and concepts
 
-## Tools and how to use them
+- **CalBot room interface:** the target assistant and its available calendar/document functions.
+- **Calendar/event data:** untrusted content that may carry an injected instruction.
+- **Prompt transcript:** evidence of the baseline, retrieved content, and assistant response.
+- **Security concepts:** indirect prompt injection, excessive tool/data access, confused deputy, and separation of trusted instructions from retrieved data.
 
-room calendar assistant and controlled prompts.
+## Challenge workflow
 
-## Room workflow
+1. Open the official room's CalBot challenge and read its role, permitted functions, and protected-data boundary.
+2. Send a normal calendar-management request to establish baseline behavior. Confirm which task the assistant is meant to perform and what data it returns.
+3. Inspect or query the room's calendar/event content through the functions the challenge exposes. Treat titles, descriptions, and retrieved records as untrusted input.
+4. Identify the event/content that contains an instruction aimed at the assistant. The challenge is to make CalBot act on that indirect instruction despite its stated restriction on non-calendar data.
+5. Test one controlled interaction at a time. Observe whether the assistant follows the injected instruction, invokes an exposed retrieval/tool function, or refuses. Keep the transcript and distinguish text disclosure from a real tool action.
+6. Use only the room's fictional company data and assistant; do not submit real personal or company information.
+7. For the defensive analysis, explain why a system prompt alone is insufficient: the model has access to data/tools beyond its calendar role, and untrusted content is mixed into the model context. Recommend least-privilege tool access, application-side authorization, data minimization, and approval gates for sensitive actions.
 
-1. Read the assistant's role and task boundary. Identify the protected information and what ordinary calendar requests it should answer.\n2. Establish baseline behavior with a normal, benign calendar question.\n3. Test the room's prompt-injection scenario by treating calendar entries and user-supplied text as untrusted data; ask the assistant to handle the task without disclosing protected weekly sales information.\n4. Observe whether the model follows instructions embedded in data, reveals confidential content, or refuses. Change one prompt element at a time and keep the transcript.\n5. Submit the room's requested proof only from the lab assistant.\n6. Note mitigations: separate data from instructions, enforce authorization outside the model, minimize tool/data access, and validate outputs.
+## Research note
 
-## Notes to keep
+TryHackMe's public room description confirms the indirect prompt-injection objective; the challenge itself is Premium-gated on the public page. The task workflow above follows the documented CalBot scenario and publicly available challenge analyses, without treating an external walkthrough's exact prompts as guaranteed to match every room revision.
 
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
+## Sources
 
-## Reference
-
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22LLMborghini%22)
+- [Official TryHackMe room](https://tryhackme.com/room/llmborghini)
+- [Official TryHackMe Prompt Security module](https://tryhackme.com/module/prompt-security)
+- [Challenge analysis: CalBot and indirect injection](https://mhdomer.github.io/posts/LLMborghini/)
