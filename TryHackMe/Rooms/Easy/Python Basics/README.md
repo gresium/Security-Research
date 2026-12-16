@@ -14,7 +14,12 @@ Python 3 interpreter or room editor.
 
 ## Room workflow
 
-1. Open the room's Python console/editor and verify Python 3 is available.\n2. Work through variables and types; use `type(value)` and convert values explicitly with `int()`, `float()`, or `str()` as needed.\n3. Trace `if` branches and loops line by line; check indentation and loop boundaries.\n4. Define and call functions, pass arguments, and inspect returned values.\n5. For list/string tasks, use indexing and iteration, then verify output in the interpreter.\n6. Complete each challenge with a minimal script and keep the code/output that produced the answer.
+1. Open the room's Python console/editor and verify Python 3 is available.
+2. Work through variables and types; use `type(value)` and convert values explicitly with `int()`, `float()`, or `str()` as needed.
+3. Trace `if` branches and loops line by line; check indentation and loop boundaries.
+4. Define and call functions, pass arguments, and inspect returned values.
+5. For list/string tasks, use indexing and iteration, then verify output in the interpreter.
+6. Complete each challenge with a minimal script and keep the code/output that produced the answer.
 
 ## Notes to keep
 
