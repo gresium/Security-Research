@@ -1,30 +1,58 @@
 # Linux CLI - Shells Bells
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Linux CLI - Shells Bells](https://tryhackme.com/room/linuxcli-aoc2025-o1fpqkvxti)
 
-## Room overview
+## Room objective
 
-Introduces Linux command-line navigation through a seasonal investigation. It practices listing files, moving through directories, reading hidden files, searching logs, and locating suspicious files.
+Follow McSkidy's Linux CLI clues on the `tbfc-web01` server. You use basic navigation and file-reading commands, search authentication logs, find and inspect a suspicious shell script, and practise pipes, redirection, and privilege boundaries.
 
-## What the room teaches
+## Environment and tools
 
-Introduces Linux command-line navigation through a seasonal investigation. It practices listing files, moving through directories, reading hidden files, searching logs, and locating suspicious files.
+Start the room lab machine and use its split-view terminal. If using your own TryHackMe VPN-connected host, the room provides SSH credentials: `mcskidy` / `AoC2025!`. The target is shown as `MACHINE_IP`. Do not reuse those credentials outside this lab.
 
+Tools used: Bash, `pwd`, `ls`, `cd`, `cat`, `grep`, `find`, `whoami`, and basic system utilities.
 
-## Tools and how to use them
+## Task workflow
 
-AttackBox terminal, pwd, ls, cd, cat, grep, find.
+1. **Start the lab and identify the shell.** In the room terminal, run:
+   ```bash
+   echo "Hello World!"
+   pwd
+   ls
+   cat README.txt
+   ```
+   The README gives the next directory clue.
+2. **Find the hidden guide.**
+   ```bash
+   cd Guides
+   ls -la
+   cat .guide.txt
+   ```
+   `ls -la` shows dotfiles that ordinary `ls` omits. The guide points to `/var/log` and a search for failed logins.
+3. **Search the authentication log.**
+   ```bash
+   cd /var/log
+   grep "Failed password" auth.log
+   ```
+   Read the username, source host, and timestamps in matching lines. The room story ties repeated failures against `socmas` to the HopSec source.
+4. **Locate the suspicious script.**
+   ```bash
+   find /home/socmas -name '*egg*'
+   ```
+   Open the discovered `eggstrike.sh` with `cat`; do not execute it. Trace each line:
+   - `cat wishlist.txt | sort | uniq` pipes the file through sorting and duplicate removal.
+   - `> /tmp/dump.txt` writes/overwrites the output file.
+   - `rm wishlist.txt && ...` runs the next command only if removal succeeds.
+   - `mv eastmas.txt wishlist.txt` replaces the original wishlist with the staged file.
+5. **Verify the impact.** The room directs you to view `http://MACHINE_IP:8080` in the lab browser and observe the changed wishlist.
+6. **Practise the system commands and privilege boundary** asked for in the remaining task text. Use `whoami` to confirm the current user. The room demonstrates that reading `/etc/shadow` is denied to an ordinary user and that administrative access changes what files can be read. Do not modify the VM beyond the room instructions.
 
-## Room workflow
+## What to record
 
-1. Start the room terminal and establish location with `pwd`; list visible and hidden files using `ls -la`.\n2. Follow the task path one directory at a time with `cd`, checking `pwd` after each move.\n3. Read the hidden guide or clue using `cat <file>`; quote only the relevant clue in notes.\n4. Inspect the requested log under `/var/log`; use `grep 'Failed password' <log>` to find matching authentication events when instructed.\n5. Search the specified home directory with `find /home/socmas -type f` and inspect candidate files with `file` and `cat`.\n6. Answer each question from the file/log output and note the exact command that produced the evidence.
+For each answer, save the command and the output that proves it. In particular, distinguish the clue file, authentication-log evidence, script contents, and browser-visible impact.
 
-## Notes to keep
+## Source
 
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20CLI%20-%20Shells%20Bells%22)
+[Official TryHackMe room](https://tryhackme.com/room/linuxcli-aoc2025-o1fpqkvxti)
