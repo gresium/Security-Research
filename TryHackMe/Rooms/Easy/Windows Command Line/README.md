@@ -18,7 +18,12 @@ Windows command prompt, PowerShell, built-in help.
 
 ## Room workflow
 
-1. Identify the required shell and open it in the lab.\n2. Work through the requested filesystem commands: `cd`, `dir`, `type`, and `findstr` in CMD, or `Set-Location`, `Get-ChildItem`, `Get-Content`, and `Select-String` in PowerShell.\n3. Use `whoami`, `ipconfig`, and `systeminfo` only for the specific user/network/system fields requested.\n4. Practise command output redirection and pipes as shown in the task; verify the resulting file or output.\n5. Use `/?` or `Get-Help` when syntax is unclear.\n6. Submit answers from the lab output and note whether each command is CMD- or PowerShell-specific.
+1. Identify the required shell and open it in the lab.
+2. Work through the requested filesystem commands: `cd`, `dir`, `type`, and `findstr` in CMD, or `Set-Location`, `Get-ChildItem`, `Get-Content`, and `Select-String` in PowerShell.
+3. Use `whoami`, `ipconfig`, and `systeminfo` only for the specific user/network/system fields requested.
+4. Practise command output redirection and pipes as shown in the task; verify the resulting file or output.
+5. Use `/?` or `Get-Help` when syntax is unclear.
+6. Submit answers from the lab output and note whether each command is CMD- or PowerShell-specific.
 
 ## Notes to keep
 
