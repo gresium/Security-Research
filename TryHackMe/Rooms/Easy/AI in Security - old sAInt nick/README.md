@@ -14,7 +14,12 @@ room-provided AI assistant and guided task prompts.
 
 ## Room workflow
 
-1. Open the room's sAInt assistant and read the task context and boundaries.\n2. Submit the requested defensive, offensive, or software-security prompt within the lab; do not provide real credentials or sensitive data.\n3. Check the answer against the room's evidence, command output, or reliable documentation; treat suggestions as unverified.\n4. If the assistant gives unsafe, irrelevant, or fabricated guidance, narrow the prompt and ask for assumptions/evidence.\n5. Complete the task using the verified result and note where human review changed the assistant's suggestion.\n6. Identify the security benefit and limitation of using an AI assistant for that workflow.
+1. Open the room's sAInt assistant and read the task context and boundaries.
+2. Submit the requested defensive, offensive, or software-security prompt within the lab; do not provide real credentials or sensitive data.
+3. Check the answer against the room's evidence, command output, or reliable documentation; treat suggestions as unverified.
+4. If the assistant gives unsafe, irrelevant, or fabricated guidance, narrow the prompt and ask for assumptions/evidence.
+5. Complete the task using the verified result and note where human review changed the assistant's suggestion.
+6. Identify the security benefit and limitation of using an AI assistant for that workflow.
 
 ## Notes to keep
 
