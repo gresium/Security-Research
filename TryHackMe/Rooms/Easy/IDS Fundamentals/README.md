@@ -14,7 +14,12 @@ room alerts and sample network/signature data.
 
 ## Room workflow
 
-1. Identify whether each scenario uses a network IDS, host IDS, or IPS, and whether it only alerts or can block.\n2. Read the supplied alert/signature fields: source, destination, protocol, rule/message, timestamp, and severity.\n3. Compare an alert with the underlying packet/log evidence before classifying it; signatures can produce false positives and miss novel behavior.\n4. If the task supplies rules, map the rule condition to the traffic pattern it detects.\n5. Complete the questions by stating the observed indicator, detection result, and limitation.\n6. Note the tuning or prevention step that would reduce repeat incidents.
+1. Identify whether each scenario uses a network IDS, host IDS, or IPS, and whether it only alerts or can block.
+2. Read the supplied alert/signature fields: source, destination, protocol, rule/message, timestamp, and severity.
+3. Compare an alert with the underlying packet/log evidence before classifying it; signatures can produce false positives and miss novel behavior.
+4. If the task supplies rules, map the rule condition to the traffic pattern it detects.
+5. Complete the questions by stating the observed indicator, detection result, and limitation.
+6. Note the tuning or prevention step that would reduce repeat incidents.
 
 ## Notes to keep
 
