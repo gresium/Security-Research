@@ -1,28 +1,43 @@
 # LDAP Injection
 
-## Room overview
+## Room summary
 
-A web-security lab on how unsafe LDAP query construction can expose or alter directory searches. It progresses from directory structure and search filters to injection fundamentals, exploitation, blind behavior, and automation.
+This completed room moves from LDAP directory structure and search filters to injection fundamentals, exploitation, blind inference, and automation. The target is a deliberately vulnerable web application backed by LDAP.
 
 ## Tools and concepts
 
-Burp Suite or OWASP ZAP, browser developer tools, LDAP filter syntax, Python or another scripting language for automation
+- Room AttackBox or VPN-connected Linux VM
+- Browser and developer tools
+- Burp Suite Repeater (or an equivalent HTTP client)
+- LDAP distinguished names (DNs), attributes, and search filters
+- A small script for the final automation task
 
-## Workflow
+## Walkthrough
 
-1. Map the application’s login and search behavior; capture requests and identify user-controlled values that may reach directory queries.
-2. Learn the target’s LDAP tree, relevant attributes, and filter syntax before changing payloads.
-3. Use controlled input variations to test whether special LDAP characters change result sets or authentication behavior.
-4. For blind cases, compare response differences systematically and automate only after manual behavior is understood.
-5. Explain how parameterized query construction, input handling, and least-privilege directory accounts reduce risk.
+### 1. Start both lab environments
 
-## Notes to capture
+Launch the attacker environment and target VM. Record the generated target address and use only that address for requests. Confirm the web service is reachable before interpreting an application error as an LDAP result.
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+### 2. Understand the directory model
 
-## Safety and scope
+Review the directory tree, entries, attributes, and distinguished names. A DN identifies an entry in the tree; a search filter selects entries based on attribute conditions. Keep this structure in view when predicting how an application query will behave.
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+### 3. Learn the application's search behavior
+
+Use the normal web form first. Intercept a request in Burp, send it to Repeater, and record the baseline response for a known-good input and a non-matching input. Note which parameter is user-controlled and whether the response reveals result counts, errors, or login state.
+
+### 4. Test injection in a controlled way
+
+Change one input at a time using LDAP metacharacters and filter logic from the room. Compare the response with the baseline. A successful test changes the filter's meaning or returned entries; simply receiving a different error is not enough to establish exploitable behavior.
+
+### 5. Work through blind LDAP injection
+
+When the application does not reveal directory data directly, use observable differences—such as response content, status, or timing—as a true/false signal. Form one question at a time about the directory data and keep a record of which response means true. Avoid launching a large automated run before confirming the signal manually.
+
+### 6. Automate only after validating the method
+
+Build a bounded script that sends the tested request, checks the known response condition, and iterates over a limited character set or candidate list. Include delays and stop conditions appropriate for the lab. Compare the script’s output against the manual observations.
+
+## Root cause and prevention
+
+Injection occurs when untrusted input changes the structure of a directory filter. Use safe LDAP APIs and filter escaping, validate expected data types, avoid constructing filters through string concatenation, and ensure the application account has only the directory permissions it requires.
