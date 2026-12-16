@@ -14,7 +14,12 @@ room risk register/scenario examples.
 
 ## Room workflow
 
-1. Identify the asset, threat, vulnerability, and plausible consequence in each case.\n2. Estimate likelihood and impact using the room's scale; distinguish inherent risk from residual risk after controls.\n3. Compare treatment choices: mitigate, transfer, avoid, or accept; justify the choice from the scenario.\n4. Assign an owner, action, due date, and verification method for risks requiring treatment.\n5. Complete the questions using the room's matrix and record the rationale, not only the risk score.\n6. Note that acceptance requires an accountable owner and review date.
+1. Identify the asset, threat, vulnerability, and plausible consequence in each case.
+2. Estimate likelihood and impact using the room's scale; distinguish inherent risk from residual risk after controls.
+3. Compare treatment choices: mitigate, transfer, avoid, or accept; justify the choice from the scenario.
+4. Assign an owner, action, due date, and verification method for risks requiring treatment.
+5. Complete the questions using the room's matrix and record the rationale, not only the risk score.
+6. Note that acceptance requires an accountable owner and review date.
 
 ## Notes to keep
 
