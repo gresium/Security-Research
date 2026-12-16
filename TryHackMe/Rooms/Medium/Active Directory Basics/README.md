@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces Active Directory concepts such as domains, users, groups, and authentication. It explains how directory services organize Windows environments and why they are important in security assessments.
+AD domains, users/groups, domain controllers, and authentication. Introduces Active Directory concepts such as domains, users, groups, and authentication. It explains how directory services organize Windows environments and why they are important in security assessments.
 
-## Tools and how they are used
 
-Primarily the TryHackMe task page, diagrams, browser, and any provided VM. These foundational tasks do not require a separate offensive tool unless a task explicitly launches one.
+## Tools and how to use them
 
-## Suggested room workflow
+room Windows domain environment, ADUC/PowerShell tools as provided.
 
-Work through each task in order, use the embedded lab or system monitor if provided, and record the concept, the evidence from the exercise, and the security consequence in your own words.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the domain diagram and identify the domain, domain controller, organizational units, users, and groups.\n2. Connect to the room environment using the provided account and confirm domain context with `whoami` and `echo %USERDOMAIN%` (CMD) or `$env:USERDOMAIN` (PowerShell).\n3. Inspect the directory objects requested by the tasks using the provided GUI or PowerShell commands such as `Get-ADUser`/`Get-ADGroup` if the module is available.\n4. Trace group membership to determine effective access; distinguish authentication (Kerberos/NTLM) from authorization via ACLs/groups.\n5. Answer from the directory object or event evidence and record the command/path used.\n6. Use only the room domain; do not change accounts or directory policy unless specifically instructed.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Active%20Directory%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Active%20Directory%20Basics%22)
