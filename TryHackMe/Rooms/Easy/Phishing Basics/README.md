@@ -18,7 +18,12 @@ room email examples, header and URL inspection.
 
 ## Room workflow
 
-1. Work through the sample messages and identify the sender, target, requested action, and claimed organization.\n2. Inspect the actual sender address and reply-to field; compare domains carefully.\n3. Examine links and attachments without opening them; record mismatched domains, suspicious file types, and urgency cues.\n4. Review the message headers and authentication results if supplied.\n5. Decide whether to report, delete, or verify through a separate trusted channel, following the task's workflow.\n6. Summarize each classification with evidence and identify the safest response.
+1. Work through the sample messages and identify the sender, target, requested action, and claimed organization.
+2. Inspect the actual sender address and reply-to field; compare domains carefully.
+3. Examine links and attachments without opening them; record mismatched domains, suspicious file types, and urgency cues.
+4. Review the message headers and authentication results if supplied.
+5. Decide whether to report, delete, or verify through a separate trusted channel, following the task's workflow.
+6. Summarize each classification with evidence and identify the safest response.
 
 ## Notes to keep
 
