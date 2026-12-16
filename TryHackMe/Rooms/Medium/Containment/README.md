@@ -14,7 +14,12 @@ guided incident scenario, asset/identity/network evidence.
 
 ## Room workflow
 
-1. Establish what is confirmed, what is suspected, affected assets/accounts, and whether activity is ongoing.\n2. Choose immediate containment proportionate to the incident: isolate an endpoint, disable a compromised account/token, block a malicious indicator, or segment a system as the task specifies.\n3. Consider business impact and preserve volatile evidence/logs before disruptive actions when feasible.\n4. Record who approved the action, time, scope, and verification that spread or access stopped.\n5. Distinguish short-term containment from eradication and recovery; do not declare the incident resolved merely because one indicator is blocked.\n6. Answer with the containment option and trade-off supported by the scenario.
+1. Establish what is confirmed, what is suspected, affected assets/accounts, and whether activity is ongoing.
+2. Choose immediate containment proportionate to the incident: isolate an endpoint, disable a compromised account/token, block a malicious indicator, or segment a system as the task specifies.
+3. Consider business impact and preserve volatile evidence/logs before disruptive actions when feasible.
+4. Record who approved the action, time, scope, and verification that spread or access stopped.
+5. Distinguish short-term containment from eradication and recovery; do not declare the incident resolved merely because one indicator is blocked.
+6. Answer with the containment option and trade-off supported by the scenario.
 
 ## Notes to keep
 
