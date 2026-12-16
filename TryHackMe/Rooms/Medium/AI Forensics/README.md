@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A SOC investigation that uses AI-assisted search to examine host records and validate an incident handover. The key skill is checking each AI-generated claim against the underlying evidence; the room also introduces an optional Velociraptor workflow.
+AI-assisted forensic triage with verification against host artifacts. A SOC investigation that uses AI-assisted search to examine host records and validate an incident handover. The key skill is checking each AI-generated claim against the underlying evidence; the room also introduces an optional Velociraptor workflow.
 
-## Tools and how they are used
 
-Use the lab-provided forensic artifacts and tools. The REMnux environment includes Volatility, YARA, Wireshark, oledump, and INetSim; the AI Forensics room can use its Ask the Artefacts interface and optionally Velociraptor.
+## Tools and how to use them
 
-## Suggested room workflow
+room investigation interface, supplied host records/artefacts, optional Velociraptor.
 
-Preserve the original evidence, record hashes or artifact identifiers when provided, examine the relevant logs/files, correlate timestamps and process/network activity, and support conclusions with specific records.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the handover and extract its claims, hosts, accounts, and time range. Treat every claim as a lead, not a verified fact.\n2. Search the room's host records/artifacts for each claim; use the assistant's “Ask the Artefacts” workflow if present and ask narrow, evidence-focused questions.\n3. Validate each answer by opening the underlying artifact/event and noting its source, timestamp, and host.\n4. Build a timeline and identify evidence that confirms or contradicts the handover.\n5. If using optional Velociraptor, run only the room's collection/query against the provided endpoint and verify results in the artifact view.\n6. Submit conclusions with citations to artifacts; note AI uncertainty and any evidence not found.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20Forensics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20Forensics%22)
