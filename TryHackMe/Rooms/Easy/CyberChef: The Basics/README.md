@@ -1,30 +1,15 @@
 # CyberChef: The Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed tool room uses CyberChef recipes to decode, transform, and inspect data. It teaches how to build a reproducible sequence of operations and how to distinguish encoding from encryption or compression.
 
-## What the room teaches
+## Workflow
+1. **Preserve the original input.** Copy the supplied string or file into the input pane and identify whether it is text, hex, Base64, URL-encoded data, or binary.
+2. **Apply one operation at a time.** Try a transformation supported by evidence, such as From Base64 or URL Decode. Inspect output after each stage instead of stacking arbitrary operations.
+3. **Use “Magic” cautiously.** Automatic detection can suggest operations but may produce plausible-looking false output. Verify with known structure, file signatures, or room context.
+4. **Build a recipe.** Add operations in order and note parameters. Encoding chains are order-sensitive; reverse the sequence to decode.
+5. **Inspect files safely.** Use file metadata and byte signatures before interpreting content. Do not execute extracted files.
+6. **Export reproducibly.** Save the recipe or record each operation and parameter so the transformation can be repeated.
 
-CyberChef recipes for decoding, transforming, and inspecting data. Introduces CyberChef for transforming and analyzing data. It practices using recipes for common encoding, decoding, and data-inspection tasks.
-
-
-## Tools and how to use them
-
-CyberChef in the AttackBox/browser.
-
-## Room workflow
-
-1. Copy only the sample string supplied by the room into CyberChef's Input pane.
-2. Add the operation named or implied by the task (for example From Base64, URL Decode, From Hex, or ROT13) to the Recipe pane.
-3. Check the output and identify whether it is readable text, another encoding layer, a hash, or binary data.
-4. If the output remains encoded, apply a second operation only when the task clues support it; record each layer in order.
-5. Use Magic only to suggest candidate operations, then verify the result manually.
-6. Distinguish reversible encodings from hashing/encryption and record the exact recipe and final output.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/cyberchefbasics)
+## Key distinction
+Encoding is reversible representation; encryption requires a key; hashing is designed to be one-way. CyberChef can transform data but cannot recover information that is absent or cryptographically protected without the key.
