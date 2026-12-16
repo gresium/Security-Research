@@ -18,7 +18,12 @@ guided lesson diagrams and OS interfaces.
 
 ## Room workflow
 
-1. For each system example, identify the OS's role in managing processor time, memory, files, devices, and users.\n2. Distinguish user applications from operating-system services and the kernel.\n3. Compare desktop, server, mobile, and embedded OS examples from the lesson.\n4. Match the task's examples to process, memory, filesystem, driver, or access-control responsibilities.\n5. Complete the knowledge checks using those distinctions.\n6. Record the system component responsible and why.
+1. For each system example, identify the OS's role in managing processor time, memory, files, devices, and users.
+2. Distinguish user applications from operating-system services and the kernel.
+3. Compare desktop, server, mobile, and embedded OS examples from the lesson.
+4. Match the task's examples to process, memory, filesystem, driver, or access-control responsibilities.
+5. Complete the knowledge checks using those distinctions.
+6. Record the system component responsible and why.
 
 ## Notes to keep
 
