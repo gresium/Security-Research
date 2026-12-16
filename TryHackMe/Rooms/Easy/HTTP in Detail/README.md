@@ -32,4 +32,4 @@ browser developer tools or Burp Suite, curl.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22HTTP%20in%20Detail%22)
+[Official TryHackMe room](https://tryhackme.com/room/httpindetail)
