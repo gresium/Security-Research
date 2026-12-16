@@ -3,30 +3,26 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Practices obtaining and using a shell in a lab environment. It covers common shell types, connecting to shells, and the basic steps involved in turning command execution into interactive access.
+How shells work and how to use bind and reverse connections in a deliberately vulnerable lab. It covers listener setup, connecting back, and stabilizing an interactive shell.
 
-## Tools and how they are used
+## Tools
 
-Linux terminal commands such as `pwd`, `ls`, `cd`, `cat`, `less`, `grep`, `find`, and `history`; shell rooms may add netcat or a listener in the lab.
+- **Netcat (nc):** listener and basic TCP connection tool.
+- **Target shell and AttackBox terminal:** run only against the room's assigned machine.
+- **Python (where available):** can improve a basic shell's interactivity.
 
-## Suggested room workflow
+## Step-by-step lab workflow
 
-Navigate from the current working directory, list hidden files, inspect relevant files/logs, search for indicators, and preserve the exact command that located each clue.
+1. Start the target and copy its IP. Check the task instructions for the required port, shell type, and whether the target expects a bind or reverse connection.
+2. For a reverse shell, start a listener on the AttackBox: `nc -lvnp <PORT>`. In the lab's vulnerable command-execution point, run the exact callback command provided or requested by the task, substituting your AttackBox VPN IP and port.
+3. For a bind shell, connect to the target service with `nc <TARGET_IP> <PORT>` when the room says it is listening.
+4. If the connection opens but input behaves poorly, try `python3 -c 'import pty; pty.spawn("/bin/bash")'` inside the lab shell, then follow the room's terminal upgrade instructions.
+5. Test basic commands such as `whoami`, `pwd`, and `id` to confirm the session and account context.
+6. When the task asks for a file or flag, locate only the room's target evidence; save the commands and output that justify your answer.
+7. Close the session and stop the target when finished. Never use callback commands on systems outside the authorized room.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22What%20the%20Shell%3F%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: What the Shell?](https://tryhackme.com/room/whatthehell)
