@@ -1,29 +1,15 @@
 # JavaScript Essentials
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [JavaScript Essentials](https://tryhackme.com/room/javascriptessentials)
+## Room objective
+This completed room introduces JavaScript's role in browser-side interactivity and the language features used in web applications. It also builds security awareness around client-side state and user-controlled data.
 
-## What you learn
+## Walkthrough
+1. **Inspect the page script.** Use browser developer tools to find inline and external JavaScript, identify event handlers, and connect code to visible page behavior.
+2. **Practice values and types.** Work through variables, strings, numbers, arrays, objects, and type conversion. Note that loosely typed comparisons can behave differently from strict comparisons.
+3. **Follow control flow.** Read conditionals, loops, and functions. Trace inputs and outputs by following the call sequence instead of guessing from function names.
+4. **Understand the DOM.** JavaScript can read and modify page elements. Identify which values are sourced from the URL, form, storage, or server response.
+5. **Use the console safely.** Run the room's expressions and inspect return values. Avoid pasting unknown scripts into a real browser session.
+6. **Apply the security lens.** Client-side checks can be modified or bypassed; enforce important rules server-side. Treat data inserted into HTML as untrusted and use safe DOM APIs to reduce XSS risk.
 
-This room introduces JavaScript as the language that adds behavior to web pages. It covers core syntax and browser execution, then connects client-side code to security concepts such as user-controlled input and trust boundaries.
-
-## Tools
-
-- TryHackMe room browser/editor
-- Browser developer console
-- Page source and developer tools
-
-## Room workflow
-
-1. Work through the room's JavaScript overview and inspect the example script alongside its HTML page.
-2. For each code question, identify the variable values and types, then trace the operators, conditionals, loops, and functions in execution order.
-3. Run or inspect the example in the browser console. Use the console to check expressions and output rather than guessing how implicit conversions behave.
-4. For event-driven examples, identify the event listener and the function it calls; confirm what changes in the page after the user action.
-5. Inspect where input is read and how it is inserted into the page. Treat browser-side validation as user-interface behavior, not as a security control for server-side data.
-6. Keep the code line and observed output for each answer so conclusions can be reproduced.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/javascriptessentials)
-- [TryHackMe Web Hacking module](https://tryhackme.com/module/web-hacking)
+## Notes
+Capture short code fragments and explain each operation. Separate a browser-side behavior from server-side validation or database changes.
