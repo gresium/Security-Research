@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Uses a small guided programming exercise to demonstrate how Python code works. It introduces basic logic and shows how simple scripts can automate repetitive tasks.
+a guided small Python program and its execution. Uses a small guided programming exercise to demonstrate how Python code works. It introduces basic logic and shows how simple scripts can automate repetitive tasks.
 
-## Tools and how they are used
 
-TryHackMe's in-browser Python editor or the supplied Python environment; core constructs include variables, conditionals, loops, functions, data structures, and file operations.
+## Tools and how to use them
 
-## Suggested room workflow
+room code editor or Python 3 terminal.
 
-Complete each small code task, run it, inspect output, and explain the change that produced the result. Keep code snippets minimal and reproducible.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the starter program before running it and identify its inputs, variables, and expected output.\n2. Run it in the provided Python 3 environment to capture the baseline.\n3. Trace each statement in order; inspect values with temporary `print()` calls if permitted.\n4. Complete the task's requested code change, then rerun and compare actual output with expected behavior.\n5. Check indentation, types, and boundary cases named by the task.\n6. Save the final short script and note which change fixed or produced the result.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Python%3A%20Simple%20Demo%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Python%3A%20Simple%20Demo%22)
