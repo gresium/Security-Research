@@ -1,30 +1,16 @@
 # Metasploit: Introduction
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces Metasploit's console, module types, search, options, payloads, sessions, and the basic exploit workflow. It teaches how to select and configure a module against an authorized lab target.
 
-## What the room teaches
+## Workflow
+1. **Start the lab and console.** Confirm the target address and launch `msfconsole`. Keep the target and handler context clear.
+2. **Find a module.** Use `search` with a product, vulnerability, or service. Read the module description and references; do not select by name alone.
+3. **Inspect before use.** Run `info` and `show options`. Identify required values such as target host, port, payload, and callback address.
+4. **Set and verify options.** Configure only values needed for the room. Use `show options` again and check the target address before executing.
+5. **Run the lab module.** Execute the room's chosen exploit and observe whether a session opens. A message that an exploit was launched is not proof of access.
+6. **Manage sessions.** Use session listing, interact, background, and close operations as instructed. Keep session IDs straight and avoid leaving unnecessary sessions running.
+7. **Document the result.** Record module path, options, payload, session type, and verification step.
 
-Metasploit console, module selection, options, and controlled exploitation. Introduces the Metasploit Framework and its role in authorized security testing. It covers the framework's basic structure and how modules are selected and used in a lab.
-
-
-## Tools and how to use them
-
-msfconsole and the room's intentionally vulnerable target.
-
-## Room workflow
-
-1. Start `msfconsole` in the AttackBox and use `help` or `search <term>` to locate the module the task names.
-2. Read the module information and required options with `info` and `show options` before running it.
-3. Set only the room target values (`RHOSTS`, `RPORT`, and any required local callback setting) from the task instructions.
-4. Confirm the module and target are correct, then run the lab exercise with `check` if supported and `run`/`exploit` as instructed.
-5. Inspect the resulting session with `sessions -l` and interact only with the room target.
-6. Record module name, options, outcome, and evidence. Do not use modules against public or unapproved hosts.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/metasploitintro)
+## Security notes
+Metasploit automates known behavior; it does not validate authorization or applicability for you. Confirm scope and prerequisites, use non-destructive modules, and explain the weakness and remediation rather than reporting only a successful session.
