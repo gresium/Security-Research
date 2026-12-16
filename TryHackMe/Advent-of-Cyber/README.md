@@ -12,8 +12,8 @@
 
 | Year | Progress | Folder |
 |---:|---:|---|
-| 2025 | 24 / 24 completed | [Advent of Cyber 2025](2025/README.md) |
-| 2026 | 16 / 24 completed | [Advent of Cyber 2026](2026/README.md) |
+| 2025 | 24 / 24 completed | [Advent-Cyber-2025](Advent-Cyber-2025/README.md) |
+| 2026 | 16 / 24 completed | [Advent-Cyber-2026](Advent-Cyber-2026/README.md) |
 
 Each year has a separate folder, its own day-by-day Markdown files, and an index. The files use the naming pattern `Day1.md`, `Day2.md`, and so on.
 
