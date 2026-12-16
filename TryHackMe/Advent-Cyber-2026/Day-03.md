@@ -1,30 +1,33 @@
 # Day 03 — Gone Phishing
 
 **Room:** Phishing awareness  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I investigated why a town-wide phishing message worked and practised checking suspicious messages before deciding whether to trust them.
+I reviewed the Wareville phishing scenario and practised checking the evidence in a message before deciding whether to trust its request.
 
-## How I checked the messages
+## How I inspected a suspicious email
 
-I used the same order for each email:
+I worked through the message in this order:
 
-1. **Check the real sender address.** The display name can be chosen by the sender, so I expanded it and checked the actual address.
-2. **Inspect the domain.** Lookalike spellings can make a fake address look legitimate at a glance.
-3. **Preview the link.** The visible button text does not prove where the link goes.
-4. **Read the request in context.** A tempting offer, urgency, or pressure to act can push someone to skip verification.
-5. **Decide using the evidence.** Good spelling and a familiar-looking name do not prove the message is genuine.
+1. I expanded the sender details and checked the actual email address, not just the display name.
+2. I compared the sender's domain with the organisation it claimed to represent. A small spelling change can create a lookalike.
+3. I previewed the destination of the link before opening it. The text printed on a button does not guarantee where it leads.
+4. I read the request itself and noted whether it used urgency, authority, or an unusually attractive offer to make me act quickly.
+5. I based the decision on the sender and link evidence. Good spelling, a familiar logo, or a plausible story would not prove authenticity.
 
-The Wareville lure used authority, an unusually generous offer, and urgency. Those details explain why people might act quickly, but the verdict still comes from checking the sender and destination.
+In this scenario, the lure combined authority, an unusually generous offer, and urgency. Those are persuasive techniques; they are not by themselves proof that a message is fake. The sender and destination still need checking.
 
-## What I took away
+## What I would do with a real message
 
-Phishing is social engineering: it targets a person's decision-making instead of directly breaking a technical control. When a request is unexpected, I should verify it using a separate trusted channel and avoid using contact details supplied by the suspicious message.
+I would avoid replying or using contact information in the suspicious message. I would verify the request through a separate, known-good channel, and report the message using the organisation's normal process.
+
+## What I learned
+
+Phishing aims to influence a person's decision. I should slow down when a message pressures me to act and verify the sender and destination independently before sharing information or signing in.
 
 ---
 
