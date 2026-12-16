@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces virtual machines and containers and explains how they isolate workloads. It compares their basic architecture and shows where each approach is useful.
+VMs, hypervisors, containers, and isolation. Introduces virtual machines and containers and explains how they isolate workloads. It compares their basic architecture and shows where each approach is useful.
 
-## Tools and how they are used
 
-Docker CLI for the Docker room; otherwise the room diagrams and cloud/virtualization console or sample configuration. Use only the lab environment.
+## Tools and how to use them
 
-## Suggested room workflow
+room diagrams; Docker commands only if prompted.
 
-Identify the workload and isolation boundary, inspect the relevant container/VM/cloud setting, compare the security responsibilities, and record the configuration that changes exposure.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Compare Type 1 and Type 2 hypervisors in the lesson and identify where the hypervisor runs.\n2. Trace a VM's virtual CPU, memory, disk, and network to the host resources.\n3. Compare a VM guest kernel with a container that shares the host kernel.\n4. Match each scenario to VM, container, or bare-metal deployment based on isolation and resource needs.\n5. Answer the tasks using the room diagrams; note that containers provide process isolation but are not a substitute for sound host security.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Virtualisation%20and%20Containers%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Virtualisation%20and%20Containers%22)
