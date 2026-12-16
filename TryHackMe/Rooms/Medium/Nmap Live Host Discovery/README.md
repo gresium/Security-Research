@@ -14,7 +14,12 @@ Nmap on the AttackBox; supplied subnet/target range.
 
 ## Room workflow
 
-1. Confirm the target network range is explicitly within the room scope.\n2. Use the instructed discovery scan, commonly `nmap -sn <CIDR>`, and note which probes are used from the task.\n3. Compare ARP discovery on a local segment with ICMP/TCP probes routed across networks.\n4. If a host does not respond, do not conclude it is offline; consider blocked ICMP and use the room's specified TCP/UDP discovery probes.\n5. Validate discovered hosts with the task's follow-up scan and record IP/MAC/hostname evidence.\n6. Do not probe ranges outside the TryHackMe lab.
+1. Confirm the target network range is explicitly within the room scope.
+2. Use the instructed discovery scan, commonly `nmap -sn <CIDR>`, and note which probes are used from the task.
+3. Compare ARP discovery on a local segment with ICMP/TCP probes routed across networks.
+4. If a host does not respond, do not conclude it is offline; consider blocked ICMP and use the room's specified TCP/UDP discovery probes.
+5. Validate discovered hosts with the task's follow-up scan and record IP/MAC/hostname evidence.
+6. Do not probe ranges outside the TryHackMe lab.
 
 ## Notes to keep
 
