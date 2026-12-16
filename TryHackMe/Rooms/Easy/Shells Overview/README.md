@@ -1,35 +1,15 @@
 # Shells Overview
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains what a command shell does, how common shells differ, and why shells matter when administering or investigating systems. It distinguishes a shell program from a terminal and introduces the command flow used in later labs.
 
-## Room overview
+## Walkthrough
+1. **Map the layers.** A terminal provides input/output; the shell parses commands and starts processes; the operating system provides files, permissions, and process services. This explains why changing terminals does not necessarily change the active shell.
+2. **Compare environments.** Review common Unix shells such as Bash and Zsh and Windows shells such as Command Prompt and PowerShell. Compare syntax, scripting features, built-in commands, and how each handles output.
+3. **Run basic commands in the provided shell.** Confirm identity and location, list files, inspect help, and note which commands are built-ins versus external programs.
+4. **Understand command composition.** Follow how arguments, pipes, and redirection pass data between commands. Output redirection can overwrite evidence, so verify filenames and preserve source data.
+5. **Relate shells to security work.** A shell provides a command interface after authorized access, but it also enables powerful actions. Identify which account and privilege level a session has before issuing commands.
+6. **Record limitations.** Shells may be restricted, non-interactive, or lack a TTY. A command's failure can arise from quoting, permissions, environment, or shell differences—not necessarily from the target itself.
 
-Introduces command shells and how they provide a text-based interface to an operating system. It compares common shell concepts and shows why shell fluency matters in security work.
-
-## What the room teaches
-
-Introduces command shells and how they provide a text-based interface to an operating system. It compares common shell concepts and shows why shell fluency matters in security work.
-
-
-## Tools and how to use them
-
-Linux terminal, Bash, Zsh, PowerShell concepts.
-
-## Room workflow
-
-1. Compare the shell and terminal emulator: identify which program reads commands and which displays the session.
-2. Use the room examples to distinguish interactive, non-interactive, login, and restricted shells.
-3. Practise basic command execution, environment variables, pipes, and redirection in the provided terminal.
-4. Compare Bash-style commands with PowerShell where the lesson demonstrates both; do not assume syntax is interchangeable.
-5. Identify the shell type from the prompt or process information requested by the task.
-6. Record which shell feature is being tested and the evidence from the lesson or terminal.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/shellsoverview)
+## Takeaway
+Know which interpreter is active, how it parses input, and what privileges it has. These checks make command-line work more reliable and reduce accidental changes.
