@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces what vulnerabilities are, how they are discovered, and how they can be exploited. It explains impact, severity, and the importance of remediation.
+vulnerability, exploit, impact, severity, and remediation concepts. Introduces what vulnerabilities are, how they are discovered, and how they can be exploited. It explains impact, severity, and the importance of remediation.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+guided examples, CVE/CVSS references if provided.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read each scenario and identify the weakness, affected asset, attacker precondition, and possible impact.\n2. Distinguish a vulnerability from a threat, exploit, and risk.\n3. Use the room's severity model to weigh exploitability and impact; do not treat a CVSS score as the whole business risk.\n4. Map the vulnerability to a mitigation and a way to verify the fix.\n5. Complete the questions with the correct term and evidence from the scenario.\n6. Record any CVE or version data exactly as given by the room.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Vulnerabilities%20101%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Vulnerabilities%20101%22)
