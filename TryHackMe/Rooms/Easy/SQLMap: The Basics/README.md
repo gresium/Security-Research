@@ -1,28 +1,65 @@
 # SQLMap: The Basics
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [SQLMap: The Basics](https://tryhackme.com/room/sqlmapthebasics)  
+**Estimated time:** 45 minutes
 
-## What the room teaches
+## Overview
 
-Using sqlmap to validate SQL injection in a deliberately vulnerable application. The room introduces request targeting, parameter selection, database fingerprinting, and controlled enumeration.
+This room introduces SQL injection, explains how sqlmap automates testing, and provides a practical exercise. The purpose is to learn how to validate a suspected injection and interpret results in a deliberately vulnerable lab.
 
-## Tools
+## Tools and environment
 
-- **sqlmap** on the AttackBox.
-- **Browser/Burp Suite:** find and save the exact request and identify the candidate parameter.
-- **TryHackMe target:** the only permitted target for these commands.
+- **sqlmap** on the TryHackMe AttackBox.
+- The room’s vulnerable application and assigned target.
+- **Browser** or **Burp Suite** to identify the input parameter and capture the request.
 
-## Step-by-step workflow
+SQL Fundamentals knowledge is useful but not required. Keep all testing within the room target.
 
-1. Start the room machine and browse the application. Identify the page that accepts a record ID or other input, then save a baseline request.
-2. Test the identified URL and parameter only: `sqlmap -u 'http://<TARGET>/<PATH>?<PARAM>=<VALUE>' -p <PARAM> --batch`. Replace placeholders with the room's actual values.
-3. Read the output to determine whether the parameter is injectable and which database is detected. Do not treat a tool's generic warning as proof; check the injection result.
-4. If the task asks for database names, use `--dbs`; for a chosen database, use `-D <DB> --tables`; for a chosen table, use `-D <DB> -T <TABLE> --columns`.
-5. Retrieve only the room data the task requests, with `--dump` scoped to the named table if instructed. Avoid destructive options such as `--dump-all`, `--os-shell`, or write operations.
-6. Correlate the tool output with the exact request and answer the questions. Record the parameter, injection type/database, and evidence.
-7. Defensive lesson: use prepared statements, least-privileged database credentials, and generic client-facing errors.
+## Task-by-task workflow
 
-## Reference
+### 1. Introduction
 
-[TryHackMe: SQLMap - The Basics](https://tryhackme.com/room/sqlmap)
+Understand the application/database relationship: user input may be used to construct a SQL query. If untrusted input is inserted into a query unsafely, it can alter the query’s meaning.
+
+### 2. SQL injection vulnerability
+
+Use the room’s example to identify the input and observe how a normal value affects the page. Then compare a harmless test value or the exact test from the task. Look for a response difference that indicates the input is reaching a database query; do not infer vulnerability from an error message alone.
+
+### 3. Automated SQL injection tool
+
+First inspect sqlmap’s options:
+
+```bash
+sqlmap --help
+```
+
+Use the exact room URL, parameter, and value. For a GET parameter, the general form is:
+
+```bash
+sqlmap -u 'http://<TARGET>/<PATH>?<PARAM>=<VALUE>' -p <PARAM> --batch
+```
+
+For a captured POST request, save the request to a file and use the room’s prescribed request-file option, commonly `-r request.txt`. Confirm the selected parameter and review the reported injection evidence and database fingerprint.
+
+### 4. Practical exercise
+
+Run only the tests needed to answer the task. If the room asks for database enumeration, sqlmap supports staged options such as:
+
+```bash
+sqlmap -u '<ROOM_URL>' -p <PARAM> --dbs
+sqlmap -u '<ROOM_URL>' -p <PARAM> -D <DATABASE> --tables
+sqlmap -u '<ROOM_URL>' -p <PARAM> -D <DATABASE> -T <TABLE> --columns
+```
+
+If the task specifically requests data, scope extraction to the named database, table, and columns. Do not jump directly to broad dumps or operating-system features.
+
+### 5. Conclusion and remediation
+
+Record the request, parameter, exact command, detection result, and output that supports the answer. The defensive fix is parameterized queries/prepared statements, least-privileged database accounts, and avoiding detailed database errors in user-facing responses.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/sqlmapthebasics)
+- [sqlmap official usage documentation](https://github.com/sqlmapproject/sqlmap/wiki/Usage)
