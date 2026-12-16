@@ -1,29 +1,18 @@
 # Active Reconnaissance
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Room:** [Active Reconnaissance](https://tryhackme.com/room/activerecon)
-
-## What you learn
-
-This room practises direct information gathering with a browser, ping, traceroute, telnet, and netcat. It covers reachability, network hops, service banners, and why active probes can appear in target logs.
+## Room objective
+This completed room introduces direct interaction with an authorized target to discover reachable hosts, services, web technologies, and exposed resources. It contrasts active probing with passive research and shows why network position affects results.
 
 ## Tools
+Browser developer tools, `ping`, `traceroute`/`tracert`, `telnet` or `nc` for connectivity checks, technology profilers, and the room's target environment.
 
-- TryHackMe AttackBox and the deployed target VM
-- Browser developer tools
-- `ping`, `traceroute` / `mtr`, `telnet`, and `nc`
+## Workflow
+1. **Confirm scope and address.** Use the room's assigned IP/domain and permitted rate. Record your vantage point; VPN/AttackBox and local networks can observe different routes and filters.
+2. **Check basic reachability.** Try ICMP where allowed, but do not infer that a host is down when ping fails. Use the room's approved TCP checks for a known service if needed.
+3. **Trace network path.** Run the appropriate traceroute command and interpret hops as routing evidence; firewalls may suppress responses.
+4. **Inspect the web application.** Browse normal pages, inspect requests and responses, review cookies and storage, and identify technologies from server/client behavior. A browser plugin's fingerprint is a lead, not definitive proof.
+5. **Test discovered services carefully.** Connect only to ports in scope and collect banners or responses with minimal requests. Do not run intrusive checks unless the exercise explicitly permits them.
+6. **Correlate and report.** Distinguish observed services from inferred technologies, note timestamps, and preserve command output.
 
-## Room workflow
-
-1. Launch the AttackBox and the VM attached to the practical task. Use the machine card's `MACHINE_IP` wherever the task asks you to probe the lab.
-2. Use `ping -c 10 MACHINE_IP` in the reachability task. Record packet loss and TTL; a missing reply may mean filtering, not that the host is down.
-3. Run the room's traceroute examples. Compare the paths and identify the final hop or number of intermediate routers exactly as the question asks.
-4. Connect to the specified web port with `telnet MACHINE_IP 80` or the indicated netcat command. Send a valid HTTP request if prompted and inspect the returned banner or headers.
-5. Use the browser and developer tools on the room website to inspect page source, response headers, JavaScript, and certificate details.
-6. Keep each observation tied to the relevant task and target. The room's example public hostname is for the stated lesson; do not extend scans beyond the room's instructions.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/activerecon)
-- [TryHackMe: Passive Reconnaissance](https://tryhackme.com/room/passiverecon)
+## Safety
+Active reconnaissance generates traffic and may affect systems. Keep scans targeted, use the room's provided host, and stop if the target does not match the assigned environment.
