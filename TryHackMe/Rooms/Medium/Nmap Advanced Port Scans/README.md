@@ -3,30 +3,28 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explores advanced Nmap port-scanning techniques, including stealthier scan types and scan behavior. It teaches how to select and interpret scans in an authorized lab.
+Advanced Nmap scan behavior and the packet-level meaning of TCP flags. You compare scan types, learn how firewalls affect results, and practise choosing options for the question being asked.
 
-## Tools and how they are used
+## Tools
 
-Nmap scan types including NULL (`-sN`), FIN (`-sF`), Xmas (`-sX`), ACK (`-sA`), and idle scan concepts; use only against the room target.
+- **Nmap** on the TryHackMe AttackBox.
+- **Wireshark or tcpdump** when the task asks you to inspect the probes.
+- **Room target only:** scanning techniques here can be noisy; stay within the assigned lab scope.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Run the specified scan against the lab machine, compare response patterns with a normal TCP scan, and record the limits of inferring port state from filtered traffic.
+1. Start the target and note its IP. Begin with a baseline scan and save output: `nmap -oN baseline.txt <TARGET_IP>`.
+2. Use the task's requested scan type and flags; compare the result with the baseline. Common patterns include SYN scan `-sS`, connect scan `-sT`, UDP scan `-sU`, and ACK scan `-sA`.
+3. For stealth/flag behavior lessons, use the specific scan flags the task names (for example FIN `-sF`, NULL `-sN`, or Xmas `-sX`) and record which ports Nmap calls open|filtered, closed, or filtered.
+4. Control the port set explicitly with `-p <PORTS>`; use `-p-` only when the task requests a full TCP range. Add `-Pn` only when host discovery is blocked and the room directs you to skip it.
+5. Compare responses against expected TCP behavior: SYN/ACK suggests listening, RST suggests closed, and silence or ICMP filtering can leave the state ambiguous. OS/firewall behavior may alter these interpretations.
+6. Use `-sV` and `-sC` only after finding relevant open ports if the task asks for service enumeration.
+7. Record the scan command, target, options, observed states, and how each result answers the question.
 
-## What to capture in the walkthrough
+Do not use these scans on public hosts; execute them only on the room machine.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Reference
 
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Nmap%20Advanced%20Port%20Scans%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Nmap Advanced Port Scans](https://tryhackme.com/room/nmapadvportscan)
