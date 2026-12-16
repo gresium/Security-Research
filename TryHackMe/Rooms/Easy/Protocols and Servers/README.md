@@ -14,7 +14,11 @@ lesson diagrams; browser/curl or Wireshark if instructed.
 
 ## Room workflow
 
-1. For each service in the room, write its purpose, client, server, transport, and common port from the lesson.\n2. Trace one client request to the matching server response.\n3. Compare plaintext protocols with protected versions and identify what an observer could read.\n4. If the lab supplies a host, connect only to the named service and use the protocol client specified by the task.\n5. Answer questions with the service role and protocol behavior shown in the lesson.
+1. For each service in the room, write its purpose, client, server, transport, and common port from the lesson.
+2. Trace one client request to the matching server response.
+3. Compare plaintext protocols with protected versions and identify what an observer could read.
+4. If the lab supplies a host, connect only to the named service and use the protocol client specified by the task.
+5. Answer questions with the service role and protocol behavior shown in the lesson.
 
 ## Notes to keep
 
