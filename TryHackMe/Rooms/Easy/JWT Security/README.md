@@ -1,30 +1,18 @@
 # JWT Security
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room examines JSON Web Tokens, their structure, signing, validation, and common implementation errors. It shows how token claims affect application identity and why a token must be verified rather than merely decoded.
 
-## What the room teaches
+## Tools
+Browser, Burp Suite, a JWT decoder/viewer for inspection, and the room's target application. Never paste a real production token into a public website.
 
-JWT structure, claims, signatures, and validation errors. Introduces JSON Web Tokens and the role of signing and claims in web authentication. It explores common implementation mistakes and how to assess token handling.
+## Walkthrough
+1. **Capture the token.** Find it in the room's cookie, authorization header, or response. Preserve it locally and identify the three Base64URL sections: header, payload, and signature.
+2. **Decode without trusting.** Read algorithm and claims such as subject, issuer, audience, and expiry. The first two sections are encoded, not encrypted; anyone holding the token can read them.
+3. **Check validation behavior.** Determine whether the server verifies signature, allowed algorithm, issuer/audience, expiry, and key use. Altering a claim in the client should fail if validation is correct.
+4. **Test the room's vulnerable case.** Follow the specific weakness shown in the task, changing only the token element under test. Observe whether the server accepts the modified token and verify the resulting authorization state.
+5. **Review key handling.** Consider secret strength, key rotation, and whether public-key verification is implemented consistently.
+6. **Recommend fixes.** Use a vetted JWT library, pin accepted algorithms, validate all relevant claims, use short lifetimes, and revoke/rotate credentials when compromised.
 
-
-## Tools and how to use them
-
-browser, Burp Suite, jwt.io only for non-sensitive lab tokens.
-
-## Room workflow
-
-1. Capture the room's authenticated request and locate the JWT, if one is used.
-2. Decode the three segments (header, payload, signature) and note that Base64URL decoding does not verify the signature.
-3. Inspect claims such as issuer, audience, subject, and expiry; compare with the task's expected values.
-4. Follow the room's specific validation flaw exercise using only its test token and target; change one claim/header at a time in Repeater.
-5. Verify whether the server accepts the altered token and what access changes; do not treat a decoded token as trusted.
-6. Record the vulnerability and fixes: strict algorithm allowlist, signature verification, claim validation, short expiry, and secure key management.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/jwtsecurity)
+## Key warning
+A decoded token is not proof of a valid identity. The signature and claims must be validated server-side on every protected request.
