@@ -27,4 +27,4 @@ Record each task, the exact command/action, result, and evidence. Keep investiga
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20Forensics%22)
+[Official TryHackMe room](https://tryhackme.com/room/aiforensics)
