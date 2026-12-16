@@ -1,30 +1,16 @@
 # Burp Suite: Repeater
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room practices capturing an HTTP request and resending controlled variations with Burp Repeater. Repeater is useful for understanding how a server responds when one request component changes.
 
-## What the room teaches
+## Workflow
+1. **Configure the browser proxy** to send room traffic through Burp and confirm requests appear in Proxy history.
+2. **Select the relevant request** and send it to Repeater. Keep the original request unchanged as a baseline.
+3. **Read the request fully:** method, path, query, headers, cookies, content type, and body. Identify which values are controlled by the user.
+4. **Change one item at a time.** Modify a parameter, header, or body value and send the request. Compare status, redirect, body, and response length with the baseline.
+5. **Follow redirects deliberately.** Decide whether to follow automatically or inspect each response; redirects can hide where the behavior changes.
+6. **Keep valid session state.** If authentication expires, recapture a fresh request. Do not mistake a stale cookie for a vulnerability.
+7. **Document the finding.** Save the original and modified request and explain the effect of the change.
 
-manual HTTP request editing and replay. Practices capturing, editing, and resending HTTP requests with Burp Repeater. It demonstrates how controlled request changes help test application behavior.
-
-
-## Tools and how to use them
-
-Burp Proxy and Repeater, room target.
-
-## Room workflow
-
-1. Set the room browser proxy and visit the target. In Proxy HTTP history, select the request used by the task.
-2. Send it to Repeater, then send the unmodified request once to establish the baseline response.
-3. Change one value at a time (method, parameter, cookie, header, or body) as requested by the task.
-4. Compare status, headers, length, and body after each send; use Burp's response rendering/search to locate relevant content.
-5. If authentication matters, preserve the room session cookie and note when it expires.
-6. Record the minimal request change and response evidence that answers the task; do not test outside the lab.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/burpsuiterepeater)
+## Good practice
+Repeater is a manual reasoning tool, not an exploit by itself. Use it only against the in-scope lab and avoid including real credentials or tokens in exported notes.
