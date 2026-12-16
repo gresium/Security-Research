@@ -3,30 +3,26 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers core TCP/IP protocols and common services such as DNS, HTTP(S), FTP, and email protocols. It explains what each protocol does and how to recognize its network traffic.
+How common protocols support everyday network services and what their traffic tells an analyst. The room covers core services such as DNS, HTTP(S), FTP, and email protocols.
 
-## Tools and how they are used
+## Tools
 
-AttackBox terminal and the room's network tools. Depending on the task this includes `ping`, `traceroute`, `dig`/`nslookup`, Nmap, Wireshark, or tcpdump; use the specific tool named in each task.
+- **TryHackMe lesson diagrams and questions:** primary way to inspect protocol roles and ports.
+- **Wireshark (if a capture is supplied):** follow a conversation and inspect protocol fields.
+- **Terminal utilities (where requested):** `nslookup` or `dig` for DNS and `curl -I <URL>` for HTTP headers.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Map the target or protocol first, collect only the traffic or responses requested, then explain what the evidence says about addressing, service behavior, routing, or defensive configuration. Save useful command output or packet filters.
+1. For each protocol in the lesson, record its purpose, transport (TCP/UDP), common port, and whether the data is encrypted by default.
+2. Trace DNS resolution: a client asks a resolver for a name-to-address record, then connects to the resulting service. Use `dig <domain> A` or `nslookup <domain>` only for a domain specified by the room.
+3. Compare HTTP and HTTPS. Inspect response headers with `curl -I` when a task provides a reachable URL; HTTPS protects transport with TLS but does not make an insecure application safe.
+4. Distinguish FTP control/data connections and plaintext exposure from encrypted alternatives such as SFTP or FTPS.
+5. Identify the roles of SMTP (sending/relaying mail), IMAP (mailbox access/synchronization), and POP3 (mail retrieval), including their secure variants.
+6. If a packet capture is provided, filter by protocol or port, follow the conversation, and use packet fields to confirm the answer.
+7. Complete the questions from the task evidence and note insecure plaintext protocols that expose credentials or content to anyone able to observe the link.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Networking%20Core%20Protocols%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Networking Core Protocols](https://tryhackme.com/room/networkingcoreprotocols)
