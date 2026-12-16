@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces CyberChef for transforming and analyzing data. It practices using recipes for common encoding, decoding, and data-inspection tasks.
+CyberChef recipes for decoding, transforming, and inspecting data. Introduces CyberChef for transforming and analyzing data. It practices using recipes for common encoding, decoding, and data-inspection tasks.
 
-## Tools and how they are used
 
-CyberChef in the browser, using recipes such as decode/encode, From Base64, URL Decode, XOR, or hash operations as appropriate to the task.
+## Tools and how to use them
 
-## Suggested room workflow
+CyberChef in the AttackBox/browser.
 
-Identify the data format from its structure, apply one transformation at a time, validate the output, and document the recipe order so the result can be reproduced.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Copy only the sample string supplied by the room into CyberChef's Input pane.\n2. Add the operation named or implied by the task (for example From Base64, URL Decode, From Hex, or ROT13) to the Recipe pane.\n3. Check the output and identify whether it is readable text, another encoding layer, a hash, or binary data.\n4. If the output remains encoded, apply a second operation only when the task clues support it; record each layer in order.\n5. Use Magic only to suggest candidate operations, then verify the result manually.\n6. Distinguish reversible encodings from hashing/encryption and record the exact recipe and final output.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22CyberChef%3A%20The%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22CyberChef%3A%20The%20Basics%22)
