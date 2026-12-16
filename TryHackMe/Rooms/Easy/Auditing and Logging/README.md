@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces audit records and logging practices used to track system and user activity. It explains how reliable logs support accountability and investigations.
+audit purpose, event sources, and reliable logging practices. Introduces audit records and logging practices used to track system and user activity. It explains how reliable logs support accountability and investigations.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+Windows Event Viewer/PowerShell or supplied audit examples.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify which activity needs accountability in each scenario: logon, privilege use, configuration change, or data access.\n2. Select the appropriate source and event fields (time, actor, action, object, result, host).\n3. Inspect the room's sample audit records and correlate them by user and time.\n4. Assess completeness, retention, access protection, and time synchronization.\n5. Answer the questions by citing the event/source that supports the conclusion.\n6. Recommend centralized, tamper-resistant collection and alerting for high-risk events.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Auditing%20and%20Logging%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Auditing%20and%20Logging%22)
