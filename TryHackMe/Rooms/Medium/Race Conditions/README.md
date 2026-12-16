@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains race conditions that occur when application behavior depends on the timing of concurrent requests. It practices identifying timing-sensitive flaws and understanding their impact.
+timing-dependent file access races in SUID programs. Explains race conditions that occur when application behavior depends on the timing of concurrent requests. It practices identifying timing-sensitive flaws and understanding their impact.
 
-## Tools and how they are used
 
-Burp Suite Repeater or the room-specified concurrent-request tool, with the lab web application.
+## Tools and how to use them
 
-## Suggested room workflow
+SSH terminal, C source files, gcc, shell scripts, supplied room VM.
 
-Identify a state-changing action, capture the request, send controlled concurrent requests, compare the resulting state, and explain the missing atomicity or locking control.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Connect to the room VM with the provided credentials (`race` / `car` if still shown by the room) and read the instructions/source before running anything.\n2. Inspect the three challenge directories under `/home/walk`, `/home/run`, and `/home/sprint`; identify the vulnerable SUID program and the relevant check/use sequence.\n3. Read each C source file and understand the intended file/permission check before compiling or running the challenge.\n4. Follow the room task for each race: create the required file/symlink condition, run the provided program or loop, and observe when the check/use timing can be changed.\n5. Retrieve only the task's authorized proof/flag and note which race condition succeeded.\n6. Explain mitigations such as atomic operations, safe file descriptors, privilege dropping, and avoiding check-then-use path patterns.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record the task, the exact command/request, the result, and the evidence that supports your answer. Use only the assigned room assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Race%20Conditions%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Race%20Conditions%22)
