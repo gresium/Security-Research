@@ -27,4 +27,4 @@ Record each task number, command/action, and supporting evidence. Use only the r
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Public%20Key%20Cryptography%20Basics%22)
+[Official TryHackMe room](https://tryhackme.com/room/publickeycrypto)
