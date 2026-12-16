@@ -14,7 +14,12 @@ room login/MFA simulation.
 
 ## Room workflow
 
-1. Classify each factor as something you know, have, or are; two passwords are still one factor category.\n2. Follow the room's enrollment flow and record the factor and backup/recovery method.\n3. Authenticate with the lab account and observe how the challenge is bound to the login session.\n4. Work through the room's bypass/recovery example only in the simulated target; identify whether the weakness is in enrollment, verification, recovery, or session handling.\n5. Explain why phishing-resistant factors such as FIDO2/WebAuthn resist common OTP relay attacks.\n6. Record the control and failure point shown by each task.
+1. Classify each factor as something you know, have, or are; two passwords are still one factor category.
+2. Follow the room's enrollment flow and record the factor and backup/recovery method.
+3. Authenticate with the lab account and observe how the challenge is bound to the login session.
+4. Work through the room's bypass/recovery example only in the simulated target; identify whether the weakness is in enrollment, verification, recovery, or session handling.
+5. Explain why phishing-resistant factors such as FIDO2/WebAuthn resist common OTP relay attacks.
+6. Record the control and failure point shown by each task.
 
 ## Notes to keep
 
