@@ -1,32 +1,41 @@
 # Day 05 — Open House
 
 **Room:** Open-source intelligence (OSINT)  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I traced information that had been left publicly accessible and saw how separate details can be combined into a convincing phishing profile.
+I followed public information about the Wareville Gazette and saw how an attacker could combine ordinary public details to make a targeted phishing message more convincing.
 
-## Investigation path
+## 1. Start with the public website
 
-I started with the public Gazette site and looked at its staff information. A public staff page can reveal names, roles, and email patterns without any system being breached.
+I reviewed the Gazette's public staff information. A staff page can expose names, job roles, and possible email-address patterns without an attacker accessing an internal system. I treated it as a source of leads, not as proof of anything by itself.
 
-Next, I checked `robots.txt`. It gives search engines guidance about paths to avoid indexing; it is public and does not restrict a visitor from opening those paths. I used the path listed there to find an unlinked page and its annual report.
+## 2. Check the site's published paths
 
-I then inspected the downloaded PDF's metadata with:
+I opened the site's `robots.txt`. This file gives crawlers guidance about which paths they should avoid indexing. It does not act as a password or block a visitor from requesting a listed path.
+
+I followed the path relevant to the room and located the annual report. That is the difference between a path being unlinked and a path being protected: an unlinked resource can still be publicly reachable.
+
+## 3. Inspect the report metadata
+
+After downloading the PDF, I checked its metadata:
 
 ```bash
 exiftool Downloads/WarevilleGazetteAnnualReport2025.pdf
 ```
 
-Metadata can expose details such as the document's author or the software used to create it. The room then connected a discovered username to other public information. Reusing a handle across sites can make that pivot possible.
+I used the metadata output to inspect information embedded in the document, such as its author or the software that created it. This information can help an investigator build context, although a metadata field should not automatically be treated as verified identity.
 
-## What I took away
+## 4. Connect the public clues
 
-OSINT does not require breaking into anything. A staff page, an unlinked path, document metadata, and a reused username can each look harmless on their own. Together, they can give an attacker enough context to make a targeted message believable.
+The room then used a discovered username as a pivot to other public information. Reusing the same handle on multiple sites can make accounts easier to connect. I followed the room's evidence from the public page, to the exposed path and document, and then to the reused username.
+
+## What I learned
+
+OSINT uses information that is already public. A staff listing, an unlinked document, its metadata, and a reused username can each seem minor; together, they can provide enough context for a targeted social-engineering attempt.
 
 ---
 
