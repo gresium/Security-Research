@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the incident-response lifecycle, from preparation and detection through containment, recovery, and lessons learned. It explains how structured response reduces impact and preserves evidence.
+incident-response lifecycle and evidence-led decisions. Introduces the incident-response lifecycle, from preparation and detection through containment, recovery, and lessons learned. It explains how structured response reduces impact and preserves evidence.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+guided incident scenarios and response plan.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Read the incident report and establish what is known, when it happened, and which assets/users are affected.\n2. Map actions to preparation, detection/analysis, containment, eradication, recovery, and lessons learned.\n3. Choose containment proportionate to the evidence while preserving logs and forensic data.\n4. Identify who must be notified and what information should be documented in the scenario.\n5. Complete the tasks with a timeline, decisions, owners, and expected verification of recovery.\n6. Separate confirmed facts from assumptions and record evidence sources.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Incident%20Response%20Fundamentals%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Incident%20Response%20Fundamentals%22)
