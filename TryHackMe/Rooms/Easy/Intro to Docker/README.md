@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces container images and containers and how Docker runs packaged applications. It also highlights isolation and configuration choices relevant to security.
+Docker images, containers, and basic lifecycle. Introduces container images and containers and how Docker runs packaged applications. It also highlights isolation and configuration choices relevant to security.
 
-## Tools and how they are used
 
-Docker CLI for the Docker room; otherwise the room diagrams and cloud/virtualization console or sample configuration. Use only the lab environment.
+## Tools and how to use them
 
-## Suggested room workflow
+Docker CLI in the provided lab.
 
-Identify the workload and isolation boundary, inspect the relevant container/VM/cloud setting, compare the security responsibilities, and record the configuration that changes exposure.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Check Docker availability with `docker version` and list running containers using `docker ps`.\n2. Inspect local images with `docker images`; distinguish an image template from a running container.\n3. Follow the task to run the specified container/image; use only the image and options provided by TryHackMe.\n4. Inspect its status/logs with `docker ps -a` and `docker logs <CONTAINER>`.\n5. If asked to enter a container, use `docker exec -it <CONTAINER> sh` (or the shell installed in that image).\n6. Note exposed ports, mounted volumes, and environment settings; explain the risk of excessive privilege or sensitive host mounts.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Intro%20to%20Docker%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Intro%20to%20Docker%22)
