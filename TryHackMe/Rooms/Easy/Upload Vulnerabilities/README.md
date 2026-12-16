@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explores risks in file-upload features, including unsafe file types and insufficient validation. It covers how upload controls can be tested and what protections reduce the risk.
+web upload validation and safe handling. Explores risks in file-upload features, including unsafe file types and insufficient validation. It covers how upload controls can be tested and what protections reduce the risk.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, Burp Suite, room's upload form.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the upload feature and capture a normal allowed-file request. Record extension, MIME type, filename, size, and server response.\n2. Use only the benign test files supplied or requested in the room to check client-side versus server-side validation.\n3. Modify one property at a time in Burp (filename, content type, or extension) as the task directs; verify where the uploaded file is stored and whether it is served or executed.\n4. Confirm impact only with the room's harmless proof; do not upload malware or target other systems.\n5. Record the validation gap and evidence.\n6. Defenses: allowlisted types, content/signature checks, random storage names outside webroot, size limits, and no execution permission.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Upload%20Vulnerabilities%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Upload%20Vulnerabilities%22)
