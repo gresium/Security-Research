@@ -14,7 +14,12 @@ RDP/SSH/WinRM as provided, PowerShell, Windows built-in tools.
 
 ## Room workflow
 
-1. Connect to the room host with the supplied low-privileged account; run `whoami`, `whoami /priv`, `hostname`, and `systeminfo`.\n2. Enumerate groups, services, scheduled tasks, installed software, writable paths, and stored configuration using the commands/tools the task names.\n3. Inspect service permissions and executable paths before attempting any change; determine whether the current user can modify a privileged component.\n4. Follow only the escalation technique the room task describes, then verify the new token/user context with `whoami`.\n5. Capture the requested proof and avoid persistence or unrelated system changes.\n6. Document the root cause and remediation: patch, least privilege, secure service ACLs, and remove exposed credentials.
+1. Connect to the room host with the supplied low-privileged account; run `whoami`, `whoami /priv`, `hostname`, and `systeminfo`.
+2. Enumerate groups, services, scheduled tasks, installed software, writable paths, and stored configuration using the commands/tools the task names.
+3. Inspect service permissions and executable paths before attempting any change; determine whether the current user can modify a privileged component.
+4. Follow only the escalation technique the room task describes, then verify the new token/user context with `whoami`.
+5. Capture the requested proof and avoid persistence or unrelated system changes.
+6. Document the root cause and remediation: patch, least privilege, secure service ACLs, and remove exposed credentials.
 
 ## Notes to keep
 
