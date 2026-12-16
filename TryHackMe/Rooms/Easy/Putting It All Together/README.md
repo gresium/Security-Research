@@ -18,7 +18,12 @@ lesson diagrams and knowledge checks.
 
 ## Room workflow
 
-1. Work through the scenario and identify the user/device, operating system, network, service, and data involved.\n2. Trace the request from application to network and back, naming the protocol and system component at each step.\n3. Apply the room's OS, hardware, addressing, and data-representation concepts to the scenario questions.\n4. For each security issue, identify the affected asset and whether confidentiality, integrity, or availability is at risk.\n5. Answer with the specific concept demonstrated, then review any incorrect task response against the relevant lesson section.\n6. Keep a short glossary of terms that recur in later rooms.
+1. Work through the scenario and identify the user/device, operating system, network, service, and data involved.
+2. Trace the request from application to network and back, naming the protocol and system component at each step.
+3. Apply the room's OS, hardware, addressing, and data-representation concepts to the scenario questions.
+4. For each security issue, identify the affected asset and whether confidentiality, integrity, or availability is at risk.
+5. Answer with the specific concept demonstrated, then review any incorrect task response against the relevant lesson section.
+6. Keep a short glossary of terms that recur in later rooms.
 
 ## Notes to keep
 
