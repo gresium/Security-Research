@@ -1,30 +1,41 @@
 # Day 10 — Let Myself In
 
 **Room:** SQL injection  
-**Status:** Completed  
-**Author:** Gresa Hisa
+**Status:** Completed
 
 ---
 
 ## Objective
 
-I tested a login form for SQL injection and compared the vulnerable query with the safer parameterized version.
+I tested the room's login form and used its query preview to understand how unsafe SQL construction can change the meaning of a database query.
 
-## What happened
+## 1. Inspect the login and query preview
 
-The portal showed a live query preview, so I could see where the form input was inserted into the SQL statement. The lab demonstrated how an input such as:
+The portal displayed a live preview of the SQL query built from the form input. I used that to see where the submitted username or password was being inserted. The important issue was that user-controlled text was being joined into the SQL statement as part of the query itself.
+
+## 2. Test the vulnerable logic
+
+The room demonstrated this input:
 
 ```text
 ' OR 1=1 --
 ```
 
-can change the logic of a vulnerable login query. The quote closes the original string, `OR 1=1` adds a condition that is always true, and `--` comments out the rest of the line, including a password check.
+The characters change the query in stages:
 
-This works only when an application builds SQL by concatenating untrusted input into the query. A **parameterized query** keeps the query structure separate from the supplied values, so input is treated as data instead of executable SQL.
+- The first quote closes the string the application had started.
+- `OR 1=1` adds a condition that is always true.
+- `--` starts an SQL comment, which can make the rest of the line—including the remaining password check—be ignored.
 
-## What I took away
+The exact effect depends on how the application builds its query. In the lab's vulnerable example, the altered condition changed the login decision.
 
-A login page is not safe just because it asks for a password. The server must build database queries safely. Parameterized queries are the central prevention technique; filtering a few suspicious characters is not a reliable substitute.
+## 3. Compare with the safe approach
+
+With a parameterized query, the SQL structure is defined separately from the submitted values. The database treats the input as data rather than letting it become extra SQL syntax. Escaping or blocking a few characters is not a reliable replacement for parameterization.
+
+## What I learned
+
+SQL injection occurs when untrusted input is allowed to alter a query's structure. The fix is to use parameterized queries and apply authorization checks on the server, not to rely on a client-side form or a short blacklist.
 
 ---
 
