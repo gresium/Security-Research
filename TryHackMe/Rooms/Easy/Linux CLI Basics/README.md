@@ -32,4 +32,4 @@ AttackBox terminal; pwd, ls, cd, cat, less, man, grep.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Linux%20CLI%20Basics%22)
+[Official TryHackMe room](https://tryhackme.com/room/linuxclibasics)
