@@ -14,7 +14,12 @@ lesson materials, Wireshark/tcpdump if a capture is supplied.
 
 ## Room workflow
 
-1. For each protocol in the task, record its purpose, transport/port, authentication method, and encryption status.\n2. Compare insecure cleartext services with secure replacements and identify what credentials/data an observer could see.\n3. If a PCAP is supplied, filter by the named protocol and follow its stream to inspect handshake and application data.\n4. Identify certificates/TLS parameters or weak protocol choices the task asks about; note that encryption does not ensure correct authorization.\n5. Answer from packet or lesson evidence and state the specific risk/control.\n6. Recommend modern secure protocols, TLS configuration, strong authentication, and decommissioning obsolete services.
+1. For each protocol in the task, record its purpose, transport/port, authentication method, and encryption status.
+2. Compare insecure cleartext services with secure replacements and identify what credentials/data an observer could see.
+3. If a PCAP is supplied, filter by the named protocol and follow its stream to inspect handshake and application data.
+4. Identify certificates/TLS parameters or weak protocol choices the task asks about; note that encryption does not ensure correct authorization.
+5. Answer from packet or lesson evidence and state the specific risk/control.
+6. Recommend modern secure protocols, TLS configuration, strong authentication, and decommissioning obsolete services.
 
 ## Notes to keep
 
