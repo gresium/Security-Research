@@ -3,30 +3,26 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A practical web exploitation room focused on file-inclusion behavior and unsafe server-side input handling. It develops the ability to identify an inclusion path and assess its impact.
+A hands-on web challenge around unsafe server-side file inclusion. The important workflow is to trace how a user-controlled value becomes a file path, confirm the behavior with harmless files, then assess impact within the room.
 
-## Tools and how they are used
+## Tools
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+- **Browser and Burp Suite Repeater:** capture and edit the inclusion request.
+- **Target web application:** the room's deliberately vulnerable service.
+- **Linux utilities:** inspect or decode text only when the task provides it.
 
-## Suggested room workflow
+## Step-by-step workflow
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+1. Start the room machine, open its web page, and click through the available pages. Record the URL and parameters that change when page content changes.
+2. Intercept the page request in Burp. Identify the parameter that appears to select a page, template, or file.
+3. Replay the request in Repeater with the original value first. Then test a benign alternate value to establish whether the parameter controls server-side file selection.
+4. Follow the task's traversal/inclusion exercise using the exact paths and encoding rules it teaches. Change one part at a time and compare the response; do not guess a path outside the lab.
+5. When the task introduces PHP wrappers or log/session-file techniques, use only the provided target and the exact task evidence. Note the wrapper/path, response, and resulting impact.
+6. Retrieve the requested room evidence and document the vulnerable parameter and why input validation alone is insufficient.
+7. Defenses: avoid building paths from user input, map opaque IDs to fixed server-side files, canonicalize paths, and restrict the application to an allowed directory.
 
-## What to capture in the walkthrough
+## Reference
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
-
-## Research reference
-
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Include%22)
-
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[TryHackMe: Include](https://tryhackme.com/room/include)
