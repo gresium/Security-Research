@@ -1,30 +1,15 @@
 # Security Engineer Intro
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces the role of a security engineer: designing, implementing, and validating controls across systems and services. It distinguishes proactive engineering from incident response and one-time penetration testing.
 
-## What the room teaches
+## Walkthrough
+1. **Identify the system and assets.** Determine what the service does, who uses it, and which data or operations need protection.
+2. **Review architecture.** Map users, applications, networks, data stores, and trust boundaries. Identify where authentication, authorization, encryption, and logging are enforced.
+3. **Translate risks into requirements.** Convert a threat into a measurable requirement, such as restricting administrative access or recording privileged changes.
+4. **Select controls.** Use layered controls that fit the system: secure defaults, least privilege, segmentation, patching, monitoring, backups, and incident procedures.
+5. **Validate implementation.** Test that controls work and do not rely only on design documents. Check expected behavior and failure cases.
+6. **Communicate trade-offs.** Explain residual risk, operational impact, owners, and follow-up actions.
 
-security engineering responsibilities and technical controls. Introduces the role of a security engineer and the systems they help protect. It covers security controls, architecture, and how engineering decisions reduce risk.
-
-
-## Tools and how to use them
-
-guided lesson and architecture/control scenarios.
-
-## Room workflow
-
-1. Identify the system, assets, and trust boundaries in each scenario.
-2. Map the risk to a control area such as identity, network, endpoint, application, data protection, or monitoring.
-3. Choose a control that can be implemented and verified; explain how it reduces the stated risk.
-4. Consider secure defaults, least privilege, logging, patching, and resilience as the task scenarios require.
-5. Complete the knowledge checks by linking each engineering decision to the threat and expected outcome.
-6. Note what evidence would show that the control is working.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/securityengineerintro)
+## Engineering mindset
+Security engineering is continuous. Controls can drift, dependencies change, and new attack paths emerge. Track the asset, configuration, evidence, and owner so remediation remains actionable.
