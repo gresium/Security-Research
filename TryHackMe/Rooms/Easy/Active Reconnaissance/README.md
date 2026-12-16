@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces direct interaction with a target to discover hosts and services. It covers basic network discovery methods and explains how active probing differs from passive research.
+authorized direct probing and service discovery. Introduces direct interaction with a target to discover hosts and services. It covers basic network discovery methods and explains how active probing differs from passive research.
 
-## Tools and how they are used
 
-AttackBox terminal with `ping`, `traceroute`, `telnet`, a browser, and other simple network probes used by the room.
+## Tools and how to use them
 
-## Suggested room workflow
+Nmap, ping, browser, curl, room target.
 
-Interact with the authorized target to learn whether it responds, trace the route, and inspect reachable services. Record each probe and what the response does or does not prove.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Start the supplied target and note its IP/domain and allowed scope.\n2. Test the room host with the instructed reachability method; remember ICMP may be filtered.\n3. Run the task's Nmap host/port discovery command against that lab IP only.\n4. For a discovered service, inspect its banner or page with the specified client (browser, curl, or Nmap version detection).\n5. Record command, target, result, and what the observation means; validate before drawing conclusions.\n6. Stop at the room scope and avoid scanning public domains or neighboring addresses.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Active%20Reconnaissance%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Active%20Reconnaissance%22)
