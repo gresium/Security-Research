@@ -14,7 +14,12 @@ Linux lab shell and configuration files specified by the room.
 
 ## Room workflow
 
-1. Inspect the host baseline using the room's commands; record OS, users, listening services, and relevant configuration.\n2. Review account authentication and privilege settings; identify default/unused accounts or overly broad sudo access.\n3. Check service exposure, file permissions, updates, firewall, and logging against the lesson's checklist.\n4. Apply only the room-requested configuration changes in the lab, one at a time, and verify the result.\n5. Assess whether each change affects required service availability.\n6. Record finding, hardening action, and verification evidence.
+1. Inspect the host baseline using the room's commands; record OS, users, listening services, and relevant configuration.
+2. Review account authentication and privilege settings; identify default/unused accounts or overly broad sudo access.
+3. Check service exposure, file permissions, updates, firewall, and logging against the lesson's checklist.
+4. Apply only the room-requested configuration changes in the lab, one at a time, and verify the result.
+5. Assess whether each change affects required service availability.
+6. Record finding, hardening action, and verification evidence.
 
 ## Notes to keep
 
