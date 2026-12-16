@@ -18,7 +18,12 @@ calculator or Python REPL for conversions.
 
 ## Room workflow
 
-1. Convert the task's binary values to decimal by summing powers of two; convert decimal to binary by repeated division or place values.\n2. Group binary digits into nibbles to convert to hexadecimal.\n3. Practise hex-to-decimal and decimal-to-hex conversion on the room examples.\n4. Count bits/bytes and distinguish bit, byte, and common storage units.\n5. If allowed, verify arithmetic in Python with `int('1010', 2)` and `format(10, 'b')`; show your manual method for the task.\n6. Check each answer for leading zeros and the requested base.
+1. Convert the task's binary values to decimal by summing powers of two; convert decimal to binary by repeated division or place values.
+2. Group binary digits into nibbles to convert to hexadecimal.
+3. Practise hex-to-decimal and decimal-to-hex conversion on the room examples.
+4. Count bits/bytes and distinguish bit, byte, and common storage units.
+5. If allowed, verify arithmetic in Python with `int('1010', 2)` and `format(10, 'b')`; show your manual method for the task.
+6. Check each answer for leading zeros and the requested base.
 
 ## Notes to keep
 
