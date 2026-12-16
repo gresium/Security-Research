@@ -18,7 +18,12 @@ browser developer tools or Burp Suite, curl.
 
 ## Room workflow
 
-1. Inspect a normal browser request and identify request line, headers, body, and response status.\n2. Compare GET and POST examples; note where parameters appear and how content type describes a request body.\n3. Read the response status and headers, including `Set-Cookie`, `Location`, and content type when present.\n4. Use `curl -i <URL>` for a room-provided URL to display headers; use `curl -X <METHOD>` only as the task directs.\n5. In Burp or developer tools, compare the browser request with the server response and identify cookies/session state.\n6. Complete each question from the exact method, header, status, or body shown.
+1. Inspect a normal browser request and identify request line, headers, body, and response status.
+2. Compare GET and POST examples; note where parameters appear and how content type describes a request body.
+3. Read the response status and headers, including `Set-Cookie`, `Location`, and content type when present.
+4. Use `curl -i <URL>` for a room-provided URL to display headers; use `curl -X <METHOD>` only as the task directs.
+5. In Burp or developer tools, compare the browser request with the server response and identify cookies/session state.
+6. Complete each question from the exact method, header, status, or body shown.
 
 ## Notes to keep
 
