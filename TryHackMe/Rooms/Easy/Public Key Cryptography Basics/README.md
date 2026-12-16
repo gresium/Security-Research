@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains asymmetric keys, public/private key pairs, and how they support encryption and digital signatures. It introduces the trust and key-management concepts behind public-key systems.
+public/private key pairs, encryption, signatures, and trust. Explains asymmetric keys, public/private key pairs, and how they support encryption and digital signatures. It introduces the trust and key-management concepts behind public-key systems.
 
-## Tools and how they are used
 
-The room's browser-based exercises, CyberChef, and command-line crypto utilities only where specified. Focus on encoding versus hashing versus encryption and key operations.
+## Tools and how to use them
 
-## Suggested room workflow
+OpenSSL or provided key files only if the task requests.
 
-Classify the input and the cryptographic operation first, use the matching tool or provided parameters, then verify the result and explain what security property the method provides.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify which key is public and which must remain private in each task.\n2. Trace public-key encryption: sender encrypts with recipient's public key; recipient decrypts with their private key.\n3. Trace a digital signature: signer uses their private key; verifier checks with the public key.\n4. Inspect the provided key/certificate material using the room's tool; note subject, issuer, validity, and fingerprint when asked.\n5. Distinguish encryption from signing and explain how certificates bind identities to public keys.\n6. Answer from the task's key flow and record which key performs each operation.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Public%20Key%20Cryptography%20Basics%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Public%20Key%20Cryptography%20Basics%22)
