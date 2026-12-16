@@ -1,30 +1,30 @@
 # Subdomain Enumeration
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Subdomain Enumeration](https://tryhackme.com/room/subdomainenumeration)
 
-## What the room teaches
+## What you learn
 
-enumerating in-scope subdomains. Covers methods for discovering subdomains associated with a target domain. It explains how subdomains expand the attack surface and how to validate findings safely.
+This room explains how discovering valid subdomains expands an organization's attack surface. It introduces subdomain discovery methods and how to verify candidates while staying within a defined scope.
 
+## Tools
 
-## Tools and how to use them
-
-DNS tools, certificate/search sources, Gobuster if the task uses it.
+- TryHackMe AttackBox and room target/domain
+- DNS query tools such as `dig` or `nslookup`
+- The room's named enumeration utility and wordlist
+- Browser only for explicitly authorized validation
 
 ## Room workflow
 
-1. Record the base domain and scope stated by the task.
-2. Use passive sources or the provided wordlist first; keep the source of each candidate.
-3. Where requested, run the room's DNS enumeration command against the lab domain, such as `gobuster dns -d <DOMAIN> -w <WORDLIST>`.
-4. Validate a candidate by resolving it with `dig <SUBDOMAIN> A` and by visiting it only if the room explicitly authorizes active validation.
-5. Distinguish a wildcard DNS response from a real discovered host by checking the baseline behavior.
-6. Report verified subdomains with the method and evidence.
+1. Read the brief and copy the exact domain and scope into your notes. Start the attached VM if the task provides one.
+2. Use the passive discovery methods in the room to collect candidate names; record the source for each candidate.
+3. For the wordlist task, use the provided wordlist and the command/mode specified by the room (DNS brute force or virtual-host discovery, depending on the task).
+4. Resolve candidates with the room's DNS instructions and compare them with the baseline domain response. A wildcard record can make nonexistent names appear valid.
+5. Visit only hosts explicitly included in the room scope. Confirm a candidate by checking the returned content or the task's expected response.
+6. Report the subdomain and the evidence/method that found it. Do not enumerate unrelated external domains.
 
-## Notes to keep
+## Sources
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/subdomainenumeration)
+- [Official TryHackMe room](https://tryhackme.com/room/subdomainenumeration)
+- [TryHackMe: Content Discovery](https://tryhackme.com/room/contentdiscoveryx)
