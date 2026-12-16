@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the purpose and workflow of a security operations center. It covers analyst responsibilities, monitoring, alerts, and escalation.
+SOC roles, alert triage, escalation, and daily operations. Introduces the purpose and workflow of a security operations center. It covers analyst responsibilities, monitoring, alerts, and escalation.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+guided SOC console, alert and log examples.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Review the alert details: source, affected asset, time, detection logic, and severity.\n2. Enrich the alert with the room's related logs or threat-intelligence context; verify that evidence supports the detection.\n3. Decide whether to close as benign, escalate for investigation, or initiate the playbook response.\n4. Record the analyst's reasoning, evidence, priority, and next action.\n5. Follow escalation and communication steps stated by the room; avoid taking containment actions without authorization.\n6. Note how shift handovers, runbooks, and alert tuning support consistent SOC work.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SOC%20Fundamentals%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22SOC%20Fundamentals%22)
