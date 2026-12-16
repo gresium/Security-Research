@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers methods for discovering subdomains associated with a target domain. It explains how subdomains expand the attack surface and how to validate findings safely.
+enumerating in-scope subdomains. Covers methods for discovering subdomains associated with a target domain. It explains how subdomains expand the attack surface and how to validate findings safely.
 
-## Tools and how they are used
 
-DNS lookup tools such as `dig`/`nslookup`, certificate-transparency records, and the enumeration utilities provided in the AttackBox.
+## Tools and how to use them
 
-## Suggested room workflow
+DNS tools, certificate/search sources, Gobuster if the task uses it.
 
-Collect candidate subdomains from passive sources, resolve them, then validate only in-scope results. Record source, DNS answer, and whether the host serves a reachable application.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Record the base domain and scope stated by the task.\n2. Use passive sources or the provided wordlist first; keep the source of each candidate.\n3. Where requested, run the room's DNS enumeration command against the lab domain, such as `gobuster dns -d <DOMAIN> -w <WORDLIST>`.\n4. Validate a candidate by resolving it with `dig <SUBDOMAIN> A` and by visiting it only if the room explicitly authorizes active validation.\n5. Distinguish a wildcard DNS response from a real discovered host by checking the baseline behavior.\n6. Report verified subdomains with the method and evidence.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Subdomain%20Enumeration%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Subdomain%20Enumeration%22)
