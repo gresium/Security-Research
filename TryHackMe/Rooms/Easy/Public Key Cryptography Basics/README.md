@@ -1,30 +1,15 @@
 # Public Key Cryptography Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains public/private key pairs, asymmetric encryption, digital signatures, key exchange, and the role of certificates in establishing trust.
 
-## What the room teaches
+## Walkthrough
+1. **Generate or inspect a key pair** using the room's tool. Keep the private key confidential; the public key is meant to be distributed.
+2. **Understand encryption direction.** A sender encrypts data with the recipient's public key; only the corresponding private key can decrypt it. In practice, public-key operations often protect a symmetric session key rather than bulk data.
+3. **Understand signatures.** The signer creates a signature using the private key; others verify it with the public key. This supports authenticity and integrity, not confidentiality.
+4. **Inspect a certificate.** Identify subject, issuer, validity dates, public key, and signature chain. A certificate binds a public key to an identity under a trust model.
+5. **Review trust and revocation.** Validate hostname, issuer chain, expiration, and revocation where applicable. Possession of a public key alone does not prove who owns it.
+6. **Apply to SSH/TLS.** Explain where keys authenticate users or servers and what happens if a private key or passphrase is compromised.
 
-public/private key pairs, encryption, signatures, and trust. Explains asymmetric keys, public/private key pairs, and how they support encryption and digital signatures. It introduces the trust and key-management concepts behind public-key systems.
-
-
-## Tools and how to use them
-
-OpenSSL or provided key files only if the task requests.
-
-## Room workflow
-
-1. Identify which key is public and which must remain private in each task.
-2. Trace public-key encryption: sender encrypts with recipient's public key; recipient decrypts with their private key.
-3. Trace a digital signature: signer uses their private key; verifier checks with the public key.
-4. Inspect the provided key/certificate material using the room's tool; note subject, issuer, validity, and fingerprint when asked.
-5. Distinguish encryption from signing and explain how certificates bind identities to public keys.
-6. Answer from the task's key flow and record which key performs each operation.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/publickeycrypto)
+## Key distinction
+Never share a private key to “prove” identity. Encrypting with a public key and signing with a private key are different operations with different goals.
