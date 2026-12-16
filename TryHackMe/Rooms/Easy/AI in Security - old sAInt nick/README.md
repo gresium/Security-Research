@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-A seasonal AI-security room in which a fictional security assistant is used for defensive, offensive, and software tasks. It focuses on using AI as an aid while checking its suggestions and understanding limitations.
+using the fictional sAInt assistant for security tasks while validating its output. A seasonal AI-security room in which a fictional security assistant is used for defensive, offensive, and software tasks. It focuses on using AI as an aid while checking its suggestions and understanding limitations.
 
-## Tools and how they are used
 
-The room's browser-based AI agent or investigation interface. AI Forensics uses Ask the Artefacts and may optionally use Velociraptor; other AI rooms use the assigned agents and scenarios.
+## Tools and how to use them
 
-## Suggested room workflow
+room-provided AI assistant and guided task prompts.
 
-Identify the model/agent's role, inputs, tool access, and protected data; test the task's security question, then verify output against evidence or stated policy rather than trusting an AI response blindly.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Open the room's sAInt assistant and read the task context and boundaries.\n2. Submit the requested defensive, offensive, or software-security prompt within the lab; do not provide real credentials or sensitive data.\n3. Check the answer against the room's evidence, command output, or reliable documentation; treat suggestions as unverified.\n4. If the assistant gives unsafe, irrelevant, or fabricated guidance, narrow the prompt and ask for assumptions/evidence.\n5. Complete the task using the verified result and note where human review changed the assistant's suggestion.\n6. Identify the security benefit and limitation of using an AI assistant for that workflow.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20in%20Security%20-%20old%20sAInt%20nick%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22AI%20in%20Security%20-%20old%20sAInt%20nick%22)
