@@ -32,4 +32,4 @@ browser developer tools, DNS lookup, HTTP(S) request.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22How%20Websites%20Work%22)
+[Official TryHackMe room](https://tryhackme.com/room/howwebsiteswork)
