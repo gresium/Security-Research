@@ -1,28 +1,43 @@
 # Microsoft Windows Hardening
 
-## Room overview
+## Room summary
 
-A Windows 10 configuration lab covering identity and access, network settings, application controls, storage, and updates. It uses a test workstation to demonstrate how practical hardening reduces common attack paths.
+This completed Windows 10 lab covers workstation hardening across identity and access management, network management, application management, storage, and updates. It demonstrates configuration choices that reduce common routes to compromise.
 
-## Tools and concepts
+## Environment
 
-Windows 10 test VM, Remote Desktop or room console, Windows Security, Settings, Control Panel, local account tools
+The room provides a Windows 10 test machine. Use the room console or Remote Desktop as instructed. The lab credentials are provided in the room; do not copy them into public notes.
 
-## Workflow
+## Walkthrough
 
-1. Connect only to the assigned test VM and confirm its current configuration before making changes.
-2. Review local identities, privileges, and authentication settings; apply least privilege and remove unnecessary access.
-3. Inspect network exposure and application execution settings; disable or restrict unneeded services and features.
-4. Review storage protections, update status, and built-in security controls such as BitLocker and Windows Security.
-5. Record each change and its security purpose, then verify the resulting state and note any operational trade-offs.
+### 1. Baseline the workstation
 
-## Notes to capture
+Before changing settings, identify the Windows version, current user, enabled protections, network profile, installed applications, and update state. Record the starting configuration so that each later change can be verified.
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+### 2. Identity and access management
 
-## Safety and scope
+Review local users and group membership. Identify accounts with administrative rights and remove unnecessary privilege in the lab. Check User Account Control and authentication configuration. Apply least privilege: everyday work should not require an administrator token.
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+### 3. Network management
+
+Inspect the active network profile, firewall status, and enabled services. Confirm that inbound access is restricted to what the workstation needs. Avoid disabling the firewall as a troubleshooting shortcut; determine which rule or service is responsible for a required connection.
+
+### 4. Application management
+
+Review installed software and startup behavior. Remove or disable applications that are not needed, and use built-in protection settings to reduce unsafe execution. Verify that security updates are enabled for applications as well as Windows itself.
+
+### 5. Storage management
+
+Review storage and encryption controls. The room discusses BitLocker and related protections; check whether data-at-rest protection is enabled and understand how recovery keys must be managed. Apply permissions to sensitive directories according to user role.
+
+### 6. Update Windows and verify
+
+Check Windows Update status, install or confirm the room's required updates, and verify the resulting state. Use the room's hardening checklist to summarize the settings. For each change, document its security purpose and any operational consequence.
+
+## Hardening checklist
+
+- Standard users for routine tasks; tightly controlled administrator accounts.
+- Firewall enabled with narrow rules and unneeded services disabled.
+- Applications and Windows kept current.
+- Sensitive data protected with appropriate disk encryption and access permissions.
+- Security configuration checked regularly and documented.
