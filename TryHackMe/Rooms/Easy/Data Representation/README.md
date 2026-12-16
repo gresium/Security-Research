@@ -1,35 +1,15 @@
 # Data Representation
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room explains how computers represent information using bits and how binary, decimal, and hexadecimal values relate. It develops the conversion skills used when reading addresses, memory values, and encoded data.
 
-## Room overview
+## Worked method
+1. **Read a bit pattern by place value.** In binary, each position represents a power of two, from (2^0) at the right. Add the positions containing 1 to convert to decimal.
+2. **Convert decimal to binary.** Repeatedly divide by two and read remainders in reverse order, or build the value from powers of two. Check by converting back.
+3. **Convert binary to hexadecimal.** Group bits into nibbles of four from the right, pad the left with zeros if needed, then map each nibble to 0–F. One hex digit corresponds to four bits.
+4. **Convert hexadecimal to decimal.** Multiply each digit by its place value in base 16 and sum the results. Remember A–F represent decimal 10–15.
+5. **Handle bytes and signed values.** A byte contains eight bits and represents 0–255 when unsigned. Signed interpretation depends on the encoding, commonly two's complement; do not infer signedness from the bit pattern alone.
+6. **Apply to practical data.** Recognize hex in MAC addresses, memory dumps, color values, and network data. Distinguish a number's representation from text encoding or encryption.
 
-Shows how computers represent numbers and other data using bits and binary. It connects binary and hexadecimal representations to the way information is stored and processed.
-
-## What the room teaches
-
-Shows how computers represent numbers and other data using bits and binary. It connects binary and hexadecimal representations to the way information is stored and processed.
-
-
-## Tools and how to use them
-
-calculator or Python REPL for conversions.
-
-## Room workflow
-
-1. Convert the task's binary values to decimal by summing powers of two; convert decimal to binary by repeated division or place values.
-2. Group binary digits into nibbles to convert to hexadecimal.
-3. Practise hex-to-decimal and decimal-to-hex conversion on the room examples.
-4. Count bits/bytes and distinguish bit, byte, and common storage units.
-5. If allowed, verify arithmetic in Python with `int('1010', 2)` and `format(10, 'b')`; show your manual method for the task.
-6. Check each answer for leading zeros and the requested base.
-
-## Notes to keep
-
-- Record each task number, the exact command or interface action, and the evidence that supports your answer.
-- Replace example placeholders with the values provided by this room; do not test systems outside the lab.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/datarepresentation)
+## Verification
+Show the conversion steps and verify in a second direction. Leading zeros may be omitted in a number, but they matter when a fixed-width field or byte representation is expected.
