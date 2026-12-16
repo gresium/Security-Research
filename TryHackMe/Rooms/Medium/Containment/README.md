@@ -3,30 +3,23 @@
 **Difficulty:** Medium  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Covers the incident-response containment phase and how responders limit an active incident. It explains containment choices, trade-offs, and preserving evidence while reducing spread.
+incident-response containment choices and their operational trade-offs. Covers the incident-response containment phase and how responders limit an active incident. It explains containment choices, trade-offs, and preserving evidence while reducing spread.
 
-## Tools and how they are used
 
-The room's logs, SIEM/alert interface, and built-in analysis tools such as search/filter views. For Linux examples, use `grep`, `less`, and `zgrep`; for Windows, use Event Viewer/PowerShell where assigned.
+## Tools and how to use them
 
-## Suggested room workflow
+guided incident scenario, asset/identity/network evidence.
 
-Identify the relevant log source and time range, filter for the event type, correlate related events across host and network evidence, then state what is confirmed versus only suspected.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Establish what is confirmed, what is suspected, affected assets/accounts, and whether activity is ongoing.\n2. Choose immediate containment proportionate to the incident: isolate an endpoint, disable a compromised account/token, block a malicious indicator, or segment a system as the task specifies.\n3. Consider business impact and preserve volatile evidence/logs before disruptive actions when feasible.\n4. Record who approved the action, time, scope, and verification that spread or access stopped.\n5. Distinguish short-term containment from eradication and recovery; do not declare the incident resolved merely because one indicator is blocked.\n6. Answer with the containment option and trade-off supported by the scenario.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Containment%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Containment%22)
