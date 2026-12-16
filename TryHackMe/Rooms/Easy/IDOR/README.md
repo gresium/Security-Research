@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Explains insecure direct object references and broken object-level authorization. It practices testing whether changing an identifier exposes another user's data or actions.
+broken object-level authorization in a web application. Explains insecure direct object references and broken object-level authorization. It practices testing whether changing an identifier exposes another user's data or actions.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+browser, developer tools, Burp Suite Repeater.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Log into the room using the provided account and open the object/page the task specifies.\n2. Capture the request and identify the object identifier (ID, filename, UUID, or account parameter).\n3. Change only that identifier to another value explicitly supplied or predictable in the lab, then compare the response.\n4. Check whether another user's data or action is returned; a different ID alone is not a finding unless access control fails.\n5. Repeat with the second role/account if the room provides one and record the authorization boundary.\n6. Explain the fix: authorize the current user against the requested object on every server-side operation.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDOR%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22IDOR%22)
