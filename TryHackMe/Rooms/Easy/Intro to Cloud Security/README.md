@@ -1,30 +1,27 @@
 # Intro to Cloud Security
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Room:** [Intro to Cloud Security](https://tryhackme.com/room/introductiontocloudsecurityc6)
 
-## What the room teaches
+## What you learn
 
-cloud threats, controls, and customer/provider responsibilities. Introduces cloud security concepts and the responsibilities shared by cloud providers and customers. It covers common risks and the controls used to protect cloud-hosted resources.
-
-
-## Tools and how to use them
-
-room's cloud environment or guided scenarios.
+This guided room introduces cloud architecture and security concepts, then applies them to deployment risks, access management, policies, network management, and storage management.
 
 ## Room workflow
 
-1. Identify the cloud asset in each task (identity, storage, compute, network, or data) and its owner.
-2. Map the scenario to a risk such as exposed storage, over-permissioned identity, leaked key, or insecure network rule.
-3. Apply shared-responsibility logic: identify the provider-managed control and the customer configuration that remains their responsibility.
-4. Use only the room's provided console/simulation to inspect the relevant setting; do not alter real cloud resources.
-5. Choose a least-privilege, logging, encryption, or network restriction control that addresses the evidence.
-6. Document the misconfiguration, impact, and remediation.
+1. Review the architectural concepts and identify which cloud deployment/service model each scenario describes.
+2. For each security scenario, identify the affected cloud asset and whether the risk comes from identity, network exposure, storage configuration, or policy.
+3. In the access-management task, apply least-privilege reasoning: identify the principal, the resource, and the permissions needed for the task.
+4. In the policy task, distinguish written procedures and guardrails from technical enforcement. Select a control that reduces the stated risk.
+5. In network-management scenarios, examine exposure and segmentation; in storage scenarios, check access permissions and data protection.
+6. Use only the room's guided examples and simulations. For every answer, connect the risk to a concrete control and explain what remains the customer's responsibility.
 
-## Notes to keep
+## Topics covered
 
-Record each task number, the command or interface action, and the evidence that supports your answer. Replace placeholders with values provided by the room; keep testing within the assigned lab.
+Cloud architecture; cloud security concepts; deployment-model risks; identity and access management; policies; network management; storage management; additional cloud-security concepts.
 
-## Reference
+## Sources
 
-[Official TryHackMe room](https://tryhackme.com/room/introductiontocloudsecurityc6)
+- [Official TryHackMe room](https://tryhackme.com/room/introductiontocloudsecurityc6)
+- [TryHackMe: Cloud Security Fundamentals](https://tryhackme.com/room/cloudsecurityfundamentals)
