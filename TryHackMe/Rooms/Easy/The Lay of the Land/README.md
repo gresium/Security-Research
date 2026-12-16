@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces basic system and network enumeration from an attacker's perspective. It practices collecting useful information before deciding what to investigate next.
+basic Windows host and network enumeration. Introduces basic system and network enumeration from an attacker's perspective. It practices collecting useful information before deciding what to investigate next.
 
-## Tools and how they are used
 
-Use the TryHackMe-provided browser, AttackBox, or lab VM and the tools named in the task. Keep all testing inside the assigned room target.
+## Tools and how to use them
 
-## Suggested room workflow
+Windows VM, Command Prompt/PowerShell, built-in system utilities.
 
-Read the task objective, note the target and scope, collect the evidence needed for the question, validate the result in the lab, and save the command/tool output that supports your conclusion.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Connect to the room's Windows host using its supplied access details.\n2. Establish identity and privileges with `whoami` and `whoami /priv`; inspect OS/hostname with `systeminfo` or the task's command.\n3. Enumerate network configuration with `ipconfig /all`, routes with `route print`, and connections with `netstat -ano` as asked.\n4. Inspect users/groups and running processes using the task's built-in utilities; note service names, paths, and account context.\n5. Gather findings first; do not modify settings or attempt escalation unless a later task explicitly asks.\n6. Keep a table of command, output, and the security-relevant fact it reveals.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22The%20Lay%20of%20the%20Land%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22The%20Lay%20of%20the%20Land%22)
