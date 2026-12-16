@@ -1,30 +1,15 @@
 # CAPA: The Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed malware-analysis room introduces capa, a tool that identifies capabilities in executable files by matching code features to rules. It helps analysts form hypotheses about behavior without executing the sample.
 
-## What the room teaches
+## Workflow
+1. **Handle the sample safely.** Work in the isolated analysis environment. Record filename, size, file type, and cryptographic hash before analysis.
+2. **Run capa against the supplied executable** using the room's installed version. Save the output and note whether rules are available or architecture limitations affect results.
+3. **Read capability matches.** Group findings by behavior such as process creation, file access, networking, persistence, or cryptography. A capability match indicates code patterns, not proof that behavior executed.
+4. **Inspect rule and function context.** Use the accompanying analysis tools or provided disassembly to understand why a rule matched and whether it is relevant.
+5. **Correlate with other evidence.** Compare capa results with strings, imports, sandbox behavior, and file metadata. Resolve contradictions rather than treating one output as definitive.
+6. **Report carefully.** State observed capabilities, confidence, and limitations. Do not label a file malicious solely because a tool reports suspicious features.
 
-static capability analysis of Windows executables. Introduces CAPA for identifying capabilities in executable files. It explains how analysts use static indicators to understand what a suspicious program may do.
-
-
-## Tools and how to use them
-
-CAPA CLI, provided sample executable, REMnux/FlareVM as supplied.
-
-## Room workflow
-
-1. Use the sample file provided by TryHackMe; do not execute it. Record its filename and hash if the task asks.
-2. Run CAPA against the sample using the room's command (commonly `capa <file>`).
-3. Read the report by capability namespace (anti-analysis, communication, persistence, collection, or execution) and follow the rule/source references.
-4. Use the task's filter or output format to locate the requested capability and corroborate it in CAPA's evidence.
-5. Treat a capability match as evidence of code behavior, not proof that it executed.
-6. Record the match, related function/rule, and confidence/limitations.
-
-## Notes to keep
-
-Record each task number, the command/action, and the evidence behind your answer. Use only the files, accounts, and infrastructure supplied by the room.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/capabasics)
+## Defensive use
+Capa supports triage and prioritization. Keep signatures and rules current, preserve sample hashes, and never execute an unknown file on a production system.
