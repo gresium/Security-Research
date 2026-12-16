@@ -14,7 +14,12 @@ browser developer tools, Burp Suite.
 
 ## Room workflow
 
-1. Sign in to the room app and inspect the session cookie or token in browser storage and the HTTP request.\n2. Record flags such as Secure, HttpOnly, SameSite, path, domain, and expiry.\n3. Use Repeater to compare authenticated and unauthenticated requests; remove or alter the session value only in the lab.\n4. Test logout and expiry according to the task, then verify whether the old session still works.\n5. Follow the room's session-fixation or token exercise only if specified; note the before/after identifier.\n6. Explain mitigations: rotate session IDs after login/privilege change, secure cookie flags, short idle/absolute expiry, and server-side invalidation.
+1. Sign in to the room app and inspect the session cookie or token in browser storage and the HTTP request.
+2. Record flags such as Secure, HttpOnly, SameSite, path, domain, and expiry.
+3. Use Repeater to compare authenticated and unauthenticated requests; remove or alter the session value only in the lab.
+4. Test logout and expiry according to the task, then verify whether the old session still works.
+5. Follow the room's session-fixation or token exercise only if specified; note the before/after identifier.
+6. Explain mitigations: rotate session IDs after login/privilege change, secure cookie flags, short idle/absolute expiry, and server-side invalidation.
 
 ## Notes to keep
 
