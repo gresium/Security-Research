@@ -27,4 +27,4 @@ Record each task number, the command or interface action, and the evidence that 
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Python%3A%20Simple%20Demo%22)
+[Official TryHackMe room](https://tryhackme.com/room/pythonsimpledemo)
