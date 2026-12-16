@@ -14,7 +14,12 @@ browser, Burp Suite, room's upload form.
 
 ## Room workflow
 
-1. Open the upload feature and capture a normal allowed-file request. Record extension, MIME type, filename, size, and server response.\n2. Use only the benign test files supplied or requested in the room to check client-side versus server-side validation.\n3. Modify one property at a time in Burp (filename, content type, or extension) as the task directs; verify where the uploaded file is stored and whether it is served or executed.\n4. Confirm impact only with the room's harmless proof; do not upload malware or target other systems.\n5. Record the validation gap and evidence.\n6. Defenses: allowlisted types, content/signature checks, random storage names outside webroot, size limits, and no execution permission.
+1. Open the upload feature and capture a normal allowed-file request. Record extension, MIME type, filename, size, and server response.
+2. Use only the benign test files supplied or requested in the room to check client-side versus server-side validation.
+3. Modify one property at a time in Burp (filename, content type, or extension) as the task directs; verify where the uploaded file is stored and whether it is served or executed.
+4. Confirm impact only with the room's harmless proof; do not upload malware or target other systems.
+5. Record the validation gap and evidence.
+6. Defenses: allowlisted types, content/signature checks, random storage names outside webroot, size limits, and no execution permission.
 
 ## Notes to keep
 
