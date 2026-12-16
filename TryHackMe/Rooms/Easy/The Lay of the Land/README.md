@@ -1,30 +1,15 @@
 # The Lay of the Land
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces host and network enumeration from an attacker's perspective. It focuses on gathering enough information to choose the next investigative step, rather than launching tools without a hypothesis.
 
-## What the room teaches
+## Walkthrough
+1. **Establish scope and access.** Confirm the assigned host, current user, and available shell. Record the starting privilege level.
+2. **Inspect the host.** Gather OS, hostname, users, groups, processes, running services, installed software, and network configuration using native commands.
+3. **Inspect the network.** Identify local interfaces, routes, DNS configuration, listening ports, and reachable neighboring services as permitted.
+4. **Search for useful context.** Review environment variables, accessible configuration files, scheduled tasks, and application directories. Protect secrets found in the lab.
+5. **Prioritize leads.** For each observation, state why it may matter and what safe check could confirm it. Avoid collecting unrelated files or scanning out of scope.
+6. **Write an enumeration record.** Record command, output, interpretation, confidence, and next step. Separate confirmed facts from hypotheses.
 
-basic Windows host and network enumeration. Introduces basic system and network enumeration from an attacker's perspective. It practices collecting useful information before deciding what to investigate next.
-
-
-## Tools and how to use them
-
-Windows VM, Command Prompt/PowerShell, built-in system utilities.
-
-## Room workflow
-
-1. Connect to the room's Windows host using its supplied access details.
-2. Establish identity and privileges with `whoami` and `whoami /priv`; inspect OS/hostname with `systeminfo` or the task's command.
-3. Enumerate network configuration with `ipconfig /all`, routes with `route print`, and connections with `netstat -ano` as asked.
-4. Inspect users/groups and running processes using the task's built-in utilities; note service names, paths, and account context.
-5. Gather findings first; do not modify settings or attempt escalation unless a later task explicitly asks.
-6. Keep a table of command, output, and the security-relevant fact it reveals.
-
-## Notes to keep
-
-Record each task number, the exact command/action, and supporting evidence. For OSINT, keep source links and corroboration. Use only the room's supplied assets and scope.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/thelayoftheland)
+## Security perspective
+The same information helps defenders harden systems. Remove unnecessary services, restrict privileges, protect configuration secrets, and monitor unusual enumeration activity.
