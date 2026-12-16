@@ -1,34 +1,71 @@
 # Wireshark: The Basics
 
 **Difficulty:** Easy  
-**Platform:** TryHackMe
+**Platform:** TryHackMe  
+**Official room:** [Wireshark: The Basics](https://tryhackme.com/room/wiresharkthebasics)  
+**Estimated time:** 60 minutes
 
-## What the room teaches
+## Overview
 
-How to investigate packet-capture files: identify conversations, filter packets, follow a protocol exchange, and extract evidence from packet details and streams.
+This room teaches the fundamentals of packet capture analysis: navigate Wireshark, dissect packets by protocol layer, move through a capture, and apply display filters to isolate relevant traffic.
 
-## Tools
+## Tools and room files
 
-- **Wireshark:** opens the provided PCAP, applies display filters, and decodes packet layers.
-- **Provided PCAP files:** the evidence source for the tasks.
+- **Wireshark**, provided in the lab environment.
+- **`http1.pcapng`** to follow the screenshots and reproduce the demonstrations.
+- **`Exercise.pcapng`** to answer the room’s questions. Confirm you have opened the exercise capture before recording answers.
+- Start the lab machine and use the split-screen view if the desktop is not visible.
 
-## Walkthrough workflow
+## Task-by-task workflow
 
-1. Download/open the room's capture file in Wireshark. Start with the packet list and note the protocol, source, destination, and information columns.
-2. Use **Statistics → Protocol Hierarchy** to see which protocols appear, and **Statistics → Conversations** to identify the busiest endpoints.
-3. Apply display filters to narrow the capture. Examples: `dns`, `http`, `tcp`, `ip.addr == <IP>`, or `tcp.port == <PORT>`.
-4. Select a relevant packet and expand the middle **Packet Details** pane. Read the Ethernet/IP/TCP or application layer fields to answer questions.
-5. For a TCP conversation, right-click a packet and choose **Follow → TCP Stream**. Check both directions and note any credentials, paths, or transferred text that the task asks you to find.
-6. For HTTP objects, use **File → Export Objects → HTTP** if the capture and task call for recovering a transferred file. Preserve the original capture and record the packet/stream that supports each answer.
-7. Clear or refine the display filter between questions; a filter hides packets from view but does not remove them from the capture.
+### 1. Introduction
 
-## Useful filter reminders
+Start the lab machine. The room provides two capture files with different purposes; use the exercise capture for the question set.
 
-- `dns.qry.name` — DNS query names.
-- `http.request` — HTTP requests.
-- `ip.src == <IP>` / `ip.dst == <IP>` — traffic direction.
-- `tcp.stream eq N` — one TCP stream number.
+### 2. Tool overview
 
-## Reference
+Orient yourself around the three main panes:
 
-[TryHackMe: Wireshark - The Basics](https://tryhackme.com/room/wireshark)
+1. **Packet List:** one row per captured frame, with summary columns such as time, source, destination, protocol, and info.
+2. **Packet Details:** expandable protocol layers for the selected frame.
+3. **Packet Bytes:** raw bytes, with the selected field highlighted.
+
+Click a packet and expand its layers to connect the summary to the decoded fields.
+
+### 3. Packet dissection
+
+Inspect the encapsulation from the link layer upward, for example Ethernet, IP, TCP/UDP, and the application protocol. Select a field in Packet Details to see its corresponding bytes. Answer with the exact field and packet evidence requested by the task.
+
+### 4. Packet navigation
+
+Use the packet number, timestamps, and navigation controls to move through the capture. Compare adjacent packets in the same exchange to understand request/response order. Use **Statistics** views only when they help identify protocols or conversations relevant to a question.
+
+### 5. Packet filtering
+
+Display filters hide non-matching packets without deleting them from the capture. Start with protocol filters, then narrow to a field or address. Examples:
+
+```text
+http
+dns
+tcp
+ip.addr == 10.10.10.10
+tcp.port == 80
+http.request
+```
+
+Replace example addresses and ports with values observed in the room capture. Use the filter bar’s validation indicator; clear the filter when a later question requires a broader view.
+
+### 6. Conclusion and answer recording
+
+For each answer, save the capture name, packet number or stream, field name, and observed value. This makes the answer traceable and prevents confusing the demonstration file with `Exercise.pcapng`.
+
+## Useful navigation tips
+
+- Right-click a packet and choose **Follow → TCP Stream** when a question requires the complete TCP conversation.
+- A display filter changes what is shown, not the underlying capture.
+- Packet colors are coloring rules; verify the decoded fields rather than inferring a protocol from color alone.
+
+## Sources
+
+- [Official TryHackMe room](https://tryhackme.com/room/wiresharkthebasics)
+- [Wireshark User’s Guide: Display Filters](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
