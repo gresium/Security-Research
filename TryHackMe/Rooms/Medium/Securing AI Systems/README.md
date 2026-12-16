@@ -1,28 +1,46 @@
 # Securing AI Systems
 
-## Room overview
+## Room summary
 
-A defensive AI-security room that maps an AI application’s architecture, identifies relevant OWASP LLM risks, and selects controls across data, models, interfaces, and deployment. It emphasizes layered protection rather than relying on a prompt alone.
+This completed defensive room audits the architecture of TryAssist, an AI code-review assistant that processes user requests, retrieves internal documentation, calls tools, and connects to CI/CD. The room maps components and trust boundaries, applies OWASP LLM risks, and develops secure design patterns.
 
-## Tools and concepts
+## Method and artifacts
 
-Room-provided architecture and scenarios, OWASP LLM risk taxonomy, threat-model notes
+- Room-provided architecture, data flows, and TryAssist scenarios
+- OWASP LLM Top 10 concepts
+- A threat-model table listing component, asset, trust boundary, threat, impact, and control
+- No exploitation tool is needed for the architectural analysis
 
-## Workflow
+## Walkthrough
 
-1. Map the AI system’s users, model, data stores, retrieval sources, tools, APIs, and trust boundaries.
-2. Identify which components process untrusted input or have access to sensitive data or consequential actions.
-3. Match plausible threats to the relevant LLM risk categories and describe attack preconditions and impact.
-4. Choose controls across input handling, retrieval, model access, tool permissions, output review, logging, and incident response.
-5. Prioritize mitigations by risk and verify that controls reduce impact even if prompt injection or model misuse succeeds.
+### 1. Map the AI system
 
-## Notes to capture
+Draw the flow from user → application/orchestration → prompt construction → model → retrieval/vector store → tools/APIs → CI/CD and response. Mark where external documents enter and where outputs leave the model. Identify sensitive information, credentials, and state-changing actions.
 
-- Target or scenario and the scope of the exercise.
-- Commands, requests, or configuration changes used, with relevant output.
-- Evidence supporting each conclusion and any assumptions or limitations.
-- Security impact, practical remediation, and lessons to revisit.
+### 2. Mark trust boundaries
 
-## Safety and scope
+For each connection, ask who controls the input, what identity is used, what the component can access, and whether output is treated as trusted. The model is not itself an authorization boundary; the surrounding application and tools enforce permissions.
 
-Perform the practical steps only against the room-provided systems and data. Treat the notes as a record of the lab workflow, not as permission to test other targets.
+### 3. Analyze the room's AI risks
+
+The room's practical scenarios include system-prompt leakage, improper output handling, excessive agency, unbounded consumption, and sensitive-information disclosure. For each, state the attack path and consequence. For example, model-generated text must not flow directly into SQL, shell, HTML, or deployment operations.
+
+### 4. Apply secure design patterns
+
+Use layered controls at each boundary:
+
+- Authenticate users and rate-limit requests at the entry point.
+- Minimize prompt context; never place secrets or internal endpoints in a system prompt.
+- Validate and label retrieved content as untrusted.
+- Give tools scoped, least-privilege credentials; use read-only access by default.
+- Require human approval for writes, deletions, deployments, or external messages.
+- Validate structured outputs and parameterize downstream database operations.
+- Monitor requests, token consumption, tool calls, unusual outputs, and cost spikes.
+
+### 5. Audit TryAssist and prioritize
+
+Walk through the room's conversation with the system and compare its behavior with the architecture map. Identify which controls would prevent the attack, which would limit impact if prevention failed, and which would detect it. Prioritize fixes by exposure and consequence rather than treating every risk as equal.
+
+## Takeaway
+
+Secure the integrated system, not just the model. Prompt hardening is one layer; permissions, input/output handling, retrieval controls, monitoring, and human approval are needed around it.
