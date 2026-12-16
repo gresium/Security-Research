@@ -32,4 +32,4 @@ Windows lab desktop, File Explorer, Task Manager, Settings.
 
 ## Reference
 
-[Find the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Windows%20Basics%22)
+[Official TryHackMe room](https://tryhackme.com/room/windowsbasics)
