@@ -26,4 +26,4 @@ Record the traffic tuple, matched rule, decision, and evidence. Keep any rule ch
 
 ## Reference
 
-[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom+%22Firewall+Fundamentals%22)
+[Official TryHackMe room](https://tryhackme.com/room/firewallfundamentals)
