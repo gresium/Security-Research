@@ -3,30 +3,23 @@
 **Difficulty:** Easy  
 **Platform:** TryHackMe
 
-## Room overview
+## What the room teaches
 
-Introduces the role of a security engineer and the systems they help protect. It covers security controls, architecture, and how engineering decisions reduce risk.
+security engineering responsibilities and technical controls. Introduces the role of a security engineer and the systems they help protect. It covers security controls, architecture, and how engineering decisions reduce risk.
 
-## Tools and how they are used
 
-TryHackMe's scenario prompts, access-control models, risk matrices, and security design checklists; these rooms are mainly analytical rather than command-line labs.
+## Tools and how to use them
 
-## Suggested room workflow
+guided lesson and architecture/control scenarios.
 
-Identify the asset and business context, classify the risk or control, compare the available choices, and justify the recommendation using least privilege, impact, and likelihood.
+## Room workflow
 
-## What to capture in the walkthrough
+1. Identify the system, assets, and trust boundaries in each scenario.\n2. Map the risk to a control area such as identity, network, endpoint, application, data protection, or monitoring.\n3. Choose a control that can be implemented and verified; explain how it reduces the stated risk.\n4. Consider secure defaults, least privilege, logging, patching, and resilience as the task scenarios require.\n5. Complete the knowledge checks by linking each engineering decision to the threat and expected outcome.\n6. Note what evidence would show that the control is working.
 
-- Room objective and lab scope.
-- Tools, commands, requests, filters, or configuration changes used.
-- Evidence that supports each answer or finding.
-- What the finding means and the relevant defensive lesson.
-- Your own screenshots, notes, and flags from the completed lab (if you choose to include them).
+## Notes to keep
 
-## Research reference
+Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
 
-[Search Google for the official TryHackMe room page and task details](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Security%20Engineer%20Intro%22)
+## Reference
 
-## Personal walkthrough
-
-*Add your exact steps and findings after we work through the room.*
+[Search for the official TryHackMe room page](https://www.google.com/search?q=site%3Atryhackme.com%2Froom%20%22Security%20Engineer%20Intro%22)
