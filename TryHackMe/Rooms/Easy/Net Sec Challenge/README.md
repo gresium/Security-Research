@@ -1,30 +1,15 @@
 # Net Sec Challenge
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe
+## Room objective
+This completed challenge applies foundational network-security concepts through a set of practical questions. It reinforces host discovery, port and service interpretation, protocol knowledge, and safe use of command-line tools.
 
-## What the room teaches
+## Challenge workflow
+1. **Read each prompt carefully.** Determine whether it asks for a host, port, protocol, service, or output value. Use the expected format exactly.
+2. **Establish target reachability.** Confirm the assigned machine and network context. If ICMP fails, continue with the room's permitted service checks.
+3. **Enumerate methodically.** Use Nmap or the room-specified utility with a targeted scan first; expand only when the task requires it. Save results and correlate open ports with service versions.
+4. **Inspect protocol behavior.** Use the appropriate client or packet capture to verify what the service returns. A port number alone does not prove service identity.
+5. **Answer from evidence.** Match the requested detail to the scan or response, and distinguish a filtered port from a closed one.
+6. **Review missed questions.** Identify whether the error came from a misunderstood protocol, wrong scan option, target setup, or answer formatting.
 
-practical network service enumeration and protocol clues. Applies beginner network-security knowledge through practical challenges. It reinforces traffic analysis and the interpretation of network evidence.
-
-
-## Tools and how to use them
-
-AttackBox, Nmap, netcat/curl, supplied target.
-
-## Room workflow
-
-1. Start the target and copy its address. Run the room's instructed Nmap scan and record open ports.
-2. For each open service, connect with the appropriate client (browser/curl for HTTP, `nc` for a simple TCP banner, or the tool named by the task).
-3. Follow the task's clues to inspect service responses and protocol behavior; avoid guessing from port numbers alone.
-4. When a question asks for a value, find it in the actual service response and preserve the command/output.
-5. Correlate the ports and responses to identify the network-security issue the challenge demonstrates.
-6. Stop at the assigned host; do not scan unrelated addresses.
-
-## Notes to keep
-
-Record each task number, command/action, and supporting evidence. Use only the room's supplied targets, files, and accounts.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/netsecchallenge)
+## Notes
+Keep a compact table of question, tool, command, relevant output, and answer rationale. Do not run broad or aggressive scans beyond the lab scope.
