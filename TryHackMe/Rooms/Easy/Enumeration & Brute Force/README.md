@@ -16,3 +16,6 @@ Browser and Burp Suite Repeater/Intruder in the room environment; a small, appro
 
 ## Scope
 Never use credential-guessing against accounts or services outside the lab. Keep attempts low-volume and preserve the exact request and evidence.
+
+## Compare authentication signals
+Capture a baseline failed login and compare response text, length, status, and timing for the room's candidate usernames. A single difference can be noise, so repeat a small controlled sample. Configure Intruder only with the room-provided list and stop after the task's condition. Confirm any valid account through a normal login and check session state. Use uniform errors, rate limits, MFA, and monitoring to reduce enumeration and guessing risk.
