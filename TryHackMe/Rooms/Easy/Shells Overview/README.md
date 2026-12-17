@@ -13,3 +13,6 @@ This completed room explains what a command shell does, how common shells differ
 
 ## Takeaway
 Know which interpreter is active, how it parses input, and what privileges it has. These checks make command-line work more reliable and reduce accidental changes.
+
+## Practical comparison
+Run the same basic task—identify the current user, list files, and print a variable—in the room's Unix and Windows shells. Compare how each shell quotes strings, expands variables, handles paths, and pipes output. Bash usually passes text streams; PowerShell commonly passes structured objects with properties. A terminal emulator is only the input/output window; changing the terminal does not necessarily change the shell process. For each exercise, identify the active interpreter from the prompt or process information before using syntax copied from another operating system.
