@@ -16,3 +16,9 @@ Logs are evidence, not a complete record of reality. Absence of a log event does
 
 ## Build an event timeline
 Choose a narrow initial time range around the alert, then expand it to identify precursor and follow-up events. Normalize timezone and distinguish event time from log-ingest time. Correlate by host, account, IP, process, and event ID; verify that identifiers refer to the same system. Preserve the query and raw records. Check retention, source coverage, and parser quality before concluding that an event is absent.
+
+## Practical analysis workflow
+
+Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+
+Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
