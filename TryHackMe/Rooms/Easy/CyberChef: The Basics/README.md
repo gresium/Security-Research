@@ -16,3 +16,9 @@ Encoding is reversible representation; encryption requires a key; hashing is des
 
 ## Reproducible recipe method
 Preserve the input and note its source. Apply one operation at a time, using evidence to choose Base64, URL decode, hex conversion, decompression, or another transform. Inspect output after each step and stop when structure is understood. Save operation order and parameters because order matters. If output remains unreadable, check file type/character encoding rather than applying random decoders. Never treat decoded content as safe to execute.
+
+## Practical analysis workflow
+
+Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+
+Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
