@@ -1,6 +1,6 @@
 # Nmap: The Basics
 
-**Difficulty:** Easy  
+**Difficulty:** Easy
 **Platform:** TryHackMe
 
 ## What the room teaches
@@ -29,7 +29,3 @@ A beginner lab on host discovery, port scanning, and reading Nmap's output. The 
 - Service/version detection is a best-effort fingerprint, not proof of the exact software build.
 
 Only scan the target supplied by the room. Replace placeholders such as `<TARGET_IP>` and `<PORTS>` with the room's values.
-
-## Reference
-
-[TryHackMe: Nmap - The Basics](https://tryhackme.com/room/nmap)
