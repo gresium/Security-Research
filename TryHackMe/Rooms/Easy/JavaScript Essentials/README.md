@@ -16,3 +16,9 @@ Capture short code fragments and explain each operation. Separate a browser-side
 
 ## Trace values from input to DOM
 In the browser console, inspect the value's type and source before testing it. Follow event listeners from user action into functions, then identify where the result updates the DOM. Compare safe text insertion with HTML interpretation; inserting untrusted strings as markup can create XSS. Validate that important decisions are repeated server-side because a user can modify JavaScript in their own browser. Use the room's browser tools and avoid executing unknown code from the page.
+
+## Practical analysis workflow
+
+Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+
+When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
