@@ -1,8 +1,8 @@
 # Nmap Post Port Scans
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Nmap Post Port Scans](https://tryhackme.com/room/nmap04)  
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Nmap Post Port Scans
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -71,9 +71,3 @@ Answer from the service/version, OS, traceroute, script, or saved-output evidenc
 ## Room scope
 
 Run scans and scripts only against the assigned TryHackMe machine. Do not apply NSE scripts to unrelated systems.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/nmap04)
-- [Nmap Reference Guide: Service and Version Detection](https://nmap.org/book/man-version-detection.html)
-- [Nmap Reference Guide: NSE](https://nmap.org/book/man-nse.html)
