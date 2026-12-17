@@ -1,8 +1,8 @@
 # XXE Injection
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [XXE Injection](https://tryhackme.com/room/xxeinjection)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** XXE Injection
 
 ## Overview
 
@@ -12,7 +12,7 @@ This room progresses from XML structure and parser behavior to in-band XXE, out-
 
 - TryHackMe AttackBox or a VPN-connected VM.
 - Browser and Burp Suite Repeater (or OWASP ZAP) to inspect the XML request.
-- The room’s deployable target. TryHackMe says to wait about three minutes after starting it, then visit `http://MACHINE_IP`.
+- The room’s deployable target. TryHackMe says to wait about three minutes after starting it, then visit `
 
 ## Task-by-task workflow
 
@@ -28,9 +28,3 @@ This room progresses from XML structure and parser behavior to in-band XXE, out-
 ## Safety and scope
 
 XXE can read files or make server-side requests. Run the room’s proof only against the assigned lab and the exact resource requested by the task. Do not point payloads at real internal services.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/xxeinjection)
-- [PortSwigger Web Security Academy: XXE](https://portswigger.net/web-security/xxe)
-- [PortSwigger: Testing for XXE with Burp Suite](https://portswigger.net/burp/documentation/desktop/testing-workflow/vulnerabilities/input-validation/xxe-injection/testing)
