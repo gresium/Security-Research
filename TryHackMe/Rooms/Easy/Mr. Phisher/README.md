@@ -1,8 +1,8 @@
 # Mr. Phisher
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Mr. Phisher](https://tryhackme.com/room/mrphisher)
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Mr. Phisher
 
 ## Overview
 
@@ -72,9 +72,3 @@ Document the archive name, extracted document name, macro location or relevant c
 ## Defensive takeaway
 
 Treat unexpected macro-enabled Office documents as untrusted. Keep macros disabled by default, inspect documents in an isolated environment, and use email and endpoint controls to block or analyze suspicious attachments.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/mrphisher)
-- [Independent walkthrough and XOR analysis](https://systemweakness.com/tryhackme-mr-phisher-ed06815db933)
-- [Independent walkthrough with file extraction and static-analysis notes](https://classroom.anir0y.in/post/thm-room-mrphisher/)
