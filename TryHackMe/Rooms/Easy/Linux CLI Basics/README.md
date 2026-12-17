@@ -14,3 +14,6 @@ This completed hands-on room builds terminal fluency: navigating the filesystem,
 
 ## What to record
 Capture the command, current directory, relevant output, and why it answered the task. Distinguish a relative path from an absolute path and note when hidden files or permissions affected the result.
+
+## Command examples and checks
+Use `pwd` before relative paths; `ls -la` to include hidden entries; `file sample` before opening an unknown file; and `less sample` for long text. Search names with `find . -type f -name '*.txt'` and search content with `grep -Rni 'needle' ./folder`. A pipe such as `ps aux | grep ssh` passes one command's output to another; `>` overwrites a file while `>>` appends. Before `mv`, `rm`, or `chmod`, print the target path and inspect it. If output is empty, check working directory, permissions, capitalization, and whether the item is hidden before concluding it does not exist.
