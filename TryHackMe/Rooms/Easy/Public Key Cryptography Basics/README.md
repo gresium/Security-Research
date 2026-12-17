@@ -16,3 +16,9 @@ Never share a private key to “prove” identity. Encrypting with a public key 
 
 ## Key-pair exercise
 Generate or inspect the room's key pair and confirm which file is public and which private. Demonstrate that public-key encryption is intended for the recipient and that the private key decrypts; for signatures, the private key signs and the public key verifies. Inspect certificate subject, issuer, validity, and public-key details. Never upload a private key or token to an online decoder. A certificate is useful only if its chain and hostname are validated.
+
+## Practical analysis workflow
+
+Use the room's supplied target or sample only. Start with the default invocation and inspect the tool's help or room prompt to understand inputs, outputs, and safe scope. Change one option at a time and retain the exact command, selected file or host, and the output lines that support the answer. If results differ from expectations, validate the input path, permissions, target availability, and tool version before escalating options.
+
+Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
