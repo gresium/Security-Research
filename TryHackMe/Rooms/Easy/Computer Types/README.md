@@ -13,3 +13,6 @@ This completed room surveys personal computers, workstations, servers, mobile de
 
 ## Takeaway
 Device category helps anticipate its attack surface and operational needs, but it does not determine security by itself. Inventory, secure configuration, access control, patching, and lifecycle planning remain necessary across all types.
+
+## Match computer role to controls
+For each room scenario, state the device's primary function, data sensitivity, network exposure, and lifecycle. A server often has remote administration and many users; a workstation has interactive software and user data; an embedded device may have constrained updates and a long service life. Then choose controls that fit: restrict remote management, inventory firmware, segment specialized devices, and plan replacement where patches are unavailable. Form factor alone is not a security classification; a small IoT device may control a critical process, while a large server may contain only low-sensitivity data.
