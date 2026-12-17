@@ -14,3 +14,6 @@ This completed room practices capturing an HTTP request and resending controlled
 
 ## Good practice
 Repeater is a manual reasoning tool, not an exploit by itself. Use it only against the in-scope lab and avoid including real credentials or tokens in exported notes.
+
+## Reliable request testing
+Send a captured in-scope request to Repeater, duplicate the baseline tab, then change one value at a time. Preserve cookies and headers unless they are the subject of the test. Compare status, redirect chain, response body, and length. If the response changes, repeat with a control value to rule out transient behavior. Re-capture after session expiry. Redact cookies and authorization headers when exporting the request.
