@@ -13,3 +13,6 @@ This completed room introduces JavaScript's role in browser-side interactivity a
 
 ## Notes
 Capture short code fragments and explain each operation. Separate a browser-side behavior from server-side validation or database changes.
+
+## Trace values from input to DOM
+In the browser console, inspect the value's type and source before testing it. Follow event listeners from user action into functions, then identify where the result updates the DOM. Compare safe text insertion with HTML interpretation; inserting untrusted strings as markup can create XSS. Validate that important decisions are repeated server-side because a user can modify JavaScript in their own browser. Use the room's browser tools and avoid executing unknown code from the page.
