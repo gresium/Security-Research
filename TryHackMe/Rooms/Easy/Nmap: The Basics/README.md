@@ -32,3 +32,9 @@ Only scan the target supplied by the room. Replace placeholders such as `<TARGET
 
 ## Scan sequence and result reading
 Start with a targeted scan of the room host and save output. Use `nmap -sC -sV TARGET` to run default scripts and version detection where allowed; use `-p-` only when the task requests all TCP ports. Interpret `open`, `closed`, and `filtered` distinctly. A service/version line is a lead for research, not proof of a vulnerability. After finding a service, choose a focused next step—documentation, a safe script, or manual connection—and keep the scan output as evidence.
+
+## Practical analysis workflow
+
+Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+
+When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
