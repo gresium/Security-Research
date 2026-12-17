@@ -13,3 +13,6 @@ This completed room introduces REMnux, a Linux toolkit environment for malware a
 
 ## Safety
 REMnux is an analysis environment, not a guarantee that malware is harmless. Keep samples isolated, disable unintended shared folders/network paths, and never execute unknown files on a host machine.
+
+## Isolated analysis routine
+Before handling a sample, confirm VM snapshot, network isolation, and shared-folder settings. Start with hash, file type, metadata, and strings; use document or binary utilities to inspect without execution. If dynamic behavior is required, use the room's simulated network and capture tools, then revert the VM. Record commands and outputs. Do not let a sample resolve or contact real external infrastructure, and never move it to the host system.
