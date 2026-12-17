@@ -17,3 +17,9 @@ A Meterpreter session is a privileged capability whose permissions depend on how
 
 ## Session handling details
 List sessions before interacting and use the exact session ID. Record target hostname, username, OS, and architecture. Distinguish a Meterpreter command from a shell command; use help and the room's task instructions. Background a session when returning to the console; do not confuse background with close. When the room asks for a file or system detail, collect only that evidence and verify the output path. Close sessions and remove lab artifacts as directed.
+
+## Practical analysis workflow
+
+Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+
+Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
