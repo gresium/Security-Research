@@ -22,3 +22,6 @@ How shells work and how to use bind and reverse connections in a deliberately vu
 5. Test basic commands such as `whoami`, `pwd`, and `id` to confirm the session and account context.
 6. When the task asks for a file or flag, locate only the room's target evidence; save the commands and output that justify your answer.
 7. Close the session and stop the target when finished. Never use callback commands on systems outside the authorized room.
+
+## Shell workflow and troubleshooting
+In the room's authorized target, first identify the service and port involved, then determine whether the task asks for a bind shell or reverse shell. A bind shell listens on the target; a reverse shell connects back to the listener you control. Check target and callback addresses carefully, and confirm that the lab network permits the chosen direction. After connecting, determine whether the shell is interactive and which user it runs as. If the terminal is unstable, use only the stabilization method taught in the room and verify that it does not alter the target state. Keep listener output, connection details, and proof of the resulting user context as evidence.
