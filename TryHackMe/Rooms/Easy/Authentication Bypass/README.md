@@ -16,3 +16,6 @@ Browser, developer tools, and Burp Suite Proxy/Repeater for capturing and replay
 
 ## Notes
 Do not conflate a login error difference with a bypass. Keep the raw request, changed field, response evidence, and effective privilege level.
+
+## Prove the bypass precisely
+Capture the unauthenticated request to a protected function, then the same request after a valid login. Compare cookie/session state and server responses. In Repeater, change one client-controlled field or omit one expected check at a time following the room's hint. Verify access with a fresh protected request and establish the role/data reached. A different error message is not enough. Record the flawed server assumption and the authorization check that should have been enforced on every request.
