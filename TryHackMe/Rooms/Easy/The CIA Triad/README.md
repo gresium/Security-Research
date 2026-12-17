@@ -16,3 +16,9 @@ CIA is a classification aid, not a complete risk assessment. Consider authentici
 
 ## Scenario analysis
 For each incident, identify the asset first, then ask whether information was disclosed, altered, or unavailable. Map disclosure to confidentiality, alteration to integrity, and destruction/denial to availability. Many incidents affect more than one property: ransomware can deny availability and alter data, while a data theft can compromise confidentiality. Select a control that directly addresses the failure and explain residual risk; backups aid recovery but do not prevent disclosure.
+
+## Practical analysis workflow
+
+Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+
+For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
