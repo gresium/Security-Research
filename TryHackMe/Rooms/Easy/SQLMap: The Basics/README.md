@@ -1,8 +1,8 @@
 # SQLMap: The Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [SQLMap: The Basics](https://tryhackme.com/room/sqlmapthebasics)  
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** SQLMap: The Basics
 **Estimated time:** 45 minutes
 
 ## Overview
@@ -38,7 +38,7 @@ sqlmap --help
 Use the exact room URL, parameter, and value. For a GET parameter, the general form is:
 
 ```bash
-sqlmap -u 'http://<TARGET>/<PATH>?<PARAM>=<VALUE>' -p <PARAM> --batch
+sqlmap -u ' -p <PARAM> --batch
 ```
 
 For a captured POST request, save the request to a file and use the room’s prescribed request-file option, commonly `-r request.txt`. Confirm the selected parameter and review the reported injection evidence and database fingerprint.
@@ -58,8 +58,3 @@ If the task specifically requests data, scope extraction to the named database, 
 ### 5. Conclusion and remediation
 
 Record the request, parameter, exact command, detection result, and output that supports the answer. The defensive fix is parameterized queries/prepared statements, least-privileged database accounts, and avoiding detailed database errors in user-facing responses.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/sqlmapthebasics)
-- [sqlmap official usage documentation](https://github.com/sqlmapproject/sqlmap/wiki/Usage)
