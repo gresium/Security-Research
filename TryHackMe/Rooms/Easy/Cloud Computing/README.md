@@ -13,3 +13,6 @@ This completed room introduces cloud service models, deployment models, elastici
 
 ## Takeaway
 Cloud is an operating model, not a security guarantee. Always identify the exact service and responsibility boundary before deciding which control is missing.
+
+## Apply shared responsibility to a scenario
+For each service in the room, list controls owned by the provider and customer. In IaaS, the customer generally manages guest OS patching, network rules, identity, and data; in SaaS, the provider manages more of the stack, but the customer still manages users, access, and data handling. For PaaS, locate the boundary around runtime and application code. Then identify a concrete misconfiguration—public storage, overly broad role, exposed key, or unpatched workload—and assign the correct owner and remediation.
