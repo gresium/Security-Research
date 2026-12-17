@@ -16,3 +16,9 @@ For each scenario, draw the intended traffic path and state which rule permits o
 
 ## Rule-review example
 For every rule, write source, destination, direction, protocol/port, action, owner, and purpose. Evaluate rule order and stateful return traffic. Test an allowed path and a prohibited path from the correct network segment. A failed connection may be due to routing, host firewall, or service state, so verify where it is blocked. Remove stale broad rules, document expiry, and monitor both accepted and denied traffic.
+
+## Practical analysis workflow
+
+Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+
+Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
