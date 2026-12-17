@@ -14,3 +14,6 @@ This completed practical room introduces Docker images and containers, the comma
 
 ## Security notes
 Run containers as non-root where possible, minimize capabilities, avoid mounting sensitive host paths, and pin trusted images. Containers share the host kernel; Docker access itself can confer powerful host control.
+
+## Useful command checks
+Use `docker image ls` to inspect local images, `docker ps -a` for containers, `docker inspect NAME` for ports and mounts, and `docker logs NAME` for application output. When running a lab container, review its image and port mapping before starting it. A mapping like host port to container port can expose the service beyond the container; check the bound host interface. Use `docker stop` before removal, and inspect mounts before deleting anything because persistent data may live outside the container layer.
