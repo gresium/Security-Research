@@ -1,30 +1,16 @@
 # Threat Modelling
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed room uses structured analysis to identify system assets, trust boundaries, threats, and mitigations. It teaches a repeatable way to turn architecture diagrams and scenarios into prioritized security requirements.
 
-## What the room teaches
+## Walkthrough
+1. **Set scope and assets.** Identify the system boundary, sensitive data, users, services, and business-critical operations. Exclude components outside the scenario unless they connect to the threat path.
+2. **Draw the architecture.** Trace data flows among user, application, API, database, and external dependencies. Mark trust boundaries where identity, privilege, or control changes.
+3. **Enumerate threats.** Apply the room's framework (including STRIDE where used) to each component and flow: spoofing, tampering, repudiation, information disclosure, denial of service, or elevation of privilege.
+4. **Write concrete scenarios.** State actor/capability, entry point, weakness, target asset, and consequence. Avoid generic entries such as “hacking.”
+5. **Prioritize.** Estimate likelihood and impact using the scenario's evidence and control state. Identify assumptions and uncertainty.
+6. **Select mitigations.** Map controls to the attack path: authentication, authorization, integrity checks, encryption, rate limits, logging, segmentation, or recovery.
+7. **Review residual risk.** Reassess after controls and note what remains, owner, and verification method.
 
-assets, trust boundaries, threat enumeration, and mitigations. Introduces structured threat modelling to identify assets, trust boundaries, threats, and mitigations. It helps turn system design information into prioritized security actions.
-
-
-## Tools and how to use them
-
-room's system diagrams and threat-model worksheet.
-
-## Room workflow
-
-1. Define the system scope, users, external dependencies, and important assets from the scenario.
-2. Draw or annotate data flows and trust boundaries between components.
-3. Identify entry points and threats using the room's method (such as STRIDE); tie each threat to a specific component/flow.
-4. Estimate impact and likelihood, then prioritize rather than listing every theoretical issue equally.
-5. Choose mitigations and assign where they belong (design, code, identity, network, monitoring).
-6. Revisit the model after controls and note remaining residual risk.
-
-## Notes to keep
-
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/threatmodelling)
+## Output
+A useful model links each threat to a component, data flow, impact, and testable mitigation. Update it when architecture or dependencies change.
