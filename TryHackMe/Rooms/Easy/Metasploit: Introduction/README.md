@@ -14,3 +14,6 @@ This completed room introduces Metasploit's console, module types, search, optio
 
 ## Security notes
 Metasploit automates known behavior; it does not validate authorization or applicability for you. Confirm scope and prerequisites, use non-destructive modules, and explain the weakness and remediation rather than reporting only a successful session.
+
+## Module decision checklist
+Search for the service/vulnerability, read the module description, and verify affected version and target requirements. Use `show options` and `info`; set target host and callback address only as required. Choose a payload compatible with target architecture and network path. Before `run`, review every required value. Afterward, verify a session opened and check the session's user/privilege. A module's “success” message alone is not proof of control.
