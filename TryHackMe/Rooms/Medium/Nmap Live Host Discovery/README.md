@@ -1,33 +1,31 @@
 # Nmap Live Host Discovery
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Room:** [Nmap Live Host Discovery](https://tryhackme.com/room/nmap01)
+## Room objective
+This completed room compares Nmap host-discovery probes: ARP on a local Ethernet segment, ICMP, TCP SYN/ACK, and UDP probes. It demonstrates how subnet scope, routing, permissions, and filtering change the results.
 
-## What you learn
+## Tools and environment
+Use the room's browser simulator for early command concepts, then the deployed lab network and AttackBox for practical discovery. Scan only the subnet shown in the room.
 
-This room covers target enumeration and live-host discovery with Nmap. You compare ARP, ICMP, TCP, and UDP probes, learn what different scan options send, and see how privilege level and network filtering affect results.
+## Walkthrough
 
-## Tools
+### 1. List targets without probing
+Use `-sL` to expand a target range without sending discovery packets. The `-n` option skips DNS resolution, keeping the output focused on addresses:
 
-- Nmap in the TryHackMe AttackBox
-- The room's browser network simulator
-- The deployed lab network with Windows and Ubuntu hosts
+```bash
+nmap -sL -n 10.10.10.0/24
+```
 
-## Room workflow
+### 2. Discover local hosts
+On a local Ethernet segment, privileged Nmap can use ARP discovery, which is often more reliable than ICMP because hosts generally must answer ARP for local communication. Compare with the room's instructed `-sn` command.
 
-1. Start the browser simulator for the early tasks. Use `nmap -sL -n <range>` to list target addresses without sending discovery probes; practise calculating CIDR and range expansion.
-2. Start the room network and AttackBox for the practical tasks. Wait for the hosts to initialize and use only the subnet shown in the room.
-3. Run the instructed discovery commands, including `nmap -sn <target>` where appropriate. Compare local-link ARP discovery with routed ICMP and TCP/UDP probes.
-4. Inspect the command options and scan output rather than assuming a default scan uses one probe type. Privileged and unprivileged Nmap may use different TCP discovery behavior.
-5. Try the task's instructed ICMP echo, timestamp/address-mask, TCP SYN/ACK, and UDP discovery examples. Note which response indicates a live host and which may be blocked or filtered.
-6. Complete the questions using the exact subnet, range, and output in the task. A host that does not answer a particular probe is not necessarily offline.
+### 3. Compare routed probes
+Test the room's ICMP echo/timestamp, TCP SYN/ACK, and UDP discovery examples against the authorized range. Interpret a response as evidence of liveness; silence may indicate filtering, not an offline host.
 
-## Evidence to record
+### 4. Understand scan context
+Compare privileged and unprivileged behavior. Nmap may choose different TCP probes when raw packet access is unavailable. Read the command options and output to see which probe was used.
 
-Keep the scan command, target scope, and relevant output together. Do not scan public or unrelated networks for this room.
+### 5. Answer using exact scope
+Calculate the network and host range from the supplied CIDR, then match discovered addresses to the task question. Preserve the exact command and relevant result.
 
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/nmap01)
-- [TryHackMe Nmap module](https://tryhackme.com/module/nmap)
+## Analyst notes
+Record vantage point, privilege level, probe type, and target range. Host discovery is a first-pass technique; follow-up port scans should remain within scope and be justified by the task.
