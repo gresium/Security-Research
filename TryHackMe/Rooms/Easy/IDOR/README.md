@@ -20,8 +20,12 @@ An unpredictable ID can reduce guessing but does not replace authorization. The 
 ## Test object ownership
 Use two room accounts to establish which record belongs to each user. Capture account A's legitimate read/update request, then substitute account B's object ID without changing A's session. Check read and write actions separately; access to a public object does not prove IDOR. Record the owner, requested object, response, and action accepted. The fix must authorize the current principal against the requested object server-side, even if IDs are random or hidden in the UI.
 
-## Practical analysis workflow
+## Ownership and role are different checks
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · Alice and Bea are both customers. Invoice 17 belongs to Bea.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+A role check accepts either customer. The invoice lookup also needs an ownership or delegated-access condition.
+
+**How to verify** · Write regression expectations for Bea, Alice and an anonymous visitor. Only Bea should receive the invoice data in this example.
+
+[Back to Easy rooms](../README.md)

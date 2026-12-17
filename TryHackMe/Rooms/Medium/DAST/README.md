@@ -13,3 +13,13 @@ This completed room introduces dynamic application security testing: evaluating 
 
 ## Limits
 DAST observes runtime behavior but may miss unauthenticated routes, business-logic flaws, and code paths not exercised. Combine it with code review, dependency checks, and manual testing.
+
+## A clean scan with limited coverage
+
+**Practice scenario** · A dynamic report contains no findings but every protected route redirected to sign-in.
+
+The scanner exercised the login boundary. It may never have reached the application functions behind it.
+
+**How to verify** · Compare scanned routes with the authorised test inventory and application logs. Report authenticated coverage separately from total URLs visited.
+
+[Back to Medium rooms](../README.md)

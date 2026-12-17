@@ -34,3 +34,13 @@ Use exact redirect URI matching, validate `state`, prefer modern authorization-c
 ## Research boundary
 
 TryHackMe publishes the task titles and learning objectives publicly, while the detailed exercise text is Premium-gated. The steps above follow those task titles and the normal OAuth evidence flow; use the room's current instructions for exact parameters and payloads.
+
+## Which OAuth check failed?
+
+**Practice scenario** · A callback arrives with a valid-looking authorisation code but a state value from a different browser session.
+
+The code and the browser transaction serve different purposes. A client using state for request binding must reject the mismatch.
+
+**How to verify** · Trace the initiating session, callback and token-exchange decision. Confirm rejection happens before a local session is established.
+
+[Back to Medium rooms](../README.md)

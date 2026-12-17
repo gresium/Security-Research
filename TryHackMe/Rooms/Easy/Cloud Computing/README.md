@@ -17,8 +17,12 @@ Cloud is an operating model, not a security guarantee. Always identify the exact
 ## Apply shared responsibility to a scenario
 For each service in the room, list controls owned by the provider and customer. In IaaS, the customer generally manages guest OS patching, network rules, identity, and data; in SaaS, the provider manages more of the stack, but the customer still manages users, access, and data handling. For PaaS, locate the boundary around runtime and application code. Then identify a concrete misconfiguration—public storage, overly broad role, exposed key, or unpatched workload—and assign the correct owner and remediation.
 
-## Practical analysis workflow
+## Why a second instance loses a session
 
-Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+**Practice scenario** · A user signs in and then intermittently appears logged out behind a load balancer.
 
-When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
+If each instance holds its own session store, only the original instance recognises the cookie.
+
+**How to verify** · Group successful and failed requests by backend ID. Verify shared session storage or document the limits of sticky routing.
+
+[Back to Easy rooms](../README.md)

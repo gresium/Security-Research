@@ -20,8 +20,12 @@ Never use credential-guessing against accounts or services outside the lab. Keep
 ## Compare authentication signals
 Capture a baseline failed login and compare response text, length, status, and timing for the room's candidate usernames. A single difference can be noise, so repeat a small controlled sample. Configure Intruder only with the room-provided list and stop after the task's condition. Confirm any valid account through a normal login and check session state. Use uniform errors, rate limits, MFA, and monitoring to reduce enumeration and guessing risk.
 
-## Practical analysis workflow
+## Interpreting repeated login failures
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · One account records 40 failures from a single corporate address.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+A shared gateway can hide several clients. An outdated saved password can also produce regular failures.
+
+**How to verify** · Group by account, client identifier and time spacing. Compare successful sign-ins and lockouts before classifying the pattern.
+
+[Back to Easy rooms](../README.md)

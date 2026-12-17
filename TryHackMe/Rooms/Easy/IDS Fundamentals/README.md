@@ -17,8 +17,12 @@ Record alert evidence, confidence, impact, and next investigative step. Effectiv
 ## Alert triage procedure
 Start with rule name, sensor location, timestamp, source/destination, protocol, severity, and evidence packet/event. Check whether the sensor saw an attempted connection or a completed action. Correlate with endpoint and authentication logs, then classify true positive, false positive, or inconclusive. Document why. Tune signatures only after confirming benign patterns, and preserve coverage for similar malicious behavior. IDS alerts are leads; validate impact before escalating.
 
-## Practical analysis workflow
+## One alert or one incident?
 
-Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+**Practice scenario** · A signature fires 30 times during one file transfer.
 
-Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
+A rule can match multiple packets or repeated application events. Alert count alone overstates the number of distinct incidents.
+
+**How to verify** · Group by flow ID, signature and time window. Compare transfer completion and endpoint evidence before assigning impact.
+
+[Back to Easy rooms](../README.md)

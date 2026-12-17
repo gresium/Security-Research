@@ -18,3 +18,13 @@ Keep the message identifier, sender, destination domain, indicators, classificat
 
 ## Detailed analysis notes
 For every suspicious message in the room, preserve the message before classifying it. Compare the sender's display name with the actual mailbox and reply-to value; then compare the real URL hostname with the text shown in the email. Record which clue is direct evidence and which is an inference. When the room presents a legitimate message, note what normal business context supports it so the analysis does not become “everything unusual is phishing.” Treat urgency, unexpected requests, and holiday-themed personalization as signals to investigate, not as proof by themselves. The correct analyst action is to report through the simulated channel and verify unusual requests out of band.
+
+## A festive delivery notice
+
+**Practice scenario** · An email promises a seasonal gift but asks for a work login to rearrange delivery.
+
+Read the destination hostname from the saved message. In gifts.example.org.delivery.test the controlling domain is delivery.test.
+
+**How to verify** · Check the original order through the known staff portal. Preserve the message ID so the mail team can locate other copies.
+
+[Back to Easy rooms](../README.md)

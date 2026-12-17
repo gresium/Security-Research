@@ -26,8 +26,12 @@ How common protocols support everyday network services and what their traffic te
 ## Protocol evidence
 For each protocol, note its purpose, transport, common port, message type, and whether it sends data in cleartext. In a packet capture, filter by host/port, then follow the relevant stream to see the request and response. Compare DNS query/answer, HTTP request/response, and email transfer behavior from the room. Do not infer protocol solely from port; alternate ports and tunnels exist. Explain what a defender could learn from the traffic and whether TLS protects the content.
 
-## Practical analysis workflow
+## Why DHCP succeeds while browsing fails
 
-Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+**Practice scenario** · A client has a lease and reaches its gateway but cannot resolve names.
 
-When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
+Inspect the DHCP ACK for router option 3 and DNS option 6. A valid address does not guarantee a usable resolver.
+
+**How to verify** · Match the assigned resolver to the destination of the first DNS query. Check whether a reply arrived and its response code.
+
+[Back to Easy rooms](../README.md)

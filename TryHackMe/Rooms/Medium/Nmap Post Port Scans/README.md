@@ -71,3 +71,13 @@ Answer from the service/version, OS, traceroute, script, or saved-output evidenc
 ## Room scope
 
 Run scans and scripts only against the assigned TryHackMe machine. Do not apply NSE scripts to unrelated systems.
+
+## Reconciling a service fingerprint
+
+**Practice scenario** · A service report identifies a web server version that differs from the application inventory.
+
+A reverse proxy can terminate connections before they reach the application. The observed banner may describe the edge.
+
+**How to verify** · Map listener, proxy and backend to separate inventory entries. Attribute the version only to the component supported by evidence.
+
+[Back to Medium rooms](../README.md)

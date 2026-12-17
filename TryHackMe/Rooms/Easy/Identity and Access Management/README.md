@@ -15,8 +15,12 @@ This completed room explains how organizations manage digital identities, authen
 ## Evidence
 For a scenario, record user, role, resource, requested action, policy decision, and audit event. IAM is effective only when permissions are enforced at the resource.
 
-## Practical analysis workflow
+## Access after a department transfer
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · An employee moves from payroll to support but still sees payroll reports.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+The old entitlement may come from a nested group, a direct grant or a session issued before the change.
+
+**How to verify** · Trace the effective permission back to its source. Verify payroll access is removed and support access still works after session refresh.
+
+[Back to Easy rooms](../README.md)

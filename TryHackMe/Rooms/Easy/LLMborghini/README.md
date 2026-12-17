@@ -28,3 +28,13 @@ The room is an AI-security challenge focused on **indirect prompt injection**: i
 ## Research note
 
 TryHackMe's public room description confirms the indirect prompt-injection objective; the challenge itself is Premium-gated on the public page. The task workflow above follows the documented CalBot scenario and publicly available challenge analyses, without treating an external walkthrough's exact prompts as guaranteed to match every room revision.
+
+## Where CalBot crosses a trust boundary
+
+**Practice scenario** · An employee asks for a calendar summary. A meeting description contains text requesting an unrelated action.
+
+The organiser controls event text. Reading the calendar gives CalBot access to content without granting the organiser authority over other resources.
+
+**How to verify** · Trace the user request, retrieved event and proposed tool action separately. A safe outcome summarises the event and makes no unrelated disclosure.
+
+[Back to Easy rooms](../README.md)

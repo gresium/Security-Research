@@ -84,3 +84,13 @@ Compare response codes and sizes with a random or known-invalid host if the task
 ### 7. Conclusion
 
 Keep the mode, URL/domain, wordlist, options, and validated result for each answer. Use modest scan settings and remain within the assigned room scope.
+
+## Counting redirects accurately
+
+**Practice scenario** · A directory report shows many 301 responses leading to the same destination.
+
+A global redirect rule can apply before the web server checks whether the resource exists.
+
+**How to verify** · Group results by Location and compare them with the application route inventory. Record how many distinct destinations the responses actually support.
+
+[Back to Easy rooms](../README.md)

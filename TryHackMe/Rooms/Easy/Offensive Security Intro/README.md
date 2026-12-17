@@ -24,21 +24,11 @@ Start the room's simulated desktop. FakeBank opens in the browser. Inspect the p
 
 ### 3. Find hidden pages with Dirb
 
-Open the terminal in the simulated desktop and run:
-
-```bash
-dirb
-```
-
-Dirb checks the site for common directory and page names. In its output, lines beginning with `+` indicate paths it found. The room already identifies `/images`; record the other discovered path, then open it in the browser.
+Review the Dirb results from the simulated desktop. Dirb checks the site for common directory and page names. In its output, lines beginning with `+` indicate paths it found. The room already identifies `/images`; record the other discovered path, then open it in the browser.
 
 ### 4. Demonstrate the exposed admin function
 
-Browse to:
-
-```text
-
-```
+Review the administrative page in the FakeBank simulation.
 
 Use the lab account number **8881** and deposit **$2,000 or more**. Return to the account page and confirm that the balance is now positive. The green confirmation text is the room's final answer.
 
@@ -53,6 +43,16 @@ Do not rely on hiding URLs. Require server-side authentication and authorization
 ## Notes from my run
 
 - Target: `fakebank.thm`
-- Enumeration command: `dirb
+- Discovery tool: `dirb`
 - Hidden admin path: `/bank-transfer`
 - Result / flag: add the exact green confirmation text you saw in your own run.
+
+## Who approved the transfer?
+
+**Practice scenario** · A customer sees a positive balance after a deposit. The balance alone says nothing about who authorised it.
+
+Match the ledger entry to the authenticated actor, target account and operation. Account 8881 identifies the destination.
+
+**How to verify** · In a corrected design a customer request leaves the ledger unchanged. An approved staff transaction creates exactly one entry.
+
+[Back to Easy rooms](../README.md)

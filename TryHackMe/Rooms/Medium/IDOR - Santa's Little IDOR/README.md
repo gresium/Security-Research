@@ -44,3 +44,13 @@ The official bonus recommends Burp Intruder for iterating candidate values again
 ## What to record
 
 For each test, note the authenticated identity, endpoint, object identifier before and after, response difference, and whether unauthorized data or an action was exposed. The remediation is an authorization check on every object access, based on the authenticated user and object ownership; random IDs alone are not a fix.
+
+## One ownership rule across four ID formats
+
+**Practice scenario** · A parent account can see its own child record and a voucher assigned to that child.
+
+Account numbers, encoded IDs and voucher references all resolve to objects. The server must check the relationship between the signed-in parent and each object.
+
+**How to verify** · Build a permissions matrix for the owning parent, a different parent and an anonymous user. Include voucher redemption as a separate action from viewing.
+
+[Back to Medium rooms](../README.md)

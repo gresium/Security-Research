@@ -7,7 +7,7 @@ This completed room introduces Windows command-line work for system discovery, n
 1. **Open the supplied command prompt** and confirm the prompt's current drive and directory. Use `cd` and `dir` to navigate and list files.
 2. **Identify the host:** run `ver` for the Windows version and `systeminfo` for broader OS, hardware, and host details. Save long output to a file when the room requires careful review.
 3. **Inspect networking:** use `ipconfig /all` for interface configuration, `ping` for basic reachability, `tracert` for route behavior, and `nslookup` for DNS resolution. A blocked ping does not prove the host is down.
-4. **Manage files:** practice `mkdir`, `type`, `copy`, `move`, and `del) on lab files. Confirm the path before destructive actions.
+4. **Manage files:** practice `mkdir`, `type`, `copy`, `move`, and `del` on lab files. Confirm the path before destructive actions.
 5. **Inspect processes:** use `tasklist` and filter by image name, then use `taskkill` only on the process specified by the room. Understand PID versus process name.
 6. **Use help and filters:** run `/?` on a command and use `more` to page through long output. Windows paths and quoting differ from Unix shells.
 
@@ -16,3 +16,13 @@ For each answer, record the exact command and relevant output line. Avoid pastin
 
 ## Command examples and interpretation
 Use `whoami` to identify the current account, `hostname` for the host, `ver` for the OS version, and `systeminfo` for detailed build information. `ipconfig /all` reports interface configuration; `nslookup NAME` tests DNS; `ping HOST` tests ICMP reachability but a failed response does not prove the host is offline. Use `dir /a` to include hidden items and `type FILE` for short text files. Filter processes with `tasklist /FI "imagename eq notepad.exe"`; confirm the PID before using `taskkill`. Commands are case-insensitive, but paths, quotes, and switches still matter.
+
+## A command resolves to the wrong file
+
+**Practice scenario** · Two folders contain a utility with the same filename.
+
+In cmd.exe compare `where.exe utility.exe` with the expected installation directory. The current directory and search path both matter.
+
+**How to verify** · Record the full paths in order and inspect file properties before trusting a version label.
+
+[Back to Easy rooms](../README.md)

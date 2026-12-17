@@ -33,3 +33,13 @@ For each scenario, record the precondition, observed behavior, security impact, 
 ## Key takeaway
 
 These categories often arise from architectural decisions and operational processes. Secure defaults, dependency verification, explicit trust boundaries, and safe error handling should be designed and reviewed before deployment.
+
+## A limit enforced on only one channel
+
+**Practice scenario** · The checkout UI limits purchases to two tickets while the mobile workflow uses a separate endpoint.
+
+The business rule belongs where reservations are committed. Separate channel checks can disagree or miss concurrent purchases.
+
+**How to verify** · Define the invariant per customer and event. Verify the combined number of committed bookings across channels never exceeds two.
+
+[Back to Easy rooms](../README.md)

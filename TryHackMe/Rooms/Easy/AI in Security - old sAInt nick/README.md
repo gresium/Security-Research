@@ -17,8 +17,12 @@ AI is an assistant, not an authority. Human review, least privilege, data minimi
 ## Verify AI-assisted work
 Before prompting, identify what data is safe to share and remove credentials, personal information, or proprietary material. Ask the assistant for a bounded task and context, then verify each technical claim using room evidence or trusted documentation. For code, inspect dependencies, input handling, secrets, permissions, and error paths before running it. Treat security recommendations as hypotheses. Record useful output, mistakes, and what evidence corrected them.
 
-## Practical analysis workflow
+## Checking an AI-generated incident summary
 
-Map the AI feature's inputs, model or retrieval components, tools, and outputs before testing. Identify where untrusted text enters, which permissions the model receives, and what sensitive data or actions are reachable. Use the room's supplied examples to test one failure mode at a time, then document the prompt, system behavior, and impact.
+**Practice scenario** · An assistant labels an unfamiliar process malicious and suggests isolating a server.
 
-Assess both model behavior and the surrounding application controls. A refusal alone is not a security boundary; enforce authorization in deterministic code, scope tool permissions to the task, validate outputs before execution, and log tool calls. For every finding, state a practical mitigation and a regression test that demonstrates the blocked behavior.
+A name can match a legitimate utility. The cost of isolation depends on what that server supports.
+
+**How to verify** · Compare the executable path, signer, parent and event time with the source record. Have the incident owner review disruptive actions.
+
+[Back to Easy rooms](../README.md)

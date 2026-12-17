@@ -22,3 +22,13 @@ For each room example, label plaintext, ciphertext/digest, algorithm, key, and i
 Use the room's supplied target or sample only. Start with the default invocation and inspect the tool's help or room prompt to understand inputs, outputs, and safe scope. Change one option at a time and retain the exact command, selected file or host, and the output lines that support the answer. If results differ from expectations, validate the input path, permissions, target availability, and tool version before escalating options.
 
 Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
+
+## What encryption alone leaves open
+
+**Practice scenario** · An encrypted archive is stored beside its decryption key in the same shared folder.
+
+Anyone who can read both may recover the contents. Key access is part of the confidentiality boundary.
+
+**How to verify** · Review file and key permissions separately. Verify that the recovery process still works for an authorised custodian.
+
+[Back to Easy rooms](../README.md)

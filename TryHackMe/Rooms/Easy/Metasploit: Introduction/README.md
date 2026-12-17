@@ -18,8 +18,12 @@ Metasploit automates known behavior; it does not validate authorization or appli
 ## Module decision checklist
 Search for the service/vulnerability, read the module description, and verify affected version and target requirements. Use `show options` and `info`; set target host and callback address only as required. Choose a payload compatible with target architecture and network path. Before `run`, review every required value. Afterward, verify a session opened and check the session's user/privilege. A module's “success” message alone is not proof of control.
 
-## Practical analysis workflow
+## Reading a framework report
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · An exported lab report lists a module, a target and a completed job.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+Completion means the job finished. The result might be an error, an inconclusive check or a confirmed observation.
+
+**How to verify** · Separate the module's purpose, its result message and independent host evidence. Record missing prerequisites as unknown.
+
+[Back to Easy rooms](../README.md)

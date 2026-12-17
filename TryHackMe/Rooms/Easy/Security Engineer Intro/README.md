@@ -17,8 +17,12 @@ Security engineering is continuous. Controls can drift, dependencies change, and
 ## Engineering review example
 For a proposed service, list users, data, entry points, and dependencies. Draw trust boundaries, then assign controls: authentication at identity boundary, authorization at each resource, encryption for data in transit/at rest, and logging for sensitive changes. Convert controls into tests—for example, verify a standard user cannot invoke an admin API. Track a control owner and residual risk. This makes security requirements measurable and maintainable.
 
-## Practical analysis workflow
+## Designing a useful security control
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · A team wants every privileged account to use MFA.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+An enrolment count can include accounts whose login policies still allow a single factor.
+
+**How to verify** · Measure enforced coverage against the privileged-account inventory. Assign an owner and expiry date to each exception.
+
+[Back to Easy rooms](../README.md)

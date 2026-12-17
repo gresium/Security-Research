@@ -44,3 +44,13 @@ Walk through the room's conversation with the system and compare its behavior wi
 ## Takeaway
 
 Secure the integrated system, not just the model. Prompt hardening is one layer; permissions, input/output handling, retrieval controls, monitoring, and human approval are needed around it.
+
+## Keeping TryAssist reviews separate from releases
+
+**Practice scenario** · A pull request includes untrusted comments and TryAssist can interact with CI/CD.
+
+Repository text can influence a review. A model-generated recommendation should have no independent authority to approve or deploy a build.
+
+**How to verify** · Trace the review identity, tool permissions and branch protection. Require release approval outside the model and verify the audit log identifies the human approver.
+
+[Back to Medium rooms](../README.md)

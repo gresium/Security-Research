@@ -26,3 +26,13 @@ The room introduces local file inclusion (LFI), remote file inclusion (RFI), and
 ## How to document a result
 
 Record the baseline URL, changed parameter, response evidence, and the file or resource accessed. A reflected input string is not enough to establish file inclusion; verify that the server actually returned content from the selected resource.
+
+## File selection versus file interpretation
+
+**Practice scenario** · An application chooses a language file using a locale parameter.
+
+A safe design maps a small set of locale names to fixed resources. Passing a client string directly to a file loader gives that string a second meaning.
+
+**How to verify** · Trace the locale through lookup and loading. Unknown locales should select a fixed fallback or fail before filesystem access.
+
+[Back to Medium rooms](../README.md)

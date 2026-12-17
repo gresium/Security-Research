@@ -25,3 +25,13 @@ Show the minimum evidence requested by the room. Explain whether the result is f
 
 ## Root cause and defense
 The application lets untrusted input select a server-side resource. Replace raw paths with server-side allowlisted identifiers, canonicalize and constrain any required path to a fixed directory, and prevent executable content from being included. Logging and permission limits reduce impact but do not fix the unsafe design.
+
+## When a missing template returns success
+
+**Practice scenario** · The application displays its normal header and footer but the central panel is empty.
+
+The outer page can finish with HTTP 200 even when the server-side include fails. A blank panel may also represent a valid empty result.
+
+**How to verify** · Match the request ID to template lookup logs. Compare selected template, resolved resource and render result before attributing the cause.
+
+[Back to Medium rooms](../README.md)

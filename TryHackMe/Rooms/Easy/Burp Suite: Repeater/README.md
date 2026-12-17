@@ -18,8 +18,12 @@ Repeater is a manual reasoning tool, not an exploit by itself. Use it only again
 ## Reliable request testing
 Send a captured in-scope request to Repeater, duplicate the baseline tab, then change one value at a time. Preserve cookies and headers unless they are the subject of the test. Compare status, redirect chain, response body, and length. If the response changes, repeat with a control value to rule out transient behavior. Re-capture after session expiry. Redact cookies and authorization headers when exporting the request.
 
-## Practical analysis workflow
+## A repeat request gives a different answer
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · An original form submission succeeds. The saved copy receives a token error.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+The first submission may have consumed a single-use form token. Session expiry is another possibility.
+
+**How to verify** · Compare timestamps, cookie rotation and token lifetime in the saved exchanges. Mark any comparison with changed session state inconclusive.
+
+[Back to Easy rooms](../README.md)

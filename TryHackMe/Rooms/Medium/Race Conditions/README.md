@@ -25,3 +25,13 @@ Read the corresponding protected flag only after the challenge program grants ac
 
 ## Defensive lesson
 Avoid privileged check-then-use logic on attacker-controlled paths. Use file descriptors and atomic operations, drop privileges as early as possible, and ensure the validated object is the same object later used.
+
+## Why a final balance can hide a race
+
+**Practice scenario** · Two workers read one remaining seat. Both approve a booking and each writes zero.
+
+The final counter looks valid while the booking table contains two confirmations. Both decisions used the same stale value.
+
+**How to verify** · Check confirmed bookings against original capacity. Require an atomic reservation decision and verify that only one confirmation can commit.
+
+[Back to Medium rooms](../README.md)

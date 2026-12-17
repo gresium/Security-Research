@@ -17,8 +17,12 @@ A vulnerability is the weakness; a threat is the potential cause of harm; risk c
 ## Verify a CVE candidate
 Record product/version and configuration, then compare with vendor advisory affected versions and prerequisites. Check for backported fixes or disabled vulnerable features. Validate with a non-destructive check from the room and preserve scanner output plus manual confirmation. Prioritize using exploitability, exposure, asset value, and compensating controls—not CVSS alone. After patching, rerun the identical check and verify the version/configuration changed.
 
-## Practical analysis workflow
+## Is the advertised version affected?
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · A package banner resembles a version named in an advisory.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+Vendors sometimes backport fixes while retaining the upstream version number. The distribution revision can change the conclusion.
+
+**How to verify** · Compare installed package revision, vendor advisory and enabled component. Record unresolved prerequisites explicitly.
+
+[Back to Easy rooms](../README.md)

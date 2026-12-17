@@ -17,8 +17,12 @@ Keep raw event references, query, time range, and interpretation. Audit logs sup
 ## Audit record quality
 For each important event, verify actor, action, target, timestamp/timezone, outcome, source, and correlation ID. Check whether logs are centrally collected and whether users/admins can alter them. Correlate an action across identity, host, and application sources. If an event is missing, check collection/retention first before inferring tampering. Avoid storing passwords or full tokens in logs; protect access and define retention.
 
-## Practical analysis workflow
+## A setting is enabled but no audit event appears
 
-Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+**Practice scenario** · A policy console shows successful auditing enabled while the investigation concerns a denied action.
 
-Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
+Success and failure categories can be configured independently. The central collector may also drop a category.
+
+**How to verify** · Check effective host policy, local event presence and collector filters in that order. Identify the first stage where the event disappears.
+
+[Back to Easy rooms](../README.md)

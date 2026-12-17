@@ -29,3 +29,13 @@ This beginner-friendly room introduces Windows domains and Active Directory. Its
 ## Notes for answering
 
 For each question, identify whether it asks for a directory object, a management boundary, a policy mechanism, or an authentication protocol. Avoid treating an OU as a security group or confusing a domain with a forest.
+
+## Why direct membership looks empty
+
+**Practice scenario** · A user can read a share despite being absent from its access group’s direct member list.
+
+A departmental group can be nested inside the resource group. Effective access also depends on share and NTFS permissions.
+
+**How to verify** · Trace user to departmental group to resource group. Compare both permission sets and check when the user’s access token was issued.
+
+[Back to Medium rooms](../README.md)

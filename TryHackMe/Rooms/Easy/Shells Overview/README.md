@@ -16,3 +16,13 @@ Know which interpreter is active, how it parses input, and what privileges it ha
 
 ## Practical comparison
 Run the same basic task—identify the current user, list files, and print a variable—in the room's Unix and Windows shells. Compare how each shell quotes strings, expands variables, handles paths, and pipes output. Bash usually passes text streams; PowerShell commonly passes structured objects with properties. A terminal emulator is only the input/output window; changing the terminal does not necessarily change the shell process. For each exercise, identify the active interpreter from the prompt or process information before using syntax copied from another operating system.
+
+## A command ran with no visible output
+
+**Practice scenario** · A job reports success but its terminal pane is empty.
+
+A process has separate streams for normal output and errors. A launcher may capture one stream and discard the other.
+
+**How to verify** · Compare the exit status, captured streams and process owner. Treat terminal interactivity and account privileges as separate observations.
+
+[Back to Easy rooms](../README.md)

@@ -17,8 +17,12 @@ Service inventory is the starting point for attack-surface management. Replace p
 ## Server-side interpretation
 When the room demonstrates a protocol, identify the client command, server listener, request sequence, and response. Check whether authentication occurs before encryption and whether the server exposes version or configuration details. Compare the service port with its actual banner. If a capture is provided, inspect the application data and note which credentials or commands are visible. The defensive conclusion should include shutting down unnecessary services and replacing plaintext protocols, not merely changing the port.
 
-## Practical analysis workflow
+## Mail accepted but missing from the inbox
 
-Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+**Practice scenario** · A mail log shows SMTP acceptance while a user sees an empty inbox.
 
-When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
+Acceptance by a relay starts another delivery stage. IMAP displays messages already stored in the selected mailbox.
+
+**How to verify** · Trace the queue ID through delivery, quarantine and forwarding records. Distinguish relay acceptance from mailbox placement.
+
+[Back to Easy rooms](../README.md)

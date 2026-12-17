@@ -16,3 +16,13 @@ For each room example, record the host, guest/container, kernel boundary, data p
 
 ## Inspect boundaries in the room
 For a VM, identify hypervisor, guest OS, virtual NIC, and disk image. For a container, identify image, running container, host kernel, mapped port, and mounted volume. Ask what persists after the container stops and what access a container process has to the host. A published port creates a path from host/network to the container; a bind mount may expose host files. Record these details for each scenario because the isolation boundary and failure impact differ between VM and container.
+
+## What survives a restart?
+
+**Practice scenario** · A file survives a container restart but disappears when the container is replaced.
+
+Restarting reuses the writable layer. A replacement normally starts with a fresh layer from the image.
+
+**How to verify** · Compare container IDs and mount destinations across both events. Identify which data belongs in a persistent volume.
+
+[Back to Easy rooms](../README.md)

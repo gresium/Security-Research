@@ -33,3 +33,13 @@ room dashboard, event timeline, alert details.
 ## Reference
 
 [Official TryHackMe room](https://tryhackme.com/room/dsicyber1013n3)
+
+## From alert to decision
+
+**Practice scenario** · A login appears to come from another country five minutes after a local session.
+
+Compare the source with corporate VPN exits and check device identity. A VPN can change apparent location instantly.
+
+**How to verify** · Look for a new device followed by an unexpected mailbox rule. Record which observation changed the priority.
+
+[Back to Easy rooms](../README.md)

@@ -41,3 +41,13 @@ Build a bounded script that sends the tested request, checks the known response 
 ## Root cause and prevention
 
 Injection occurs when untrusted input changes the structure of a directory filter. Use safe LDAP APIs and filter escaping, validate expected data types, avoid constructing filters through string concatenation, and ensure the application account has only the directory permissions it requires.
+
+## LDAP filter value or directory name?
+
+**Practice scenario** · An employee surname contains parentheses and a directory search fails.
+
+LDAP search filters and distinguished names have different syntax. An encoder intended for one context may mishandle the other.
+
+**How to verify** · Trace the surname to the directory API. Use its filter-value handling and verify that a literal surname returns only the intended entry.
+
+[Back to Easy rooms](../README.md)

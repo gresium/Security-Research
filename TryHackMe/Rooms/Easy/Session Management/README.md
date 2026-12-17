@@ -17,8 +17,12 @@ Record which session state was used, the relevant request sequence, and the serv
 ## Session lifecycle checks
 Record cookies before login, after login, after privilege changes, and after logout. Check whether the session identifier rotates on login and whether a logged-out token still works in a fresh request. Inspect Secure, HttpOnly, SameSite, path, domain, and expiry attributes. In Repeater, replay the room session to distinguish an active session from a stale browser page. The server must invalidate state; deleting a browser cookie alone is not sufficient.
 
-## Practical analysis workflow
+## What logout should invalidate
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · A browser drops its cookie at logout but the session store still lists an active record.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+Clearing local state and revoking server-side authority are separate operations. A record may also remain for audit purposes.
+
+**How to verify** · Check the revocation timestamp and subsequent access decisions. Verify that a new login receives a distinct session ID.
+
+[Back to Easy rooms](../README.md)

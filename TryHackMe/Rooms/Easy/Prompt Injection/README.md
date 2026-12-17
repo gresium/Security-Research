@@ -21,3 +21,13 @@ Use the room's simulated integration and the documented objective. Keep prompts 
 
 ## Findings and mitigations
 Prompt injection is a system-design problem, not just a phrase-filtering problem. Treat external content as untrusted, constrain model-accessible tools, require approval for consequential actions, minimize sensitive context, validate outputs before downstream use, and monitor requests and tool calls. No single prompt can reliably enforce a security boundary.
+
+## Direct or indirect instructions?
+
+**Practice scenario** · A summariser receives a user request plus a document containing contradictory directions.
+
+The document author supplied the conflicting text. The application should preserve the user’s task while treating document contents as data.
+
+**How to verify** · Compare outputs with and without the conflicting paragraph. Review tool-call logs separately because a harmless reply can accompany an unintended action.
+
+[Back to Easy rooms](../README.md)

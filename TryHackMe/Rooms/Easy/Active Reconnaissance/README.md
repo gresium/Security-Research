@@ -20,8 +20,12 @@ Active reconnaissance generates traffic and may affect systems. Keep scans targe
 ## Probe carefully and interpret failures
 Before a probe, write down the question it answers: is the host reachable, which route is used, what service responds, or what technology is present? Use the assigned IP and a single low-impact test first. Compare ICMP, TCP connection, and browser results; a firewall may drop one probe while allowing another. Keep the source network/vantage point with the output because AttackBox and local network behavior can differ. Stop after the room's evidence is sufficient.
 
-## Practical analysis workflow
+## Recognising direct interaction in logs
 
-Map the AI feature's inputs, model or retrieval components, tools, and outputs before testing. Identify where untrusted text enters, which permissions the model receives, and what sensitive data or actions are reachable. Use the room's supplied examples to test one failure mode at a time, then document the prompt, system behavior, and impact.
+**Practice scenario** · A lab access log shows a single page request followed by requests for icons and stylesheets.
 
-Assess both model behavior and the surrounding application controls. A refusal alone is not a security boundary; enforce authorization in deterministic code, scope tool permissions to the task, validate outputs before execution, and log tool calls. For every finding, state a practical mitigation and a regression test that demonstrates the blocked behavior.
+Browsers automatically fetch dependencies. Raw request totals can overstate the number of deliberate user actions.
+
+**How to verify** · Group by time, client and referrer. Compare the sequence to the page's resource list before attributing intent.
+
+[Back to Easy rooms](../README.md)

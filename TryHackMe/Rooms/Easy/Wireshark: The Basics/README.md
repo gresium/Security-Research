@@ -64,3 +64,13 @@ For each answer, save the capture name, packet number or stream, field name, and
 - Right-click a packet and choose **Follow → TCP Stream** when a question requires the complete TCP conversation.
 - A display filter changes what is shown, not the underlying capture.
 - Packet colors are coloring rules; verify the decoded fields rather than inferring a protocol from color alone.
+
+## Why Follow Stream shows several answers
+
+**Practice scenario** · One TCP stream contains two HTTP/1.1 requests and two replies.
+
+Persistent connections carry multiple transactions. Select a request and expand HTTP to find its response frame when Wireshark provides one.
+
+**How to verify** · Clear the request filter before jumping to that frame. Record tcp.stream plus the two frame numbers in Exercise.pcapng.
+
+[Back to Easy rooms](../README.md)

@@ -22,3 +22,13 @@ Record client IP/ephemeral port, server IP/listening port, transport, and applic
 Confirm the target and whether the exercise uses a live lab host or a supplied capture. Establish a baseline, then vary one factor at a time: address, port, protocol, packet filter, or request type. Save the exact command or filter and the output that supports each answer. Check name resolution, interface, routing, and reachability before interpreting silence as evidence.
 
 Correlate observations by timestamp, endpoint, and protocol. Explain what a result proves and its limits: for example, filtered traffic means no response was observed under those conditions, not necessarily that a service is absent. Restrict probes to the room machine and document the evidence needed to reproduce the result.
+
+## A connected client still gets an error
+
+**Practice scenario** · The browser connects successfully and receives HTTP 503.
+
+The HTTP responder was reachable. A reverse proxy may still have failed to obtain a usable upstream response.
+
+**How to verify** · Correlate the request ID across proxy and application logs. An absent application entry needs a logging coverage check.
+
+[Back to Easy rooms](../README.md)

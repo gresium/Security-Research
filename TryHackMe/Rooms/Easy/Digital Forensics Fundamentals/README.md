@@ -17,8 +17,12 @@ Evidence integrity and repeatability matter as much as the technical result. Has
 ## Evidence handling detail
 Record acquisition source, examiner, timestamp, and tool/version. Hash the original and forensic copy and verify they match before analysis. Work on a copy, preserve metadata, and normalize time zones when building a timeline. For each conclusion, cite an artifact and explain alternative interpretations. A hash proves that bytes match a prior value; it does not prove authorship or intent. Include chain-of-custody notes and state limitations such as missing logs or unallocated space not examined.
 
-## Practical analysis workflow
+## A timestamp appears out of order
 
-Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+**Practice scenario** · A copied document has a creation time later than its modification time.
 
-Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
+A copy operation can create a new filesystem entry while preserving the source modification timestamp.
+
+**How to verify** · Compare source and destination hashes, time zones and copy records. Distinguish original content history from destination metadata.
+
+[Back to Easy rooms](../README.md)

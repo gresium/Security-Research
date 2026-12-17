@@ -20,8 +20,12 @@ Include the source and observation date for each finding. Minimize personal data
 ## Reproducible research record
 For each public-data pivot, record exact domain/query, source, date, and result. Start with registration and DNS, then use certificate transparency and indexed public pages for candidate subdomains or technologies. Validate that findings belong to the authorized organization; shared hosting and stale records can mislead. Separate verified facts from leads, and avoid collecting personal information unrelated to the assessment. Passive research can inform later scope but does not authorize active scanning.
 
-## Practical analysis workflow
+## How old is a public record?
 
-Map the AI feature's inputs, model or retrieval components, tools, and outputs before testing. Identify where untrusted text enters, which permissions the model receives, and what sensitive data or actions are reachable. Use the room's supplied examples to test one failure mode at a time, then document the prompt, system behavior, and impact.
+**Practice scenario** · An archived certificate lists a hostname absent from today's approved asset list.
 
-Assess both model behavior and the surrounding application controls. A refusal alone is not a security boundary; enforce authorization in deterministic code, scope tool permissions to the task, validate outputs before execution, and log tool calls. For every finding, state a practical mitigation and a regression test that demonstrates the blocked behavior.
+The certificate documents a name at issuance. The service may have moved, expired or changed owners.
+
+**How to verify** · Record issuance date and archive date separately. Compare with the owner’s inventory and label current operation unconfirmed.
+
+[Back to Easy rooms](../README.md)

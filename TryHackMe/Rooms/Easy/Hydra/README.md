@@ -20,8 +20,12 @@ Credential testing is permitted only against the assigned room service. Do not r
 ## Controlled login testing
 First confirm the room service, port, login fields, and failure message with one manual request. Select a tiny supplied wordlist and configure Hydra's module and failure condition accurately; a wrong failure string can mislabel every response. Keep concurrency low to avoid lockouts or VM instability. Validate one reported credential through the normal login interface and record the account context. Defenses include MFA, throttling, monitoring, and breached-password checks; account lockout alone can be abused for denial of service.
 
-## Practical analysis workflow
+## Distinguishing failed logins from tool attribution
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · An authentication log shows rapid failures and a lockout.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+Several clients can generate that pattern. A lockout establishes a policy response while the software responsible remains unknown.
+
+**How to verify** · Compare service logs with authorised exercise times and endpoint process records. Avoid naming a tool without corroboration.
+
+[Back to Easy rooms](../README.md)

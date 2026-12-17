@@ -28,3 +28,13 @@ Hammer is a one-task web challenge about bypassing authentication and achieving 
 ## Evidence log
 
 Keep a chronological record of ports, paths, request changes, response differences, token fields, and proof. A successful status code alone does not prove the bypass; confirm the authenticated role and the requested room objective.
+
+## Separating recovery from privilege
+
+**Practice scenario** · A password reset completes and a new session receives a token with a role claim.
+
+Recovery establishes control of an account. Elevated permissions require an independent server-side decision tied to that account.
+
+**How to verify** · Match the reset event, session issuance and privileged action logs. Identify the earliest point where the effective role differs from the stored role.
+
+[Back to Medium rooms](../README.md)

@@ -17,3 +17,13 @@ Capture the command, current directory, relevant output, and why it answered the
 
 ## Command examples and checks
 Use `pwd` before relative paths; `ls -la` to include hidden entries; `file sample` before opening an unknown file; and `less sample` for long text. Search names with `find . -type f -name '*.txt'` and search content with `grep -Rni 'needle' ./folder`. A pipe such as `ps aux | grep ssh` passes one command's output to another; `>` overwrites a file while `>>` appends. Before `mv`, `rm`, or `chmod`, print the target path and inspect it. If output is empty, check working directory, permissions, capitalization, and whether the item is hidden before concluding it does not exist.
+
+## Why a relative path breaks
+
+**Practice scenario** · A script opens reports/today.txt from home but fails after changing into reports.
+
+From reports the same path resolves to reports/reports/today.txt. Use `pwd` to identify the starting directory.
+
+**How to verify** · Draw the resolved path for each invocation. Confirm the intended file with `ls -l ./today.txt` inside reports.
+
+[Back to Easy rooms](../README.md)

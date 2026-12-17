@@ -17,3 +17,13 @@ Security analysis becomes more reliable when each observation is assigned to the
 
 ## End-to-end example
 When a browser opens an HTTPS site, first parse the URL and resolve its hostname through DNS. The client connects to the destination IP/port, negotiates TLS, and sends an HTTP request. The web server routes it to application logic, which may query a database; the response returns to the browser and may trigger more requests for scripts, images, or APIs. At each stage ask what can be observed, who is trusted, and what evidence confirms the transition. If the page fails, determine whether the issue is name resolution, transport, TLS validation, HTTP status, application logic, or client rendering.
+
+## Locating a page-load failure
+
+**Practice scenario** · The main document loads but the page has no styling.
+
+Follow the stylesheet URL in the Network panel. A separate hostname may require its own DNS lookup and TLS session.
+
+**How to verify** · A 404 points to the resource path. A 200 containing a login page points to an unexpected response body. Check Content-Type.
+
+[Back to Easy rooms](../README.md)

@@ -62,3 +62,13 @@ Use the corresponding converter available in the lab for the archive or key type
 ## Results and lessons
 
 The exercises show why identifying the input format and choosing a suitable wordlist/rule are essential. Cracking success depends on password predictability, hash design, and available compute. Defenses include long unique passwords, salted adaptive password hashing, protecting private keys with strong passphrases, and MFA.
+
+## Interpreting an empty audit result
+
+**Practice scenario** · A password audit summary reports zero recovered entries.
+
+A count of zero is meaningful only alongside the number of records accepted by the parser. Rejected records were never evaluated.
+
+**How to verify** · Reconcile input, accepted, rejected and duplicate counts. Report aggregate coverage without storing passwords or raw account hashes in the repository.
+
+[Back to Easy rooms](../README.md)

@@ -14,8 +14,12 @@ This completed guided exercise uses a compact Python program to show how stateme
 ## Notes
 Store the final code or pseudocode alongside an explanation of each meaningful line. A reproducible trace demonstrates understanding more clearly than a copied answer.
 
-## Practical analysis workflow
+## A branch that never runs
 
-Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+**Practice scenario** · A demonstration checks score >= 50 before an elif for score >= 80.
 
-When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
+A score of 90 satisfies the first condition, so Python skips the later branch.
+
+**How to verify** · Trace 49, 50, 79 and 80 through the original order. Put the more specific threshold first and compare the boundary results.
+
+[Back to Easy rooms](../README.md)

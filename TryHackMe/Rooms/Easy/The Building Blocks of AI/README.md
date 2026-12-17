@@ -36,3 +36,13 @@ Relate data quality and model behavior to security: contaminated training data c
 ## Key notes
 
 Keep definitions for AI, ML, deep learning, neural network, model, training data, token, and LLM. For each example, write the input, what the model learns or processes, and the output. This makes later threat analysis easier.
+
+## Accuracy on an imbalanced dataset
+
+**Practice scenario** · A classifier labels all 100 messages benign. Only four were actually malicious.
+
+Accuracy is 96%, yet recall for malicious messages is 0/4. No malicious message reached the review queue.
+
+**How to verify** · Write the confusion matrix with 96 true negatives and four false negatives. Precision for the positive class has a zero denominator.
+
+[Back to Easy rooms](../README.md)

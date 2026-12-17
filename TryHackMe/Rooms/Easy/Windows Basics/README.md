@@ -16,3 +16,13 @@ Record the account context, paths visited, and the management tool used for each
 
 ## Practical navigation notes
 Use File Explorer to compare a user's profile with system-wide locations; do not assume files visible to one account are visible to every user. In Task Manager, inspect process name, publisher, resource use, and user context before ending a process. Use Settings/Control Panel to locate firewall, update, and account controls, but verify the final state instead of relying on a wizard's completion message. When Windows requests elevation, check which account is being elevated and whether the action is expected. This distinction matters in later labs because a graphical desktop can be open under a standard user while an elevated process runs separately.
+
+## Which Windows identity owns the process?
+
+**Practice scenario** · The desktop shows an ordinary user but a background task runs as SYSTEM.
+
+Task Manager's Details view can show user name, PID and executable. Services often use identities independent of the desktop session.
+
+**How to verify** · Match the PID to a service and record its configured account. Check start time because Windows can reuse PIDs.
+
+[Back to Easy rooms](../README.md)

@@ -26,8 +26,12 @@ Record pre-escalation identity, misconfiguration evidence, action, post-escalati
 ## Defensive controls
 Patch Windows, restrict service/task modification rights, remove stored credentials, use least privilege, and audit privileged token assignment.
 
-## Practical analysis workflow
+## A service account and a writable folder
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · A Windows service runs under a privileged identity while its application folder grants Modify to ordinary users.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+The service configuration and filesystem permissions are separate security boundaries. Inherited ACLs can broaden access unexpectedly.
+
+**How to verify** · Trace the grant to its parent folder and assess which files it covers. Verify intended service access after tightening the ACL.
+
+[Back to Medium rooms](../README.md)

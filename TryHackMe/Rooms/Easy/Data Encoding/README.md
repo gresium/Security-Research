@@ -17,8 +17,12 @@ Record the original representation, operation used, resulting bytes/text, and ch
 ## Identify encoding without guessing
 Inspect the string's character set and shape: Base64 commonly uses a restricted alphabet and may end with padding; percent-encoding uses `%HH` byte escapes; hexadecimal represents each byte with two hex digits. Decode one layer at a time and inspect the output type. If the result is still unreadable, check whether it is compressed, uses a different character encoding, or is genuinely encrypted. Preserve original bytes to avoid corrupting evidence. A successful decode only changes representation; it does not establish authenticity or confidentiality.
 
-## Practical analysis workflow
+## Counting characters versus bytes
 
-Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+**Practice scenario** · A file contains just é as the single code point U+00E9.
 
-When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
+UTF-8 stores it as C3 A9. A visually identical e followed by a combining accent uses different bytes.
+
+**How to verify** · Compare code points and byte counts before explaining a hash mismatch. Preserve the original before normalising text.
+
+[Back to Easy rooms](../README.md)

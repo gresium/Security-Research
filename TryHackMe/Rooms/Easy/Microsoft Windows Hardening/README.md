@@ -41,3 +41,13 @@ Check Windows Update status, install or confirm the room's required updates, and
 - Applications and Windows kept current.
 - Sensitive data protected with appropriate disk encryption and access permissions.
 - Security configuration checked regularly and documented.
+
+## Why a local hardening change reverts
+
+**Practice scenario** · A workstation setting looks correct until the next policy refresh.
+
+A centrally managed policy may overwrite a local preference. The visible value immediately after editing can be temporary.
+
+**How to verify** · Compare effective policy and winning policy source before and after refresh. Apply the correction at the controlling layer and check a pilot workstation.
+
+[Back to Easy rooms](../README.md)

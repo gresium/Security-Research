@@ -12,7 +12,7 @@ The room teaches how to capture packets, save them to a PCAP, write capture filt
 ## Tools and environment
 
 - **Tcpdump** in the TryHackMe lab terminal.
-- **AttackBox** and the room lab machine, if needed. The official page lists SSH credentials `user / THM123` for the provided terminal environment.
+- Use the AttackBox or the terminal provided in the active lab.
 - Use only the room’s interface and target. Live capture commonly requires elevated privileges.
 
 ## Task-by-task workflow
@@ -81,3 +81,13 @@ For each answer, record the command, interface or file, filter expression, and p
 
 - [Official TryHackMe room](https://tryhackme.com/room/tcpdump)
 - [Tcpdump manual](https://www.tcpdump.org/manpages/tcpdump.1.html)
+
+## Checking a truncated packet
+
+**Practice scenario** · A saved capture reports 1,514 bytes on the wire and 96 bytes captured.
+
+Only the leading 96 bytes are available. A more verbose display cannot restore the missing payload.
+
+**How to verify** · Read an offline file with `tcpdump -nn -r sample.pcap -c 5`. Compare captured and original lengths before claiming data was absent.
+
+[Back to Easy rooms](../README.md)

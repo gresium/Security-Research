@@ -16,3 +16,13 @@ Device category helps anticipate its attack surface and operational needs, but i
 
 ## Match computer role to controls
 For each room scenario, state the device's primary function, data sensitivity, network exposure, and lifecycle. A server often has remote administration and many users; a workstation has interactive software and user data; an embedded device may have constrained updates and a long service life. Then choose controls that fit: restrict remote management, inventory firmware, segment specialized devices, and plan replacement where patches are unavailable. Form factor alone is not a security classification; a small IoT device may control a critical process, while a large server may contain only low-sensitivity data.
+
+## Selecting a device for a sensor
+
+**Practice scenario** · A battery-powered sensor samples once per minute and sends a few bytes.
+
+A microcontroller can sleep between samples. A general-purpose computer adds features and power costs that may be unnecessary.
+
+**How to verify** · Calculate 1,440 samples per day. At 16 bytes each the raw daily buffer is 23,040 bytes before metadata.
+
+[Back to Easy rooms](../README.md)

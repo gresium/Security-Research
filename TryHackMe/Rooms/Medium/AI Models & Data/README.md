@@ -13,3 +13,13 @@ This completed room examines the model lifecycle and the role of data in AI secu
 
 ## Notes
 For each risk, state lifecycle stage, data/model asset, attacker influence, observable evidence, impact, and mitigation. Do not upload private data to an unapproved external model.
+
+## Why validation scores look too good
+
+**Practice scenario** · Multiple versions of the same customer ticket appear in training and validation data.
+
+A random row split can distribute near duplicates across both sets. The model may recognise the ticket instead of generalising.
+
+**How to verify** · Group by original ticket ID before splitting. Compare validation scores and document dataset versions, split rules and duplicate counts.
+
+[Back to Medium rooms](../README.md)

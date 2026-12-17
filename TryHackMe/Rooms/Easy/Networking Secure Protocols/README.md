@@ -17,8 +17,12 @@ Record the protocol, what it protects, what it does not protect, and the evidenc
 ## Verify secure communication
 For HTTPS or another TLS service, inspect the negotiated protocol and certificate identity; confirm hostname match, issuer chain, and expiry. For SSH, verify the server host key rather than accepting a changed key blindly. Compare protected and plaintext examples from the room and state which fields remain visible (addresses, ports, timing) even when content is encrypted. A secure protocol can still be misconfigured or paired with weak authentication; record those residual risks separately.
 
-## Practical analysis workflow
+## Encrypted traffic with a certificate warning
 
-Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+**Practice scenario** · A browser reaches a TLS endpoint whose certificate covers www.example.org while the requested name is api.example.org.
 
-When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
+The certificate must cover the requested hostname. A trusted issuer alone cannot resolve a name mismatch.
+
+**How to verify** · Compare the requested name, subject alternative names, validity period and trust chain. Keep verification enabled.
+
+[Back to Easy rooms](../README.md)

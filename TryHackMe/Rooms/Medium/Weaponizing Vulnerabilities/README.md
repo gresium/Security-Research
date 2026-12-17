@@ -37,3 +37,13 @@ Follow the practical task against the assigned machine. Record the discovery met
 ## Reporting and remediation
 
 Describe the vulnerability, preconditions, reproducible evidence, impact, and confidence. Recommend patching or correcting the root cause; then address any additional weakness that enabled the chain. Keep exploitation limited to the authorized lab and clean up changes where the room requires it.
+
+## Where the impact chain stops
+
+**Practice scenario** · A lab report links a vulnerable component, an application error and a claimed privilege change.
+
+Each transition needs its own evidence. A crash supports an availability finding while a privilege change requires an independently verified identity or permission change.
+
+**How to verify** · Mark each link confirmed, inferred or missing. Report the strongest supported impact and map the corrective control to the earliest confirmed failure.
+
+[Back to Medium rooms](../README.md)

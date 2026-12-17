@@ -68,3 +68,13 @@ Use the function required by the question. Common examples include `COUNT(*)`, `
 ### 9. Conclusion
 
 Check the returned rows before submitting an answer. Keep the exact query and relevant output as evidence. Treat SQL modification statements as lab-only operations.
+
+## Why a total doubled
+
+**Practice scenario** · An order worth 40 has two line items. Joining orders to items produces two rows containing 40.
+
+SUM over the joined order total yields 80. The join changed the unit of analysis from orders to items.
+
+**How to verify** · Check row counts and distinct order IDs before aggregating. Sum at order level or aggregate items per order first.
+
+[Back to Easy rooms](../README.md)

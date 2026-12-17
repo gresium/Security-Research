@@ -17,8 +17,12 @@ The same information helps defenders harden systems. Remove unnecessary services
 ## Enumeration record
 Start with current user, groups, hostname, OS, network interfaces, routes, listening services, processes, and installed software. Then inspect likely security-relevant files and scheduled tasks using the permissions available. For each command, note why it is relevant and what output supports the next step. Avoid dumping unrelated files or credentials. Separate confirmed weaknesses from leads and stop at the room objective. The same inventory helps defenders identify unnecessary services and excessive permissions.
 
-## Practical analysis workflow
+## A host appears to have two identities
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · A lab inventory shows a short host name, a fully qualified name and two IP addresses.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+Multiple interfaces or a VPN can make one device appear several times in an address-based inventory.
+
+**How to verify** · Compare device identifiers, interface names and lease times before merging records. Retain the observation time for each address.
+
+[Back to Easy rooms](../README.md)

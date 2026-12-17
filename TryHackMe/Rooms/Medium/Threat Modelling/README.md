@@ -14,3 +14,13 @@ This completed room uses structured analysis to identify system assets, trust bo
 
 ## Output
 A useful model links each threat to a component, data flow, impact, and testable mitigation. Update it when architecture or dependencies change.
+
+## Drawing the trust boundary for exports
+
+**Practice scenario** · A user requests a report. A queue worker generates it later and stores it for download.
+
+Access may change between submission and collection. The worker also acts with its own service permissions.
+
+**How to verify** · Draw the browser, API, queue, worker and storage. Mark where ownership is checked and what happens when access is revoked before download.
+
+[Back to Medium rooms](../README.md)

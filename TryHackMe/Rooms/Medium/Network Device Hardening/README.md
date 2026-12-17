@@ -13,3 +13,13 @@ This completed room hardens routers, switches, firewalls, and network management
 
 ## Notes
 A secure configuration must preserve network availability. Record finding, device, setting, risk, change, and verification rather than applying a blanket template to every device.
+
+## Separating management from ordinary traffic
+
+**Practice scenario** · A switch forwards user traffic normally and its administration page also responds on the user network.
+
+Forwarding and device management are separate functions. Restricting the management plane should preserve normal forwarding.
+
+**How to verify** · Review management ACLs and approved admin networks. Confirm an administrator retains access and user traffic still crosses the switch.
+
+[Back to Medium rooms](../README.md)

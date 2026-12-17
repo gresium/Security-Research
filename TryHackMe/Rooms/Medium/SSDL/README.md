@@ -14,3 +14,13 @@ This completed room places security activities across the software development l
 
 ## Deliverable
 For each issue, record stage, security activity, owner, evidence, and verification. SSDL is a continuous loop integrated with delivery, not a one-time penetration test before release.
+
+## Turning a requirement into release evidence
+
+**Practice scenario** · A requirement says only project owners may export records.
+
+The design needs an owner check. Implementation must enforce it at export time and tests must cover non-owners.
+
+**How to verify** · Link the requirement to the policy function, a negative test and the release result. Define a monitoring event for denied exports.
+
+[Back to Medium rooms](../README.md)

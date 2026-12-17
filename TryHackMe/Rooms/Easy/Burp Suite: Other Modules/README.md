@@ -17,8 +17,12 @@ Burp modules work best when paired with a clear hypothesis. Capture and understa
 ## Choose the right Burp feature
 Use Decoder for known encoding transformations, Comparer to isolate differences between two responses, and Sequencer to assess randomness of session tokens where the room provides samples. Read scanner findings as leads and validate them in Repeater. Keep the target in scope and limit automated requests. For each module, record input, settings, output, and what conclusion it supports; do not report tool output without reproducing the behavior.
 
-## Practical analysis workflow
+## Comparing two opaque values
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · Two saved responses differ throughout a long encoded field.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+A small change in the underlying data can alter several encoded characters. Burp Comparer can show the first differing byte.
+
+**How to verify** · In Decoder preserve both original values and apply the same transformation. Compare decoded structure before interpreting the difference.
+
+[Back to Easy rooms](../README.md)

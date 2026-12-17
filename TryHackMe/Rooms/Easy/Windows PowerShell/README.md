@@ -44,3 +44,13 @@ Review the provided script line by line. Identify variables, parameters, conditi
 ## Takeaway
 
 PowerShell is useful for administration, automation, and security investigation. Cmdlet help, object-aware pipelines, explicit paths, and careful script review make its output more reliable and safer to use.
+
+## Why sorting after formatting fails
+
+**Practice scenario** · A PowerShell pipeline formats process output before sorting it by CPU.
+
+Format-Table emits formatting instructions. Sort-Object needs the original process objects with their CPU properties.
+
+**How to verify** · Compare `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU` with the display. CPU here is accumulated processor time.
+
+[Back to Easy rooms](../README.md)

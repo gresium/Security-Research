@@ -33,8 +33,12 @@ For each answer, cite the variable, function, or statement in the relevant file 
 ## Notes
 The successive versions are the lesson: compare them to see how functionality is added. Record observed output and source evidence, not a guessed answer based on a later version.
 
-## Practical analysis workflow
+## Debugging the guessing game
 
-Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+**Practice scenario** · The player enters 7 and the hidden number is 7, but strict equality fails.
 
-When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
+A browser prompt returns text. The string '7' and the number 7 have different types even though they display identically.
+
+**How to verify** · In the relevant guess_v script inspect both types before the comparison. Handle cancellation and blank strings before numeric conversion. Check that one round keeps the same target.
+
+[Back to Medium rooms](../README.md)

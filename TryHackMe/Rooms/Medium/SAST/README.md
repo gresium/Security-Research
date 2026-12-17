@@ -13,3 +13,13 @@ This completed room demonstrates static application security testing on source c
 
 ## Notes
 Report finding, evidence, confidence, impact, and remediation. SAST can find risky code before deployment but cannot prove runtime reachability or inspect every dependency/configuration issue.
+
+## Following a static finding across functions
+
+**Practice scenario** · A scanner flags a request value passed to a database helper.
+
+The helper may bind a value safely or assemble query text internally. The call site alone cannot resolve the finding.
+
+**How to verify** · Trace source, transformations and final database API. Cite the binding location or unsafe construction and add a regression test for that path.
+
+[Back to Medium rooms](../README.md)

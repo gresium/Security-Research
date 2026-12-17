@@ -17,8 +17,12 @@ Keep a compact table of question, tool, command, relevant output, and answer rat
 ## Challenge-solving method
 For each prompt, determine whether it asks for a subnet, address, port, protocol, or service. Recalculate CIDR range boundaries before scanning. Save Nmap or packet outputs and distinguish no response from closed/filtered. When a protocol question is involved, confirm the application exchange instead of relying on a conventional port. For wrong answers, identify whether the issue was target setup, command syntax, output interpretation, or answer formatting.
 
-## Practical analysis workflow
+## Reconciling two service counts
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · A saved exercise report contains five open TCP ports and two labels for the same application.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+The question may ask for listeners, protocols or applications. A single application can expose multiple listeners.
+
+**How to verify** · Build a table of transport, port, state and supporting evidence. State which column you counted and why.
+
+[Back to Easy rooms](../README.md)

@@ -45,3 +45,13 @@ For each scenario, propose controls that address the identified failure: access 
 ## Takeaway
 
 Perfect security is not attainable. The practical goal is to understand the adversary and asset, reduce likelihood and impact with layered controls, and verify that the controls work.
+
+## Separating approval from execution
+
+**Practice scenario** · A developer can submit, approve and deploy the same production change.
+
+An accidental or malicious change can pass every stage under one identity. A second reviewer reduces that risk only if the system enforces independence.
+
+**How to verify** · Check an audit trail for distinct submitter and approver IDs. Include emergency changes in the review.
+
+[Back to Easy rooms](../README.md)

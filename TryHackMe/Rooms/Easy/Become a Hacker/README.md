@@ -17,8 +17,12 @@ Ethical hacking is defined by permission and careful scope, not by the tool used
 ## Professional workflow notes
 Before touching a system, write the authorization and scope. Form a question for each tool: what host/service or behavior are you trying to verify? Collect minimal evidence, validate findings manually, and stop once the agreed proof is reached. A public-facing system is not permission to test it. At the end, report impact in plain language, steps to reproduce in the authorized lab, remediation, and residual risk. Preserve timestamps and remove temporary changes if required.
 
-## Practical analysis workflow
+## Moving from a puzzle to a finding
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · A training exercise ends with a secret displayed on screen.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+The secret establishes task completion. A useful report explains which boundary failed and who could be affected.
+
+**How to verify** · Write one sentence each for expected behaviour, observed behaviour and consequence. Replace the secret with a redacted evidence reference.
+
+[Back to Easy rooms](../README.md)

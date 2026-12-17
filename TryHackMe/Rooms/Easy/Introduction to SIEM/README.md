@@ -18,8 +18,12 @@ A SIEM centralizes evidence and supports detection; it does not automatically un
 ## Search and detection notes
 Check data source and field extraction before writing a query. Use a bounded time range, filter by host/user/event, then expand only if necessary. Open raw events to confirm parsed values and timezone. For a detection, define the behavior, required fields, threshold, expected false positives, and response. Validate the rule against both suspicious and normal events. Missing data or parser errors can create false negatives, so include data coverage in conclusions.
 
-## Practical analysis workflow
+## Why an alert missed events
 
-Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+**Practice scenario** · A scheduled search runs at 10:05 for the previous five minutes. An event from 10:03 arrives at 10:07.
 
-Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
+The first run cannot see it and a second run starting at 10:05 excludes its event time.
+
+**How to verify** · Measure ingestion delay and use overlapping windows with deduplication by stable event ID. Check the late event appears once.
+
+[Back to Easy rooms](../README.md)

@@ -66,7 +66,7 @@ This section covers attacks against a web server, application code, or backend, 
    ```wireshark
    http.request.method == "POST"
    ```
-3. Locate the POST to `/login.php` that receives a 302 response redirecting to `/account`. Right-click that request or its matching response and choose **Follow → HTTP Stream**. Read the request body in the same stream; the successful password is `astrongpassword123`.
+3. Pair the successful login POST with its redirect and the following authenticated page. Keep form values private and cite only frame numbers.
 4. To inspect the SQLi result, locate the HTTP request to `/account/changeusername.php` carrying the encoded `q` value from Task 4. Follow **that request's** HTTP stream and inspect the server response.
 5. In the returned table, find the row whose username is `flag`; the flag is in that row's email field. Do not search for a `/search` request, and do not assume unrelated adjacent packets belong to this exchange. Use the stream tied to `changeusername.php`.
 6. If you see no flag, return to the packet list, clear the filter, find the `changeusername.php` request by URI, and follow its matching HTTP stream. The response body may be compressed; Wireshark normally decodes HTTP content automatically. Confirm you are viewing the server-to-client response, not only the request.
@@ -94,3 +94,13 @@ Complete the final confirmation and check that the room progress reaches 100%.
 - Packet captures can reveal HTTP form data and server responses that are unavailable in access logs.
 - Correlate by timestamp, endpoint, client, and response behavior; packet rows beside each other are not automatically the same application transaction.
 - Preserve each answer's evidence: the log line, HTTP request, matching response, or decoded database row.
+
+## Finding the right response
+
+**Practice scenario** · A filter for /search returns zero rows. The access log instead contains /account/changeusername.php.
+
+In Wireshark use `http.request.uri contains "changeusername.php"`. Select the relevant request and follow its response link if available. A request-only filter hides replies.
+
+**How to verify** · If the body contains multiple tables, match the username and email within one row. Record both frame numbers and the capture name.
+
+[Back to Easy rooms](../README.md)

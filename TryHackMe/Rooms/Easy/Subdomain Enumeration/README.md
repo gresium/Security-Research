@@ -20,8 +20,12 @@ Keep candidate name, discovery source, resolution, HTTP response, and confidence
 ## Validate candidate subdomains
 Resolve candidates and record A/AAAA/CNAME data, then request the site with the correct Host header or hostname. A DNS answer alone does not prove the web service belongs to the target. Check for wildcard DNS by resolving a random name, and compare its response with discovered names. Note certificate names and redirects, but treat them as evidence to correlate. Keep passive and active discoveries labeled separately and do not test out-of-scope third parties.
 
-## Practical analysis workflow
+## Distinguishing aliases from assets
 
-Map the AI feature's inputs, model or retrieval components, tools, and outputs before testing. Identify where untrusted text enters, which permissions the model receives, and what sensitive data or actions are reachable. Use the room's supplied examples to test one failure mode at a time, then document the prompt, system behavior, and impact.
+**Practice scenario** · Three names in an inventory point to the same CDN hostname.
 
-Assess both model behavior and the surrounding application controls. A refusal alone is not a security boundary; enforce authorization in deterministic code, scope tool permissions to the task, validate outputs before execution, and log tool calls. For every finding, state a practical mitigation and a regression test that demonstrates the blocked behavior.
+A shared delivery service can front unrelated applications. Counting names, addresses and applications gives different totals.
+
+**How to verify** · Keep one row per name with its alias target, observation date and owner. Confirm ownership from deployment records.
+
+[Back to Easy rooms](../README.md)

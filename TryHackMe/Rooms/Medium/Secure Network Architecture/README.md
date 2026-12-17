@@ -14,3 +14,13 @@ This completed architecture room uses network diagrams and scenarios to place se
 
 ## Output
 Capture the revised topology, allowed-flow matrix, assumptions, and residual risk. Segmentation reduces blast radius but does not replace endpoint hardening or identity controls.
+
+## A hidden dependency in segmentation
+
+**Practice scenario** · A web tier can contact its database after segmentation but logins fail.
+
+Authentication may depend on an identity provider, DNS or accurate time. A diagram showing only business data flows misses supporting services.
+
+**How to verify** · Compare denied flows with a login timestamp. Add only the verified dependency to the flow matrix and test login plus the intended isolation.
+
+[Back to Medium rooms](../README.md)

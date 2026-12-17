@@ -31,3 +31,13 @@ Calculate a file digest with the algorithm specified by the task, then compare i
 Use the room's supplied target or sample only. Start with the default invocation and inspect the tool's help or room prompt to understand inputs, outputs, and safe scope. Change one option at a time and retain the exact command, selected file or host, and the output lines that support the answer. If results differ from expectations, validate the input path, permissions, target availability, and tool version before escalating options.
 
 Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
+
+## Two identical-looking files hash differently
+
+**Practice scenario** · One text file ends in LF and another in CRLF.
+
+The second contains an extra 0D byte before 0A. A digest covers bytes including line endings.
+
+**How to verify** · Compare byte counts and the final bytes before labelling either file corrupted. Hash the originals before any conversion.
+
+[Back to Easy rooms](../README.md)

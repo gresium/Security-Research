@@ -29,8 +29,12 @@ This is primarily a guided learning room. Use the diagrams and interactive quest
 ## Apply OSI/TCP-IP reasoning
 When a room symptom appears, classify it by layer. Name resolution is DNS/application support; addressing and routing operate at the network layer; TCP/UDP and ports identify transport; HTTP/SSH are application protocols. For a failed connection, check in order: target address, local configuration, route, port reachability, service response, and application behavior. Use `ipconfig`/`ip a`, `ping`, `traceroute`, and a targeted port check only as the room allows. A successful ping does not prove the application is healthy.
 
-## Practical analysis workflow
+## Choosing the next hop
 
-Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+**Practice scenario** · A host at 192.0.2.10/26 sends to 192.0.2.70.
 
-When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
+The local block spans .0 through .63. With a default route and no more specific route, traffic goes to the gateway.
+
+**How to verify** · Compare the frame destination MAC with the IP destination. The first identifies the local next hop, the second the remote host.
+
+[Back to Easy rooms](../README.md)

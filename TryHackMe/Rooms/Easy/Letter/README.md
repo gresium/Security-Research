@@ -31,3 +31,13 @@ Flag format: `THM{Name_Surname_age}`, with only the first letter of the name and
 ## Common trap
 
 The envelope's damaged handwriting can resemble another number. Resolve the postal code using the address and story context, then confirm with a French postal reference; do not rely on visual resemblance alone.
+
+## Reading a damaged postal code
+
+**Practice scenario** · A handwritten digit has two plausible readings and the clipping refers to a nearby town.
+
+The newspaper’s publication location may differ from the envelope destination. Keep evidence from the three documents distinct.
+
+**How to verify** · Transcribe uncertain characters with brackets. Compare both readings against the street and municipality, then use the letter’s date to check historical plausibility.
+
+[Back to Easy rooms](../README.md)

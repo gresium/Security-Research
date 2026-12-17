@@ -17,8 +17,12 @@ MFA improves account security when enrollment, authentication, and recovery are 
 ## Enrollment and recovery checks
 Test enrollment, login, factor change, lost-device recovery, and account reset as separate flows. Confirm a second factor is independent of the password and that recovery does not bypass MFA with weaker verification. Compare TOTP, push, SMS, and hardware-key phishing resistance. Use number matching or FIDO-style keys for privileged access where available. Record factor changes and alert on unexpected enrollment; MFA only helps if recovery and session controls are also secure.
 
-## Practical analysis workflow
+## Two steps with one factor
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · A service asks for a password and then a memorised PIN.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+Both steps rely on knowledge. A registered device holding a private key adds a possession factor.
+
+**How to verify** · Classify the primary login and recovery flow separately. Check whether the help desk can reset both factors using a single weak proof.
+
+[Back to Easy rooms](../README.md)

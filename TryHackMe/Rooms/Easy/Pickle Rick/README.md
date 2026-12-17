@@ -18,8 +18,12 @@ Remove debug/secret comments, protect credentials, validate commands server-side
 ## Investigation evidence chain
 Start with Nmap output, then inspect the website source and common discovery files for clues. Use those clues to choose a small directory wordlist rather than brute-forcing blindly. Validate discovered paths in the browser. Once the room's command-execution input is located, test with harmless host-identification commands first, then use the provided clues to locate only the requested ingredients. Verify the user context and privilege path before retrieving the final item. The chain should show which evidence led to each next action.
 
-## Practical analysis workflow
+## Sorting the ingredient clues
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · A clue mentions an ingredient while a separate lab screen shows its contents.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+A hint, a file name and a confirmed ingredient are different evidence types. Counting every mention can duplicate the same item.
+
+**How to verify** · Keep three rows, one per ingredient. For each record the clue, confirming source and account context without publishing the answer.
+
+[Back to Easy rooms](../README.md)

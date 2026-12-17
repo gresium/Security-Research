@@ -18,7 +18,7 @@ Use the room's provided web application and any source/artifacts exposed by its 
 
 1. Start the AttackBox or connect your own machine to the TryHackMe VPN.
 2. Start the Nostromo lab machine and wait for it to finish booting.
-3. Copy the machine IP shown by TryHackMe and browse to `
+3. Copy the machine IP shown by TryHackMe and browse to the application URL shown in the room.
 4. Map the visible application routes and capture normal requests before testing.
 5. When a task provides source code, trace user-controlled input to the sensitive operation, then reproduce the behavior only against this lab. Record both the code path and the HTTP evidence.
 6. Submit answers based on the supplied task evidence. Keep the test within the Nostromo machine and stop it when finished.
@@ -27,8 +27,12 @@ Use the room's provided web application and any source/artifacts exposed by its 
 
 The room overview and lab setup are publicly visible, but its detailed tasks are subscription-gated on TryHackMe's page. This README therefore documents the verified objective and setup, rather than inventing task payloads or flags.
 
-## Practical analysis workflow
+## Tracing a Nostromo decision
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · The MU-TH-UR interface hides a function after a role change.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+The interface explains what the operator can see. The server handler determines what the operator can do.
+
+**How to verify** · Match the UI action to its handler in the supplied code. Document the identity source, permission check and corresponding runtime evidence.
+
+[Back to Easy rooms](../README.md)

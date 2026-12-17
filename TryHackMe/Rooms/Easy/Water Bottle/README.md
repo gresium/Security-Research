@@ -29,3 +29,13 @@ The requested flag format is `THM{lowercase_stationname_12digitnumber}`.
 ## Scope and reliability
 
 This task is public-source research, not a technical attack. Do not call or message unrelated numbers. A map pin alone does not prove a historical tenant; corroborate the business identity and contact number.
+
+## Which business occupied the address in 2014?
+
+**Practice scenario** · Two water stations share a street address across different years.
+
+A current listing supports the present occupant. A dated photo or directory entry can establish the earlier trading name.
+
+**How to verify** · Make a timeline of sign text, storefront landmarks and source date. Require an independent historical match for the number before normalising its digits.
+
+[Back to Easy rooms](../README.md)

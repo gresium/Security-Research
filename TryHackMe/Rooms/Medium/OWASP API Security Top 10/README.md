@@ -27,3 +27,13 @@ Use the room to connect API assessment evidence to the OWASP API Security risks.
 ## Important distinction
 
 The OWASP API Top 10 is an awareness taxonomy, not a complete penetration-testing checklist. Use the room’s evidence to explain the actual risk and its impact rather than assigning a category based on a label alone.
+
+## Object access versus field access
+
+**Practice scenario** · An API correctly returns the caller’s own profile but also includes an internal risk score.
+
+Record ownership answers which profile the caller may read. Field policy determines which attributes the response should expose.
+
+**How to verify** · Compare the returned keys with a role-specific response schema. Review writable fields separately so internal attributes cannot be set by ordinary clients.
+
+[Back to Medium rooms](../README.md)

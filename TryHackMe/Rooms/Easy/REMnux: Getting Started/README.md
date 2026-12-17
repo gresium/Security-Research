@@ -17,8 +17,12 @@ REMnux is an analysis environment, not a guarantee that malware is harmless. Kee
 ## Isolated analysis routine
 Before handling a sample, confirm VM snapshot, network isolation, and shared-folder settings. Start with hash, file type, metadata, and strings; use document or binary utilities to inspect without execution. If dynamic behavior is required, use the room's simulated network and capture tools, then revert the VM. Record commands and outputs. Do not let a sample resolve or contact real external infrastructure, and never move it to the host system.
 
-## Practical analysis workflow
+## Preparing a static analysis workspace
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · A sample has a PDF extension but the file identification utility reports a ZIP archive.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+Several document formats use ZIP containers. The result alone cannot distinguish a renamed archive from a structured document.
+
+**How to verify** · Record the original SHA-256 and inspect a copy’s member list in the isolated VM. Keep extraction paths separate from the original evidence.
+
+[Back to Easy rooms](../README.md)

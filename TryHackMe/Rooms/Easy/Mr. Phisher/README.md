@@ -72,3 +72,13 @@ Document the archive name, extracted document name, macro location or relevant c
 ## Defensive takeaway
 
 Treat unexpected macro-enabled Office documents as untrusted. Keep macros disabled by default, inspect documents in an isolated environment, and use email and endpoint controls to block or analyze suspicious attachments.
+
+## Checking the XOR index by hand
+
+**Practice scenario** · Suppose a VBA array starts at zero and contains 65, 67, 65. Each element is XORed with its index.
+
+65 XOR 0 gives 65, 67 XOR 1 gives 66 and 65 XOR 2 gives 67. The characters spell ABC.
+
+**How to verify** · Compare the actual VBA loop bounds with the array lower bound before decoding. If only the first character looks right, check index progression and output order.
+
+[Back to Easy rooms](../README.md)

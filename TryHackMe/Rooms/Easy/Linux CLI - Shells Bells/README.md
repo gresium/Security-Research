@@ -10,7 +10,7 @@ Follow McSkidy's Linux CLI clues on the `tbfc-web01` server. You use basic navig
 
 ## Environment and tools
 
-Start the room lab machine and use its split-view terminal. If using your own TryHackMe VPN-connected host, the room provides SSH credentials: `mcskidy` / `AoC2025!`. The target is shown as `MACHINE_IP`. Do not reuse those credentials outside this lab.
+Use the split-view terminal and connection details supplied by the active room.
 
 Tools used: Bash, `pwd`, `ls`, `cd`, `cat`, `grep`, `find`, `whoami`, and basic system utilities.
 
@@ -56,3 +56,13 @@ For each answer, save the command and the output that proves it. In particular, 
 ## Source
 
 [Official TryHackMe room](https://tryhackme.com/room/linuxcli-aoc2025-o1fpqkvxti)
+
+## Missing entries in a holiday log
+
+**Practice scenario** · A handover mentions a hidden note. The ordinary directory listing looks empty.
+
+Compare `pwd` and `ls -la` in the exercise directory. Leading dots affect listing visibility while permissions govern access.
+
+**How to verify** · Distinguish a missing file from a file you can list but cannot read. Keep the exact error and current directory together.
+
+[Back to Easy rooms](../README.md)

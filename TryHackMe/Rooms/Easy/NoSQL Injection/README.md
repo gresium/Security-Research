@@ -36,3 +36,13 @@ Once the room demonstrates a query path, use the task's response behavior to enu
 ## Root cause and prevention
 
 The weakness is not “MongoDB is insecure”; it is unsafe construction of database queries from untrusted values. Enforce expected input types and schemas, reject operator objects where a scalar is required, build queries with safe APIs, and limit the database account's permissions. Hash and salt stored passwords with an appropriate password-hashing algorithm rather than relying on reversible storage.
+
+## When a field changes type
+
+**Practice scenario** · An API expects a string account name but the JSON parser accepts a nested object.
+
+Document databases can interpret structured values as query expressions. The application should construct its own query from validated scalar data.
+
+**How to verify** · Check schema rejection of objects, arrays and null. Confirm invalid input never reaches the database driver and ordinary names still work.
+
+[Back to Easy rooms](../README.md)

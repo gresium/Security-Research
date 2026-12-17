@@ -36,3 +36,13 @@ Perform the permitted room actions and inspect the available records or response
 ## Findings and defenses
 
 Authorization must be enforced server-side for each object and action. Authentication should use robust credential and session controls. Logging should record meaningful events, protect log integrity, and feed alerts for high-risk activity. The room connects these controls: identify the actor, verify the identity, authorize the action, and preserve evidence of what occurred.
+
+## Separating identity, permission and accountability
+
+**Practice scenario** · A shared support account can approve refunds and the log records only support.
+
+Authentication establishes the shared identity. Authorisation permits refunds, but the audit trail cannot identify the individual operator.
+
+**How to verify** · Use individual sign-in, a scoped refund permission and an audit event containing actor, transaction ID and decision. Test a denied refund too.
+
+[Back to Easy rooms](../README.md)

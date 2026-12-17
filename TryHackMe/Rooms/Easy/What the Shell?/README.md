@@ -25,3 +25,13 @@ How shells work and how to use bind and reverse connections in a deliberately vu
 
 ## Shell workflow and troubleshooting
 In the room's authorized target, first identify the service and port involved, then determine whether the task asks for a bind shell or reverse shell. A bind shell listens on the target; a reverse shell connects back to the listener you control. Check target and callback addresses carefully, and confirm that the lab network permits the chosen direction. After connecting, determine whether the shell is interactive and which user it runs as. If the terminal is unstable, use only the stabilization method taught in the room and verify that it does not alter the target state. Keep listener output, connection details, and proof of the resulting user context as evidence.
+
+## Who initiated the connection?
+
+**Practice scenario** · Two hosts exchange shell traffic. Most bytes travel from the server to the workstation.
+
+Byte counts describe data volume. The first TCP SYN without ACK identifies the initiator for an ordinary handshake.
+
+**How to verify** · Match the connection time and endpoint pair to process telemetry. If capture began midstream, mark initiation unknown.
+
+[Back to Easy rooms](../README.md)

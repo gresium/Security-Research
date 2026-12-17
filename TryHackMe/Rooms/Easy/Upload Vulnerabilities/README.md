@@ -20,8 +20,12 @@ Keep the original and modified request and the exact server response. Do not upl
 ## Validate upload behavior
 Capture a normal upload request, including multipart filename, content type, and body. Test the room's permitted variations one at a time and note server acceptance. Then locate how the app serves the file: inline display, download, or executable path. A renamed extension alone does not prove execution. Report the actual effect and recommend server-generated filenames, content/signature validation, storage outside web root, no-execute permissions, size limits, and authorization.
 
-## Practical analysis workflow
+## A file with conflicting type signals
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · An uploaded image has a .png name and image/png metadata but fails the image parser.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+The client supplied both the name and declared type. A failed parse may indicate corruption or an unexpected format.
+
+**How to verify** · Check quarantine status and ensure the file was never publicly served. Record validation outcome, storage location and access policy.
+
+[Back to Easy rooms](../README.md)

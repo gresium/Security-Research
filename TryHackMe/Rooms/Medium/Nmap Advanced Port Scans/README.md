@@ -75,3 +75,13 @@ Use the room’s requested verbosity or packet-trace options to explain what Nma
 - `open|filtered` is ambiguous; it does not confirm a listening service.
 - An ACK scan’s “unfiltered” result says the probe was not blocked, not that the port is open.
 - Keep all advanced probes inside the assigned TryHackMe lab.
+
+## Reading an ambiguous state
+
+**Practice scenario** · An archived report uses open or filtered for a port with no recorded response.
+
+The observation is compatible with an accepting service that stays silent and a device discarding traffic.
+
+**How to verify** · Review host listener inventory and firewall records at the same timestamp. Keep the combined state if neither source resolves the ambiguity.
+
+[Back to Medium rooms](../README.md)

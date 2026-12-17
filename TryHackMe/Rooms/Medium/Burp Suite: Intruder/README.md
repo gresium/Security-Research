@@ -30,3 +30,13 @@ The room teaches how to automate requests with Intruder. It progresses from posi
 ## Interpretation and responsible use
 
 An unusual status code or response length is a lead, not proof. Compare it with the baseline and verify the application behavior. Keep payload counts and request speed low enough for the lab; do not run Intruder against public targets without explicit authorization.
+
+## Interpreting a response-length outlier
+
+**Practice scenario** · One result in a saved Intruder table is 60 bytes longer than neighbouring rows.
+
+The application may echo a longer input or include a dynamic error identifier. A length difference cannot establish changed access.
+
+**How to verify** · Compare the rendered message, status, redirect and stable body fields. Mark any row explained by reflection or session expiry.
+
+[Back to Medium rooms](../README.md)

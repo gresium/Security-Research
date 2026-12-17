@@ -16,3 +16,13 @@ Room investigation interface, supplied host records and artifacts, guided “Ask
 
 ## Forensic takeaway
 AI can accelerate search and summarization but may omit context or hallucinate. The underlying artifact—not the assistant's wording—is the evidence.
+
+## Verifying a generated handover
+
+**Practice scenario** · An AI summary says a user launched an executable at 14:03. The cited record only shows file creation.
+
+Creation establishes that a file appeared. Execution requires process evidence, and attribution requires an identity linked to that process.
+
+**How to verify** · Find a process event with matching path, time and user context. If absent, revise the handover to describe file creation and leave execution unresolved.
+
+[Back to Medium rooms](../README.md)

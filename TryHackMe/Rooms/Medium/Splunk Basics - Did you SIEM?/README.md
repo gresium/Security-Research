@@ -31,3 +31,13 @@ Open the events behind each result and ensure the query did not group unrelated 
 
 ## Evidence log
 For each conclusion, retain the SPL query, time range, field extraction, raw event, and resulting answer. This makes the incident sequence reproducible and separates what the logs prove from what is inferred.
+
+## Why the two datasets disagree
+
+**Practice scenario** · A search returns thousands of raw events but only a few contain the extracted client field.
+
+Splunk statistics grouped by a missing field can omit events. Check the dataset totals before relying on extracted values.
+
+**How to verify** · Run `index=main | stats count by sourcetype` and inspect one raw event per type. Compare total rows with count of the extracted field before joining timelines.
+
+[Back to Medium rooms](../README.md)

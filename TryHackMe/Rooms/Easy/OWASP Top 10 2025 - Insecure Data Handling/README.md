@@ -29,3 +29,13 @@ For each category, record the vulnerable input or trust boundary, the baseline a
 ## Remediation themes
 
 Use parameterized queries and safe APIs for injection prevention. Protect data in transit and at rest with well-managed cryptography. Verify software and data provenance, signatures, and integrity before use. Apply defense in depth and retest the same practical path after mitigation.
+
+## Sensitive data in a validation error
+
+**Practice scenario** · A failed request returns a generic message but the application log stores the entire submitted form.
+
+The response protects the browser view while the logging path creates a second copy of the data.
+
+**How to verify** · Trace each field through validation, exception handling and retention. Verify a synthetic sensitive value is absent from logs and error reports.
+
+[Back to Easy rooms](../README.md)

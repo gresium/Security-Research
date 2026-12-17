@@ -28,3 +28,13 @@ This room builds on SQL injection fundamentals with second-order injection, filt
 ## Evidence to record
 
 Save the request, parameter, test condition, response or callback evidence, and database context. For second-order cases, record both where the input was stored and where it was later used.
+
+## Why parameter binding covers only part of a query
+
+**Practice scenario** · A report binds the customer ID but builds the sort column from a request field.
+
+A column name is SQL structure. Ordinary value placeholders generally cannot stand in for identifiers.
+
+**How to verify** · Map supported sort labels to fixed columns and directions. Verify unsupported labels are rejected or mapped to a documented default.
+
+[Back to Medium rooms](../README.md)

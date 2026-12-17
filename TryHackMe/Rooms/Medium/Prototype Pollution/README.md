@@ -30,3 +30,13 @@ Explore JavaScript prototype pollution in a vulnerable social-media application.
 ## What makes a finding meaningful
 
 Prototype pollution is a root cause, not necessarily the final impact. Document the polluted property, affected object, reachable sink, and demonstrated consequence (XSS, property injection, or denial of service).
+
+## Why an absent option appears enabled
+
+**Practice scenario** · An options object has no own property called enabled but reading it returns true.
+
+JavaScript looks up missing properties along the prototype chain. A property inherited from a shared prototype can affect unrelated objects.
+
+**How to verify** · Compare `Object.hasOwn(options, "enabled")` with the resolved value. Validate allowed keys and use explicit defaults for security decisions.
+
+[Back to Medium rooms](../README.md)

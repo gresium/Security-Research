@@ -13,3 +13,13 @@ This completed incident-response room focuses on limiting an active incident whi
 
 ## Decision record
 Document action, scope, time, owner, rationale, side effects, and verification. Do not confuse containment with eradication or recovery.
+
+## Isolation with an active cloud session
+
+**Practice scenario** · A laptop is disconnected but its user account continues downloading cloud files.
+
+Network isolation controls the endpoint. A session already active elsewhere can continue independently.
+
+**How to verify** · Coordinate endpoint isolation and session revocation. Compare the last successful cloud action with the revocation time and preserve evidence of any later activity.
+
+[Back to Medium rooms](../README.md)

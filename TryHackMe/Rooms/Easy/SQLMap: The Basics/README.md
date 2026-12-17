@@ -58,3 +58,13 @@ If the task specifically requests data, scope extraction to the named database, 
 ### 5. Conclusion and remediation
 
 Record the request, parameter, exact command, detection result, and output that supports the answer. The defensive fix is parameterized queries/prepared statements, least-privileged database accounts, and avoiding detailed database errors in user-facing responses.
+
+## Assessing an automated database finding
+
+**Practice scenario** · A saved report cites slow responses as evidence of a database issue.
+
+The same time window includes queue delays across unrelated routes. Latency alone cannot isolate a database cause.
+
+**How to verify** · Correlate request IDs with query traces and review parameter binding in the relevant code. Keep the finding provisional until evidence agrees.
+
+[Back to Easy rooms](../README.md)

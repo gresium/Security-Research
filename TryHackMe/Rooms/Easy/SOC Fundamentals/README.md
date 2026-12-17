@@ -17,8 +17,12 @@ Use meaningful metrics such as time to acknowledge, validate, contain, and recov
 ## Analyst case notes
 Capture alert ID, time, rule logic, host/account, and severity. Validate from raw telemetry, correlate neighboring events, identify the affected asset's criticality, and assess whether activity is still ongoing. Escalate according to impact and playbook; do not take disruptive containment actions outside authority. A closure note should include evidence, classification, actions, owner, and follow-up. Measure detection quality and response outcomes, not just ticket volume.
 
-## Practical analysis workflow
+## Building a useful escalation
 
-Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+**Practice scenario** · A queue contains a high-severity sign-in alert for a finance administrator.
 
-Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
+The analyst needs the affected account, device, event time and follow-on activity to decide whether funds or records are at risk.
+
+**How to verify** · Lead the handover with the confirmed event. Separate the unresolved question and name the team that can check it.
+
+[Back to Easy rooms](../README.md)

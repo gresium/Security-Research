@@ -18,8 +18,12 @@ Use a risk statement format: because of a condition, a threat may cause an impac
 ## Risk statement method
 Write each scenario as “Because [condition], [threat/event] may cause [impact] to [asset].” Estimate likelihood and impact from evidence, note uncertainty, then compare with the organization's tolerance. Select treatment—mitigate, avoid, transfer, or accept—with an accountable owner. Document residual risk after controls and a review date. Reassess after architecture changes, new exploits, incidents, or changes in asset value.
 
-## Practical analysis workflow
+## Estimating residual risk
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · A backup reduces downtime after data loss but the same administrator can delete both copies.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+Recovery depends on the independence of the backup. A shared identity creates a common failure mode.
+
+**How to verify** · Review separation of duties and the latest restore test. Compare measured restore time with the business recovery objective.
+
+[Back to Easy rooms](../README.md)

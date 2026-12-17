@@ -19,3 +19,13 @@ A shell can be interactive or non-interactive. Security work often uses both: in
 
 ## Command execution details
 A shell parses tokens, expands variables and globs, then starts a built-in or external program. For example, `echo "$HOME"` expands a variable inside double quotes, while single quotes preserve the literal dollar sign. Use `command1 | command2` when the second command should process the first command's standard output; use `2>` to redirect error output separately. Check `echo $?` immediately after a command to inspect its exit status. When reading scripts, trace variables and the current directory before execution. A non-interactive shell may not load the same profile as an interactive terminal, so environment-dependent commands can behave differently.
+
+## Which shell expands the variable?
+
+**Practice scenario** · With `label=blue`, compare `echo '$label'` and `echo "$label"` in Bash.
+
+Single quotes preserve the dollar sign. Double quotes allow parameter expansion and keep the result together.
+
+**How to verify** · Repeat with a value containing two words. Use `printf '<%s>\n' "$label"` to make argument boundaries visible.
+
+[Back to Easy rooms](../README.md)

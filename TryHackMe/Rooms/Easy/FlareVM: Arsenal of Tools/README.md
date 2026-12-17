@@ -17,8 +17,12 @@ Revert snapshots and preserve hashes. The VM includes powerful analysis tools bu
 ## Select tools by question
 For a suspicious executable, start with hash/file type/metadata/strings. Use PE inspection to understand sections/imports; use disassembly for static control flow; use a debugger or sandbox only for a specific runtime question. Capture network traffic in an isolated lab/simulator. Record tool version and sample hash for each output. Revert snapshots and do not connect the sample to the public internet. Report observed behavior separately from inferred capability.
 
-## Practical analysis workflow
+## A Windows executable has no obvious strings
 
-Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+**Practice scenario** · A static viewer shows very few readable strings despite a large file size.
 
-Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
+Encoding, compression and embedded resources can all reduce visible text. Sparse strings alone do not identify malware.
+
+**How to verify** · Compare PE section sizes, resources and imports using static viewers. Record tool versions and the hash so observations refer to the same sample.
+
+[Back to Easy rooms](../README.md)

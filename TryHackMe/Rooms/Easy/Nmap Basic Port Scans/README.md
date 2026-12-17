@@ -80,3 +80,13 @@ For each answer, retain the command, target IP, port/protocol, reported state, a
 ## Room scope
 
 Run scans only against the TryHackMe target assigned to this room. Do not reuse scan commands against systems outside the authorized lab.
+
+## Handshake evidence in a saved capture
+
+**Practice scenario** · A report shows open but the trace ends with a reset.
+
+Check packet order. A SYN followed by SYN-ACK shows willingness to establish a connection even if the client immediately resets.
+
+**How to verify** · Identify the reset sender and record whether the three-way handshake completed. Keep application identity unconfirmed without application evidence.
+
+[Back to Easy rooms](../README.md)

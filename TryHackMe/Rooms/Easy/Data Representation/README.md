@@ -16,3 +16,13 @@ Show the conversion steps and verify in a second direction. Leading zeros may be
 
 ## Worked conversion checks
 For binary `101101`, assign place values from the right: (1·2^0 + 0·2^1 + 1·2^2 + 1·2^3 + 0·2^4 + 1·2^5). For hex, group bits into four from the right: `0010 1101` becomes `2D`. Convert back to verify. Keep byte width when the task expects a byte; leading zeros may be significant in fixed-width data. When an IP or memory value is shown in hex, determine whether it is a number, an address, or raw bytes before converting it.
+
+## Reading a signed byte
+
+**Practice scenario** · The bit pattern 11111110 appears in a file.
+
+Unsigned weights sum to 254. In eight-bit two’s complement the high bit contributes −128, giving −2.
+
+**How to verify** · Check the field specification before converting. Hex FE preserves the original bits under both interpretations.
+
+[Back to Easy rooms](../README.md)

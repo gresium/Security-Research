@@ -22,3 +22,13 @@ Generate or inspect the room's key pair and confirm which file is public and whi
 Use the room's supplied target or sample only. Start with the default invocation and inspect the tool's help or room prompt to understand inputs, outputs, and safe scope. Change one option at a time and retain the exact command, selected file or host, and the output lines that support the answer. If results differ from expectations, validate the input path, permissions, target availability, and tool version before escalating options.
 
 Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
+
+## Which key verifies a release?
+
+**Practice scenario** · A publisher distributes a package, a detached signature and a public key.
+
+Verification checks the package against the signature. Trust depends on independently identifying the publisher's public key.
+
+**How to verify** · Compare the key fingerprint with a trusted release record. Record signature validity and key provenance separately.
+
+[Back to Easy rooms](../README.md)

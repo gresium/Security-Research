@@ -18,8 +18,12 @@ Every additional endpoint, dependency, cookie, and API expands the attack surfac
 ## Trace a page load in the browser
 Open Developer Tools → Network, reload the room page, and inspect the first document request plus the later CSS/JS/API requests. Compare the requested host, path, status, content type, and initiator. If the page redirects, follow the Location header and note whether the hostname changes. A successful HTML response may still depend on an API request that failed. Check cookies on the relevant request and response, but redact values in notes. This end-to-end trace helps separate DNS resolution, connection/TLS, HTTP routing, server-side application logic, and browser rendering instead of treating the page as one operation.
 
-## Practical analysis workflow
+## Where a displayed price comes from
 
-Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+**Practice scenario** · View Source shows an empty price field while the rendered page shows CHF 12.
 
-For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
+Compare initial HTML, the Network response and the live DOM. JavaScript may populate the field after the document loads.
+
+**How to verify** · Identify which response supplied 12 and where currency formatting occurred. A screenshot only captures the final display.
+
+[Back to Easy rooms](../README.md)

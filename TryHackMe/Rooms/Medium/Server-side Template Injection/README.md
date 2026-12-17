@@ -26,8 +26,12 @@ Save the original request, test expression, response, engine clue, and impact. D
 ## Scope
 Do not reuse payloads on third-party applications. The lab is intentionally vulnerable; production systems require written authorization.
 
-## Practical analysis workflow
+## Template source or template data?
 
-Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+**Practice scenario** · A profile name contains punctuation that resembles template syntax.
 
-When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
+A fixed template should render the name as data. Constructing the template source from the name changes what the engine interprets.
+
+**How to verify** · Review where compilation occurs and where values are bound. A regression test should preserve literal text and apply output-context escaping.
+
+[Back to Medium rooms](../README.md)

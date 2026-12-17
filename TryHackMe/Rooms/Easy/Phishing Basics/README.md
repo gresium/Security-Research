@@ -19,3 +19,13 @@ Classify using several independent indicators. Record what is observed separatel
 
 ## Detailed analysis notes
 A useful triage order is: expected context → sender identity → request → link/attachment → headers → report. For a link, inspect the actual host from right to left: the registered domain is not necessarily the first word in a long hostname. A URL such as a trusted-brand name followed by an unrelated domain is not owned by that brand. For attachments, note extension, claimed file type, and whether the message gives a credible reason for the file; do not execute it to “see what happens.” Authentication results support sender analysis but do not establish that a message is safe, because a legitimate account can be compromised. Keep the raw message and report rationale.
+
+## Why a signed message can mislead
+
+**Practice scenario** · A message displays Payroll and passes DKIM for news.example.
+
+A valid signature ties signed content to that signing domain. The display name is simply text.
+
+**How to verify** · Compare the visible From domain with the signing domain and check alignment in trusted receiver headers. Record Reply-To separately.
+
+[Back to Easy rooms](../README.md)

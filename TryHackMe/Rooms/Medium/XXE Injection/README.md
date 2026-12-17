@@ -12,7 +12,7 @@ This room progresses from XML structure and parser behavior to in-band XXE, out-
 
 - TryHackMe AttackBox or a VPN-connected VM.
 - Browser and Burp Suite Repeater (or OWASP ZAP) to inspect the XML request.
-- The room’s deployable target. TryHackMe says to wait about three minutes after starting it, then visit `
+- The room’s deployable target. TryHackMe says to wait about three minutes after starting it, then visit the application URL shown in the room.
 
 ## Task-by-task workflow
 
@@ -28,3 +28,13 @@ This room progresses from XML structure and parser behavior to in-band XXE, out-
 ## Safety and scope
 
 XXE can read files or make server-side requests. Run the room’s proof only against the assigned lab and the exact resource requested by the task. Do not point payloads at real internal services.
+
+## Unexpected network activity during XML processing
+
+**Practice scenario** · An import job triggers an outbound lookup while parsing an XML document.
+
+The parser may be resolving an external resource. A separate schema validation step could also account for the lookup.
+
+**How to verify** · Correlate the parser stage with egress telemetry. Verify external resource access is disabled where unnecessary and ordinary imports still succeed offline.
+
+[Back to Medium rooms](../README.md)

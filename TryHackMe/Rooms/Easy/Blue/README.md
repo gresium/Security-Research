@@ -57,3 +57,13 @@ The attack depended on an obsolete, vulnerable SMB implementation being reachabl
 ## Evidence to retain
 
 Nmap output, module and option selection, proof of the established and elevated sessions, the hash-cracking result, and the locations of the three markers. Do not store recovered credentials in public notes.
+
+## Verifying remediation on a legacy Windows host
+
+**Practice scenario** · An inventory lists SMB on a Windows machine associated with the Blue exercise.
+
+An SMB listener alone cannot establish MS17-010 exposure. The OS build, enabled protocol versions and installed fixes matter.
+
+**How to verify** · Compare the build with the applicable update record and verify the effective SMB configuration after restart. Record any legacy dependency that delays retirement.
+
+[Back to Easy rooms](../README.md)

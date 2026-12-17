@@ -10,7 +10,7 @@ A deployable web lab teaching file-inclusion and traversal flaws, PHP wrappers, 
 
 ## Environment and tools
 
-Start the lab machine, wait about three minutes, then visit ` from the AttackBox or a VPN-connected machine. Use a browser and Burp Suite/OWASP ZAP to inspect the page-selection request and change one parameter at a time.
+Start the lab machine, wait about three minutes, then visit the assigned application from the AttackBox or a VPN-connected machine. Use a browser and Burp Suite/OWASP ZAP to inspect the page-selection request and change one parameter at a time.
 
 ## Official task sequence
 
@@ -27,3 +27,13 @@ Start the lab machine, wait about three minutes, then visit ` from the AttackBox
 ## Evidence and safe handling
 
 For each task, keep the URL/parameter, the supplied test value, the response evidence, and whether the result was file disclosure or code execution. Do not use these techniques outside the assigned TryHackMe VM. Defenses include fixed server-side file mappings, canonicalized path checks, allowlisted templates, least-privilege file access, and disabling unnecessary wrappers.
+
+## A misleading directory prefix
+
+**Practice scenario** · The allowed directory is /srv/docs and the resolved file belongs to /srv/docs-old.
+
+A string prefix comparison accepts both names. Filesystem containment depends on complete path components and link resolution.
+
+**How to verify** · Use a path-aware containment check rooted at the intended directory. Include sibling directories and symbolic links in unit tests.
+
+[Back to Medium rooms](../README.md)

@@ -30,8 +30,12 @@ Calculate the network and host range from the supplied CIDR, then match discover
 ## Analyst notes
 Record vantage point, privilege level, probe type, and target range. Host discovery is a first-pass technique; follow-up port scans should remain within scope and be justified by the task.
 
-## Practical analysis workflow
+## A silent address in a discovery report
 
-Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+**Practice scenario** · An approved inventory lists a running server that a saved report marks down.
 
-When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
+The server may ignore the discovery traffic, or the observer may be on a different network segment.
+
+**How to verify** · Compare the report timestamp with switch records, host telemetry and firewall decisions. Label silence as lack of response from that vantage point.
+
+[Back to Medium rooms](../README.md)

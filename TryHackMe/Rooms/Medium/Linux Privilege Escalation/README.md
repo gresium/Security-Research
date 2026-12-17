@@ -27,8 +27,12 @@ The room provides an intentionally misconfigured Debian host for practicing Linu
 
 Keep a record of the exact enumeration command, finding, proof of exploitability, and remediation. Avoid persistence or changes unrelated to the challenge.
 
-## Practical analysis workflow
+## Reviewing a privileged maintenance job
 
-Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+**Practice scenario** · A scheduled task runs as root and reads a configuration file maintained by another team.
 
-Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
+The effective trust boundary includes every input the privileged job interprets. File ownership alone may hide group or directory permissions.
+
+**How to verify** · Review the service identity, file ACLs and parent directory ownership. Restrict change rights and verify the scheduled task still completes.
+
+[Back to Medium rooms](../README.md)
