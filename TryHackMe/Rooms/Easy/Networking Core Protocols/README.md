@@ -1,6 +1,6 @@
 # Networking Core Protocols
 
-**Difficulty:** Easy  
+**Difficulty:** Easy
 **Platform:** TryHackMe
 
 ## What the room teaches
@@ -22,7 +22,3 @@ How common protocols support everyday network services and what their traffic te
 5. Identify the roles of SMTP (sending/relaying mail), IMAP (mailbox access/synchronization), and POP3 (mail retrieval), including their secure variants.
 6. If a packet capture is provided, filter by protocol or port, follow the conversation, and use packet fields to confirm the answer.
 7. Complete the questions from the task evidence and note insecure plaintext protocols that expose credentials or content to anyone able to observe the link.
-
-## Reference
-
-[TryHackMe: Networking Core Protocols](https://tryhackme.com/room/networkingcoreprotocols)
