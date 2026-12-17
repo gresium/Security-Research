@@ -1,35 +1,27 @@
-# Race Conditions Challenge
+# Race Conditions
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Room:** [Race Conditions Challenge](https://tryhackme.com/room/raceconditions)
+## Room objective
+This completed Linux challenge contains three independent SUID programs in the `walk`, `run`, and `sprint` directories. Each demonstrates a check-then-use timing flaw that can cause privileged code to operate on a path or file that changes after validation.
 
-## What you learn
+## Environment and tools
+Connect to the room VM using the supplied SSH details. Use the Linux shell, `ls -l`, `cat`, and the supplied C source and binaries. Keep all experiments inside the challenge directories.
 
-This hands-on Linux challenge contains three independent vulnerable SUID programs in the `walk`, `run`, and `sprint` home directories. Each program has source code and a protected flag. The objective is to understand the check/use timing flaw in each program and retrieve the corresponding flag inside the authorized VM.
+## Walkthrough
 
-## Tools
+### 1. Inspect permissions and source
+Start with `walk`, then inspect each challenge directory. Compare source and binary ownership/mode. The SUID bit means the program may run with its owner's effective privileges, so understand the code before executing it.
 
-- TryHackMe lab VM
-- SSH client
-- Linux shell, `ls`, `cat`, and file-permission inspection
-- The supplied C source and vulnerable binaries
-- Compiler or scripting tools only if the challenge instructions require them
+### 2. Find the check/use gap
+Trace where the program verifies a file or path and where it later opens or uses that resource. Determine what can change between those two operations. The vulnerable condition is a race window, not merely a weak filename check.
 
-## Room workflow
+### 3. Complete Walk
+Follow the room's instructed method to repeatedly influence the relevant file/path during the narrow interval. Verify that the privileged program is operating on the intended challenge artifact before reading the result.
 
-1. Start the VM, allow several minutes for it to initialize, then connect with the room credentials: username `race`, password `car`.
-2. Inspect `/home/walk`, `/home/run`, and `/home/sprint`. For each challenge, compare the source file, binary permissions, and protected flag permissions before attempting the race.
-3. Begin with Walk as recommended by the room. Trace the program's file check and subsequent file use; identify the interval in which a path or file can change.
-4. Follow the challenge's prescribed method to trigger the timing window. Keep the attempt confined to the challenge binary and its files; avoid modifying unrelated system paths.
-5. Repeat the source-to-behavior analysis separately for Run and Sprint. They are independent challenges, so a successful method for one should not be assumed to work for the others.
-6. Read each flag only after the corresponding challenge binary grants the intended access. Record which directory produced each answer.
+### 4. Apply the reasoning to Run and Sprint
+Treat these as separate programs. Re-read their source and identify how each one's timing window differs; do not assume the same command or timing strategy works unchanged. Follow only the challenge's prescribed steps and avoid modifying unrelated system paths.
+
+### 5. Verify each result
+Read the corresponding protected flag only after the challenge program grants access. Record which directory and binary produced each result, then stop.
 
 ## Defensive lesson
-
-Avoid check-then-use operations on attacker-controlled paths. Use safe file-descriptor based operations, atomic primitives, and appropriate privilege reduction so path changes cannot redirect a privileged program between validation and use.
-
-## Sources
-
-- [Official TryHackMe challenge](https://tryhackme.com/room/raceconditions)
-- [OWASP: Race Conditions](https://owasp.org/www-community/pages/vulnerabilities/race_conditions)
+Avoid privileged check-then-use logic on attacker-controlled paths. Use file descriptors and atomic operations, drop privileges as early as possible, and ensure the validated object is the same object later used.
