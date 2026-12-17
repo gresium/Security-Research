@@ -1,8 +1,8 @@
 # Advanced SQL Injection
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Advanced SQL Injection](https://tryhackme.com/room/advancedsqlinjection)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Advanced SQL Injection
 
 ## Overview
 
@@ -28,9 +28,3 @@ This room builds on SQL injection fundamentals with second-order injection, filt
 ## Evidence to record
 
 Save the request, parameter, test condition, response or callback evidence, and database context. For second-order cases, record both where the input was stored and where it was later used.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/advancedsqlinjection)
-- [PortSwigger: SQL injection](https://portswigger.net/web-security/sql-injection)
-- [PortSwigger: Second-order SQL injection](https://portswigger.net/kb/issues/00100210_sql-injection-second-order)
