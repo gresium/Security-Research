@@ -13,3 +13,6 @@ This completed Windows introduction familiarizes learners with the desktop, user
 
 ## Notes
 Record the account context, paths visited, and the management tool used for each task. The graphical interface is useful for orientation, but administrative and forensic tasks often require verifying the same state with command-line tools or logs.
+
+## Practical navigation notes
+Use File Explorer to compare a user's profile with system-wide locations; do not assume files visible to one account are visible to every user. In Task Manager, inspect process name, publisher, resource use, and user context before ending a process. Use Settings/Control Panel to locate firewall, update, and account controls, but verify the final state instead of relying on a wizard's completion message. When Windows requests elevation, check which account is being elevated and whether the action is expected. This distinction matters in later labs because a graphical desktop can be open under a standard user while an elevated process runs separately.
