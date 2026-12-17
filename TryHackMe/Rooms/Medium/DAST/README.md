@@ -1,30 +1,15 @@
 # DAST
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed room introduces dynamic application security testing: evaluating a running web application through requests and responses. It covers target setup, crawling/scanning, finding validation, and the limits of automated testing.
 
-## What the room teaches
+## Workflow
+1. **Define target and authentication.** Confirm the lab URL, allowed paths, test accounts, and excluded functions. Add only the room host to the testing scope.
+2. **Map the application.** Browse the app and build a sitemap. Authenticate where required and ensure the scanner can reach the same pages a user can.
+3. **Configure a safe scan.** Use the room's DAST tool and settings. Avoid destructive checks and excessive request volume; monitor the lab for impact.
+4. **Review findings.** For each alert, inspect affected endpoint, parameter, request/response, evidence, and rule rationale. A scanner finding is a hypothesis.
+5. **Reproduce manually.** Use Burp Repeater or the browser to verify the behavior with one controlled request. Confirm impact and distinguish false positives.
+6. **Document remediation and retest.** State the vulnerable flow, fix, and post-fix evidence. Note paths the scanner could not reach and logic flaws it cannot reliably detect.
 
-testing a running web application and triaging dynamic findings. Introduces dynamic application security testing against a running application. It explains what DAST can detect, how to interpret findings, and where it fits in a secure development process.
-
-
-## Tools and how to use them
-
-room application, browser, Burp Suite or specified DAST scanner.
-
-## Room workflow
-
-1. Confirm the room's target URL, test account, and permitted scope; use the lab app only.
-2. Browse the application to build a sitemap and authenticate if the task requires it.
-3. Configure the room's scanner/test tool for the target and crawl only in-scope routes; avoid destructive or high-volume checks.
-4. Review findings one by one, reproduce the request manually, and distinguish confirmed vulnerabilities from scanner false positives.
-5. Record endpoint, input, response evidence, impact, and severity rationale.
-6. Retest after the room's proposed fix and note DAST limitations such as code paths it cannot reach.
-
-## Notes to keep
-
-Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/dastzap)
+## Limits
+DAST observes runtime behavior but may miss unauthenticated routes, business-logic flaws, and code paths not exercised. Combine it with code review, dependency checks, and manual testing.
