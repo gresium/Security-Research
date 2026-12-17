@@ -1,34 +1,34 @@
 # JavaScript: Simple Demo
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Room:** [JavaScript: Simple Demo](https://tryhackme.com/room/javascriptsimpledemo)
+## Room objective
+This completed Pre Security exercise builds a number-guessing game through successive scripts, `guess_v1.js` to `guess_v4.js`. The learning focus is reading and running JavaScript, tracking variables, functions, conditions, loops, user input, and random-number logic.
 
-## What you learn
+## Environment
+Use the supplied room VM/AttackBox, Node.js, and the `JavaScript-Demo` directory.
 
-This Pre Security room builds a simple number-guessing program through successive JavaScript versions. You practise reading variables, functions, conditions, loops, user input, and random-number logic, then run the scripts with Node.js.
+## Walkthrough
 
-## Tools
+### 1. Locate the correct version
+List the project files and open the version named in the task. The files are incremental; a function or behavior present in v4 may not exist in v1. Keep the filename with each answer.
 
-- TryHackMe AttackBox or the room VM
-- Node.js and a terminal
-- The supplied `JavaScript-Demo` files (versions `guess_v1.js` through `guess_v4.js`)
+### 2. Trace the game state
+For each version, identify how the target number is chosen, how the user's guess is read, and which variable records attempts. Follow where a variable is initialized, compared, and updated.
 
-## Room workflow
+### 3. Run the script
+Use the room terminal:
 
-1. Open the room VM and locate the project directory, typically `/home/ubuntu/JavaScript-Demo`. List the files before editing so you know which version the current task refers to.
-2. Read each version in order. Trace how the target number is generated, how a guess is obtained, and what happens for a correct or incorrect guess.
-3. Run the requested version with Node.js, for example `node guess_v3.js`. Follow the prompts and compare the program's output with the source.
-4. For questions about a variable or function, search the relevant file and follow its use. In particular, distinguish the guess value, the target number, and the counter updated after a wrong guess.
-5. When a task asks you to fix or improve a version, change only the requested logic, then rerun it with correct, incorrect, and boundary inputs.
-6. Record the filename and observed behavior for each answer; do not infer a variable name from a later version if the task refers to an earlier script.
+```bash
+cd /home/ubuntu/JavaScript-Demo
+node guess_v1.js
+```
+
+Follow the prompts and compare runtime behavior with the source. Repeat on the task's version rather than assuming every file behaves identically.
+
+### 4. Examine control flow
+Trace the correct-guess and incorrect-guess branches. In later versions, inspect the loop condition and how the attempt counter changes. Test a correct guess, an incorrect guess, and a boundary input when the task asks you to reason about behavior.
+
+### 5. Explain the program
+For each answer, cite the variable, function, or statement in the relevant file and explain its role. If asked to change a script, make the smallest requested change and rerun it.
 
 ## Notes
-
-The versions are intentionally incremental. A behavior missing from an early script may be added later, so anchor each answer to the exact file and task.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/javascriptsimpledemo)
-- [TryHackMe Software Basics module](https://tryhackme.com/module/software-basics)
-- [Independent room walkthrough with the supplied script workflow](https://ivaylo-atanassov.com/blog/java-script-simple-demo/)
+The successive versions are the lesson: compare them to see how functionality is added. Record observed output and source evidence, not a guessed answer based on a later version.
