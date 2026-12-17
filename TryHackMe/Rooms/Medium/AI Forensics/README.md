@@ -1,30 +1,18 @@
 # AI Forensics
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Investigation objective
+This completed SOC investigation uses AI-assisted search to examine host records and validate an incident handover. The central task is to verify every AI-generated statement against the underlying artifacts. The room also offers an optional Velociraptor workflow.
 
-## What the room teaches
+## Tools
+Room investigation interface, supplied host records and artifacts, guided “Ask the Artefacts” queries, and optional Velociraptor.
 
-AI-assisted forensic triage with verification against host artifacts. A SOC investigation that uses AI-assisted search to examine host records and validate an incident handover. The key skill is checking each AI-generated claim against the underlying evidence; the room also introduces an optional Velociraptor workflow.
+## Walkthrough
+1. **Parse the handover.** List claims, hostnames, usernames, event times, and alleged actions. Mark each as unverified until supported by an artifact.
+2. **Ask focused questions.** Query the room assistant about one claim at a time—such as a specific user/process/time window—rather than asking for a complete conclusion.
+3. **Open cited artifacts.** Verify each response against the actual event or file. Record source, host, timestamp, and field values. If the assistant provides no evidence, treat the claim as unconfirmed.
+4. **Build a timeline.** Correlate authentication, process, file, and network artifacts. Check time zones and distinguish event time from collection time.
+5. **Use Velociraptor if completing the optional task.** Run only the provided collection/query against the room endpoint, then inspect the artifact result directly.
+6. **Write the handover conclusion.** State which claims are supported, contradicted, or unresolved, with artifact references and confidence.
 
-
-## Tools and how to use them
-
-room investigation interface, supplied host records/artefacts, optional Velociraptor.
-
-## Room workflow
-
-1. Read the handover and extract its claims, hosts, accounts, and time range. Treat every claim as a lead, not a verified fact.
-2. Search the room's host records/artifacts for each claim; use the assistant's “Ask the Artefacts” workflow if present and ask narrow, evidence-focused questions.
-3. Validate each answer by opening the underlying artifact/event and noting its source, timestamp, and host.
-4. Build a timeline and identify evidence that confirms or contradicts the handover.
-5. If using optional Velociraptor, run only the room's collection/query against the provided endpoint and verify results in the artifact view.
-6. Submit conclusions with citations to artifacts; note AI uncertainty and any evidence not found.
-
-## Notes to keep
-
-Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/aiforensics)
+## Forensic takeaway
+AI can accelerate search and summarization but may omit context or hallucinate. The underlying artifact—not the assistant's wording—is the evidence.
