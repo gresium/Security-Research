@@ -1,6 +1,14 @@
 # Detecting Web Attacks
 
-**Difficulty:** Easy
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which TryBankMe response actually contains the requested data?**
+
+## Evidence review
+
+1. Start in access.log and find the original request path and timestamp. The earlier /search illustration and the /account/changeusername.php investigation describe different events. Record the client address to separate concurrent sessions.
+2. In the supplied capture compare the request’s q field with the logged query. Preserve the original encoding. Read the reassembled response table horizontally so the username and email belong to the same row.
+
 **Estimated time:** 60 minutes
 **Platform:** TryHackMe
 **Official room:** Detecting Web Attacks
@@ -97,12 +105,25 @@ Complete the final confirmation and check that the room progress reaches 100%.
 
 ## Finding the right response
 
-**Practice scenario** · Frame 41 GET /account/changeusername.php?q=… → frame 46 · frame 48 GET /style.css → frame 50
+> **Illustrative evidence** · Frame 41 GET /account/changeusername.php?q=… → frame 46 · frame 48 GET /style.css → frame 50
 
 1. Open the exercise capture and enter `http.request.uri contains "changeusername.php"` in the display filter. This matches the path even when parameters differ.
 2. Expand HTTP on the relevant request. Note the linked response frame and clear the filter. The response has no request URI, so the original filter hides it.
 3. Press Ctrl+G, enter the linked frame number and inspect the reassembled body. Match cells within one table row. A TCP stream can contain several replies.
 
-**How to verify** · Frame 46 is the relevant reply here. If there is no link, follow the TCP stream and match the request in sequence. Never assume the next packet is the response.
+**Interpretation** — Frame 46 is the relevant reply here. If there is no link, follow the TCP stream and match the request in sequence. Never assume the next packet is the response.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A 200 entry alone cannot establish disclosure. Returning records unrelated to the authorised operation can expose account details.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Bind query values safely and limit the response schema to fields required for the operation. |
+
+## Retest
+
+Use synthetic records with distinguishable values. Confirm the correct row appears in the permitted response and no unrelated records appear in validation errors.
+
+[Back to Easy rooms](../)

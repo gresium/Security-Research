@@ -1,5 +1,14 @@
 # HTTP in Detail
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which HTTP status belongs to the original save?**
+
+## Evidence review
+
+1. Enable Preserve log before saving through the normal form. Select the original submission and record method, path, content type and status. Keep field values private.
+2. Compare the response Location with the next request URL. Check the saved field through a fresh ordinary view. A redirect and durable storage answer different questions.
+
 ## Room objective
 This completed protocol room examines the structure of HTTP requests and responses, methods, status codes, headers, cookies, and how web clients and servers exchange data.
 
@@ -20,12 +29,25 @@ For each captured exchange, start at the request line, then inspect Host, method
 
 ## Following a redirect
 
-**Practice scenario** · POST /profile → 303 Location /account · GET /account → 200
+> **Illustrative evidence** · POST /profile → 303 Location /account · GET /account → 200
 
 1. Enable Preserve log in the Network panel before the normal form submission. Otherwise navigation may clear the first request.
 2. Select the POST row and inspect Response Headers → Location. This identifies where the browser was directed.
 3. Select the following document row and compare its method and request URL with the Location value. Check whether it came from cache.
 
-**How to verify** · The POST returned 303 and the GET returned 200. If asked for the submission status, use the first row even though the final page looks successful.
+**Interpretation** — The POST returned 303 and the GET returned 200. If asked for the submission status, use the first row even though the final page looks successful.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A success screen can conceal a failed update, leaving users to act on stale information.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Display success only after the write commits. Preserve validation feedback through navigation. |
+
+## Retest
+
+Compare valid and rejected submissions. Verify the first response and the value returned on a fresh read.
+
+[Back to Easy rooms](../)

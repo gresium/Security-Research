@@ -1,8 +1,13 @@
 # Linux CLI - Shells Bells
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Linux CLI - Shells Bells](https://tryhackme.com/room/linuxcli-aoc2025-o1fpqkvxti)
+[Easy rooms](../) · [TryHackMe room](https://tryhackme.com/room/linuxcli-aoc2025-o1fpqkvxti) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How did the holiday wishlist change?**
+
+## Evidence review
+
+1. Use pwd and ls -la in the room directory. Identify hidden notes before reading the script as text. Mark the input filename, redirected output and final replacement as separate stages.
+2. Trace the sorted list by hand. Removing duplicate rows can alter quantities. At each && mark what must succeed before the next command runs. Compare the possible final files with the saved copies.
 
 ## Room objective
 
@@ -59,12 +64,25 @@ For each answer, save the command and the output that proves it. In particular, 
 
 ## Missing entries in a holiday log
 
-**Practice scenario** · A holiday login report is missing entries. Three log rows contain Failed password. Two share the same source address.
+> **Illustrative evidence** · A holiday login report is missing entries. Three log rows contain Failed password. Two share the same source address.
 
 1. Run `grep -n 'Failed password' auth.log` in the directory containing the exercise log. Line numbers let you return to the raw evidence.
 2. Run `grep -c 'Failed password' auth.log`. This counts matching lines. Compare with the first listing to confirm one event per line.
 3. Underline the address following from on each matching line. Count distinct addresses separately because one client can retry.
 
-**How to verify** · Three failures from two addresses answer different questions. If grep reports a missing file, compare pwd with the directory containing auth.log before changing the pattern.
+**Interpretation** — Three failures from two addresses answer different questions. If grep reports a missing file, compare pwd with the directory containing auth.log before changing the pattern.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A successful script can still remove meaningful repeat requests.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Preserve the original and validate both total rows and unique entries before replacing a business file. |
+
+## Retest
+
+Use a scratch list with two apples and one pear. Confirm whether the intended output contains three requests or two distinct items.
+
+[Back to Easy rooms](../)

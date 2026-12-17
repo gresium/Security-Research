@@ -1,7 +1,16 @@
 # Detecting Web Shells
 
+[Easy rooms](../) · [TryHackMe room](https://tryhackme.com/room/detectingwebshells) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Was a PHP file requested, written or executed?**
+
+## Evidence review
+
+1. Locate the first quoted field in a raw Apache entry. Separate the HTTP method from the target. A URL containing the word PUT can otherwise count as a write.
+2. Compare the PHP path with the virtual host mapping and file monitor record. Attribute execution only if the process event belongs to the worker handling this request.
+
 **Completed · Easy · SOC analysis**  
-[TryHackMe room](https://tryhackme.com/room/detectingwebshells) · [Easy rooms](../README.md)
+[TryHackMe room](https://tryhackme.com/room/detectingwebshells) · [Easy rooms](../)
 
 ## Investigation question
 
@@ -92,3 +101,18 @@ The second filter also matches query strings. Inspect the path before counting i
 Preserve the file, relevant logs and process evidence before removal. Restrict access to the affected service, determine how the write occurred and assess other files changed in the same period. Restore from a trusted build and verify the original write path has been corrected.
 
 Keep uploads outside executable web directories, give the web account only the write permissions it needs and alert on new scripts in writable locations. Validate the fix using an inert test file and confirm ordinary uploads still work.
+
+## Assessment
+
+> **Potential impact** · A writable directory handled by a script runtime can turn stored files into executable content.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Separate uploads from application code and restrict the worker’s filesystem permissions. |
+
+## Retest
+
+Upload an inert fixture in staging. Confirm that it is served as data, ordinary images still render and the write appears in the file audit log.
+
+[Back to Easy rooms](../)

@@ -1,5 +1,40 @@
 # Phishing Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What does a passing email signature prove?**
+
+## Evidence review
+
+1. In the original message source separate From, Reply-To and Return-Path. These identify the displayed author, reply destination and envelope sender. A forwarded screenshot loses much of this evidence.
+2. Read only the authentication results added by trusted receiving infrastructure. Compare each signing domain with the displayed author’s domain. Multiple DKIM signatures may produce different results.
+
+## Why a signed message can mislead
+
+> **Illustrative evidence** · From payroll@example.org · DKIM pass for mailer.test · SPF pass for mailer.test
+
+1. Open the original message headers and identify the From address. Ignore the friendly display name because it does not determine DMARC alignment.
+2. Find the receiving gateway’s Authentication-Results header. Copy the DKIM signing domain and the SPF envelope domain alongside their results.
+3. Compare each passing domain with the From domain. A pass authenticates the named domain, so the comparison is a separate decision.
+
+**Interpretation** — Neither pass aligns with example.org. If the gateway reports DMARC pass, check for a second aligned signature or a different trusted header before drawing a conclusion.
+
+## Assessment
+
+> **Potential impact** · A valid signature from an unrelated domain can be mistaken for proof of the displayed organisation’s identity.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Monitor domain alignment and require independent approval for payment changes even when sender checks pass. |
+
+## Retest
+
+Compare directly delivered and forwarded copies. Explain any change in SPF and determine whether an aligned signature survived.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed introductory room explains phishing as a social-engineering attack delivered through email or similar channels. It develops a repeatable method for examining sender identity, message content, embedded links, and attachments without trusting the message's appearance.
 
@@ -20,14 +55,6 @@ Classify using several independent indicators. Record what is observed separatel
 ## Detailed analysis notes
 A useful triage order is: expected context → sender identity → request → link/attachment → headers → report. For a link, inspect the actual host from right to left: the registered domain is not necessarily the first word in a long hostname. A URL such as a trusted-brand name followed by an unrelated domain is not owned by that brand. For attachments, note extension, claimed file type, and whether the message gives a credible reason for the file; do not execute it to “see what happens.” Authentication results support sender analysis but do not establish that a message is safe, because a legitimate account can be compromised. Keep the raw message and report rationale.
 
-## Why a signed message can mislead
+</details>
 
-**Practice scenario** · From payroll@example.org · DKIM pass for mailer.test · SPF pass for mailer.test
-
-1. Open the original message headers and identify the From address. Ignore the friendly display name because it does not determine DMARC alignment.
-2. Find the receiving gateway’s Authentication-Results header. Copy the DKIM signing domain and the SPF envelope domain alongside their results.
-3. Compare each passing domain with the From domain. A pass authenticates the named domain, so the comparison is a separate decision.
-
-**How to verify** · Neither pass aligns with example.org. If the gateway reports DMARC pass, check for a second aligned signature or a different trusted header before drawing a conclusion.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

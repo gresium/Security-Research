@@ -1,5 +1,40 @@
 # Phishing - Merry Clickmas
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which part of a holiday notification deserves investigation?**
+
+## Evidence review
+
+1. Reduce the message to its requested action. Accepting an invitation and entering work credentials are different decisions. Note any deadline designed to shorten that decision.
+2. Compare the saved message’s display name, actual address and reply target. If the email gateway rewrote the link, consult its recorded original destination before attributing the domain.
+
+## A festive delivery notice
+
+> **Illustrative evidence** · Visible link gifts.example.org · actual destination https://gifts.example.org.delivery.test/claim
+
+1. Open the saved message source and locate the anchor text. Find its matching href because the visible caption can be chosen independently.
+2. Isolate the hostname between the scheme and the first slash. Read the labels from the right so familiar words on the left do not dominate the decision.
+3. Compare the destination with the approved delivery provider and check the order reference through an existing company portal. Keep the message ID for reporting.
+
+**Interpretation** — The example points under delivery.test. If a mail gateway rewrote the link, use its recorded original destination before deciding who controlled it.
+
+## Assessment
+
+> **Potential impact** · An employee could send information outside the organisation while believing they are replying to HR.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Publish employee benefits through the known staff portal and preserve original headers in reported mail. |
+
+## Retest
+
+Compare an approved campaign with a simulated lookalike. Check that legitimate suppliers are documented and that reports preserve the message ID.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed seasonal phishing exercise uses a staged inbox and festive lures to show how attackers disguise requests as routine messages. The task is to inspect message content, identify suspicious links or requests, and make a reasoned decision before interacting.
 
@@ -19,14 +54,6 @@ Keep the message identifier, sender, destination domain, indicators, classificat
 ## Detailed analysis notes
 For every suspicious message in the room, preserve the message before classifying it. Compare the sender's display name with the actual mailbox and reply-to value; then compare the real URL hostname with the text shown in the email. Record which clue is direct evidence and which is an inference. When the room presents a legitimate message, note what normal business context supports it so the analysis does not become “everything unusual is phishing.” Treat urgency, unexpected requests, and holiday-themed personalization as signals to investigate, not as proof by themselves. The correct analyst action is to report through the simulated channel and verify unusual requests out of band.
 
-## A festive delivery notice
+</details>
 
-**Practice scenario** · Visible link gifts.example.org · actual destination https://gifts.example.org.delivery.test/claim
-
-1. Open the saved message source and locate the anchor text. Find its matching href because the visible caption can be chosen independently.
-2. Isolate the hostname between the scheme and the first slash. Read the labels from the right so familiar words on the left do not dominate the decision.
-3. Compare the destination with the approved delivery provider and check the order reference through an existing company portal. Keep the message ID for reporting.
-
-**How to verify** · The example points under delivery.test. If a mail gateway rewrote the link, use its recorded original destination before deciding who controlled it.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

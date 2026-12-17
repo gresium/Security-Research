@@ -1,5 +1,14 @@
 # How Websites Work
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where does a displayed price originate?**
+
+## Evidence review
+
+1. Open Network before reloading the lesson page. Select the initial document and search its Response for the price element. Compare it with the live Elements view.
+2. Inspect Fetch/XHR responses and the Initiator column. A numeric response such as 12.5 may appear as CHF 12.50 after formatting. Trace the number separately from its presentation.
+
 ## Room objective
 This completed room follows a browser request through DNS, network transport, web servers, application logic, and the response rendered to the user. It distinguishes static and dynamic content and introduces the infrastructure behind modern websites.
 
@@ -20,12 +29,25 @@ Open Developer Tools → Network, reload the room page, and inspect the first do
 
 ## Where a displayed price comes from
 
-**Practice scenario** · The initial HTML contains an empty price span. A later response contains 12.5.
+> **Illustrative evidence** · The initial HTML contains an empty price span. A later response contains 12.5.
 
 1. Open the browser’s Network panel before reloading the exercise page. Select the document response and locate the price element to establish the initial state.
 2. Select Fetch/XHR and inspect the response containing the price. Compare the numeric value with the text in the Elements panel.
 3. Look at the request initiator and locate the rendering function. Formatting 12.5 as CHF 12.50 changes presentation while preserving the amount.
 
-**How to verify** · If the price already appears in the document response, the server supplied it initially. An empty Fetch/XHR list alone cannot prove there was no JavaScript.
+**Interpretation** — If the price already appears in the document response, the server supplied it initially. An empty Fetch/XHR list alone cannot prove there was no JavaScript.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · Hiding a field in the interface leaves it readable if the browser already received it.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Filter private fields at the API boundary using the viewer’s permissions. |
+
+## Retest
+
+Compare response fixtures for two roles alongside the rendered page. A restricted field must be absent from the unauthorised response.
+
+[Back to Easy rooms](../)

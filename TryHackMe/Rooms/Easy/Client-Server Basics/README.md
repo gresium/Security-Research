@@ -1,5 +1,40 @@
 # Client-Server Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where did the service request stop?**
+
+## Evidence review
+
+1. Copy the response’s request reference and timestamp. A browser receiving HTTP reached a responder, which may be an intermediary.
+2. Match the reference in gateway and application logs. Compare upstream connect time, response time and status. Verify reference propagation using a successful request from the same interval.
+
+## A connected client still gets an error
+
+> **Illustrative evidence** · Client 503 request R8 · proxy R8 upstream timeout · application log has no R8
+
+1. Start with the browser response and copy the request ID and timestamp. An HTTP response establishes that some component replied.
+2. Search the proxy log for that exact ID. Compare upstream connect time with response time to distinguish setup from waiting for a reply.
+3. Check whether the application normally logs that identifier and whether nearby requests are present. Missing evidence has meaning only if collection worked.
+
+**Interpretation** — The proxy recorded an upstream timeout. A missing application row alone cannot distinguish an unreachable service from incomplete application logging.
+
+## Assessment
+
+> **Potential impact** · A gateway failure without trace context can lead responders to restart a healthy application.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Propagate a trusted request reference through each hop and log the failure stage. |
+
+## Retest
+
+Compare a successful request and an upstream timeout in staging. Both should identify the responding component.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room teaches the request/response model used by web, email, file-sharing, and other network services. It explains how clients initiate requests and servers listen on ports and return results.
 
@@ -23,14 +58,6 @@ Confirm the target and whether the exercise uses a live lab host or a supplied c
 
 Correlate observations by timestamp, endpoint, and protocol. Explain what a result proves and its limits: for example, filtered traffic means no response was observed under those conditions, not necessarily that a service is absent. Restrict probes to the room machine and document the evidence needed to reproduce the result.
 
-## A connected client still gets an error
+</details>
 
-**Practice scenario** · Client 503 request R8 · proxy R8 upstream timeout · application log has no R8
-
-1. Start with the browser response and copy the request ID and timestamp. An HTTP response establishes that some component replied.
-2. Search the proxy log for that exact ID. Compare upstream connect time with response time to distinguish setup from waiting for a reply.
-3. Check whether the application normally logs that identifier and whether nearby requests are present. Missing evidence has meaning only if collection worked.
-
-**How to verify** · The proxy recorded an upstream timeout. A missing application row alone cannot distinguish an unreachable service from incomplete application logging.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

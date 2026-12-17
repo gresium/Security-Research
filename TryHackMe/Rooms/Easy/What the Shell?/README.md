@@ -1,7 +1,39 @@
 # What the Shell?
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Does a connection establish interactive control?**
+
+## Evidence review
+
+1. Use the recorded endpoint pair and time to match the connection to its owning process. Include the local port because one host can maintain many simultaneous conversations.
+2. Compare the process parent, execution identity and maintenance record. A scheduled task can start an interpreter without anyone interacting with it.
+
+## Who initiated the connection?
+
+> **Illustrative evidence** · Frame 8 A→B SYN · 9 B→A SYN,ACK · 10 A→B ACK · 11 B→A data
+
+1. Open the saved conversation and sort by frame number. Sorting by packet length would destroy the sequence.
+2. Expand TCP flags on frame 8. A set SYN with ACK clear marks the opening request in this ordinary handshake.
+3. Check the reversed ports and acknowledgement in frame 9 before comparing the payload direction in frame 11. This ties the packets to the same connection.
+
+**Interpretation** — A initiated the connection, although B sent the first payload. If recording starts at frame 11, initiation is unresolved. Connection direction alone cannot identify a shell.
+
+## Assessment
+
+> **Potential impact** · An unexplained command interpreter under a service identity could affect resources available to that service.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Restrict service identities to required operations and alert on unexpected process ancestry combined with network activity. |
+
+## Retest
+
+Compare approved support telemetry with an anomalous saved event. The review should show process, account and endpoint without relying on a port label.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## What the room teaches
 
@@ -26,14 +58,6 @@ How shells work and how to use bind and reverse connections in a deliberately vu
 ## Shell workflow and troubleshooting
 In the room's authorized target, first identify the service and port involved, then determine whether the task asks for a bind shell or reverse shell. A bind shell listens on the target; a reverse shell connects back to the listener you control. Check target and callback addresses carefully, and confirm that the lab network permits the chosen direction. After connecting, determine whether the shell is interactive and which user it runs as. If the terminal is unstable, use only the stabilization method taught in the room and verify that it does not alter the target state. Keep listener output, connection details, and proof of the resulting user context as evidence.
 
-## Who initiated the connection?
+</details>
 
-**Practice scenario** · Frame 8 A→B SYN · 9 B→A SYN,ACK · 10 A→B ACK · 11 B→A data
-
-1. Open the saved conversation and sort by frame number. Sorting by packet length would destroy the sequence.
-2. Expand TCP flags on frame 8. A set SYN with ACK clear marks the opening request in this ordinary handshake.
-3. Check the reversed ports and acknowledgement in frame 9 before comparing the payload direction in frame 11. This ties the packets to the same connection.
-
-**How to verify** · A initiated the connection, although B sent the first payload. If recording starts at frame 11, initiation is unresolved. Connection direction alone cannot identify a shell.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

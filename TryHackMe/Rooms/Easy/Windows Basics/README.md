@@ -1,5 +1,40 @@
 # Windows Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why is the service running as someone else?**
+
+## Evidence review
+
+1. Open Task Manager → Details. Enable PID and User name. Compare processes sharing an image name. They may belong to different desktop or service sessions.
+2. Open Services and choose Go to details on a running service. Compare the PID with the process view and the configured Log On account. Several services may share one process.
+
+## Which Windows identity owns the process?
+
+> **Illustrative evidence** · A background service is running while no matching desktop window is visible
+
+1. Open Task Manager with Ctrl+Shift+Esc. In Services locate a running service and note its short name and PID.
+2. Choose Go to details for that row. Check the user name and image because the logged-in desktop user need not own the service.
+3. Return to Services and sort by PID. Look for other services sharing that same process before attributing an event to one component.
+
+**Interpretation** — Several services can share one host process. If the PID changed, refresh both views and compare the service state before using the old number.
+
+## Assessment
+
+> **Potential impact** · Unnecessary service privileges expand the impact of a software fault.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use a service-specific identity with access to its own working paths. |
+
+## Retest
+
+Check normal startup and an ordinary job, then inspect denial of an unrelated protected fixture.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed Windows introduction familiarizes learners with the desktop, user accounts, filesystem, settings, and built-in administration tools. It establishes the navigation and observation skills needed before command-line and security-investigation rooms.
 
@@ -17,14 +52,6 @@ Record the account context, paths visited, and the management tool used for each
 ## Practical navigation notes
 Use File Explorer to compare a user's profile with system-wide locations; do not assume files visible to one account are visible to every user. In Task Manager, inspect process name, publisher, resource use, and user context before ending a process. Use Settings/Control Panel to locate firewall, update, and account controls, but verify the final state instead of relying on a wizard's completion message. When Windows requests elevation, check which account is being elevated and whether the action is expected. This distinction matters in later labs because a graphical desktop can be open under a standard user while an elevated process runs separately.
 
-## Which Windows identity owns the process?
+</details>
 
-**Practice scenario** · A background service is running while no matching desktop window is visible
-
-1. Open Task Manager with Ctrl+Shift+Esc. In Services locate a running service and note its short name and PID.
-2. Choose Go to details for that row. Check the user name and image because the logged-in desktop user need not own the service.
-3. Return to Services and sort by PID. Look for other services sharing that same process before attributing an event to one component.
-
-**How to verify** · Several services can share one host process. If the PID changed, refresh both views and compare the service state before using the old number.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)
