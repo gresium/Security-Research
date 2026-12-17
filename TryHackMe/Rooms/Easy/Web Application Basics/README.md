@@ -13,3 +13,6 @@ This completed room covers how web applications are structured and how browsers 
 
 ## Notes
 For each room example, preserve one request/response pair and annotate what each important field does. This gives a foundation for later Burp and vulnerability rooms.
+
+## Practical request tracing
+Use Developer Tools Network to capture page navigation, form submission, and API calls. For each, record method, path, query/body, cookies, status, and content type. Trace where a user-controlled value enters and whether the server validates it. Confirm that client-side checks can be bypassed by replaying a room request, and note which server-side control is responsible. Distinguish a browser-rendering issue from an HTTP or application error.
