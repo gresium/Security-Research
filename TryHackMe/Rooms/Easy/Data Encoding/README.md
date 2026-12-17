@@ -13,3 +13,6 @@ This completed room explores how bytes are mapped to characters and how data can
 
 ## Notes
 Record the original representation, operation used, resulting bytes/text, and character set. Avoid claiming that a string is encrypted merely because it is unreadable.
+
+## Identify encoding without guessing
+Inspect the string's character set and shape: Base64 commonly uses a restricted alphabet and may end with padding; percent-encoding uses `%HH` byte escapes; hexadecimal represents each byte with two hex digits. Decode one layer at a time and inspect the output type. If the result is still unreadable, check whether it is compressed, uses a different character encoding, or is genuinely encrypted. Preserve original bytes to avoid corrupting evidence. A successful decode only changes representation; it does not establish authenticity or confidentiality.
