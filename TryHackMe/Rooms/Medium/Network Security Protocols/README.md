@@ -1,30 +1,15 @@
 # Network Security Protocols
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed room reviews secure network protocol choices and the risks of outdated or misconfigured protocols. It connects protocol purpose, authentication, encryption, certificates, and packet evidence.
 
-## What the room teaches
+## Walkthrough
+1. **Build a protocol inventory.** For each service in the room, record purpose, transport, port, authentication method, and whether payload data is protected.
+2. **Inspect examples and captures.** Filter the supplied traffic in Wireshark by protocol/port, then follow a stream. Identify readable credentials or data in cleartext and compare against a TLS-protected exchange.
+3. **Review certificates and TLS.** Check certificate subject/SAN, issuer, validity, and negotiated version when shown. TLS protects the channel only when the client validates the server and the endpoint configuration is sound.
+4. **Compare secure alternatives.** Use SSH instead of Telnet, HTTPS instead of HTTP, and secure file-transfer/mail protocols in place of plaintext services. Confirm the correct alternative for the service rather than assuming a port change makes it secure.
+5. **Assess residual risks.** Secure transport does not fix weak credentials, vulnerable applications, or excessive authorization. Map each threat to the layer that can address it.
+6. **Report with evidence.** State the protocol, observed exposure or weakness, impact, and recommended configuration.
 
-protocol threats, secure alternatives, and packet evidence. Explores protocols used to secure network communications and the risks of weak or misconfigured protocol choices. It covers secure alternatives and how protocols protect data in transit.
-
-
-## Tools and how to use them
-
-lesson materials, Wireshark/tcpdump if a capture is supplied.
-
-## Room workflow
-
-1. For each protocol in the task, record its purpose, transport/port, authentication method, and encryption status.
-2. Compare insecure cleartext services with secure replacements and identify what credentials/data an observer could see.
-3. If a PCAP is supplied, filter by the named protocol and follow its stream to inspect handshake and application data.
-4. Identify certificates/TLS parameters or weak protocol choices the task asks about; note that encryption does not ensure correct authorization.
-5. Answer from packet or lesson evidence and state the specific risk/control.
-6. Recommend modern secure protocols, TLS configuration, strong authentication, and decommissioning obsolete services.
-
-## Notes to keep
-
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/networksecurityprotocols)
+## Notes
+Preserve the packet filter and exact evidence. Do not include real credentials in the report.
