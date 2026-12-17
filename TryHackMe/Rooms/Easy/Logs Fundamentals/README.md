@@ -13,3 +13,6 @@ This completed room explains why logs are essential to security monitoring and i
 
 ## Takeaway
 Logs are evidence, not a complete record of reality. Absence of a log event does not prove an action did not occur if collection, retention, or coverage is incomplete.
+
+## Build an event timeline
+Choose a narrow initial time range around the alert, then expand it to identify precursor and follow-up events. Normalize timezone and distinguish event time from log-ingest time. Correlate by host, account, IP, process, and event ID; verify that identifiers refer to the same system. Preserve the query and raw records. Check retention, source coverage, and parser quality before concluding that an event is absent.
