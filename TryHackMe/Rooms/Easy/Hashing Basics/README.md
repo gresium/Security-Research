@@ -25,3 +25,9 @@ Cryptographic hash functions, integrity verification, and password-hash concepts
 
 ## Hash verification workflow
 Calculate a file digest with the algorithm specified by the task, then compare it with the supplied/reference value. A one-character file change should produce a very different digest. Recognize that password hashes require salts and a slow adaptive function; fast general hashes such as MD5/SHA-1 are unsuitable for password storage. If two files have the same digest, that supports integrity comparison but does not prove origin or safety.
+
+## Practical analysis workflow
+
+Use the room's supplied target or sample only. Start with the default invocation and inspect the tool's help or room prompt to understand inputs, outputs, and safe scope. Change one option at a time and retain the exact command, selected file or host, and the output lines that support the answer. If results differ from expectations, validate the input path, permissions, target availability, and tool version before escalating options.
+
+Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
