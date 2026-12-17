@@ -1,30 +1,16 @@
 # SSDL
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed room places security activities across the software development lifecycle. It demonstrates how requirements, design, coding, testing, release, and maintenance each offer opportunities to prevent or detect weaknesses earlier.
 
-## What the room teaches
+## Lifecycle walkthrough
+1. **Requirements:** define security, privacy, availability, and compliance needs; translate them into testable acceptance criteria.
+2. **Design:** document architecture and trust boundaries, conduct threat modelling, choose secure patterns, and review dependencies.
+3. **Implementation:** follow secure coding standards, peer review changes, protect secrets, and use SAST and dependency analysis.
+4. **Testing:** combine unit/security tests, DAST, manual testing, and abuse-case checks. Track findings to an owner and retest fixes.
+5. **Release:** verify build provenance, configuration, approvals, secrets handling, and rollback plan before deployment.
+6. **Operations:** monitor vulnerabilities and incidents, patch dependencies, review access, and feed lessons back into requirements.
+7. **Apply to the room scenarios.** Identify which lifecycle stage missed the control and choose the activity that would have prevented or detected the issue.
 
-security activities across the software development lifecycle. Introduces the secure software development lifecycle and how security activities fit into each development phase. It covers integrating security requirements, reviews, testing, and remediation.
-
-
-## Tools and how to use them
-
-guided SDLC scenario, requirements/review/test artifacts.
-
-## Room workflow
-
-1. Map the project stages shown in the room: requirements, design, implementation, testing, release, and maintenance.
-2. Add a security activity at each relevant stage (abuse cases/threat model, secure design review, code review, SAST/DAST, dependency checks, release controls, monitoring).
-3. For each scenario, identify when the weakness should have been prevented or detected.
-4. Choose a remediation workflow that assigns an owner and verifies the fix before release.
-5. Answer with the lifecycle stage, activity, and evidence from the scenario.
-6. Record how continuous feedback reduces late fixes and security debt.
-
-## Notes to keep
-
-Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/securesdlc)
+## Deliverable
+For each issue, record stage, security activity, owner, evidence, and verification. SSDL is a continuous loop integrated with delivery, not a one-time penetration test before release.
