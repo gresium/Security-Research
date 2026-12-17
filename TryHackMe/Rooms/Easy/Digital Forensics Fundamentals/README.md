@@ -13,3 +13,6 @@ This completed room introduces the forensic process: preserving evidence, analyz
 
 ## Forensic principle
 Evidence integrity and repeatability matter as much as the technical result. Hashes support integrity checks but do not prove who created a file or what it means.
+
+## Evidence handling detail
+Record acquisition source, examiner, timestamp, and tool/version. Hash the original and forensic copy and verify they match before analysis. Work on a copy, preserve metadata, and normalize time zones when building a timeline. For each conclusion, cite an artifact and explain alternative interpretations. A hash proves that bytes match a prior value; it does not prove authorship or intent. Include chain-of-custody notes and state limitations such as missing logs or unallocated space not examined.
