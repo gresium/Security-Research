@@ -16,3 +16,6 @@ Browser, developer tools, and Burp Suite to inspect the room's request and cooki
 
 ## Evidence
 Record the request, browser credential behavior, missing/accepted defense, and resulting state change. A request that merely loads a page does not prove a CSRF impact.
+
+## Examine token and browser behavior
+Capture a normal state-changing request and identify which credentials the browser attaches automatically. Check whether the request includes a CSRF token, whether it is bound to the session, and how the server rejects a missing or invalid token. In the room's proof, compare the victim-session action with a same-site legitimate action and verify the final state change. Do not confuse a cross-origin read restriction with request prevention; CSRF defenses must prevent unauthorized state changes.
