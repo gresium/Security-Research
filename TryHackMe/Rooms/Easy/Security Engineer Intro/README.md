@@ -13,3 +13,6 @@ This completed room introduces the role of a security engineer: designing, imple
 
 ## Engineering mindset
 Security engineering is continuous. Controls can drift, dependencies change, and new attack paths emerge. Track the asset, configuration, evidence, and owner so remediation remains actionable.
+
+## Engineering review example
+For a proposed service, list users, data, entry points, and dependencies. Draw trust boundaries, then assign controls: authentication at identity boundary, authorization at each resource, encryption for data in transit/at rest, and logging for sensitive changes. Convert controls into tests—for example, verify a standard user cannot invoke an admin API. Track a control owner and residual risk. This makes security requirements measurable and maintainable.
