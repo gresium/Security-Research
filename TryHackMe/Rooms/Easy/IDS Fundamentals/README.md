@@ -13,3 +13,6 @@ This completed room introduces intrusion detection systems, their data sources, 
 
 ## Response
 Record alert evidence, confidence, impact, and next investigative step. Effective detection depends on sensor coverage, time synchronization, and analyst validation.
+
+## Alert triage procedure
+Start with rule name, sensor location, timestamp, source/destination, protocol, severity, and evidence packet/event. Check whether the sensor saw an attempted connection or a completed action. Correlate with endpoint and authentication logs, then classify true positive, false positive, or inconclusive. Document why. Tune signatures only after confirming benign patterns, and preserve coverage for similar malicious behavior. IDS alerts are leads; validate impact before escalating.
