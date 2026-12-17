@@ -16,3 +16,6 @@ Browser, Burp Suite, a JWT decoder/viewer for inspection, and the room's target 
 
 ## Key warning
 A decoded token is not proof of a valid identity. The signature and claims must be validated server-side on every protected request.
+
+## Token test checklist
+Decode header and payload locally; record algorithm, issuer, audience, subject, expiry, and any role claim. Do not share live tokens. Modify a claim only in the room token and test whether signature verification blocks the change. Check for algorithm confusion or weak key handling only as taught in the task. Confirm the server's accepted role via a protected endpoint, not by reading the token's payload. Recommend a trusted library, fixed algorithm allowlist, strict claim validation, short lifetime, and secure key rotation.
