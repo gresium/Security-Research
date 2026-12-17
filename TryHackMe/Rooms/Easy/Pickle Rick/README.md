@@ -14,3 +14,6 @@ This completed beginner CTF combines web reconnaissance, service enumeration, cl
 
 ## Defensive lessons
 Remove debug/secret comments, protect credentials, validate commands server-side, and restrict application privileges. A web process should not have broad host access.
+
+## Investigation evidence chain
+Start with Nmap output, then inspect the website source and common discovery files for clues. Use those clues to choose a small directory wordlist rather than brute-forcing blindly. Validate discovered paths in the browser. Once the room's command-execution input is located, test with harmless host-identification commands first, then use the provided clues to locate only the requested ingredients. Verify the user context and privilege path before retrieving the final item. The chain should show which evidence led to each next action.
