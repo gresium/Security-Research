@@ -19,3 +19,9 @@ Remove unused files, block directory listing, protect administrative routes, and
 
 ## Tuning enumeration
 Record the baseline response for a random nonexistent path first. If it returns the same status/body as a real page, account for a soft 404 using response length or content filters. Use a focused wordlist and a small number of threads; add extensions only when supported by the server/application. Validate each candidate manually, follow redirects, and inspect the page or file content. A 403 can reveal an existing path but does not prove a bypass. Stop after the room's intended discovery.
+
+## Practical analysis workflow
+
+Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+
+When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
