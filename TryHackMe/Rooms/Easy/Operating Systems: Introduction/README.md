@@ -13,3 +13,6 @@ This completed room introduces an operating system as the layer that coordinates
 
 ## Security connection
 The OS is a critical security boundary. Updates, least privilege, secure configuration, logging, and backups protect its components and data. When investigating a host, first identify the OS and context because commands, paths, and security controls vary.
+
+## Apply the concepts to a host
+For a running application, trace the chain: executable stored on disk → OS loads code/data into memory → CPU executes instructions → OS mediates file, device, and network access. A process has a user/security context, so the same program can have different permissions under different accounts. When asked about a filesystem, identify whether the path is on persistent storage or a temporary location. When asked about memory, distinguish it from disk storage. These distinctions explain why restarting a system clears some state but does not remove files, and why a low-privilege process cannot automatically read protected files.
