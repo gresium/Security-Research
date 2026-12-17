@@ -14,3 +14,6 @@ This completed programming room introduces Python syntax and the building blocks
 
 ## Security connection
 Scripts often process files, network data, and credentials. Validate input, avoid embedding secrets, use safe file paths, and inspect code before running it.
+
+## Test each construct
+Use a tiny script to print variable values before and after a condition or loop. For a `for` loop, identify the iterable and number of iterations; for a `while` loop, identify the condition and the state change that guarantees termination. When reading input, convert it explicitly and handle invalid values. Use functions with parameters and return values to separate logic from output. Re-run with normal, boundary, and invalid inputs to validate behavior.
