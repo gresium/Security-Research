@@ -13,3 +13,6 @@ This completed room surveys Burp Suite modules beyond the core Proxy/Repeater lo
 
 ## Practical note
 Burp modules work best when paired with a clear hypothesis. Capture and understand the baseline request first, then use the tool to answer a specific question.
+
+## Choose the right Burp feature
+Use Decoder for known encoding transformations, Comparer to isolate differences between two responses, and Sequencer to assess randomness of session tokens where the room provides samples. Read scanner findings as leads and validate them in Repeater. Keep the target in scope and limit automated requests. For each module, record input, settings, output, and what conclusion it supports; do not report tool output without reproducing the behavior.
