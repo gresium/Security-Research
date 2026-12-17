@@ -16,3 +16,9 @@ For each exchange, record source/destination, port, protocol, request, response,
 
 ## Follow one network exchange
 Record client IP/ephemeral port, server IP/listening port, transport, and application protocol. For a browser request, the client initiates a connection to the server's service port; the server response uses the established flow. A refused connection means the host was reached but no service accepted that port; a timeout can indicate filtering or a route issue; a DNS error occurs before the connection. Use these distinctions to answer the room's troubleshooting examples. Do not infer service identity from a port number alone—check the response or service banner in the authorized lab.
+
+## Practical analysis workflow
+
+Confirm the target and whether the exercise uses a live lab host or a supplied capture. Establish a baseline, then vary one factor at a time: address, port, protocol, packet filter, or request type. Save the exact command or filter and the output that supports each answer. Check name resolution, interface, routing, and reachability before interpreting silence as evidence.
+
+Correlate observations by timestamp, endpoint, and protocol. Explain what a result proves and its limits: for example, filtered traffic means no response was observed under those conditions, not necessarily that a service is absent. Restrict probes to the room machine and document the evidence needed to reproduce the result.
