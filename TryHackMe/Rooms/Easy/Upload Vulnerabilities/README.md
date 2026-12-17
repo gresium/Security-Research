@@ -16,3 +16,6 @@ Browser, Burp Suite Proxy/Repeater, file metadata tools such as `file`, and the 
 
 ## Evidence
 Keep the original and modified request and the exact server response. Do not upload destructive files or test outside the room.
+
+## Validate upload behavior
+Capture a normal upload request, including multipart filename, content type, and body. Test the room's permitted variations one at a time and note server acceptance. Then locate how the app serves the file: inline display, download, or executable path. A renamed extension alone does not prove execution. Report the actual effect and recommend server-generated filenames, content/signature validation, storage outside web root, no-execute permissions, size limits, and authorization.
