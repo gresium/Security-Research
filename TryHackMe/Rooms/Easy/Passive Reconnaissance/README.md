@@ -16,3 +16,6 @@ WHOIS, `nslookup` or `dig`, search engines, certificate-transparency and interne
 
 ## Reporting
 Include the source and observation date for each finding. Minimize personal data and stop when information is unrelated to the authorized objective.
+
+## Reproducible research record
+For each public-data pivot, record exact domain/query, source, date, and result. Start with registration and DNS, then use certificate transparency and indexed public pages for candidate subdomains or technologies. Validate that findings belong to the authorized organization; shared hosting and stale records can mislead. Separate verified facts from leads, and avoid collecting personal information unrelated to the assessment. Passive research can inform later scope but does not authorize active scanning.
