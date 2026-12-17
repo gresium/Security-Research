@@ -15,3 +15,6 @@ Room email interface, browser link preview or address bar, and (where provided) 
 
 ## Analyst notes
 Keep the message identifier, sender, destination domain, indicators, classification, and evidence. Avoid relying on a single spelling mistake or a single authentication result; combine context, sender identity, link destination, and the requested action.
+
+## Detailed analysis notes
+For every suspicious message in the room, preserve the message before classifying it. Compare the sender's display name with the actual mailbox and reply-to value; then compare the real URL hostname with the text shown in the email. Record which clue is direct evidence and which is an inference. When the room presents a legitimate message, note what normal business context supports it so the analysis does not become “everything unusual is phishing.” Treat urgency, unexpected requests, and holiday-themed personalization as signals to investigate, not as proof by themselves. The correct analyst action is to report through the simulated channel and verify unusual requests out of band.
