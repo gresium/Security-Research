@@ -16,3 +16,6 @@ Hydra, the room's target service, and the supplied username/password lists. Conf
 
 ## Scope
 Credential testing is permitted only against the assigned room service. Do not reuse the technique against real accounts or external systems.
+
+## Controlled login testing
+First confirm the room service, port, login fields, and failure message with one manual request. Select a tiny supplied wordlist and configure Hydra's module and failure condition accurately; a wrong failure string can mislabel every response. Keep concurrency low to avoid lockouts or VM instability. Validate one reported credential through the normal login interface and record the account context. Defenses include MFA, throttling, monitoring, and breached-password checks; account lockout alone can be abused for denial of service.
