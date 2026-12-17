@@ -17,3 +17,9 @@ Distinguish containment from eradication and recovery. A host being disconnected
 
 ## Preserve decision history
 For each response phase, record time, owner, evidence, and approved action. During detection, separate confirmed facts from hypotheses; during containment, note business impact and proof that the action worked. Eradication removes root cause, while recovery restores trusted service—one does not imply the other. Before restoring systems, validate backups and credentials. The post-incident review should assign corrective actions with owners and due dates.
+
+## Practical analysis workflow
+
+Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+
+Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
