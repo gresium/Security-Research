@@ -19,3 +19,9 @@ A decoded token is not proof of a valid identity. The signature and claims must 
 
 ## Token test checklist
 Decode header and payload locally; record algorithm, issuer, audience, subject, expiry, and any role claim. Do not share live tokens. Modify a claim only in the room token and test whether signature verification blocks the change. Check for algorithm confusion or weak key handling only as taught in the task. Confirm the server's accepted role via a protected endpoint, not by reading the token's payload. Recommend a trusted library, fixed algorithm allowlist, strict claim validation, short lifetime, and secure key rotation.
+
+## Practical analysis workflow
+
+Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+
+Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
