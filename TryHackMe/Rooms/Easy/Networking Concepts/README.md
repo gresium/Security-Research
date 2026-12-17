@@ -1,6 +1,6 @@
 # Networking Concepts
 
-**Difficulty:** Easy  
+**Difficulty:** Easy
 **Platform:** TryHackMe
 
 ## What the room teaches
@@ -25,7 +25,3 @@ This is primarily a guided learning room. Use the diagrams and interactive quest
 - Routers forward between IP networks; switches forward frames within a LAN.
 - TCP provides ordered, reliable delivery; UDP has lower overhead without TCP's delivery guarantees.
 - A port identifies a transport-layer service endpoint, not a physical connection.
-
-## Reference
-
-[TryHackMe: Networking Concepts](https://tryhackme.com/room/networkingconcepts)
