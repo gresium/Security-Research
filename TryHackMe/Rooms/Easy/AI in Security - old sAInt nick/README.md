@@ -13,3 +13,6 @@ This completed seasonal room uses a fictional AI assistant to explore defensive,
 
 ## Security takeaway
 AI is an assistant, not an authority. Human review, least privilege, data minimization, and independent verification remain necessary for security decisions.
+
+## Verify AI-assisted work
+Before prompting, identify what data is safe to share and remove credentials, personal information, or proprietary material. Ask the assistant for a bounded task and context, then verify each technical claim using room evidence or trusted documentation. For code, inspect dependencies, input handling, secrets, permissions, and error paths before running it. Treat security recommendations as hypotheses. Record useful output, mistakes, and what evidence corrected them.
