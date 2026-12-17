@@ -1,8 +1,8 @@
 # Active Directory Basics
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Active Directory Basics](https://tryhackme.com/room/winadbasics)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Active Directory Basics
 
 ## Overview
 
@@ -29,8 +29,3 @@ This beginner-friendly room introduces Windows domains and Active Directory. Its
 ## Notes for answering
 
 For each question, identify whether it asks for a directory object, a management boundary, a policy mechanism, or an authentication protocol. Avoid treating an OU as a security group or confusing a domain with a forest.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/winadbasics)
-- [Microsoft Learn: Active Directory Domain Services overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services)
