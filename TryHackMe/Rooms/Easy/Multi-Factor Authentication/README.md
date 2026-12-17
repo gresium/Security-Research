@@ -13,3 +13,6 @@ This completed room explains MFA, the factor categories, common implementations,
 
 ## Takeaway
 MFA improves account security when enrollment, authentication, and recovery are all protected. It complements strong unique passwords and conditional access controls.
+
+## Enrollment and recovery checks
+Test enrollment, login, factor change, lost-device recovery, and account reset as separate flows. Confirm a second factor is independent of the password and that recovery does not bypass MFA with weaker verification. Compare TOTP, push, SMS, and hardware-key phishing resistance. Use number matching or FIDO-style keys for privileged access where available. Record factor changes and alert on unexpected enrollment; MFA only helps if recovery and session controls are also secure.
