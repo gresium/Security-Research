@@ -16,3 +16,9 @@ For each room example, preserve one request/response pair and annotate what each
 
 ## Practical request tracing
 Use Developer Tools Network to capture page navigation, form submission, and API calls. For each, record method, path, query/body, cookies, status, and content type. Trace where a user-controlled value enters and whether the server validates it. Confirm that client-side checks can be bypassed by replaying a room request, and note which server-side control is responsible. Distinguish a browser-rendering issue from an HTTP or application error.
+
+## Practical analysis workflow
+
+Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+
+For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
