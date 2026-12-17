@@ -1,8 +1,8 @@
 # Prototype Pollution
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Prototype Pollution](https://tryhackme.com/room/prototypepollution)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Prototype Pollution
 
 ## Room objective
 
@@ -30,7 +30,3 @@ Explore JavaScript prototype pollution in a vulnerable social-media application.
 ## What makes a finding meaningful
 
 Prototype pollution is a root cause, not necessarily the final impact. Document the polluted property, affected object, reachable sink, and demonstrated consequence (XSS, property injection, or denial of service).
-
-## Source
-
-[Official TryHackMe room and task list](https://tryhackme.com/room/prototypepollution)
