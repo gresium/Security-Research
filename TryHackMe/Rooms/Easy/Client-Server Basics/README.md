@@ -13,3 +13,6 @@ This completed room teaches the request/response model used by web, email, file-
 
 ## Lab notes
 For each exchange, record source/destination, port, protocol, request, response, and the conclusion. Do not treat “port open” as proof that a service is vulnerable or that authentication has been bypassed.
+
+## Follow one network exchange
+Record client IP/ephemeral port, server IP/listening port, transport, and application protocol. For a browser request, the client initiates a connection to the server's service port; the server response uses the established flow. A refused connection means the host was reached but no service accepted that port; a timeout can indicate filtering or a route issue; a DNS error occurs before the connection. Use these distinctions to answer the room's troubleshooting examples. Do not infer service identity from a port number alone—check the response or service banner in the authorized lab.
