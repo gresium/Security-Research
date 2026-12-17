@@ -16,3 +16,6 @@ Room-provided email examples, browser, safe URL inspection, and the message-head
 
 ## Decision standard
 Classify using several independent indicators. Record what is observed separately from what is inferred, and explain why the evidence supports the classification. Defenses include user reporting, mail authentication, filtering, MFA, and verified approval workflows.
+
+## Detailed analysis notes
+A useful triage order is: expected context → sender identity → request → link/attachment → headers → report. For a link, inspect the actual host from right to left: the registered domain is not necessarily the first word in a long hostname. A URL such as a trusted-brand name followed by an unrelated domain is not owned by that brand. For attachments, note extension, claimed file type, and whether the message gives a credible reason for the file; do not execute it to “see what happens.” Authentication results support sender analysis but do not establish that a message is safe, because a legitimate account can be compromised. Keep the raw message and report rationale.
