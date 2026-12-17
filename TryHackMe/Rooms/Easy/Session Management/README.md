@@ -13,3 +13,6 @@ This completed room examines how web applications create, maintain, and terminat
 
 ## Evidence
 Record which session state was used, the relevant request sequence, and the server's behavior. A cookie's presence alone does not prove that the session is valid.
+
+## Session lifecycle checks
+Record cookies before login, after login, after privilege changes, and after logout. Check whether the session identifier rotates on login and whether a logged-out token still works in a fresh request. Inspect Secure, HttpOnly, SameSite, path, domain, and expiry attributes. In Repeater, replay the room session to distinguish an active session from a stale browser page. The server must invalidate state; deleting a browser cookie alone is not sufficient.
