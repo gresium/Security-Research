@@ -1,8 +1,8 @@
 # File Inclusion
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [File Inclusion](https://tryhackme.com/room/fileinc)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** File Inclusion
 
 ## Overview
 
@@ -26,9 +26,3 @@ The room introduces local file inclusion (LFI), remote file inclusion (RFI), and
 ## How to document a result
 
 Record the baseline URL, changed parameter, response evidence, and the file or resource accessed. A reflected input string is not enough to establish file inclusion; verify that the server actually returned content from the selected resource.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/fileinc)
-- [TryHackMe: Local File Inclusion guide](https://tryhackme.com/resources/blog/lfi)
-- [OWASP: Path Traversal](https://owasp.org/www-community/attacks/Path_Traversal)
