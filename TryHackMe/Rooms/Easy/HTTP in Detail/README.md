@@ -14,3 +14,6 @@ This completed protocol room examines the structure of HTTP requests and respons
 
 ## Evidence to record
 Include the raw request/response relevant to the task, redacting tokens and personal data. Explain which protocol element answered each question and how the result would matter in a security review.
+
+## Request/response reading checklist
+For each captured exchange, start at the request line, then inspect Host, method, path/query, Cookie, Content-Type, and body. In the response, record status, Location (if redirected), Set-Cookie, Content-Type, and relevant body content. Compare GET and POST behavior using the room's examples; parameters in a body are still attacker-controlled input. A 302 may lead to a 200 page, while a 200 response can contain an application-level error. When testing in Repeater, change a single header or parameter and compare both response content and status. Remove authorization headers and session cookies from exported notes.
