@@ -1,8 +1,8 @@
 # LLMborghini
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [LLMborghini](https://tryhackme.com/room/llmborghini)
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** LLMborghini
 
 ## Room objective
 
@@ -28,9 +28,3 @@ The room is an AI-security challenge focused on **indirect prompt injection**: i
 ## Research note
 
 TryHackMe's public room description confirms the indirect prompt-injection objective; the challenge itself is Premium-gated on the public page. The task workflow above follows the documented CalBot scenario and publicly available challenge analyses, without treating an external walkthrough's exact prompts as guaranteed to match every room revision.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/llmborghini)
-- [Official TryHackMe Prompt Security module](https://tryhackme.com/module/prompt-security)
-- [Challenge analysis: CalBot and indirect injection](https://mhdomer.github.io/posts/LLMborghini/)
