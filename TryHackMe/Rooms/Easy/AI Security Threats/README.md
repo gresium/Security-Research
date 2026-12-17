@@ -13,3 +13,6 @@ This completed room introduces threats created or amplified by AI systems and de
 
 ## Practical lesson
 AI changes the speed and scale of familiar threats and introduces model-specific attack surfaces. Defenses need to cover the whole system, not only the model.
+
+## Threat review checklist
+For each room example, identify the AI component, data input, user, output, and downstream action. Distinguish AI-enhanced social engineering (scale/personalization) from model-specific attacks such as prompt injection, data poisoning, or disclosure. Validate synthetic media through provenance and an independent channel rather than visual artifacts alone. For defensive AI use, keep a human reviewer, minimize supplied data, constrain tools, and preserve source evidence for generated conclusions.
