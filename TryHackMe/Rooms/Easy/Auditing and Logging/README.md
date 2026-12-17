@@ -13,3 +13,6 @@ This completed room explains audit records, logging controls, and how system act
 
 ## Notes
 Keep raw event references, query, time range, and interpretation. Audit logs support accountability but should not contain unnecessary sensitive data such as passwords or full tokens.
+
+## Audit record quality
+For each important event, verify actor, action, target, timestamp/timezone, outcome, source, and correlation ID. Check whether logs are centrally collected and whether users/admins can alter them. Correlate an action across identity, host, and application sources. If an event is missing, check collection/retention first before inferring tampering. Avoid storing passwords or full tokens in logs; protect access and define retention.
