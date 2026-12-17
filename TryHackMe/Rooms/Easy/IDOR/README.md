@@ -16,3 +16,6 @@ Room web application, two supplied user accounts where available, browser develo
 
 ## Key distinction
 An unpredictable ID can reduce guessing but does not replace authorization. The server must verify that the authenticated user is allowed to access that object.
+
+## Test object ownership
+Use two room accounts to establish which record belongs to each user. Capture account A's legitimate read/update request, then substitute account B's object ID without changing A's session. Check read and write actions separately; access to a public object does not prove IDOR. Record the owner, requested object, response, and action accepted. The fix must authorize the current principal against the requested object server-side, even if IDs are random or hidden in the UI.
