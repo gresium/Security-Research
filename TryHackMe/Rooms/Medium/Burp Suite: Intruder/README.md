@@ -1,8 +1,8 @@
 # Burp Suite: Intruder
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Burp Suite: Intruder](https://tryhackme.com/room/burpsuiteintruder)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Burp Suite: Intruder
 
 ## Overview
 
@@ -30,9 +30,3 @@ The room teaches how to automate requests with Intruder. It progresses from posi
 ## Interpretation and responsible use
 
 An unusual status code or response length is a lead, not proof. Compare it with the baseline and verify the application behavior. Keep payload counts and request speed low enough for the lab; do not run Intruder against public targets without explicit authorization.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/burpsuiteintruder)
-- [PortSwigger: Intruder attack types](https://portswigger.net/burp/documentation/desktop/tools/intruder/configure-attack/attack-types)
-- [PortSwigger: Intruder attack results](https://portswigger.net/burp/documentation/desktop/tools/intruder/results)
