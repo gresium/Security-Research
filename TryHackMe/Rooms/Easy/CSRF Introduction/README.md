@@ -19,3 +19,9 @@ Record the request, browser credential behavior, missing/accepted defense, and r
 
 ## Examine token and browser behavior
 Capture a normal state-changing request and identify which credentials the browser attaches automatically. Check whether the request includes a CSRF token, whether it is bound to the session, and how the server rejects a missing or invalid token. In the room's proof, compare the victim-session action with a same-site legitimate action and verify the final state change. Do not confuse a cross-origin read restriction with request prevention; CSRF defenses must prevent unauthorized state changes.
+
+## Practical analysis workflow
+
+Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+
+Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
