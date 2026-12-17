@@ -14,3 +14,6 @@ This completed room addresses the organizational response to a major cyber crisi
 
 ## Takeaway
 Crisis management is not only technical containment. Clear authority, reliable facts, and coordinated communications prevent a technical incident from becoming a wider organizational failure.
+
+## Crisis decision record
+During the scenario, maintain a time-stamped situation report: confirmed facts, affected services, business impact, unknowns, next update, and decision owner. Record containment and continuity trade-offs, approvals, and communications. Technical teams should avoid restoring systems until integrity and backup state are validated. External statements should be coordinated through the assigned communications/legal roles. After the exercise, convert process gaps into owned actions and deadlines.
