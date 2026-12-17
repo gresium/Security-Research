@@ -22,3 +22,6 @@ Cryptographic hash functions, integrity verification, and password-hash concepts
 5. If the task asks you to recover a lab password, use the provided wordlist with the instructed tool. For John, the general pattern is `john --wordlist=<WORDLIST> <HASH_FILE>`, then `john --show <HASH_FILE>`.
 6. Explain why a password hash should be salted and processed with a password-hashing algorithm such as Argon2id, scrypt, bcrypt, or PBKDF2 rather than a fast general-purpose digest.
 7. Record the algorithm, input, output, and answer evidence for each task.
+
+## Hash verification workflow
+Calculate a file digest with the algorithm specified by the task, then compare it with the supplied/reference value. A one-character file change should produce a very different digest. Recognize that password hashes require salts and a slow adaptive function; fast general hashes such as MD5/SHA-1 are unsuitable for password storage. If two files have the same digest, that supports integrity comparison but does not prove origin or safety.
