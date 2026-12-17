@@ -1,8 +1,8 @@
 # OAuth Vulnerabilities
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [OAuth Vulnerabilities](https://tryhackme.com/room/oauthvulnerabilities)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** OAuth Vulnerabilities
 
 ## Room objective
 
@@ -34,8 +34,3 @@ Use exact redirect URI matching, validate `state`, prefer modern authorization-c
 ## Research boundary
 
 TryHackMe publishes the task titles and learning objectives publicly, while the detailed exercise text is Premium-gated. The steps above follow those task titles and the normal OAuth evidence flow; use the room's current instructions for exact parameters and payloads.
-
-## Sources
-
-- [Official TryHackMe room and task list](https://tryhackme.com/room/oauthvulnerabilities)
-- [TryHackMe Web Application Pentesting path](https://tryhackme.com/path/outline/webapppentesting)
