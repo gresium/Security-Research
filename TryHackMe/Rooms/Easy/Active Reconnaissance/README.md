@@ -16,3 +16,6 @@ Browser developer tools, `ping`, `traceroute`/`tracert`, `telnet` or `nc` for co
 
 ## Safety
 Active reconnaissance generates traffic and may affect systems. Keep scans targeted, use the room's provided host, and stop if the target does not match the assigned environment.
+
+## Probe carefully and interpret failures
+Before a probe, write down the question it answers: is the host reachable, which route is used, what service responds, or what technology is present? Use the assigned IP and a single low-impact test first. Compare ICMP, TCP connection, and browser results; a firewall may drop one probe while allowing another. Keep the source network/vantage point with the output because AttackBox and local network behavior can differ. Stop after the room's evidence is sufficient.
