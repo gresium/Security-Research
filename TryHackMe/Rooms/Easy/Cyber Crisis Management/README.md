@@ -17,3 +17,9 @@ Crisis management is not only technical containment. Clear authority, reliable f
 
 ## Crisis decision record
 During the scenario, maintain a time-stamped situation report: confirmed facts, affected services, business impact, unknowns, next update, and decision owner. Record containment and continuity trade-offs, approvals, and communications. Technical teams should avoid restoring systems until integrity and backup state are validated. External statements should be coordinated through the assigned communications/legal roles. After the exercise, convert process gaps into owned actions and deadlines.
+
+## Practical analysis workflow
+
+Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+
+For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
