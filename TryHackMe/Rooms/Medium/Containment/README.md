@@ -1,30 +1,15 @@
 # Containment
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed incident-response room focuses on limiting an active incident while preserving evidence and maintaining essential business operations. The correct containment action depends on confirmed scope, ongoing activity, and operational impact.
 
-## What the room teaches
+## Decision workflow
+1. **Establish current facts.** Identify affected hosts, accounts, data, network connections, and whether the activity is ongoing. Separate verified evidence from unconfirmed reports.
+2. **Choose an immediate control.** Depending on the room scenario, isolate an endpoint, disable a compromised account/token, block a confirmed indicator, or segment a network. Select the narrowest action that stops current harm.
+3. **Preserve evidence.** Before powering off or wiping a system, consider volatile data and logs. Capture relevant records when it is safe and feasible; document who approved the action.
+4. **Assess business consequences.** A broad block or shutdown may interrupt critical services. Coordinate with system owners and consider a temporary workaround.
+5. **Verify containment.** Check whether the suspicious access or traffic has stopped and whether related accounts/hosts remain affected. Containment of one indicator does not prove the attacker has lost all access.
+6. **Plan next phases.** Track eradication, credential rotation, recovery, monitoring, and communications as separate actions.
 
-incident-response containment choices and their operational trade-offs. Covers the incident-response containment phase and how responders limit an active incident. It explains containment choices, trade-offs, and preserving evidence while reducing spread.
-
-
-## Tools and how to use them
-
-guided incident scenario, asset/identity/network evidence.
-
-## Room workflow
-
-1. Establish what is confirmed, what is suspected, affected assets/accounts, and whether activity is ongoing.
-2. Choose immediate containment proportionate to the incident: isolate an endpoint, disable a compromised account/token, block a malicious indicator, or segment a system as the task specifies.
-3. Consider business impact and preserve volatile evidence/logs before disruptive actions when feasible.
-4. Record who approved the action, time, scope, and verification that spread or access stopped.
-5. Distinguish short-term containment from eradication and recovery; do not declare the incident resolved merely because one indicator is blocked.
-6. Answer with the containment option and trade-off supported by the scenario.
-
-## Notes to keep
-
-Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/containment)
+## Decision record
+Document action, scope, time, owner, rationale, side effects, and verification. Do not confuse containment with eradication or recovery.
