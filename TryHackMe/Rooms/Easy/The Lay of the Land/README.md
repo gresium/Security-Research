@@ -16,3 +16,9 @@ The same information helps defenders harden systems. Remove unnecessary services
 
 ## Enumeration record
 Start with current user, groups, hostname, OS, network interfaces, routes, listening services, processes, and installed software. Then inspect likely security-relevant files and scheduled tasks using the permissions available. For each command, note why it is relevant and what output supports the next step. Avoid dumping unrelated files or credentials. Separate confirmed weaknesses from leads and stop at the room objective. The same inventory helps defenders identify unnecessary services and excessive permissions.
+
+## Practical analysis workflow
+
+Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+
+For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
