@@ -13,3 +13,6 @@ This completed room explains the purpose of a Security Operations Center, common
 
 ## SOC measures
 Use meaningful metrics such as time to acknowledge, validate, contain, and recover, while accounting for alert quality. A high alert count is not the same as effective detection.
+
+## Analyst case notes
+Capture alert ID, time, rule logic, host/account, and severity. Validate from raw telemetry, correlate neighboring events, identify the affected asset's criticality, and assess whether activity is still ongoing. Escalate according to impact and playbook; do not take disruptive containment actions outside authority. A closure note should include evidence, classification, actions, owner, and follow-up. Measure detection quality and response outcomes, not just ticket volume.
