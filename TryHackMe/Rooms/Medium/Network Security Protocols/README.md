@@ -13,3 +13,9 @@ This completed room reviews secure network protocol choices and the risks of out
 
 ## Notes
 Preserve the packet filter and exact evidence. Do not include real credentials in the report.
+
+## Practical analysis workflow
+
+Start by identifying the lab interface, target address, and whether the task uses live traffic or a supplied capture. Establish a normal baseline first. Then vary one factor at a time—destination, protocol, port, flag, or filter—and compare the resulting packets or command output. Preserve the exact command and relevant output so the finding can be repeated.
+
+When a result is unexpected, check name resolution, routing, interface selection, local firewall behavior, and whether the target is reachable before changing scan options. Explain what the evidence proves and what it does not prove: a filtered port does not establish that a service is absent, and a single response is not a complete inventory.
