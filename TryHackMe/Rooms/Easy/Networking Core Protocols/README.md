@@ -22,3 +22,6 @@ How common protocols support everyday network services and what their traffic te
 5. Identify the roles of SMTP (sending/relaying mail), IMAP (mailbox access/synchronization), and POP3 (mail retrieval), including their secure variants.
 6. If a packet capture is provided, filter by protocol or port, follow the conversation, and use packet fields to confirm the answer.
 7. Complete the questions from the task evidence and note insecure plaintext protocols that expose credentials or content to anyone able to observe the link.
+
+## Protocol evidence
+For each protocol, note its purpose, transport, common port, message type, and whether it sends data in cleartext. In a packet capture, filter by host/port, then follow the relevant stream to see the request and response. Compare DNS query/answer, HTTP request/response, and email transfer behavior from the room. Do not infer protocol solely from port; alternate ports and tunnels exist. Explain what a defender could learn from the traffic and whether TLS protects the content.
