@@ -1,30 +1,16 @@
 # Secure Network Architecture
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed architecture room uses network diagrams and scenarios to place segmentation and protective controls around users, services, data, and management systems. It focuses on limiting lateral movement while preserving required communications.
 
-## What the room teaches
+## Design workflow
+1. **Inventory components and data.** Label users, internet-facing services, internal applications, databases, administrative systems, and external dependencies.
+2. **Draw trust zones.** Separate public, user, server, management, and sensitive-data networks. Mark every crossing as a trust boundary.
+3. **Define required flows.** For each connection, specify source, destination, protocol/port, business purpose, and owner. Deny unneeded paths by default.
+4. **Place controls.** Use firewalls/ACLs at zone boundaries, a DMZ for exposed services, VPN or jump hosts for administration, and IDS/IPS/logging where they provide visibility.
+5. **Limit management access.** Keep device and server administration separate from user traffic; require strong authentication and restrict source networks.
+6. **Check resilience.** Avoid a single control whose failure removes all availability; provide monitored redundancy and tested recovery.
+7. **Validate the design.** Walk an allowed and a prohibited traffic path through the diagram and confirm each rule. Explain how the layout constrains compromise.
 
-segmentation, trust boundaries, and placement of network security controls. Introduces how to design network architecture with security controls built into the layout. It covers segmentation, trust boundaries, and placement of protective systems to reduce the impact of compromise.
-
-
-## Tools and how to use them
-
-room topology diagrams and architecture scenarios.
-
-## Room workflow
-
-1. Identify assets, user groups, trust zones, external connections, and critical data flows in the diagram.
-2. Draw trust boundaries and note where traffic crosses between zones.
-3. Place controls from the task (firewalls, VPN gateways, IDS/IPS, proxies, jump hosts) to enforce the required flows and block unnecessary paths.
-4. Apply least privilege to inter-zone rules and separate management access from user traffic.
-5. Check resilience and monitoring: avoid single points of failure, log allowed/denied flows, and plan secure remote access.
-6. Explain how the revised layout limits lateral movement and what trade-offs it introduces.
-
-## Notes to keep
-
-Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/introtosecurityarchitecture)
+## Output
+Capture the revised topology, allowed-flow matrix, assumptions, and residual risk. Segmentation reduces blast radius but does not replace endpoint hardening or identity controls.
