@@ -19,3 +19,9 @@ Do not conflate a login error difference with a bypass. Keep the raw request, ch
 
 ## Prove the bypass precisely
 Capture the unauthenticated request to a protected function, then the same request after a valid login. Compare cookie/session state and server responses. In Repeater, change one client-controlled field or omit one expected check at a time following the room's hint. Verify access with a fresh protected request and establish the role/data reached. A different error message is not enough. Record the flawed server assumption and the authorization check that should have been enforced on every request.
+
+## Practical analysis workflow
+
+Run the room's enumeration steps first and record the exposed services and versions. For each candidate weakness, connect the observed service to the room's stated vulnerability, verify prerequisites, and keep the exploit directed at the assigned machine. Capture the proof of initial access separately from proof of elevated access; they answer different questions.
+
+Use the minimum commands needed to establish impact. Record the account context, relevant process or file evidence, and the cleanup or reset state. In a defensive summary, include the root cause, the vulnerable configuration, patch or mitigation, and a way to validate the fix without repeating the exploit.
