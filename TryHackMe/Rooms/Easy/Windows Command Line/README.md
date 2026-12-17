@@ -13,3 +13,6 @@ This completed room teaches practical use of Windows Command Prompt (`cmd.exe`) 
 
 ## Notes
 Keep the full command syntax where quotes or switches matter. Treat output as host-specific evidence, and remember that a remote VM may suppress ping or differ from a local Windows installation.
+
+## Task evidence and common pitfalls
+When connecting remotely, distinguish the SSH client on the AttackBox from the Windows command prompt on the target; the shell prompt tells you which host will receive a command. Use `systeminfo` or `ver` for OS questions, not the AttackBox's local version. For network questions, preserve the exact interface and DNS server from `ipconfig /all`. A filtered port or blocked ICMP echo can explain a failed ping even when the host is active. Use `tasklist /FI` exactly with quotes around the filter, and distinguish a process image name from a PID. Before a restart/shutdown command, check the task wording: it may interrupt the room machine.
