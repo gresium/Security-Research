@@ -1,3 +1,3 @@
 # Hack The Box Rooms
 
-Machine writeups are grouped by difficulty. Starting Point has separate tier folders. Each room has its own folder and Markdown file.
+Machine writeups are grouped by difficulty. Starting Point is kept together in one parent folder, with tiers 1, 2, and 3 inside it. Every machine has its own folder and editable Markdown file.
