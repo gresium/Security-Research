@@ -13,3 +13,6 @@ This completed room introduces Windows command-line work for system discovery, n
 
 ## Evidence
 For each answer, record the exact command and relevant output line. Avoid pasting entire system dumps when a single field supports the conclusion. These commands are discovery aids, not a substitute for validating what a service or process is doing.
+
+## Command examples and interpretation
+Use `whoami` to identify the current account, `hostname` for the host, `ver` for the OS version, and `systeminfo` for detailed build information. `ipconfig /all` reports interface configuration; `nslookup NAME` tests DNS; `ping HOST` tests ICMP reachability but a failed response does not prove the host is offline. Use `dir /a` to include hidden items and `type FILE` for short text files. Filter processes with `tasklist /FI "imagename eq notepad.exe"`; confirm the PID before using `taskkill`. Commands are case-insensitive, but paths, quotes, and switches still matter.
