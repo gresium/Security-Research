@@ -1,9 +1,9 @@
 # Detecting Web Attacks
 
-**Difficulty:** Easy  
-**Estimated time:** 60 minutes  
-**Platform:** TryHackMe  
-**Official room:** [Detecting Web Attacks](https://tryhackme.com/room/detectingwebattacks)
+**Difficulty:** Easy
+**Estimated time:** 60 minutes
+**Platform:** TryHackMe
+**Official room:** Detecting Web Attacks
 
 ## Room objective
 
@@ -94,9 +94,3 @@ Complete the final confirmation and check that the room progress reaches 100%.
 - Packet captures can reveal HTTP form data and server responses that are unavailable in access logs.
 - Correlate by timestamp, endpoint, client, and response behavior; packet rows beside each other are not automatically the same application transaction.
 - Preserve each answer's evidence: the log line, HTTP request, matching response, or decoded database row.
-
-## Sources
-
-- [Official TryHackMe room and task instructions](https://tryhackme.com/room/detectingwebattacks)
-- [TryHackMe Detecting Web Attacks walkthrough — task-by-task artifact locations](https://trustcyber.ca/tryhackme/detectingwebattacks/)
-- [Independent packet-analysis walkthrough](https://jameskaois.com/posts/tryhackme-detecting-web-attacks-room-walkthrough/)
