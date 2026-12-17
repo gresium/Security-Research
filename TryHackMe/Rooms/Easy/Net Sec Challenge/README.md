@@ -13,3 +13,6 @@ This completed challenge applies foundational network-security concepts through 
 
 ## Notes
 Keep a compact table of question, tool, command, relevant output, and answer rationale. Do not run broad or aggressive scans beyond the lab scope.
+
+## Challenge-solving method
+For each prompt, determine whether it asks for a subnet, address, port, protocol, or service. Recalculate CIDR range boundaries before scanning. Save Nmap or packet outputs and distinguish no response from closed/filtered. When a protocol question is involved, confirm the application exchange instead of relying on a conventional port. For wrong answers, identify whether the issue was target setup, command syntax, output interpretation, or answer formatting.
