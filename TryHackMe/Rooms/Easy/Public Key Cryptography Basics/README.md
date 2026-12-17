@@ -13,3 +13,6 @@ This completed room explains public/private key pairs, asymmetric encryption, di
 
 ## Key distinction
 Never share a private key to “prove” identity. Encrypting with a public key and signing with a private key are different operations with different goals.
+
+## Key-pair exercise
+Generate or inspect the room's key pair and confirm which file is public and which private. Demonstrate that public-key encryption is intended for the recipient and that the private key decrypts; for signatures, the private key signs and the public key verifies. Inspect certificate subject, issuer, validity, and public-key details. Never upload a private key or token to an online decoder. A certificate is useful only if its chain and hostname are validated.
