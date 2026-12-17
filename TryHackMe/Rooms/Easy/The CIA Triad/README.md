@@ -21,8 +21,10 @@ For each incident, identify the asset first, then ask whether information was di
 
 **Practice scenario** · A student sees another grade, a mark changes without approval and the portal goes offline.
 
-The disclosure affects confidentiality, the unauthorised change affects integrity and the outage affects availability.
+1. Split the report into three events. Identify who saw the record, who changed it and when the portal stopped responding. Each event needs its own evidence.
+2. Compare the viewer with the enrolment list for confidentiality. Compare the old and new marks with the approval trail for integrity.
+3. Use availability monitoring to measure downtime. A denied login for one student alone does not establish a service outage.
 
-**How to verify** · Match each to distinct evidence. Use access decisions, grade revision history and uptime checks respectively.
+**How to verify** · The relevant controls are record-level access, approved revisions and service recovery. A backup can restore a mark but cannot undo a disclosure.
 
 [Back to Easy rooms](../README.md)

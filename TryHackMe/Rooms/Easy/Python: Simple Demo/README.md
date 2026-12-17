@@ -18,8 +18,10 @@ Store the final code or pseudocode alongside an explanation of each meaningful l
 
 **Practice scenario** · A demonstration checks score >= 50 before an elif for score >= 80.
 
-A score of 90 satisfies the first condition, so Python skips the later branch.
+1. Trace the first comparison for 49, 50, 79 and 80. Mark whether execution enters the first branch before examining elif.
+2. For score 80, stop as soon as the first branch succeeds. Python skips the remaining alternatives once it chooses a branch.
+3. Place the 80 threshold first and repeat all four rows. Changing one boundary at a time shows whether equality is included.
 
-**How to verify** · Trace 49, 50, 79 and 80 through the original order. Put the more specific threshold first and compare the boundary results.
+**How to verify** · 49 falls below both thresholds, 50 and 79 enter the middle band and 80 enters the top band. A failure only at 80 suggests a strict greater-than comparison.
 
 [Back to Easy rooms](../README.md)

@@ -20,10 +20,12 @@ For each room scenario, identify account/subscription, identity, resource, data,
 
 ## Who can read a cloud object?
 
-**Practice scenario** · An employee can list a bucket but receives access denied for a particular object.
+**Practice scenario** · ListObjects allowed · GetObject allowed · Decrypt denied for key K2
 
-Listing and object reads are distinct actions. Encrypted objects can also require permission to use a key.
+1. Sort the audit events by request time and identify the acting role session. A user can assume more than one role.
+2. Match the object’s encryption key ID to the denied key operation. The storage service may need a separate key authorisation.
+3. Review the key policy and the role policy for that exact operation. Broad bucket access cannot resolve an independent key denial.
 
-**How to verify** · Match the denied action, resource and role session to the audit event. Review the narrow permission involved before changing policy.
+**How to verify** · K2 is the relevant resource here. If the key ID differs, check whether the log belongs to a different object version or another request.
 
 [Back to Easy rooms](../README.md)

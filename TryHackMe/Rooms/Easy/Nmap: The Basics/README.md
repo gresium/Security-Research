@@ -37,8 +37,10 @@ Start with a targeted scan of the room host and save output. Use `nmap -sC -sV T
 
 **Practice scenario** · A saved report labels a TCP port filtered and another closed.
 
-A reset commonly supports closed. Filtering means the observer could not determine whether a listener existed.
+1. Read the transport and state columns together in the existing report. A TCP result cannot establish the state of UDP at the same number.
+2. Locate the reason field and compare it with the corresponding packet timestamp. A reset is a positive observation while silence has multiple explanations.
+3. Review firewall decisions at that timestamp from the same network segment. Distinguish an explicit deny from an unobserved response.
 
-**How to verify** · Compare the report’s reason field with firewall logs from the same interval. Keep the observer’s network location in the finding.
+**How to verify** · Record closed only where the report supports it. Preserve filtered when policy or packet loss prevents a stronger conclusion.
 
 [Back to Easy rooms](../README.md)

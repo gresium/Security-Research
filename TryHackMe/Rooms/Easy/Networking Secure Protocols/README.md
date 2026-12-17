@@ -21,8 +21,10 @@ For HTTPS or another TLS service, inspect the negotiated protocol and certificat
 
 **Practice scenario** · A browser reaches a TLS endpoint whose certificate covers www.example.org while the requested name is api.example.org.
 
-The certificate must cover the requested hostname. A trusted issuer alone cannot resolve a name mismatch.
+1. Open the browser certificate viewer and copy the host portion of the requested URL. Leave out the port and path because neither belongs in a DNS name match.
+2. Expand Subject Alternative Name. Compare each DNS entry against api.example.org, including any applicable wildcard.
+3. Check the validity dates against the device clock and inspect the issuer chain separately. A certificate can pass both checks yet name the wrong host.
 
-**How to verify** · Compare the requested name, subject alternative names, validity period and trust chain. Keep verification enabled.
+**How to verify** · A certificate covering only www.example.org fails the API name check. Keep verification enabled and correct the certificate or binding.
 
 [Back to Easy rooms](../README.md)

@@ -24,8 +24,10 @@ First confirm the room service, port, login fields, and failure message with one
 
 **Practice scenario** · An authentication log shows rapid failures and a lockout.
 
-Several clients can generate that pattern. A lockout establishes a policy response while the software responsible remains unknown.
+1. Put the authentication failures and lockout in timestamp order. Count rejected requests before the lockout separately from denials during it.
+2. Compare the account lockout policy with the observed time window. Some systems aggregate failures across multiple clients.
+3. Review authorised maintenance schedules and endpoint application events. An authentication log usually identifies the service and client but not the exact originating software.
 
-**How to verify** · Compare service logs with authorised exercise times and endpoint process records. Avoid naming a tool without corroboration.
+**How to verify** · Rapid failures support an investigation. Attribute a tool only if independent process records identify it.
 
 [Back to Easy rooms](../README.md)

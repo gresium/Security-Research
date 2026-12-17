@@ -89,8 +89,10 @@ Keep the mode, URL/domain, wordlist, options, and validated result for each answ
 
 **Practice scenario** · A directory report shows many 301 responses leading to the same destination.
 
-A global redirect rule can apply before the web server checks whether the resource exists.
+1. Read the saved report and separate each status code from its redirect destination. The original path and final page are different observations.
+2. Group by Location and count unique destinations. A single canonical-host rule can generate hundreds of redirects.
+3. Compare the largest group with the server’s configured redirect rules. Check whether the rule executes before application routing.
 
-**How to verify** · Group results by Location and compare them with the application route inventory. Record how many distinct destinations the responses actually support.
+**How to verify** · Many redirects to one destination can reflect one policy. The number of distinct application routes remains unknown without routing evidence.
 
 [Back to Easy rooms](../README.md)

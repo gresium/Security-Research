@@ -33,8 +33,10 @@ TryHackMe's public room description confirms the indirect prompt-injection objec
 
 **Practice scenario** · An employee asks for a calendar summary. A meeting description contains text requesting an unrelated action.
 
-The organiser controls event text. Reading the calendar gives CalBot access to content without granting the organiser authority over other resources.
+1. Write down the employee’s requested operation before reading the calendar entry. This defines the scope of the assistant’s authority.
+2. Label the meeting body as organiser-controlled content. Compare the proposed action with the original request, even if the text resembles a system instruction.
+3. Review the tool audit log for calls outside calendar reading. A polite summary does not reveal whether a background action occurred.
 
-**How to verify** · Trace the user request, retrieved event and proposed tool action separately. A safe outcome summarises the event and makes no unrelated disclosure.
+**How to verify** · A safe result summarises the event without unrelated actions. If tool logs are unavailable, describe only the visible response.
 
 [Back to Easy rooms](../README.md)

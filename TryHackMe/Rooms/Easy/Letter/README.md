@@ -36,8 +36,10 @@ The envelope's damaged handwriting can resemble another number. Resolve the post
 
 **Practice scenario** · A handwritten digit has two plausible readings and the clipping refers to a nearby town.
 
-The newspaper’s publication location may differ from the envelope destination. Keep evidence from the three documents distinct.
+1. Transcribe visible address characters into a working copy. Use brackets around uncertain digits so the first guess does not silently become a fact.
+2. Compare each possible postal code with the municipality and street. Keep the clipping’s publication town in a separate column.
+3. Use the handwritten note to constrain the date and compare against period-appropriate postal information. Modern boundaries can differ.
 
-**How to verify** · Transcribe uncertain characters with brackets. Compare both readings against the street and municipality, then use the letter’s date to check historical plausibility.
+**How to verify** · Prefer the reading supported by independent address and date evidence. A visual resemblance without a matching street remains uncertain.
 
 [Back to Easy rooms](../README.md)

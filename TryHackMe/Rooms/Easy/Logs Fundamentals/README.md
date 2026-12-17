@@ -21,8 +21,10 @@ Choose a narrow initial time range around the alert, then expand it to identify 
 
 **Practice scenario** · The source says 09:00 UTC and the SIEM records arrival at 09:05 UTC.
 
-The difference could reflect batching, transport delay or clock drift. It cannot establish when the user first acted.
+1. Convert both timestamps to UTC and subtract source time from ingestion time. Here the difference is 300 seconds.
+2. Repeat for adjacent events from the same host. A constant offset suggests clock skew, while groups arriving together suggest buffering.
+3. Compare collector receipt time with final indexing time. This separates transport delay from processing delay.
 
-**How to verify** · Compare adjacent events from the same host and collector. Keep event time and ingestion time in separate columns.
+**How to verify** · The observed lag is five minutes. Do not move the original event time unless independent evidence establishes a clock correction.
 
 [Back to Easy rooms](../README.md)

@@ -18,8 +18,10 @@ Preserve the packet filter and exact evidence. Do not include real credentials i
 
 **Practice scenario** · A browser uses HTTPS to a gateway and the gateway forwards plain HTTP to an internal service.
 
-TLS terminates at the gateway. The browser’s lock indicator says nothing about the second connection.
+1. Draw two arrows, browser to gateway and gateway to service. Label where each connection begins and ends so TLS termination is explicit.
+2. Read the browser certificate subject and compare it with the gateway host. Then inspect the gateway’s upstream transport configuration separately.
+3. Compare each leg with the data classification requirement. For an encrypted upstream leg verify that certificate and hostname checks are enabled.
 
-**How to verify** · Document both connections, endpoint identities and trust stores. Check whether internal policy requires authenticated encryption on the backend leg.
+**How to verify** · The browser can confirm only its own protected connection. Plain HTTP on the backend leaves the second leg without transport encryption.
 
 [Back to Medium rooms](../README.md)

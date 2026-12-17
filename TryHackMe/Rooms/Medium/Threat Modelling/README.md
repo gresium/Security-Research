@@ -19,8 +19,10 @@ A useful model links each threat to a component, data flow, impact, and testable
 
 **Practice scenario** · A user requests a report. A queue worker generates it later and stores it for download.
 
-Access may change between submission and collection. The worker also acts with its own service permissions.
+1. Draw browser → API → queue → worker → storage. Mark the user identity and service identity separately at each transition.
+2. Place a permission revocation between queue submission and file collection. Ask which component can still see the original user’s current permissions.
+3. Review the download decision and storage retention rule. A completed export must still be protected when the requesting user loses access.
 
-**How to verify** · Draw the browser, API, queue, worker and storage. Mark where ownership is checked and what happens when access is revoked before download.
+**How to verify** · The key check is the current permission at collection. A record that the requester had permission yesterday cannot establish permission today.
 
 [Back to Medium rooms](../README.md)

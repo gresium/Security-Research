@@ -76,8 +76,10 @@ Run scans and scripts only against the assigned TryHackMe machine. Do not apply 
 
 **Practice scenario** · A service report identifies a web server version that differs from the application inventory.
 
-A reverse proxy can terminate connections before they reach the application. The observed banner may describe the edge.
+1. Map the reported endpoint to the load balancer or reverse proxy in the deployment diagram. This identifies the component that actually returned the banner.
+2. Compare the observed version with the edge package inventory first. Then record the backend runtime version in a different column.
+3. Use the release manifest and deployment time to reconcile version differences. A rolling update may leave several builds active temporarily.
 
-**How to verify** · Map listener, proxy and backend to separate inventory entries. Attribute the version only to the component supported by evidence.
+**How to verify** · Attribute each version to the component supported by evidence. A proxy banner cannot establish the backend framework version.
 
 [Back to Medium rooms](../README.md)

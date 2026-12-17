@@ -30,8 +30,10 @@ Patch Windows, restrict service/task modification rights, remove stored credenti
 
 **Practice scenario** · A Windows service runs under a privileged identity while its application folder grants Modify to ordinary users.
 
-The service configuration and filesystem permissions are separate security boundaries. Inherited ACLs can broaden access unexpectedly.
+1. Read the service’s Log On identity and documented installation path from the managed inventory. Keep the executable and runtime data directories separate.
+2. Open the recorded effective permissions report for the folder. Identify which group supplies Modify and whether the rule is inherited.
+3. Compare the rights required for normal startup with those required for software updates. An update account may need permissions ordinary users do not.
 
-**How to verify** · Trace the grant to its parent folder and assess which files it covers. Verify intended service access after tightening the ACL.
+**How to verify** · Constrain modification of application files while preserving required data writes. Confirm both service startup and the approved update process in a pilot.
 
 [Back to Medium rooms](../README.md)

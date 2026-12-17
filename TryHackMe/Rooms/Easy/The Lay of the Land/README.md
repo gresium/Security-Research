@@ -21,8 +21,10 @@ Start with current user, groups, hostname, OS, network interfaces, routes, liste
 
 **Practice scenario** · A lab inventory shows a short host name, a fully qualified name and two IP addresses.
 
-Multiple interfaces or a VPN can make one device appear several times in an address-based inventory.
+1. Create one inventory row per observed interface. Preserve the address, observation time and device identifier so historical leases stay distinguishable.
+2. Compare the short name and fully qualified name with the asset register. A name suffix alone does not prove two records describe one device.
+3. Review VPN assignment times and physical adapter records. Merge entries only when the device identifier and timeline agree.
 
-**How to verify** · Compare device identifiers, interface names and lease times before merging records. Retain the observation time for each address.
+**How to verify** · A laptop can legitimately have two addresses at once. An address reused the following day may belong to a different device.
 
 [Back to Easy rooms](../README.md)

@@ -33,8 +33,10 @@ Keep a chronological record of ports, paths, request changes, response differenc
 
 **Practice scenario** · A password reset completes and a new session receives a token with a role claim.
 
-Recovery establishes control of an account. Elevated permissions require an independent server-side decision tied to that account.
+1. Place the reset completion, new login and first protected action in timestamp order. Use an anonymised account ID to join the records.
+2. Compare the role stored at the time of issuance with the role recorded by the issuer. Current roles may have changed since the incident.
+3. Check the permission required by the protected action and the decision recorded by the server. Recovery and authorisation should be independently enforced.
 
-**How to verify** · Match the reset event, session issuance and privileged action logs. Identify the earliest point where the effective role differs from the stored role.
+**How to verify** · A correct reset followed by a wrong role points to an issuance or mapping problem. A correct role with an inappropriate allow decision points to enforcement.
 
 [Back to Medium rooms](../README.md)

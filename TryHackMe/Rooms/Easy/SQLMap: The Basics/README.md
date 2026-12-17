@@ -63,8 +63,10 @@ Record the request, parameter, exact command, detection result, and output that 
 
 **Practice scenario** · A saved report cites slow responses as evidence of a database issue.
 
-The same time window includes queue delays across unrelated routes. Latency alone cannot isolate a database cause.
+1. Match slow responses in the saved report with request IDs from the application log. Keep the start time and duration for each layer.
+2. Compare database time, queue time and total request time. A delay before the query begins has a different cause from a long-running query.
+3. Review the corresponding database calls for typed parameter binding. Use code evidence to assess whether untrusted text can alter query structure.
 
-**How to verify** · Correlate request IDs with query traces and review parameter binding in the relevant code. Keep the finding provisional until evidence agrees.
+**How to verify** · If queue time accounts for the delay across unrelated routes, the timing observation alone does not establish a database flaw.
 
 [Back to Easy rooms](../README.md)

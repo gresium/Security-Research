@@ -19,10 +19,12 @@ For a VM, identify hypervisor, guest OS, virtual NIC, and disk image. For a cont
 
 ## What survives a restart?
 
-**Practice scenario** · A file survives a container restart but disappears when the container is replaced.
+**Practice scenario** · Container A has /tmp/report and /data/report. Only /data is mounted.
 
-Restarting reuses the writable layer. A replacement normally starts with a fresh layer from the image.
+1. Draw an outline around the container and place the writable layer inside. Draw the mounted volume outside and link it to /data.
+2. Mark the two file paths on the diagram. Restarting the same container keeps its writable layer, so both can still be present.
+3. Replace A on paper with B from the same original image. Attach the same volume and check which storage object each path now uses.
 
-**How to verify** · Compare container IDs and mount destinations across both events. Identify which data belongs in a persistent volume.
+**How to verify** · Only /data/report is expected to persist if neither file was in the image. If both survive, check for another mount or startup code that recreates them.
 
 [Back to Easy rooms](../README.md)

@@ -21,8 +21,10 @@ For each important event, verify actor, action, target, timestamp/timezone, outc
 
 **Practice scenario** · A policy console shows successful auditing enabled while the investigation concerns a denied action.
 
-Success and failure categories can be configured independently. The central collector may also drop a category.
+1. Identify whether the expected event describes success or failure. Match that outcome to the exact audit subcategory in effective policy.
+2. Inspect the local event log for the same interval before opening the central dashboard. This separates event generation from transport.
+3. Compare the channel and event ID with the collector subscription. If the record arrived, verify the search timezone and field mapping.
 
-**How to verify** · Check effective host policy, local event presence and collector filters in that order. Identify the first stage where the event disappears.
+**How to verify** · No local event suggests a generation or retention issue. A local event missing centrally shifts the investigation to forwarding or ingestion.
 
 [Back to Easy rooms](../README.md)

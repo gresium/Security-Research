@@ -22,8 +22,10 @@ List sessions before interacting and use the exact session ID. Record target hos
 
 **Practice scenario** · A session record names one user while endpoint logs show a service process.
 
-Session identity, process owner and interactive desktop user can differ. The process may also have ended before collection.
+1. Record the session start time, host ID and reported identity. Preserve the timezone because short-lived processes can otherwise be misattributed.
+2. Match the network event to the process creation record using PID and start time. PID alone can refer to a later process.
+3. Compare the execution token owner with the signed-in desktop account. Services can act under separate identities.
 
-**How to verify** · Join host, process start time, PID and connection timestamp. Keep privilege claims limited to the token evidence available.
+**How to verify** · Report the process owner separately from the interactive user. If token information is missing, avoid a claim about effective privileges.
 
 [Back to Easy rooms](../README.md)

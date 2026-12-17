@@ -19,10 +19,12 @@ For each service in the room, list controls owned by the provider and customer. 
 
 ## Why a second instance loses a session
 
-**Practice scenario** · A user signs in and then intermittently appears logged out behind a load balancer.
+**Practice scenario** · 09:00 node A login OK · 09:01 node B anonymous · 09:02 node A authenticated
 
-If each instance holds its own session store, only the original instance recognises the cookie.
+1. Group requests by an anonymised session reference. This avoids mixing two browsers belonging to the same person.
+2. Add the serving instance ID to each row. Compare the session result within each node before looking at total failures.
+3. Review the deployment configuration for the session backend and key consistency. Local memory and different signing keys can produce similar symptoms.
 
-**How to verify** · Group successful and failed requests by backend ID. Verify shared session storage or document the limits of sticky routing.
+**How to verify** · The example isolates the difference to node B. Check its session lookup and validation errors before deciding a shared store alone will fix it.
 
 [Back to Easy rooms](../README.md)

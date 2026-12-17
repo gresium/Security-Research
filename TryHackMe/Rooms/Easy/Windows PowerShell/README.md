@@ -49,8 +49,10 @@ PowerShell is useful for administration, automation, and security investigation.
 
 **Practice scenario** · A PowerShell pipeline formats process output before sorting it by CPU.
 
-Format-Table emits formatting instructions. Sort-Object needs the original process objects with their CPU properties.
+1. Run `Get-Process | Select-Object -First 1 | Get-Member` in PowerShell. Locate the CPU property before adding any display commands.
+2. Run `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU`. Sort before selecting five so the ranking considers all processes.
+3. Append Format-Table only after sorting and selection. Formatting converts objects into display instructions and changes what later commands receive.
 
-**How to verify** · Compare `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU` with the display. CPU here is accumulated processor time.
+**How to verify** · The CPU column shows accumulated processor seconds. For current utilisation compare a time-based counter instead of interpreting these values as percentages.
 
 [Back to Easy rooms](../README.md)

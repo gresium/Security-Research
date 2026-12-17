@@ -18,8 +18,10 @@ DAST observes runtime behavior but may miss unauthenticated routes, business-log
 
 **Practice scenario** · A dynamic report contains no findings but every protected route redirected to sign-in.
 
-The scanner exercised the login boundary. It may never have reached the application functions behind it.
+1. List required application functions from the approved coverage plan. Map each saved response to a function and note the final destination after redirects.
+2. Separate sign-in pages from application responses using the page title and authenticated application events. A final 200 can describe the sign-in page.
+3. Calculate the proportion of required functions actually reached. Keep the raw URL count separate because many URLs can converge on one page.
 
-**How to verify** · Compare scanned routes with the authorised test inventory and application logs. Report authenticated coverage separately from total URLs visited.
+**How to verify** · If all protected routes returned to sign-in, authenticated coverage is zero. The clean report supports no conclusion about those protected functions.
 
 [Back to Medium rooms](../README.md)

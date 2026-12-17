@@ -18,8 +18,10 @@ For each finding, record the starting configuration, risk, exact hardening actio
 
 **Practice scenario** · A configuration file has been edited but the effective SSH policy still differs.
 
-Included files, conditional Match blocks or an unsuccessful reload can explain the discrepancy.
+1. Compare the edited configuration file with the effective policy report. Check whether the daemon uses an alternate file or conditional settings for the account.
+2. Read the configuration validation result and the most recent reload event. A rejected reload may leave the previous configuration active.
+3. Use the approved change procedure and retain recovery access while verifying a fresh authorised session. An existing connection may predate the change.
 
-**How to verify** · Review effective settings for the intended account and validate configuration syntax before reload. Keep a recovery session available until a separate login succeeds.
+**How to verify** · If only one account differs, review the matching conditional block. If every account differs, check the loaded configuration and reload status first.
 
 [Back to Medium rooms](../README.md)

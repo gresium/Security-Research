@@ -39,15 +39,12 @@ A vector rectangle need not appear in this list. Seeing only one image is theref
 
 ## 3. Compare the stored image with the page
 
-```bash
-out=$(mktemp -d)
-pdfimages -png Repdf.pdf "$out/image"
-ls -lh "$out"
-```
+Keep the same terminal open for all three commands. The shell variable `out` holds the temporary directory name. If you open another terminal, that variable will be empty.
 
-Inspect the PNG files locally. Compare the region beneath the visible cover with the same region in the PDF viewer. Look for continuous rows of black and white squares across that boundary. Check the three large corner markers to orient the code.
-
-Using a fresh output directory prevents an earlier extraction from being mistaken for evidence from this file. Rendering the whole page to PNG would reproduce the visible cover.
+1. **Create a clean destination.** Run `out=$(mktemp -d)` and then `printf '%s\n' "$out"`. You should see a new directory path. If it is blank, stop and check the error from mktemp. A fresh folder keeps previous extraction results out of this comparison.
+2. **Extract the stored images.** Run `pdfimages -png Repdf.pdf "$out/image"`. The last argument is a filename prefix. The tool adds a sequence number and extension, so you might see a file named `image-000.png`. It reads individual image objects without drawing the rest of the page on top.
+3. **Identify the right object.** Run `ls -lh "$out"` and compare the numbered files with the earlier inventory. Look for the QR corner markers. A mostly blank file could be a mask, and the first numbered file could be a logo.
+4. **Compare the covered area.** Open the PDF and the candidate PNG side by side. Orient them using the three large corner markers. Compare the squares inside the exact region covered in the PDF. A complete pattern there is direct evidence that those pixels survived in the stored object.
 
 ## 4. Decode locally and check the result
 
@@ -58,7 +55,9 @@ zbarimg "$out"/image-*.png
 sha256sum Repdf.pdf
 ```
 
-Match the final digest to the original. If several files contain symbols, run the decoder on each candidate separately to identify the source. Treat the decoded content as text and keep the room answer private. There is no need to upload the document to an online QR reader.
+Read the line beginning with `QR-Code:`. The characters after that prefix are the decoded data. If ZBar reports zero symbols, open the extracted PNG and check the border and corner markers before retrying. If the shell reports that it cannot find the file, run `printf '%s\n' "$out"` and confirm the folder still exists.
+
+Compare the hexadecimal digest with the value recorded in step 1. Matching digests show that extracting the images did not change the PDF. If several files contain symbols, run the decoder on each candidate separately to identify the source. Treat the decoded content as text and keep the room answer private. There is no need to upload the document to an online QR reader.
 
 ## Troubleshooting
 

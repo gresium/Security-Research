@@ -21,8 +21,10 @@ For every rule, write source, destination, direction, protocol/port, action, own
 
 **Practice scenario** · A first-match policy allows the office subnet before a narrower deny for one workstation.
 
-The broader rule accepts matching traffic first. The later rule never sees those new connections.
+1. Write the source address, destination, protocol and port beside the rule list. Use one new connection so existing state cannot explain the result.
+2. Read from the top and stop at the first rule matching every field. A broad subnet includes the individual workstation.
+3. Use an offline policy simulator to compare the workstation with an allowed neighbour. Record each matching rule ID before and after a proposed ordering change.
 
-**How to verify** · Use the policy simulator with source, destination, protocol and port. Compare matched rule IDs for the workstation and a permitted neighbour.
+**How to verify** · Initially both match the broad allow. The corrected order should deny only the intended workstation while preserving the neighbour’s access.
 
 [Back to Easy rooms](../README.md)

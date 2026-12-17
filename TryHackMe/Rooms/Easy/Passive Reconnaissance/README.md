@@ -24,8 +24,10 @@ For each public-data pivot, record exact domain/query, source, date, and result.
 
 **Practice scenario** · An archived certificate lists a hostname absent from today's approved asset list.
 
-The certificate documents a name at issuance. The service may have moved, expired or changed owners.
+1. Copy the certificate validity interval from the supplied archive. Keep the archive collection date separate because it may be much later.
+2. Compare the DNS name with the corresponding row in the historical asset register. Record the owner documented for that period.
+3. Check the retirement record and today's inventory. An expired certificate can remain searchable years after decommissioning.
 
-**How to verify** · Record issuance date and archive date separately. Compare with the owner’s inventory and label current operation unconfirmed.
+**How to verify** · Report historical use only. If ownership changed after issuance, explicitly separate the former owner from the current inventory.
 
 [Back to Easy rooms](../README.md)

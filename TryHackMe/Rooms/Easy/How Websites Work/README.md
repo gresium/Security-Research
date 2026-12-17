@@ -20,10 +20,12 @@ Open Developer Tools → Network, reload the room page, and inspect the first do
 
 ## Where a displayed price comes from
 
-**Practice scenario** · View Source shows an empty price field while the rendered page shows CHF 12.
+**Practice scenario** · The initial HTML contains an empty price span. A later response contains 12.5.
 
-Compare initial HTML, the Network response and the live DOM. JavaScript may populate the field after the document loads.
+1. Open the browser’s Network panel before reloading the exercise page. Select the document response and locate the price element to establish the initial state.
+2. Select Fetch/XHR and inspect the response containing the price. Compare the numeric value with the text in the Elements panel.
+3. Look at the request initiator and locate the rendering function. Formatting 12.5 as CHF 12.50 changes presentation while preserving the amount.
 
-**How to verify** · Identify which response supplied 12 and where currency formatting occurred. A screenshot only captures the final display.
+**How to verify** · If the price already appears in the document response, the server supplied it initially. An empty Fetch/XHR list alone cannot prove there was no JavaScript.
 
 [Back to Easy rooms](../README.md)

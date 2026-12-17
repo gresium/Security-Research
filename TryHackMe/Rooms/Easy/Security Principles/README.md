@@ -50,8 +50,10 @@ Perfect security is not attainable. The practical goal is to understand the adve
 
 **Practice scenario** · A developer can submit, approve and deploy the same production change.
 
-An accidental or malicious change can pass every stage under one identity. A second reviewer reduces that risk only if the system enforces independence.
+1. Locate a deployment record and identify the human submitter, reviewer and release approver. Expand service-account actions to the initiating identity where possible.
+2. Compare the three IDs. Different workflow buttons can still represent one person acting under several permissions.
+3. Check whether the approval applies to the deployed commit. A later code change can make an earlier review irrelevant.
 
-**How to verify** · Check an audit trail for distinct submitter and approver IDs. Include emergency changes in the review.
+**How to verify** · A distinct reviewer approving the released revision supports separation of duties. A shared account leaves independence unverified.
 
 [Back to Easy rooms](../README.md)

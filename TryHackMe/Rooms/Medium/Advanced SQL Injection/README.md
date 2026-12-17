@@ -33,8 +33,10 @@ Save the request, parameter, test condition, response or callback evidence, and 
 
 **Practice scenario** · A report binds the customer ID but builds the sort column from a request field.
 
-A column name is SQL structure. Ordinary value placeholders generally cannot stand in for identifiers.
+1. Mark every dynamic part of the report query. Separate the customer value from column names and sort direction because they have different grammatical roles.
+2. Check that the customer ID uses a bound parameter. Trace each allowed sort label to a constant column expression chosen by the application.
+3. Read the tests for an approved label, an unknown label and a missing direction. Confirm the fallback is fixed and documented.
 
-**How to verify** · Map supported sort labels to fixed columns and directions. Verify unsupported labels are rejected or mapped to a documented default.
+**How to verify** · A bound customer value protects one position. The sort expression still needs its own controlled mapping to prevent unexpected query structure.
 
 [Back to Medium rooms](../README.md)

@@ -46,8 +46,10 @@ Check Windows Update status, install or confirm the room's required updates, and
 
 **Practice scenario** · A workstation setting looks correct until the next policy refresh.
 
-A centrally managed policy may overwrite a local preference. The visible value immediately after editing can be temporary.
+1. Record the local value and time immediately after the change. Read the applied computer policy separately from the user policy.
+2. After the next scheduled refresh compare the effective setting and the winning policy source. A higher-priority policy can restore the previous value.
+3. Review the centrally approved configuration and verify any correction on a pilot device through another refresh cycle.
 
-**How to verify** · Compare effective policy and winning policy source before and after refresh. Apply the correction at the controlling layer and check a pilot workstation.
+**How to verify** · A value that survives a refresh is stronger evidence than a screenshot taken immediately after editing. If it changes only after restart, review startup configuration.
 
 [Back to Easy rooms](../README.md)

@@ -22,8 +22,10 @@ Check data source and field extraction before writing a query. Use a bounded tim
 
 **Practice scenario** · A scheduled search runs at 10:05 for the previous five minutes. An event from 10:03 arrives at 10:07.
 
-The first run cannot see it and a second run starting at 10:05 excludes its event time.
+1. Draw the first event-time window from 10:00 inclusive to 10:05 exclusive. Place the 10:03 event inside it and its arrival at 10:07 outside it.
+2. Draw the next window from 10:05 to 10:10. The event is now stored but its original timestamp falls before the new window.
+3. Model a ten-minute lookback at 10:10 and deduplicate by stable event ID. Compare the number of alerts with the number of unique events.
 
-**How to verify** · Measure ingestion delay and use overlapping windows with deduplication by stable event ID. Check the late event appears once.
+**How to verify** · The delayed event should now appear once. If it fires twice, check whether the deduplication key changes between scheduled runs.
 
 [Back to Easy rooms](../README.md)

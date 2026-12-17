@@ -22,8 +22,10 @@ Write each query in stages: select columns, choose a table, add one WHERE condit
 
 **Practice scenario** · A table has three tickets. Two have an assigned agent and one has NULL.
 
-COUNT(*) returns 3 while COUNT(agent) returns 2. An empty string would count as a value.
+1. Use a scratch table or a CTE containing `('A'), ('B'), (NULL)` as three agent values. NULL represents missing data.
+2. Run `WITH tickets(agent) AS (VALUES ('A'),('B'),(NULL)) SELECT COUNT(*), COUNT(agent) FROM tickets` in SQLite. Compare the two columns.
+3. Replace NULL with an empty string in the example. The field now has a stored value even though the display looks blank.
 
-**How to verify** · Use `SELECT COUNT(*), COUNT(agent) FROM tickets` on the example schema. Explain the difference before reporting workload.
+**How to verify** · Expect 3 and 2 initially, then 3 and 3. The difference counts missing values only when missing entries are stored as NULL.
 
 [Back to Easy rooms](../README.md)

@@ -62,8 +62,10 @@ Nmap output, module and option selection, proof of the established and elevated 
 
 **Practice scenario** · An inventory lists SMB on a Windows machine associated with the Blue exercise.
 
-An SMB listener alone cannot establish MS17-010 exposure. The OS build, enabled protocol versions and installed fixes matter.
+1. Read the Windows edition, build and installed update list from the supplied host inventory. A service label cannot identify an installed fix.
+2. Match that build to the organisation’s MS17-010 remediation record. Account for superseding cumulative updates when the original update number is absent.
+3. Check the effective SMB settings and required restart status. Compare legacy dependencies with the migration plan before retiring older protocols.
 
-**How to verify** · Compare the build with the applicable update record and verify the effective SMB configuration after restart. Record any legacy dependency that delays retirement.
+**How to verify** · The evidence should state patch status and protocol status separately. An active SMB listener is compatible with a patched machine.
 
 [Back to Easy rooms](../README.md)

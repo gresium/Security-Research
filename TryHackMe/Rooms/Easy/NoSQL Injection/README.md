@@ -41,8 +41,10 @@ The weakness is not “MongoDB is insecure”; it is unsafe construction of data
 
 **Practice scenario** · An API expects a string account name but the JSON parser accepts a nested object.
 
-Document databases can interpret structured values as query expressions. The application should construct its own query from validated scalar data.
+1. Read the API schema for the account-name field. Write down the permitted JSON type and whether missing values are allowed.
+2. Inspect the validation boundary between the JSON parser and the database layer. Successful parsing establishes syntax only.
+3. In the unit-test report compare an ordinary string with object, array and null fixtures. Check the mock driver’s call count for rejected inputs.
 
-**How to verify** · Check schema rejection of objects, arrays and null. Confirm invalid input never reaches the database driver and ordinary names still work.
+**How to verify** · A rejected input should produce a validation error and zero database calls. A later driver error indicates validation occurred too late.
 
 [Back to Easy rooms](../README.md)

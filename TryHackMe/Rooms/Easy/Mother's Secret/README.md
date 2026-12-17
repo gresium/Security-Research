@@ -31,8 +31,10 @@ The room overview and lab setup are publicly visible, but its detailed tasks are
 
 **Practice scenario** · The MU-TH-UR interface hides a function after a role change.
 
-The interface explains what the operator can see. The server handler determines what the operator can do.
+1. Locate the hidden control in the supplied interface code. Record the role condition that decides whether the user sees it.
+2. Trace the associated application action to the server handler. Identify where the server obtains the identity used in its permission decision.
+3. Compare that decision with existing application audit events for the role. A hidden control only documents presentation behaviour.
 
-**How to verify** · Match the UI action to its handler in the supplied code. Document the identity source, permission check and corresponding runtime evidence.
+**How to verify** · If server enforcement cannot be verified, document the UI restriction and the remaining evidence gap separately.
 
 [Back to Easy rooms](../README.md)

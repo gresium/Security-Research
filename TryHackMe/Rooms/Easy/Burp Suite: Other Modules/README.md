@@ -21,8 +21,10 @@ Use Decoder for known encoding transformations, Comparer to isolate differences 
 
 **Practice scenario** · Two saved responses differ throughout a long encoded field.
 
-A small change in the underlying data can alter several encoded characters. Burp Comparer can show the first differing byte.
+1. Load two redacted, saved response fields into Comparer. Use the byte view first so whitespace and line endings remain visible.
+2. In Decoder apply the same known encoding reversal to both copies. Save the intermediate values because transformations can obscure the original difference.
+3. Compare the decoded field names, lengths and values. A time field can change on every response while the business data remains identical.
 
-**How to verify** · In Decoder preserve both original values and apply the same transformation. Compare decoded structure before interpreting the difference.
+**How to verify** · If only the timestamp differs, the original encoded difference is explained. If decoding fails on one side, check padding and truncation first.
 
 [Back to Easy rooms](../README.md)

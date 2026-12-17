@@ -86,8 +86,10 @@ For each answer, record the command, interface or file, filter expression, and p
 
 **Practice scenario** · A saved capture reports 1,514 bytes on the wire and 96 bytes captured.
 
-Only the leading 96 bytes are available. A more verbose display cannot restore the missing payload.
+1. Read the saved capture with `tcpdump -nn -r sample.pcap -c 5`. Numeric output preserves the actual addresses and ports without local name substitutions.
+2. Select the same frame in Wireshark. Expand Frame and compare frame length with capture length. These describe different boundaries.
+3. Subtract 96 from 1,514. The difference is the number of bytes unavailable from this recorded frame.
 
-**How to verify** · Read an offline file with `tcpdump -nn -r sample.pcap -c 5`. Compare captured and original lengths before claiming data was absent.
+**How to verify** · 1,418 bytes were omitted. Increasing display verbosity cannot recover them. Check whether other frames stop at the same capture length.
 
 [Back to Easy rooms](../README.md)

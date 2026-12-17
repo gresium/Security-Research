@@ -49,10 +49,12 @@ Do not rely on hiding URLs. Require server-side authentication and authorization
 
 ## Who approved the transfer?
 
-**Practice scenario** · A customer sees a positive balance after a deposit. The balance alone says nothing about who authorised it.
+**Practice scenario** · Opening balance −1,250 · deposit 2,000 · closing balance 750
 
-Match the ledger entry to the authenticated actor, target account and operation. Account 8881 identifies the destination.
+1. Write the opening balance with its minus sign. Add the deposit once. This checks whether the displayed change is arithmetically consistent.
+2. Compare the account on the receipt with the account on the ledger. A correct total on another account would be irrelevant.
+3. Find the actor and approval decision in the audit trail. The recipient alone cannot establish who approved the money movement.
 
-**How to verify** · In a corrected design a customer request leaves the ledger unchanged. An approved staff transaction creates exactly one entry.
+**How to verify** · The expected balance is 750. If the page shows 2,750, check for two entries with different transaction IDs before blaming the display.
 
 [Back to Easy rooms](../README.md)

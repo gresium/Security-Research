@@ -19,10 +19,12 @@ Inspect the string's character set and shape: Base64 commonly uses a restricted 
 
 ## Counting characters versus bytes
 
-**Practice scenario** · A file contains just é as the single code point U+00E9.
+**Practice scenario** · Python strings "é" and "e\u0301"
 
-UTF-8 stores it as C3 A9. A visually identical e followed by a combining accent uses different bytes.
+1. In Python set `a="é"` and `b="e\u0301"`. Compare `len(a), len(b)` to count code points in these strings.
+2. Print `a.encode().hex(), b.encode().hex()`. The default UTF-8 representation reveals why identical-looking text can have different digests.
+3. Run `import unicodedata as u` then `a == u.normalize("NFC", b)`. Normalisation makes the comparison explicit while leaving the originals intact.
 
-**How to verify** · Compare code points and byte counts before explaining a hash mismatch. Preserve the original before normalising text.
+**How to verify** · The lengths are 1 and 2. The bytes are c3a9 and 65cc81. If both look identical in the terminal, trust the hexadecimal comparison.
 
 [Back to Easy rooms](../README.md)

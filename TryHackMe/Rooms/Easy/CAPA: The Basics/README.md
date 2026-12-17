@@ -21,8 +21,10 @@ Record sample SHA-256 and file type, then run capa against the supplied executab
 
 **Practice scenario** · A static report identifies file creation and HTTP communication in a sample.
 
-The matching functions may live in unused library code. A rule match indicates possible behaviour.
+1. Open the saved CAPA report and select one capability. Record the rule name and matching function address so the finding can be revisited.
+2. Inspect the lower-level features behind that rule. Shared library code can satisfy a rule without being used by the main program.
+3. Compare each predicted behaviour with existing sandbox events. Match file paths or network destinations rather than relying on the category alone.
 
-**How to verify** · Open the supporting rule locations and compare them with isolated execution logs if available. Label each capability observed or inferred.
+**How to verify** · Mark a matching file event observed. Keep HTTP communication as a possible capability if no corresponding traffic was captured.
 
 [Back to Easy rooms](../README.md)

@@ -59,10 +59,12 @@ For each answer, save the command and the output that proves it. In particular, 
 
 ## Missing entries in a holiday log
 
-**Practice scenario** · A handover mentions a hidden note. The ordinary directory listing looks empty.
+**Practice scenario** · A holiday login report is missing entries. Three log rows contain Failed password. Two share the same source address.
 
-Compare `pwd` and `ls -la` in the exercise directory. Leading dots affect listing visibility while permissions govern access.
+1. Run `grep -n 'Failed password' auth.log` in the directory containing the exercise log. Line numbers let you return to the raw evidence.
+2. Run `grep -c 'Failed password' auth.log`. This counts matching lines. Compare with the first listing to confirm one event per line.
+3. Underline the address following from on each matching line. Count distinct addresses separately because one client can retry.
 
-**How to verify** · Distinguish a missing file from a file you can list but cannot read. Keep the exact error and current directory together.
+**How to verify** · Three failures from two addresses answer different questions. If grep reports a missing file, compare pwd with the directory containing auth.log before changing the pattern.
 
 [Back to Easy rooms](../README.md)

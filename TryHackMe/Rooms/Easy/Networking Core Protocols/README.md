@@ -30,8 +30,10 @@ For each protocol, note its purpose, transport, common port, message type, and w
 
 **Practice scenario** · A client has a lease and reaches its gateway but cannot resolve names.
 
-Inspect the DHCP ACK for router option 3 and DNS option 6. A valid address does not guarantee a usable resolver.
+1. Open the DHCP ACK in the capture and expand the options. Record the assigned address, mask, router and DNS server separately. Each field answers a different part of the connectivity question.
+2. Apply `dns.flags.response == 0` and compare the destination of a conventional DNS query with option 6. A local stub or VPN can change the actual path.
+3. Match the transaction ID and endpoints to a reply. Read the response code before treating all failures alike.
 
-**How to verify** · Match the assigned resolver to the destination of the first DNS query. Check whether a reply arrived and its response code.
+**How to verify** · NXDOMAIN is a reply from a resolver. A timeout means no matching reply was seen within the observed window. Check capture location before assuming the server failed.
 
 [Back to Easy rooms](../README.md)

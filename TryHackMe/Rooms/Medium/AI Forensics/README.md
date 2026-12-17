@@ -21,8 +21,10 @@ AI can accelerate search and summarization but may omit context or hallucinate. 
 
 **Practice scenario** · An AI summary says a user launched an executable at 14:03. The cited record only shows file creation.
 
-Creation establishes that a file appeared. Execution requires process evidence, and attribution requires an identity linked to that process.
+1. Split the generated sentence into three claims about file existence, execution and user attribution. Assign a source record to each claim.
+2. Open the referenced event and inspect its event type. File creation proves a write. A process-start record is needed to support execution.
+3. Compare the executable path, device, time and account on any matching process event. A service identity may differ from the interactive user.
 
-**How to verify** · Find a process event with matching path, time and user context. If absent, revise the handover to describe file creation and leave execution unresolved.
+**How to verify** · If only creation is documented, report that the file appeared at 14:03. Leave execution and the person responsible unconfirmed.
 
 [Back to Medium rooms](../README.md)

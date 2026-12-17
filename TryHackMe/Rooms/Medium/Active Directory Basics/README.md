@@ -34,8 +34,10 @@ For each question, identify whether it asks for a directory object, a management
 
 **Practice scenario** · A user can read a share despite being absent from its access group’s direct member list.
 
-A departmental group can be nested inside the resource group. Effective access also depends on share and NTFS permissions.
+1. Start with the user’s direct groups. Trace each parent membership until reaching the group named on the resource. Preserve the intermediate names to explain inherited access.
+2. Compare the share permission with the NTFS effective access result for that user. A remote operation must satisfy both layers.
+3. Check whether group membership changed after the current logon token was issued. Review a fresh access decision after normal policy propagation.
 
-**How to verify** · Trace user to departmental group to resource group. Compare both permission sets and check when the user’s access token was issued.
+**How to verify** · No direct membership can coexist with legitimate nested access. If the two permission layers disagree, record which one limits the requested operation.
 
 [Back to Medium rooms](../README.md)

@@ -24,8 +24,10 @@ Resolve candidates and record A/AAAA/CNAME data, then request the site with the 
 
 **Practice scenario** · Three names in an inventory point to the same CDN hostname.
 
-A shared delivery service can front unrelated applications. Counting names, addresses and applications gives different totals.
+1. Write each inventory entry as name → alias → delivery service. Keep the original name even when multiple rows converge on one target.
+2. Compare deployment identifiers and owners for each row. A shared edge can route by hostname to independent applications.
+3. Count distinct names, distinct alias targets and confirmed application IDs in separate columns. The purpose of the inventory determines the useful count.
 
-**How to verify** · Keep one row per name with its alias target, observation date and owner. Confirm ownership from deployment records.
+**How to verify** · Three names and one CDN target do not establish the application count. Mark it unknown when deployment ownership is unavailable.
 
 [Back to Easy rooms](../README.md)

@@ -19,10 +19,12 @@ For each room scenario, state the device's primary function, data sensitivity, n
 
 ## Selecting a device for a sensor
 
-**Practice scenario** · A battery-powered sensor samples once per minute and sends a few bytes.
+**Practice scenario** · 16 bytes per sample · one sample every 30 seconds · 24 hours offline
 
-A microcontroller can sleep between samples. A general-purpose computer adds features and power costs that may be unnecessary.
+1. Convert one day into seconds with 24 × 60 × 60. Use the same unit as the sample interval before dividing.
+2. Divide 86,400 by 30 and multiply the sample count by 16. This gives payload bytes before timestamps or framing.
+3. Add a four-byte timestamp to every record and recompute. Compare against 64 KiB using 1,024 bytes per KiB.
 
-**How to verify** · Calculate 1,440 samples per day. At 16 bytes each the raw daily buffer is 23,040 bytes before metadata.
+**How to verify** · 2,880 samples require 57,600 bytes with timestamps. A 65,536-byte buffer leaves 7,936 bytes for overhead. Check whether the device also stores other data there. Compare this requirement with usable device memory before selecting the controller.
 
 [Back to Easy rooms](../README.md)

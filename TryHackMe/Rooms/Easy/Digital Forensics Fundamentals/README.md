@@ -21,8 +21,10 @@ Record acquisition source, examiner, timestamp, and tool/version. Hash the origi
 
 **Practice scenario** · A copied document has a creation time later than its modification time.
 
-A copy operation can create a new filesystem entry while preserving the source modification timestamp.
+1. Record the original and copied file paths, filesystem types and timezones. Different tools may display local time or UTC.
+2. Compare content hashes before interpreting the times. Matching bytes support a copy explanation even if metadata differs.
+3. Place source modification, copy operation and destination creation on one timeline. Check whether the copying tool preserves modification time.
 
-**How to verify** · Compare source and destination hashes, time zones and copy records. Distinguish original content history from destination metadata.
+**How to verify** · A copy made today can legitimately retain yesterday’s modification time. Without source metadata, leave the copy history provisional.
 
 [Back to Easy rooms](../README.md)

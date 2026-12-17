@@ -22,8 +22,10 @@ Use a tiny script to print variable values before and after a condition or loop.
 
 **Practice scenario** · A loop over range(1, 4) produces three values.
 
-Python includes 1 and stops before 4. The running totals are 1, 3 and 6.
+1. In Python evaluate `list(range(1, 4))`. Expanding the range exposes its actual members before any calculation.
+2. Set `total = 0`. For each value add it to total and write the new total in a second column. This separates the current item from accumulated state.
+3. Compare the last value with `sum(range(1, 4))`. Change only the stop value to 5 and predict the extra contribution.
 
-**How to verify** · Write down the loop variable and accumulator after each iteration. Repeat with range(1, 1) to check the empty case.
+**How to verify** · The totals are 1, 3 and 6. Including 4 raises the sum to 10. A total of 3 often means the accumulator was reset inside the loop.
 
 [Back to Easy rooms](../README.md)

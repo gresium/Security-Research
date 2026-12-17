@@ -19,8 +19,10 @@ For each issue, record stage, security activity, owner, evidence, and verificati
 
 **Practice scenario** · A requirement says only project owners may export records.
 
-The design needs an owner check. Implementation must enforce it at export time and tests must cover non-owners.
+1. Rewrite the requirement as an expected decision for the owner, an unrelated user and an anonymous visitor. Specify which project the decision applies to.
+2. Map each decision to a policy function and a corresponding automated test. Include loss of ownership between requesting and collecting an export.
+3. Match the test run to the release revision. Review the production event that records rejected exports without retaining exported data.
 
-**How to verify** · Link the requirement to the policy function, a negative test and the release result. Define a monitoring event for denied exports.
+**How to verify** · A passing owner test proves only the allowed path. Release evidence also needs denied cases against the deployed revision.
 
 [Back to Medium rooms](../README.md)

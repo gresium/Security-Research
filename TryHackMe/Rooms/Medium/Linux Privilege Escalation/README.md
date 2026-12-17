@@ -31,8 +31,10 @@ Keep a record of the exact enumeration command, finding, proof of exploitability
 
 **Practice scenario** · A scheduled task runs as root and reads a configuration file maintained by another team.
 
-The effective trust boundary includes every input the privileged job interprets. File ownership alone may hide group or directory permissions.
+1. Identify the maintenance job’s effective account from its service definition. Record the configuration files it is designed to load.
+2. Compare the approved change owners with effective write permissions on those files and their parent directories. A directory can govern replacement independently of file contents.
+3. Review the corrected access policy against a normal maintenance run. Confirm the job can read the configuration while changes remain limited to its maintainers.
 
-**How to verify** · Review the service identity, file ACLs and parent directory ownership. Restrict change rights and verify the scheduled task still completes.
+**How to verify** · A root-owned file alone cannot establish control of its replacement. Include the directory policy and the authorised update process in the review.
 
 [Back to Medium rooms](../README.md)

@@ -24,8 +24,10 @@ Record the baseline response for a random nonexistent path first. If it returns 
 
 **Practice scenario** · A saved report lists hundreds of pages returning 200 with nearly identical lengths.
 
-A site can serve its home page or a branded error for every unknown route. Dynamic timestamps can change the length slightly.
+1. Group the existing report by status, response length and page title. Separate redirects before comparing returned page bodies.
+2. Compare each group with the saved fallback page after excluding changing timestamps. A common template can make different paths appear identical.
+3. Check the application route inventory for the remaining distinct page types. This links a response to a maintained resource.
 
-**How to verify** · Compare titles, canonical links and stable body text with a known error sample. Count distinct resources separately from successful status codes.
+**How to verify** · If 100 rows all render the same fallback template, report 100 responses and one observed template. Do not infer 100 pages.
 
 [Back to Easy rooms](../README.md)

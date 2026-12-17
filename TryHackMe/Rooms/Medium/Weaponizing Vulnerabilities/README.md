@@ -42,8 +42,10 @@ Describe the vulnerability, preconditions, reproducible evidence, impact, and co
 
 **Practice scenario** · A lab report links a vulnerable component, an application error and a claimed privilege change.
 
-Each transition needs its own evidence. A crash supports an availability finding while a privilege change requires an independently verified identity or permission change.
+1. Draw three boxes for the component, the observed failure and the claimed privilege change. Place one specific evidence reference under each box.
+2. Compare the application error with service availability records. A single error response and a sustained outage have different consequences.
+3. Review the before-and-after identity or permission records. Only a confirmed change supports a privilege impact claim.
 
-**How to verify** · Mark each link confirmed, inferred or missing. Report the strongest supported impact and map the corrective control to the earliest confirmed failure.
+**How to verify** · If the evidence ends at an application error, report that boundary. Document the supported remediation and identify the missing evidence without presenting an unverified chain as fact.
 
 [Back to Medium rooms](../README.md)

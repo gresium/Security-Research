@@ -41,8 +41,10 @@ Keep definitions for AI, ML, deep learning, neural network, model, training data
 
 **Practice scenario** · A classifier labels all 100 messages benign. Only four were actually malicious.
 
-Accuracy is 96%, yet recall for malicious messages is 0/4. No malicious message reached the review queue.
+1. Draw a two-by-two table with actual classes as rows and predictions as columns. Enter four malicious and 96 benign messages in the predicted-benign column.
+2. Read off 96 true negatives, four false negatives and zero positive predictions. Calculate accuracy as 96 divided by 100.
+3. Calculate malicious recall as zero divided by four. For precision the denominator is zero because no positive predictions were made.
 
-**How to verify** · Write the confusion matrix with 96 true negatives and four false negatives. Precision for the positive class has a zero denominator.
+**How to verify** · Accuracy is 96% and malicious recall is 0%. If software reports precision as zero, note the convention used for the zero denominator.
 
 [Back to Easy rooms](../README.md)

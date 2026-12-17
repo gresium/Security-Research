@@ -30,8 +30,10 @@ The application lets untrusted input select a server-side resource. Replace raw 
 
 **Practice scenario** · The application displays its normal header and footer but the central panel is empty.
 
-The outer page can finish with HTTP 200 even when the server-side include fails. A blank panel may also represent a valid empty result.
+1. Compare the initial HTML response with the live DOM. An empty panel in both views suggests a different failure from content removed after page load.
+2. Use the request ID to find the server’s template selection and render result. Separate template lookup failures from data queries returning zero rows.
+3. Compare the expected template identifier with the application’s approved mapping. Review the configured fallback and its error logging.
 
-**How to verify** · Match the request ID to template lookup logs. Compare selected template, resolved resource and render result before attributing the cause.
+**How to verify** · A 200 status confirms delivery of the outer page. A missing-template event explains a blank panel only when it belongs to that same request.
 
 [Back to Medium rooms](../README.md)

@@ -19,8 +19,10 @@ For a scenario, record user, role, resource, requested action, policy decision, 
 
 **Practice scenario** · An employee moves from payroll to support but still sees payroll reports.
 
-The old entitlement may come from a nested group, a direct grant or a session issued before the change.
+1. Open the user’s effective membership report and trace each payroll grant back through parent groups. Include direct assignments too.
+2. Compare membership changes with the transfer date and the session issue time. An older session may still carry former entitlements.
+3. Review a fresh access decision for payroll and another for support. A successful removal should preserve the new role’s intended access.
 
-**How to verify** · Trace the effective permission back to its source. Verify payroll access is removed and support access still works after session refresh.
+**How to verify** · If payroll access persists, distinguish a direct grant from stale application authorisation before changing additional groups.
 
 [Back to Easy rooms](../README.md)

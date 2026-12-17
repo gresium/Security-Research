@@ -20,10 +20,12 @@ For each captured exchange, start at the request line, then inspect Host, method
 
 ## Following a redirect
 
-**Practice scenario** · A form submission returns 303 and the browser displays a 200 page.
+**Practice scenario** · POST /profile → 303 Location /account · GET /account → 200
 
-The 303 supplies a Location. The browser retrieves that destination separately, usually with GET.
+1. Enable Preserve log in the Network panel before the normal form submission. Otherwise navigation may clear the first request.
+2. Select the POST row and inspect Response Headers → Location. This identifies where the browser was directed.
+3. Select the following document row and compare its method and request URL with the Location value. Check whether it came from cache.
 
-**How to verify** · Preserve the Network log and record method, URL and status for both rows. Check which response set the session cookie.
+**How to verify** · The POST returned 303 and the GET returned 200. If asked for the submission status, use the first row even though the final page looks successful.
 
 [Back to Easy rooms](../README.md)

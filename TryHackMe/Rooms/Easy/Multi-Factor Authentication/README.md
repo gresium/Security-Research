@@ -21,8 +21,10 @@ Test enrollment, login, factor change, lost-device recovery, and account reset a
 
 **Practice scenario** · A service asks for a password and then a memorised PIN.
 
-Both steps rely on knowledge. A registered device holding a private key adds a possession factor.
+1. List the proofs the user supplies at each screen. Name the factor category for each rather than counting the number of prompts.
+2. Classify a password and a remembered PIN as knowledge. Compare this with a registered security key whose possession is verified cryptographically.
+3. Review the recovery policy to see which proofs can replace a lost factor. A weak recovery channel can reduce effective protection.
 
-**How to verify** · Classify the primary login and recovery flow separately. Check whether the help desk can reset both factors using a single weak proof.
+**How to verify** · Both original prompts are knowledge checks. Adding a separately verified possession factor changes the factor count.
 
 [Back to Easy rooms](../README.md)

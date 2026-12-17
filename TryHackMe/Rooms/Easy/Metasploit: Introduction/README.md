@@ -22,8 +22,10 @@ Search for the service/vulnerability, read the module description, and verify af
 
 **Practice scenario** · An exported lab report lists a module, a target and a completed job.
 
-Completion means the job finished. The result might be an error, an inconclusive check or a confirmed observation.
+1. Find the job start and completion times in the exported report. Establish the time window before comparing host records.
+2. Read the final result message and any error details. A completed job can finish with a rejected action or an unmet prerequisite.
+3. Match the timestamp and host to the independent event log. Only describe a state change when there is evidence for it.
 
-**How to verify** · Separate the module's purpose, its result message and independent host evidence. Record missing prerequisites as unknown.
+**How to verify** · When the job ends without an outcome and telemetry is missing, mark the result inconclusive. Avoid interpreting completion as proof of impact.
 
 [Back to Easy rooms](../README.md)

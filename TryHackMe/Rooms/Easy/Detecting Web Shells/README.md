@@ -27,7 +27,15 @@ head -n 2 access.log
 awk -F'"' '{split($2,r," "); if (r[1]=="PUT") print $0}' access.log
 ```
 
-The second command selects the HTTP method itself. A plain text search for PUT can also match a URL or browser identifier. Keep the complete lines for timestamps and response codes.
+For example, compare these three request lines from a synthetic log.
+
+`PUT /media/a.php HTTP/1.1 → 201 · GET /help?topic=PUT HTTP/1.1 → 200 · PUT /media/a.php HTTP/1.1 → 204`
+
+1. In the original log, locate the first quoted field. Split that field into method, target and protocol. This isolates the verb from any text in the URL.
+2. Keep only rows whose first token equals PUT. Count those rows before grouping paths because a repeated write still counts as a request.
+3. Group by target and order each group by timestamp. Compare the two responses with file modification records to distinguish reported creation from subsequent changes.
+
+**How to verify** · Two PUT requests involve one distinct target. Three matches suggest a whole-line search. One match suggests you counted unique paths too early.
 
 ### Which PHP paths were requested?
 

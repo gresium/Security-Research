@@ -18,8 +18,10 @@ Report finding, evidence, confidence, impact, and remediation. SAST can find ris
 
 **Practice scenario** · A scanner flags a request value passed to a database helper.
 
-The helper may bind a value safely or assemble query text internally. The call site alone cannot resolve the finding.
+1. Open the referenced line and identify the external input variable. Follow its name through function parameters until you reach the database helper.
+2. Read the helper implementation. Distinguish a fixed query with a separate parameter collection from text assembled before the driver call.
+3. Record the final driver method and binding location. Check a regression test that asserts the statement remains constant as values change.
 
-**How to verify** · Trace source, transformations and final database API. Cite the binding location or unsafe construction and add a regression test for that path.
+**How to verify** · A binding visible at the final call supports safe handling of that value. If the helper implementation is unavailable, keep the finding unresolved.
 
 [Back to Medium rooms](../README.md)

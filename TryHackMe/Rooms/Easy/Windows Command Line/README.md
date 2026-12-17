@@ -21,8 +21,10 @@ When connecting remotely, distinguish the SSH client on the AttackBox from the W
 
 **Practice scenario** · A search for app returns several lines in a process listing.
 
-Use `tasklist /FI "IMAGENAME eq notepad.exe"` for an exact image-name example. Two rows can represent two separate instances.
+1. Run `tasklist` in Command Prompt and locate the Image Name, PID and Session columns. A text match anywhere in a row can include unrelated processes.
+2. With Notepad open, run `tasklist /FI "IMAGENAME eq notepad.exe"`. The filter asks Windows for an exact executable name rather than matching a substring.
+3. Run `tasklist /FI "IMAGENAME eq notepad.exe" /FO CSV` to compare the same rows in a structured format. Keep each PID paired with its session.
 
-**How to verify** · Compare PIDs and session IDs. A window title alone cannot tell which process produced a logged event.
+**How to verify** · Multiple PIDs indicate separate processes. A single process may host several tabs, so a window count can differ.
 
 [Back to Easy rooms](../README.md)

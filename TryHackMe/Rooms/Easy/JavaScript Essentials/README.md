@@ -21,8 +21,10 @@ In the browser console, inspect the value's type and source before testing it. F
 
 **Practice scenario** · A form supplies the string '10' and the code adds 5.
 
-JavaScript concatenates when one operand here is a string. Number('10') + 5 produces 15.
+1. In a local JavaScript console set `const value = '10'` and inspect `typeof value`. Quotation marks make this a string.
+2. Compare `value + 5` with `Number(value) + 5`. The operator sees different operand types even though the visible digits are unchanged.
+3. Check `Number('')` and `Number('abc')`. Reject blank text before converting and check Number.isFinite afterwards.
 
-**How to verify** · Inspect typeof before addition. Handle blank input explicitly because Number('') evaluates to zero.
+**How to verify** · The first pair produces '105' and 15. Blank input becomes zero while invalid letters produce NaN. Treating both as zero would hide invalid input.
 
 [Back to Easy rooms](../README.md)

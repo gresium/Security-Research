@@ -21,8 +21,10 @@ Before handling a sample, confirm VM snapshot, network isolation, and shared-fol
 
 **Practice scenario** · A sample has a PDF extension but the file identification utility reports a ZIP archive.
 
-Several document formats use ZIP containers. The result alone cannot distinguish a renamed archive from a structured document.
+1. Record the original digest and inspect a working copy in the isolated environment. The extension is a label supplied by the file creator.
+2. Compare the file identification result with the archive member listing. A ZIP container can be part of a legitimate document format.
+3. Look for coherent document structure such as a content-types manifest and application-specific folders. Avoid opening or running embedded content.
 
-**How to verify** · Record the original SHA-256 and inspect a copy’s member list in the isolated VM. Keep extraction paths separate from the original evidence.
+**How to verify** · A ZIP signature conflicts with an ordinary PDF expectation, but it does not identify the contents by itself. Preserve the discrepancy in your notes.
 
 [Back to Easy rooms](../README.md)

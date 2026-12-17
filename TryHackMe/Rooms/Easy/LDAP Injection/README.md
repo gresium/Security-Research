@@ -46,8 +46,10 @@ Injection occurs when untrusted input changes the structure of a directory filte
 
 **Practice scenario** · An employee surname contains parentheses and a directory search fails.
 
-LDAP search filters and distinguished names have different syntax. An encoder intended for one context may mishandle the other.
+1. Locate the directory API call in the supplied code. Determine whether the surname forms a search value or part of a distinguished name.
+2. Check which library routine handles that context. Filter values and directory names follow different escaping rules.
+3. Use the application’s unit tests with an ordinary surname and one containing parentheses. Compare the resulting record IDs with the fixture directory.
 
-**How to verify** · Trace the surname to the directory API. Use its filter-value handling and verify that a literal surname returns only the intended entry.
+**How to verify** · The intended literal name should resolve without a parse error. An empty result also warrants checking spelling, search base and test data.
 
 [Back to Easy rooms](../README.md)

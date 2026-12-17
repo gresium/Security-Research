@@ -19,10 +19,12 @@ Run the same basic task—identify the current user, list files, and print a var
 
 ## A command ran with no visible output
 
-**Practice scenario** · A job reports success but its terminal pane is empty.
+**Practice scenario** · A job reports zero visible lines yet produces a warning
 
-A process has separate streams for normal output and errors. A launcher may capture one stream and discard the other.
+1. In Bash run `printf 'ready\n'` followed by `printf 'warning\n' >&2`. Both appear on screen because the terminal receives both streams.
+2. Run `printf 'warning\n' >&2` again and immediately inspect `echo $?`. The number describes the printing operation, not the severity of its text.
+3. Compare the job runner’s stdout and stderr tabs. A panel that captures only stdout can hide a successful warning write.
 
-**How to verify** · Compare the exit status, captured streams and process owner. Treat terminal interactivity and account privileges as separate observations.
+**How to verify** · The warning prints and the example status is normally zero. A blank output panel alone cannot establish that a command failed.
 
 [Back to Easy rooms](../README.md)

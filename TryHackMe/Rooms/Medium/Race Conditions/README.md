@@ -30,8 +30,10 @@ Avoid privileged check-then-use logic on attacker-controlled paths. Use file des
 
 **Practice scenario** · Two workers read one remaining seat. Both approve a booking and each writes zero.
 
-The final counter looks valid while the booking table contains two confirmations. Both decisions used the same stale value.
+1. Make two columns for worker A and worker B. Enter a read of one available seat in both columns before recording either write. This captures the shared starting state.
+2. Write each booking confirmation on its own row and then each assignment of zero. Count confirmed records separately from the remaining-seat field.
+3. Compare that sequence with a transaction that reserves a seat only when capacity remains and creates a confirmation only on success. The check and change must be indivisible.
 
-**How to verify** · Check confirmed bookings against original capacity. Require an atomic reservation decision and verify that only one confirmation can commit.
+**How to verify** · The faulty sequence creates two confirmations while showing zero remaining. The same principle explains why a file check must refer to the same object later used in walk, run and sprint.
 
 [Back to Medium rooms](../README.md)

@@ -21,8 +21,10 @@ Start with rule name, sensor location, timestamp, source/destination, protocol, 
 
 **Practice scenario** · A signature fires 30 times during one file transfer.
 
-A rule can match multiple packets or repeated application events. Alert count alone overstates the number of distinct incidents.
+1. Choose one alert and copy the signature ID, flow identifier and timestamp. Use these three fields to group related packet events.
+2. Count unique flows and compare their durations. Repeated matches inside one flow often describe a single transfer.
+3. Check endpoint or application records for transfer completion. A network signature alone cannot establish what happened to the file.
 
-**How to verify** · Group by flow ID, signature and time window. Compare transfer completion and endpoint evidence before assigning impact.
+**How to verify** · Thirty hits in one flow support thirty matches. They do not establish thirty transfers or infections.
 
 [Back to Easy rooms](../README.md)

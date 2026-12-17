@@ -28,10 +28,12 @@ In the room's authorized target, first identify the service and port involved, t
 
 ## Who initiated the connection?
 
-**Practice scenario** · Two hosts exchange shell traffic. Most bytes travel from the server to the workstation.
+**Practice scenario** · Frame 8 A→B SYN · 9 B→A SYN,ACK · 10 A→B ACK · 11 B→A data
 
-Byte counts describe data volume. The first TCP SYN without ACK identifies the initiator for an ordinary handshake.
+1. Open the saved conversation and sort by frame number. Sorting by packet length would destroy the sequence.
+2. Expand TCP flags on frame 8. A set SYN with ACK clear marks the opening request in this ordinary handshake.
+3. Check the reversed ports and acknowledgement in frame 9 before comparing the payload direction in frame 11. This ties the packets to the same connection.
 
-**How to verify** · Match the connection time and endpoint pair to process telemetry. If capture began midstream, mark initiation unknown.
+**How to verify** · A initiated the connection, although B sent the first payload. If recording starts at frame 11, initiation is unresolved. Connection direction alone cannot identify a shell.
 
 [Back to Easy rooms](../README.md)

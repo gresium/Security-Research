@@ -24,8 +24,10 @@ Before a probe, write down the question it answers: is the host reachable, which
 
 **Practice scenario** · A lab access log shows a single page request followed by requests for icons and stylesheets.
 
-Browsers automatically fetch dependencies. Raw request totals can overstate the number of deliberate user actions.
+1. Sort the supplied access log by timestamp. Mark the HTML request first and list the resources immediately following it.
+2. Compare the Referer field with the page URL and check which resources the saved HTML references. Normal browsers fetch dependencies automatically.
+3. Group related requests into one page load. Keep unrelated URLs separate even if they share a source address because many clients can share a gateway.
 
-**How to verify** · Group by time, client and referrer. Compare the sequence to the page's resource list before attributing intent.
+**How to verify** · A page plus three icons can produce four requests from one navigation. An absent Referer leaves the association uncertain.
 
 [Back to Easy rooms](../README.md)

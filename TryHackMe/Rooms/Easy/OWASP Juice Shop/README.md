@@ -24,8 +24,10 @@ For each challenge, read the objective and map it to a feature and vulnerability
 
 **Practice scenario** · A challenge badge appears after several actions in the shop.
 
-The badge confirms the training condition fired. It may be unclear which action changed the underlying state.
+1. Read the challenge description and write the intended business rule in one sentence. That gives a precise expected outcome.
+2. Order the recorded shop actions by time. Locate the last confirmed change to the relevant object before the badge appeared.
+3. Compare the object state before and after that action. A page refresh can display a badge earned earlier.
 
-**How to verify** · Match the challenge timestamp to the application event and affected object. Describe the server-side rule that would prevent the result.
+**How to verify** · Only attribute the result to a specific action when its event matches the change. Otherwise describe the sequence and leave the trigger uncertain.
 
 [Back to Easy rooms](../README.md)

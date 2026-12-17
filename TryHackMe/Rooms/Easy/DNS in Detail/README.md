@@ -19,10 +19,12 @@ Use `nslookup example.com` for a basic resolver query and `dig example.com A` or
 
 ## A name resolves differently on two devices
 
-**Practice scenario** · One device receives the previous address while another receives the replacement.
+**Practice scenario** · Two devices disagree after an address change. shop.example CNAME edge.example TTL 300 · edge.example A 192.0.2.7 TTL 60
 
-Compare resolver, query type and remaining TTL. A cached A record can coexist with a newer authoritative answer.
+1. In the saved DNS reply expand Queries and note the requested name and type. This gives the starting point for following aliases.
+2. Expand Answers. Follow the CNAME target to the A record whose owner matches it. The alias points to another name rather than an IP address.
+3. Write down both TTLs. After 70 seconds the cached address may require a refresh even when the alias remains valid.
 
-**How to verify** · Repeat after expiry using the same resolver. Separate a missing name from an existing name with no AAAA record.
+**How to verify** · The example address is 192.0.2.7. If an answer contains only a CNAME, look for a subsequent lookup instead of treating the alias as an address. Compare both devices’ resolvers and remaining TTLs before treating the difference as an error.
 
 [Back to Easy rooms](../README.md)

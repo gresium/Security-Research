@@ -25,10 +25,12 @@ Correlate observations by timestamp, endpoint, and protocol. Explain what a resu
 
 ## A connected client still gets an error
 
-**Practice scenario** · The browser connects successfully and receives HTTP 503.
+**Practice scenario** · Client 503 request R8 · proxy R8 upstream timeout · application log has no R8
 
-The HTTP responder was reachable. A reverse proxy may still have failed to obtain a usable upstream response.
+1. Start with the browser response and copy the request ID and timestamp. An HTTP response establishes that some component replied.
+2. Search the proxy log for that exact ID. Compare upstream connect time with response time to distinguish setup from waiting for a reply.
+3. Check whether the application normally logs that identifier and whether nearby requests are present. Missing evidence has meaning only if collection worked.
 
-**How to verify** · Correlate the request ID across proxy and application logs. An absent application entry needs a logging coverage check.
+**How to verify** · The proxy recorded an upstream timeout. A missing application row alone cannot distinguish an unreachable service from incomplete application logging.
 
 [Back to Easy rooms](../README.md)

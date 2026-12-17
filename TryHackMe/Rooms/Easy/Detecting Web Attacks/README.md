@@ -97,10 +97,12 @@ Complete the final confirmation and check that the room progress reaches 100%.
 
 ## Finding the right response
 
-**Practice scenario** · A filter for /search returns zero rows. The access log instead contains /account/changeusername.php.
+**Practice scenario** · Frame 41 GET /account/changeusername.php?q=… → frame 46 · frame 48 GET /style.css → frame 50
 
-In Wireshark use `http.request.uri contains "changeusername.php"`. Select the relevant request and follow its response link if available. A request-only filter hides replies.
+1. Open the exercise capture and enter `http.request.uri contains "changeusername.php"` in the display filter. This matches the path even when parameters differ.
+2. Expand HTTP on the relevant request. Note the linked response frame and clear the filter. The response has no request URI, so the original filter hides it.
+3. Press Ctrl+G, enter the linked frame number and inspect the reassembled body. Match cells within one table row. A TCP stream can contain several replies.
 
-**How to verify** · If the body contains multiple tables, match the username and email within one row. Record both frame numbers and the capture name.
+**How to verify** · Frame 46 is the relevant reply here. If there is no link, follow the TCP stream and match the request in sequence. Never assume the next packet is the response.
 
 [Back to Easy rooms](../README.md)

@@ -32,8 +32,10 @@ For each task, keep the URL/parameter, the supplied test value, the response evi
 
 **Practice scenario** · The allowed directory is /srv/docs and the resolved file belongs to /srv/docs-old.
 
-A string prefix comparison accepts both names. Filesystem containment depends on complete path components and link resolution.
+1. Split the paths into directory components. The allowed location ends with docs while the comparison location ends with docs-old. A character prefix treats those names as equivalent.
+2. Compare the resolved path against the permitted root using the platform’s path-aware containment operation. Resolve links under the application’s documented policy.
+3. Review unit cases for the root itself, a legitimate child, a sibling and a symbolic link. Check whether the same validated resource is used at open time.
 
-**How to verify** · Use a path-aware containment check rooted at the intended directory. Include sibling directories and symbolic links in unit tests.
+**How to verify** · The sibling must fall outside the permitted directory. A prefix-only check would incorrectly accept it because both names share the same first characters.
 
 [Back to Medium rooms](../README.md)

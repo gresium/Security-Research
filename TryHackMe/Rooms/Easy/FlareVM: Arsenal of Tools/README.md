@@ -21,8 +21,10 @@ For a suspicious executable, start with hash/file type/metadata/strings. Use PE 
 
 **Practice scenario** · A static viewer shows very few readable strings despite a large file size.
 
-Encoding, compression and embedded resources can all reduce visible text. Sparse strings alone do not identify malware.
+1. Verify that the static tools opened the same file by comparing its digest. Similar names are insufficient when multiple samples exist.
+2. Compare ASCII and UTF-16 strings. Windows programs often store readable text in a representation that an ASCII-only view misses.
+3. Review the PE resource sizes, section layout and import summary. Large resources can explain file size independently of executable code.
 
-**How to verify** · Compare PE section sizes, resources and imports using static viewers. Record tool versions and the hash so observations refer to the same sample.
+**How to verify** · Document which view revealed text. Sparse results alone cannot determine whether the file is packed or malicious.
 
 [Back to Easy rooms](../README.md)

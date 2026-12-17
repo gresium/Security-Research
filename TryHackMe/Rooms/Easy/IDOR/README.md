@@ -24,8 +24,10 @@ Use two room accounts to establish which record belongs to each user. Capture ac
 
 **Practice scenario** · Alice and Bea are both customers. Invoice 17 belongs to Bea.
 
-A role check accepts either customer. The invoice lookup also needs an ownership or delegated-access condition.
+1. Draw three rows for Bea, Alice and an anonymous visitor. Add columns for authenticated identity, relationship to invoice 17 and permitted action.
+2. Populate ownership from the invoice record. Both customers have the same role, so role membership cannot distinguish the two rows.
+3. Compare the expected decisions with the application’s authorisation tests. On denial, inspect the response schema for invoice fields because a generic error should reveal none.
 
-**How to verify** · Write regression expectations for Bea, Alice and an anonymous visitor. Only Bea should receive the invoice data in this example.
+**How to verify** · Only Bea receives the invoice in this model. If Alice has delegated access, include its scope and expiry before revising the expected decision.
 
 [Back to Easy rooms](../README.md)

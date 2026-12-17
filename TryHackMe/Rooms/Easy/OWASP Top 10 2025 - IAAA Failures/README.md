@@ -41,8 +41,10 @@ Authorization must be enforced server-side for each object and action. Authentic
 
 **Practice scenario** · A shared support account can approve refunds and the log records only support.
 
-Authentication establishes the shared identity. Authorisation permits refunds, but the audit trail cannot identify the individual operator.
+1. Find the refund event and identify what the log actually records. A shared username identifies a group account rather than a particular employee.
+2. Compare the permission used with the staff member’s assigned role. Authentication and permission to approve a refund answer different questions.
+3. Trace the refund transaction ID through sign-in, approval and ledger records. Record any point where individual attribution disappears.
 
-**How to verify** · Use individual sign-in, a scoped refund permission and an audit event containing actor, transaction ID and decision. Test a denied refund too.
+**How to verify** · A defensible audit trail links a named actor to the approved amount and decision. A shared account alone cannot supply that evidence.
 
 [Back to Easy rooms](../README.md)

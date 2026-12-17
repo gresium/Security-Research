@@ -30,8 +30,10 @@ Replace plaintext services, enforce TLS with proper certificate validation, use 
 
 **Practice scenario** · Two lab captures show similar sessions. One exposes commands and the other shows encrypted records.
 
-Encryption protects the application payload while endpoint addresses, timing and packet lengths generally remain visible.
+1. Align the two captures at connection establishment. Use relative time and endpoint roles because absolute timestamps differ between sessions.
+2. Compare the first application exchange. Note which protocol fields Wireshark can parse and redact any personal content before recording observations.
+3. In the encrypted session separate handshake metadata from application data. Record packet lengths and direction without inferring the exact request from them.
 
-**How to verify** · Compare equivalent stages of both sessions. Record which fields can be read directly and redact any cleartext credentials from notes.
+**How to verify** · Encrypted records can still reveal timing and endpoints. If readable application data appears, check whether the capture environment supplied decryption keys.
 
 [Back to Medium rooms](../README.md)

@@ -19,10 +19,12 @@ For binary `101101`, assign place values from the right: (1·2^0 + 0·2^1 + 1·2
 
 ## Reading a signed byte
 
-**Practice scenario** · The bit pattern 11111110 appears in a file.
+**Practice scenario** · Binary 10010110
 
-Unsigned weights sum to 254. In eight-bit two’s complement the high bit contributes −128, giving −2.
+1. Write the place values 128, 64, 32, 16, 8, 4, 2, 1 above the bits. Add only the positions containing one.
+2. Split into 1001 and 0110. Convert each group independently to get the hexadecimal representation without changing the bits.
+3. For signed eight-bit two’s complement subtract 256 from the unsigned value because the top bit is set.
 
-**How to verify** · Check the field specification before converting. Hex FE preserves the original bits under both interpretations.
+**How to verify** · Unsigned 150, hexadecimal 96 and signed −106 describe the same byte. If you got −22, you treated the leading bit as a separate sign.
 
 [Back to Easy rooms](../README.md)

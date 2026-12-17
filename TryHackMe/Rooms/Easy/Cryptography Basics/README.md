@@ -27,8 +27,10 @@ Finish by translating the output into a security conclusion: what was discovered
 
 **Practice scenario** · An encrypted archive is stored beside its decryption key in the same shared folder.
 
-Anyone who can read both may recover the contents. Key access is part of the confidentiality boundary.
+1. List the users who can read the archive. Expand group membership because inherited grants also count.
+2. Make a second list for the decryption key. Take the intersection to identify users who could obtain both components.
+3. Review where the key is unlocked and whether a separate authorisation step is required. A wrapped key can have additional protection.
 
-**How to verify** · Review file and key permissions separately. Verify that the recovery process still works for an authorised custodian.
+**How to verify** · If the same broad group can read the archive and an unprotected key, separate key custody. Verify that an authorised recovery still works.
 
 [Back to Easy rooms](../README.md)

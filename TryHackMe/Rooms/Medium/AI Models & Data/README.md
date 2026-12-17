@@ -18,8 +18,10 @@ For each risk, state lifecycle stage, data/model asset, attacker influence, obse
 
 **Practice scenario** · Multiple versions of the same customer ticket appear in training and validation data.
 
-A random row split can distribute near duplicates across both sets. The model may recognise the ticket instead of generalising.
+1. Count unique original ticket IDs independently in the training and validation sets. Multiple revisions can inflate the apparent sample count.
+2. Compute the intersection of those two ID sets. Any shared original ticket is a potential information leak even if individual revisions differ.
+3. Split by original ticket before preprocessing, fit transformations on training data only and evaluate again with the same metric.
 
-**How to verify** · Group by original ticket ID before splitting. Compare validation scores and document dataset versions, split rules and duplicate counts.
+**How to verify** · Zero shared IDs establishes separation by ticket. A lower score after regrouping suggests the original evaluation benefited from related examples.
 
 [Back to Medium rooms](../README.md)

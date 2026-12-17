@@ -22,8 +22,10 @@ Write each scenario as “Because [condition], [threat/event] may cause [impact]
 
 **Practice scenario** · A backup reduces downtime after data loss but the same administrator can delete both copies.
 
-Recovery depends on the independence of the backup. A shared identity creates a common failure mode.
+1. Write the failure scenario as loss of production plus loss of the backup under the same identity. This exposes the shared dependency.
+2. Compare backup deletion rights with production administration rights. Check whether retention settings prevent deletion during the recovery period.
+3. Read the most recent restore report and subtract recovery start from service availability. Compare that duration with the agreed objective.
 
-**How to verify** · Review separation of duties and the latest restore test. Compare measured restore time with the business recovery objective.
+**How to verify** · A successful backup job proves data was copied. A timed restore from an independently protected copy provides much stronger recovery evidence.
 
 [Back to Easy rooms](../README.md)

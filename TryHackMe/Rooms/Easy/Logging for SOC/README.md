@@ -21,8 +21,10 @@ Map each investigation question to a data source: identity logs for sign-ins, en
 
 **Practice scenario** · An application logs the reverse proxy address for every request.
 
-The direct peer is the proxy. A forwarded client value is reliable only when trusted infrastructure controls how it is set.
+1. Match one application event to the reverse proxy log by request ID. Timestamp alone can join two simultaneous visitors incorrectly.
+2. Compare the application’s direct peer with the proxy’s recorded client address. Each field describes a different network hop.
+3. Read the trusted proxy configuration to determine which forwarded fields the gateway overwrites. Client-supplied values can otherwise survive unchanged.
 
-**How to verify** · Correlate an application request ID with the proxy access log. Keep the direct peer and verified original client in distinct fields.
+**How to verify** · Keep the peer and verified origin in separate columns. If the trust configuration is unavailable, label the forwarded address unverified.
 
 [Back to Easy rooms](../README.md)

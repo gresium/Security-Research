@@ -36,8 +36,10 @@ Finish by translating the output into a security conclusion: what was discovered
 
 **Practice scenario** · One text file ends in LF and another in CRLF.
 
-The second contains an extra 0D byte before 0A. A digest covers bytes including line endings.
+1. In Python compare `b'Hi\n'.hex()` and `b'Hi\r\n'.hex()`. The extra 0d is a carriage return that ordinary text viewers can hide.
+2. Import hashlib and calculate `hashlib.sha256(b'Hi\n').hexdigest()`. Repeat using the CRLF bytes. Keep the encoding fixed.
+3. Compare the byte lengths and digests. The hash covers every byte including the final line ending.
 
-**How to verify** · Compare byte counts and the final bytes before labelling either file corrupted. Hash the originals before any conversion.
+**How to verify** · The files are three and four bytes long and their digests differ. A digest mismatch establishes different bytes without identifying the cause.
 
 [Back to Easy rooms](../README.md)

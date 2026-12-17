@@ -20,10 +20,12 @@ Use `pwd` before relative paths; `ls -la` to include hidden entries; `file sampl
 
 ## Why a relative path breaks
 
-**Practice scenario** · A script opens reports/today.txt from home but fails after changing into reports.
+**Practice scenario** · A script opens reports/today.txt from home but fails inside reports.
 
-From reports the same path resolves to reports/reports/today.txt. Use `pwd` to identify the starting directory.
+1. Run `pwd` from the starting directory. If it shows /home/student, append the relative path to get /home/student/reports/today.txt.
+2. After changing into reports, run `pwd` again. Appending the same argument now gives /home/student/reports/reports/today.txt. The shell starts from the current directory each time.
+3. Compare `ls -l ./today.txt` with the original path in the new directory. Check the exact filename and capitalisation.
 
-**How to verify** · Draw the resolved path for each invocation. Confirm the intended file with `ls -l ./today.txt` inside reports.
+**How to verify** · A successful listing with ./today.txt explains the error. Use a stable base directory in scripts that may start in different folders.
 
 [Back to Easy rooms](../README.md)

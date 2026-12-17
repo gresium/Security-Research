@@ -22,8 +22,10 @@ During the scenario, maintain a time-stamped situation report: confirmed facts, 
 
 **Practice scenario** · Operations confirms a service outage at 09:15. The cause and data impact remain unknown.
 
-A useful first update gives affected functionality, a workaround and the next update time. Attribution can wait for evidence.
+1. Start a timeline at 09:15 and name the source that confirmed the outage. Keep suspected causes in an internal investigation column.
+2. Describe which customer action fails and include only a workaround that operations has verified. Assign the next update to a named role.
+3. For 09:45 compare impact, affected services and recovery estimates against the first entry. Publish a revised estimate only when it has an owner.
 
-**How to verify** · Draft the next message for 09:45. Include any change in scope and identify which statements the incident lead has verified.
+**How to verify** · A clear update can state that service remains unavailable and data impact is under investigation. Uncertainty about cause need not delay an impact notice.
 
 [Back to Easy rooms](../README.md)

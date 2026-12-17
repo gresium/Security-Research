@@ -22,8 +22,10 @@ Start with Nmap output, then inspect the website source and common discovery fil
 
 **Practice scenario** · A clue mentions an ingredient while a separate lab screen shows its contents.
 
-A hint, a file name and a confirmed ingredient are different evidence types. Counting every mention can duplicate the same item.
+1. Create three rows corresponding to the requested ingredients. Give each row a clue, a confirming source and a confirmation state.
+2. Label each existing screenshot as a hint or direct evidence. A filename mentioning an ingredient may only point to another part of the exercise.
+3. Match duplicate references before counting completed items. Store the answers privately and keep the public explanation focused on evidence.
 
-**How to verify** · Keep three rows, one per ingredient. For each record the clue, confirming source and account context without publishing the answer.
+**How to verify** · Two references to the same ingredient fill one row. An empty confirmation column shows exactly which conclusion still needs support.
 
 [Back to Easy rooms](../README.md)

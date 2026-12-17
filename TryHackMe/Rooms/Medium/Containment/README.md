@@ -18,8 +18,10 @@ Document action, scope, time, owner, rationale, side effects, and verification. 
 
 **Practice scenario** · A laptop is disconnected but its user account continues downloading cloud files.
 
-Network isolation controls the endpoint. A session already active elsewhere can continue independently.
+1. Place device isolation and the last cloud download on a UTC timeline. Compare event time with ingestion time so delayed reporting is not mistaken for continued access.
+2. Group cloud actions by anonymised session and device reference. An identity can remain active on another endpoint after network isolation.
+3. Compare the identity provider’s revocation event with later access decisions. Check for legitimate background transfers already in progress.
 
-**How to verify** · Coordinate endpoint isolation and session revocation. Compare the last successful cloud action with the revocation time and preserve evidence of any later activity.
+**How to verify** · Successful requests from another device after isolation require identity containment review. An event ingested late with an earlier occurrence time is different.
 
 [Back to Medium rooms](../README.md)

@@ -21,10 +21,12 @@ For every suspicious message in the room, preserve the message before classifyin
 
 ## A festive delivery notice
 
-**Practice scenario** · An email promises a seasonal gift but asks for a work login to rearrange delivery.
+**Practice scenario** · Visible link gifts.example.org · actual destination https://gifts.example.org.delivery.test/claim
 
-Read the destination hostname from the saved message. In gifts.example.org.delivery.test the controlling domain is delivery.test.
+1. Open the saved message source and locate the anchor text. Find its matching href because the visible caption can be chosen independently.
+2. Isolate the hostname between the scheme and the first slash. Read the labels from the right so familiar words on the left do not dominate the decision.
+3. Compare the destination with the approved delivery provider and check the order reference through an existing company portal. Keep the message ID for reporting.
 
-**How to verify** · Check the original order through the known staff portal. Preserve the message ID so the mail team can locate other copies.
+**How to verify** · The example points under delivery.test. If a mail gateway rewrote the link, use its recorded original destination before deciding who controlled it.
 
 [Back to Easy rooms](../README.md)

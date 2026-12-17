@@ -85,8 +85,10 @@ Run scans only against the TryHackMe target assigned to this room. Do not reuse 
 
 **Practice scenario** · A report shows open but the trace ends with a reset.
 
-Check packet order. A SYN followed by SYN-ACK shows willingness to establish a connection even if the client immediately resets.
+1. In the supplied trace expand the TCP flags of the opening packet. Note both endpoint ports so a nearby connection cannot be mistaken for this one.
+2. Follow the same stream to the SYN-ACK and identify the sender of the final reset. The order determines what the service had already acknowledged.
+3. Look for a normal ACK completing the handshake before counting established sessions. A SYN-ACK alone does not show application use.
 
-**How to verify** · Identify the reset sender and record whether the three-way handshake completed. Keep application identity unconfirmed without application evidence.
+**How to verify** · A client reset after SYN-ACK is consistent with an accepting listener. A server reset in direct response to the SYN tells a different story.
 
 [Back to Easy rooms](../README.md)

@@ -56,8 +56,10 @@ Follow the remaining task text in the room for the additional exercise/review, t
 
 **Practice scenario** · A user opens a link preview and a remote access log lists the application’s outbound gateway.
 
-A server-side preview worker may fetch content on the user's behalf. Its network permissions can exceed those of the browser.
+1. Open the application preview event and record its job ID. The browser request creates a job that may execute later under a different identity.
+2. Find the worker event for that job and compare the destination and time with the egress proxy record. A shared gateway IP is weak attribution on its own.
+3. Review how the worker validates destination policy across redirects. The final network destination can differ from the submitted address.
 
-**How to verify** · Correlate the preview job ID with egress records. Check that destination policy also applies after redirects and address resolution.
+**How to verify** · A matching job and proxy transaction support server-side retrieval. If only a gateway address is available, keep the initiating process uncertain.
 
 [Back to Medium rooms](../README.md)

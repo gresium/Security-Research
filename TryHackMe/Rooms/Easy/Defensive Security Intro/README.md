@@ -36,10 +36,12 @@ room dashboard, event timeline, alert details.
 
 ## From alert to decision
 
-**Practice scenario** · A login appears to come from another country five minutes after a local session.
+**Practice scenario** · 09:01 Zurich laptop L7 · 09:04 London laptop L7 · 09:05 VPN exit London
 
-Compare the source with corporate VPN exits and check device identity. A VPN can change apparent location instantly.
+1. Open the alert details and copy the event times, timezone and device IDs. The dashboard may show processing time instead.
+2. Compare the second source IP with the VPN gateway inventory. Country labels describe an IP address and can change while the laptop stays put.
+3. Open the VPN session history and check its start time. A gateway listed at 09:05 only explains 09:04 if the tunnel already existed.
 
-**How to verify** · Look for a new device followed by an unexpected mailbox rule. Record which observation changed the priority.
+**How to verify** · The shared device ID supports a VPN explanation. Without a matching tunnel at 09:04, keep the case open and check sign-in factors and subsequent account activity.
 
 [Back to Easy rooms](../README.md)

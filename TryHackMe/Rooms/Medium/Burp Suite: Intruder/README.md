@@ -35,8 +35,10 @@ An unusual status code or response length is a lead, not proof. Compare it with 
 
 **Practice scenario** · One result in a saved Intruder table is 60 bytes longer than neighbouring rows.
 
-The application may echo a longer input or include a dynamic error identifier. A length difference cannot establish changed access.
+1. Choose the outlier and a typical row from the saved result set. Compare request length, response status and body length separately.
+2. Inspect both saved responses in the comparison view. Mark reflected input, changing timestamps and request IDs before interpreting the remaining text.
+3. Compare the stable message and the application’s recorded decision. A longer value echoed in two places can account for a large difference.
 
-**How to verify** · Compare the rendered message, status, redirect and stable body fields. Mark any row explained by reflection or session expiry.
+**How to verify** · If an input grew by 30 bytes and appears twice, that alone explains 60 extra bytes. A length difference provides no independent evidence of access.
 
 [Back to Medium rooms](../README.md)

@@ -37,8 +37,10 @@ The successive versions are the lesson: compare them to see how functionality is
 
 **Practice scenario** · The player enters 7 and the hidden number is 7, but strict equality fails.
 
-A browser prompt returns text. The string '7' and the number 7 have different types even though they display identically.
+1. Open the guess_v file named in the task. Locate input collection and pause before the equality comparison. Note where the random target was assigned.
+2. Inspect the types of both operands. In a JavaScript console compare `'7' === 7` and `Number('7') === 7`. Strict equality considers the type as well as the value.
+3. Handle null and blank text before conversion. Step through a second guess and confirm the target remains unchanged within that round.
 
-**How to verify** · In the relevant guess_v script inspect both types before the comparison. Handle cancellation and blank strings before numeric conversion. Check that one round keeps the same target.
+**How to verify** · The two comparisons return false and true. If both operands already have numeric type, check whether the target is being regenerated inside the loop.
 
 [Back to Medium rooms](../README.md)

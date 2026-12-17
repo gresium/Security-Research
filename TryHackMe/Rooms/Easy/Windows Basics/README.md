@@ -19,10 +19,12 @@ Use File Explorer to compare a user's profile with system-wide locations; do not
 
 ## Which Windows identity owns the process?
 
-**Practice scenario** · The desktop shows an ordinary user but a background task runs as SYSTEM.
+**Practice scenario** · A background service is running while no matching desktop window is visible
 
-Task Manager's Details view can show user name, PID and executable. Services often use identities independent of the desktop session.
+1. Open Task Manager with Ctrl+Shift+Esc. In Services locate a running service and note its short name and PID.
+2. Choose Go to details for that row. Check the user name and image because the logged-in desktop user need not own the service.
+3. Return to Services and sort by PID. Look for other services sharing that same process before attributing an event to one component.
 
-**How to verify** · Match the PID to a service and record its configured account. Check start time because Windows can reuse PIDs.
+**How to verify** · Several services can share one host process. If the PID changed, refresh both views and compare the service state before using the old number.
 
 [Back to Easy rooms](../README.md)

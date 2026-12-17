@@ -24,8 +24,10 @@ Decode header and payload locally; record algorithm, issuer, audience, subject, 
 
 **Practice scenario** · A decoded JWT shows a valid-looking subject and an audience of billing. The receiving API handles inventory.
 
-Even a valid signature does not make a token suitable for every service. The receiver must validate its intended audience.
+1. Read the inventory service’s expected audience from its configuration. Determine whether it accepts a single identifier or an approved list.
+2. Compare the redacted aud claim with that configuration. A valid issuer can issue credentials for several services.
+3. Check the verifier’s decision for signature, issuer, audience and expiry independently. Decoding the payload does not perform those checks.
 
-**How to verify** · Check the verifier’s configured issuer, allowed algorithm, audience and expiry. Keep the raw token out of screenshots.
+**How to verify** · A billing-only audience should be rejected by inventory. Record the mismatch category without copying a live token.
 
 [Back to Easy rooms](../README.md)

@@ -24,8 +24,10 @@ Capture a normal state-changing request and identify which credentials the brows
 
 **Practice scenario** · A profile change arrives with a valid session cookie from an unexpected origin.
 
-The cookie identifies a session. It cannot establish that the account holder intended this change.
+1. In the saved change event identify the authenticated principal and how the browser supplied credentials. Cookies can accompany a request automatically.
+2. Compare the recorded Origin with the application’s trusted origins, including scheme and port. Check the server’s anti-forgery validation result separately.
+3. Match the request ID to the database audit entry. A received request and a committed change are separate events.
 
-**How to verify** · Review token validation and origin checks in the application. A rejected request should leave the stored profile unchanged.
+**How to verify** · A rejection should leave the profile unchanged. If the decision says denied but the revision changed, compare transaction IDs to exclude a concurrent edit.
 
 [Back to Easy rooms](../README.md)

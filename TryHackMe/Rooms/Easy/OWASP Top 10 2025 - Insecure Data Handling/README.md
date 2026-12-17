@@ -34,8 +34,10 @@ Use parameterized queries and safe APIs for injection prevention. Protect data i
 
 **Practice scenario** · A failed request returns a generic message but the application log stores the entire submitted form.
 
-The response protects the browser view while the logging path creates a second copy of the data.
+1. Choose a synthetic marker for a sensitive field in the application’s validation fixture. A fake value can be searched safely across test outputs.
+2. Follow the validation failure through the response serializer, exception handler and structured logger. Each component can create another copy.
+3. Inspect the collected test logs, error reports and trace exports. Confirm the marker is absent while the request ID and error category remain.
 
-**How to verify** · Trace each field through validation, exception handling and retention. Verify a synthetic sensitive value is absent from logs and error reports.
+**How to verify** · A generic browser message protects only that response. If the marker remains in logs, redact it before serialisation and verify the exported copy again.
 
 [Back to Easy rooms](../README.md)

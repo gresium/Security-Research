@@ -21,8 +21,10 @@ Before touching a system, write the authorization and scope. Form a question for
 
 **Practice scenario** · A training exercise ends with a secret displayed on screen.
 
-The secret establishes task completion. A useful report explains which boundary failed and who could be affected.
+1. Replace the visible answer with a private evidence reference. The learning value comes from the condition that exposed the information.
+2. State who was expected to see the data and what the application actually displayed. Use the exact role from the lab record.
+3. Describe the rule that should have prevented the disclosure and the evidence needed to confirm it now works.
 
-**How to verify** · Write one sentence each for expected behaviour, observed behaviour and consequence. Replace the secret with a redacted evidence reference.
+**How to verify** · A useful note identifies actor, protected resource and decision. If any of those are unknown, narrow the conclusion instead of guessing.
 
 [Back to Easy rooms](../README.md)

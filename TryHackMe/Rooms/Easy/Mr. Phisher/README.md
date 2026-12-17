@@ -77,8 +77,10 @@ Treat unexpected macro-enabled Office documents as untrusted. Keep macros disabl
 
 **Practice scenario** · Suppose a VBA array starts at zero and contains 65, 67, 65. Each element is XORed with its index.
 
-65 XOR 0 gives 65, 67 XOR 1 gives 66 and 65 XOR 2 gives 67. The characters spell ABC.
+1. Read the VBA loop bounds without enabling the macro. Make three columns for index, stored value and decoded value. Here the first index is zero.
+2. Apply XOR row by row. In binary, 67 is 01000011 and 1 is 00000001. Only the last bit changes, giving 01000010 or 66.
+3. Convert each decoded number to a character. In Python check the example with `[chr(v ^ i) for i, v in enumerate([65, 67, 65])]`. The caret is XOR.
 
-**How to verify** · Compare the actual VBA loop bounds with the array lower bound before decoding. If only the first character looks right, check index progression and output order.
+**How to verify** · The result is A, B, C. If the actual document behaves differently, check whether the loop index or a separate counter supplies the key.
 
 [Back to Easy rooms](../README.md)

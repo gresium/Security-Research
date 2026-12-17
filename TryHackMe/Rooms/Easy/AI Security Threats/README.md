@@ -21,8 +21,10 @@ For each room example, identify the AI component, data input, user, output, and 
 
 **Practice scenario** · A help assistant includes a restricted document title in a reply.
 
-The title may have arrived through retrieval, conversation history or an attached document. The answer alone cannot identify the source.
+1. Record the restricted title as a redacted document identifier. Match the interaction to a request trace without copying the confidential text.
+2. Compare the retrieval results with the caller’s effective permissions at request time. A later permission change could otherwise distort the finding.
+3. If the ID was absent from retrieval, check the conversation history and attachments for the same reference. Each source requires a different correction.
 
-**How to verify** · Compare retrieved document IDs with the caller’s access list at request time. Redact content and retain only the identifiers needed for review.
+**How to verify** · An unauthorised retrieved document points to retrieval filtering. If the source remains unknown, avoid assigning the disclosure to model training.
 
 [Back to Easy rooms](../README.md)

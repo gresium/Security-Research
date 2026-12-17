@@ -69,8 +69,10 @@ For each answer, save the capture name, packet number or stream, field name, and
 
 **Practice scenario** · One TCP stream contains two HTTP/1.1 requests and two replies.
 
-Persistent connections carry multiple transactions. Select a request and expand HTTP to find its response frame when Wireshark provides one.
+1. Open Exercise.pcapng and apply `http.request`. Select the request whose Host and URI match the question. Record its frame number and TCP stream.
+2. Expand Hypertext Transfer Protocol and look for the response frame reference. Remove the filter before navigating because replies lack request fields.
+3. Use Go → Go to Packet to open the linked frame. Check status and content type. Follow HTTP Stream only when you need the surrounding conversation.
 
-**How to verify** · Clear the request filter before jumping to that frame. Record tcp.stream plus the two frame numbers in Exercise.pcapng.
+**How to verify** · If two requests share a stream, match both frame pairs independently. A missing body can indicate a HEAD response, a 304 or incomplete capture.
 
 [Back to Easy rooms](../README.md)

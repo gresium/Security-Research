@@ -24,8 +24,10 @@ Capture a normal upload request, including multipart filename, content type, and
 
 **Practice scenario** · An uploaded image has a .png name and image/png metadata but fails the image parser.
 
-The client supplied both the name and declared type. A failed parse may indicate corruption or an unexpected format.
+1. Compare the filename suffix, declared content type and parser result in separate columns. The first two values can originate from the same client.
+2. Inspect the validation log for the first parser failure. Distinguish a truncated upload from an unsupported or mismatched format.
+3. Follow the object ID through quarantine and publication records. A failed validation should prevent public availability.
 
-**How to verify** · Check quarantine status and ensure the file was never publicly served. Record validation outcome, storage location and access policy.
+**How to verify** · A parser error supports rejection, not a malware diagnosis. If publication occurred first, review the order of operations in the upload pipeline.
 
 [Back to Easy rooms](../README.md)

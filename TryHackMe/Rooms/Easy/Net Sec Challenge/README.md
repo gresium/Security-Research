@@ -21,8 +21,10 @@ For each prompt, determine whether it asks for a subnet, address, port, protocol
 
 **Practice scenario** · A saved exercise report contains five open TCP ports and two labels for the same application.
 
-The question may ask for listeners, protocols or applications. A single application can expose multiple listeners.
+1. Copy each row into columns for protocol, port, state and application. Discard summary lines so a listener is not counted twice.
+2. Count distinct TCP port numbers labelled open for the specified host. Keep UDP and uncertain states separate.
+3. Group the same rows by application identity only when the question asks for applications. Multiple listeners may belong to one application.
 
-**How to verify** · Build a table of transport, port, state and supporting evidence. State which column you counted and why.
+**How to verify** · The report supports five open TCP ports. Two labels alone are insufficient to calculate the number of independent applications.
 
 [Back to Easy rooms](../README.md)

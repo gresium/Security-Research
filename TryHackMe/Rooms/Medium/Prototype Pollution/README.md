@@ -35,8 +35,10 @@ Prototype pollution is a root cause, not necessarily the final impact. Document 
 
 **Practice scenario** · An options object has no own property called enabled but reading it returns true.
 
-JavaScript looks up missing properties along the prototype chain. A property inherited from a shared prototype can affect unrelated objects.
+1. Inspect `Object.keys(options)` in the supplied JavaScript example. It lists the object’s own enumerable keys, which can differ from values accessible through lookup.
+2. Compare `Object.hasOwn(options, 'enabled')` with `options.enabled`. Record the ownership result separately from the resolved value.
+3. Review the code that assigns defaults. Sensitive options should come from explicitly validated properties or a safe default rather than an inherited value.
 
-**How to verify** · Compare `Object.hasOwn(options, "enabled")` with the resolved value. Validate allowed keys and use explicit defaults for security decisions.
+**How to verify** · False for ownership and true for lookup indicates that the property was inherited in an ordinary object. A missing key should not grant permission.
 
 [Back to Medium rooms](../README.md)

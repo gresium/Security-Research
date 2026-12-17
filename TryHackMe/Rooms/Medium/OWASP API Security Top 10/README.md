@@ -32,8 +32,10 @@ The OWASP API Top 10 is an awareness taxonomy, not a complete penetration-testin
 
 **Practice scenario** · An API correctly returns the caller’s own profile but also includes an internal risk score.
 
-Record ownership answers which profile the caller may read. Field policy determines which attributes the response should expose.
+1. Compare the API response keys with the published schema for the caller’s role. Record unexpected fields without copying their actual values.
+2. Trace the internal risk score from the database model to the response serializer. Returning an entire internal object can expose additional properties.
+3. Check the write schema separately. A field excluded from responses may still be accepted during updates unless input validation also limits it.
 
-**How to verify** · Compare the returned keys with a role-specific response schema. Review writable fields separately so internal attributes cannot be set by ordinary clients.
+**How to verify** · The owner may receive their profile while the risk score stays internal. A response-schema test should fail if that property appears again.
 
 [Back to Medium rooms](../README.md)

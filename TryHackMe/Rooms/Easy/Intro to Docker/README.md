@@ -20,10 +20,12 @@ Use `docker image ls` to inspect local images, `docker ps -a` for containers, `d
 
 ## Reading a Docker port mapping
 
-**Practice scenario** · An inventory shows 127.0.0.1:8080 mapped to 80/tcp.
+**Practice scenario** · 127.0.0.1:8080 → 80/tcp · process listens on container port 80
 
-The host listener uses port 8080 on loopback. The application inside the container uses port 80.
+1. Draw host and container as separate boxes. Put 127.0.0.1 and 8080 in the host box because they describe the published listener.
+2. Place 80/tcp in the container box and compare it with the application's configured port. The internal service sees its own namespace.
+3. Compare the mapping with the Ports column in Docker Desktop. Separate a published port from an image that merely declares an exposed port.
 
-**How to verify** · Compare the published mapping with the process listener. Document the network namespace for each address before diagnosing a mismatch.
+**How to verify** · The host side uses 8080 and the container side uses 80. Loopback binding limits the host listener to local access under normal configurations.
 
 [Back to Easy rooms](../README.md)

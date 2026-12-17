@@ -21,8 +21,10 @@ When the room demonstrates a protocol, identify the client command, server liste
 
 **Practice scenario** · A mail log shows SMTP acceptance while a user sees an empty inbox.
 
-Acceptance by a relay starts another delivery stage. IMAP displays messages already stored in the selected mailbox.
+1. Copy the queue identifier from the receiving relay’s acceptance entry. One message can acquire another identifier as it moves between relays.
+2. Follow the next delivery event. Distinguish a deferred retry from a successful handoff and record any replacement queue ID.
+3. Compare the final delivery folder with the folders exposed by the user’s IMAP client. Quarantine may be outside the visible inbox.
 
-**How to verify** · Trace the queue ID through delivery, quarantine and forwarding records. Distinguish relay acceptance from mailbox placement.
+**How to verify** · A 250 response at the first relay confirms acceptance there. Only the final store event supports a claim about mailbox placement.
 
 [Back to Easy rooms](../README.md)

@@ -21,8 +21,10 @@ Before prompting, identify what data is safe to share and remove credentials, pe
 
 **Practice scenario** · An assistant labels an unfamiliar process malicious and suggests isolating a server.
 
-A name can match a legitimate utility. The cost of isolation depends on what that server supports.
+1. Extract each factual claim from the assistant’s answer. Separate the executable name, behaviour and proposed response so each can be evaluated independently.
+2. Check the image path, signer, initiating process and time in endpoint records. A matching filename alone is weak evidence.
+3. Compare observed behaviour with the server’s documented purpose. Estimate the effect of isolation before the incident owner approves a disruptive step.
 
-**How to verify** · Compare the executable path, signer, parent and event time with the source record. Have the incident owner review disruptive actions.
+**How to verify** · If only the process name matches, retain the claim as unverified. Cite the endpoint event supporting any stronger conclusion.
 
 [Back to Easy rooms](../README.md)

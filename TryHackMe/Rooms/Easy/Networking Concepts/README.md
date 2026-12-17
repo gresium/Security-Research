@@ -33,8 +33,10 @@ When a room symptom appears, classify it by layer. Name resolution is DNS/applic
 
 **Practice scenario** · A host at 192.0.2.10/26 sends to 192.0.2.70.
 
-The local block spans .0 through .63. With a default route and no more specific route, traffic goes to the gateway.
+1. Convert /26 to 255.255.255.192. Subtract 192 from 256 to get blocks of 64 addresses. Write down the boundaries .0, .64, .128 and .192.
+2. Place .10 in the first block and .70 in the second. Since they differ, look up the route instead of expecting direct Ethernet delivery.
+3. In the outgoing frame compare Ethernet destination with IP destination. The router receives the frame so it can forward the packet.
 
-**How to verify** · Compare the frame destination MAC with the IP destination. The first identifies the local next hop, the second the remote host.
+**How to verify** · With a normal default route the frame goes to the gateway MAC while the IP packet still targets .70. A different next hop warrants checking the route table.
 
 [Back to Easy rooms](../README.md)

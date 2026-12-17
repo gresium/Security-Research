@@ -19,10 +19,12 @@ For a running application, trace the chain: executable stored on disk → OS loa
 
 ## Why closing a window may leave work running
 
-**Practice scenario** · A text editor closes but a print job keeps moving through the queue.
+**Practice scenario** · An editor is open, a print job waits and the spooler is running
 
-The application submitted work to a separate spooler service. The OS schedules that service independently.
+1. Locate the editor in Task Manager and record its PID. A process is a running instance, while the saved document is data.
+2. Open the print queue and note the job owner and state. A queued job can remain pending independently of the editor window.
+3. Compare the spooler service state with the queue status. A running service can still be waiting for a printer to become available.
 
-**How to verify** · Compare the application PID with the service and queue state. Identify which component owns the pending job.
+**How to verify** · A pending job does not prove the editor is frozen. An offline device and a stopped spooler require different fixes.
 
 [Back to Easy rooms](../README.md)

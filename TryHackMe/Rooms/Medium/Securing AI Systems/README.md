@@ -49,8 +49,10 @@ Secure the integrated system, not just the model. Prompt hardening is one layer;
 
 **Practice scenario** · A pull request includes untrusted comments and TryAssist can interact with CI/CD.
 
-Repository text can influence a review. A model-generated recommendation should have no independent authority to approve or deploy a build.
+1. Label pull-request descriptions and comments as contributor-controlled data. Put the review service and deployment system in separate trust zones.
+2. Compare the review identity’s actual permissions with its job of reading changes and leaving feedback. Approval and deployment require independent authority.
+3. Follow one release audit record from review to approval and deployment. Confirm the approved revision matches the revision promoted by CI.
 
-**How to verify** · Trace the review identity, tool permissions and branch protection. Require release approval outside the model and verify the audit log identifies the human approver.
+**How to verify** · A model recommendation is evidence for a reviewer. The deployment record should identify the independent authorised approver and exact revision.
 
 [Back to Medium rooms](../README.md)

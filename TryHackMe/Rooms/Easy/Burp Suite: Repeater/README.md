@@ -22,8 +22,10 @@ Send a captured in-scope request to Repeater, duplicate the baseline tab, then c
 
 **Practice scenario** · An original form submission succeeds. The saved copy receives a token error.
 
-The first submission may have consumed a single-use form token. Session expiry is another possibility.
+1. Open the two saved exchanges and list timestamps, response codes and application messages. Do not compare body lengths in isolation.
+2. Check the application’s form-token policy and the session lifecycle events. A form token can expire sooner than the surrounding session.
+3. Locate the request validation decision in server logs. Separate an already-consumed token from an expired session.
 
-**How to verify** · Compare timestamps, cookie rotation and token lifetime in the saved exchanges. Mark any comparison with changed session state inconclusive.
+**How to verify** · A consumed-token message supports single-use handling. Without validation logs the observed difference cannot isolate the exact cause.
 
 [Back to Easy rooms](../README.md)

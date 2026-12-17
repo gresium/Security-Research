@@ -21,8 +21,10 @@ Use Developer Tools Network to capture page navigation, form submission, and API
 
 **Practice scenario** · A page shows a display name in a form, a JSON response and a cookie.
 
-These copies can have different purposes. The browser may cache a value that the server never trusts.
+1. Open the form in the browser inspector and record the input name. The visible label may differ from the submitted key.
+2. In Network inspect the ordinary form submission under Payload. Locate that key and compare its value with the returned JSON field.
+3. Reload the profile and read the fresh response. A DOM update can appear before the application saves anything.
 
-**How to verify** · Trace the field from submission through validation and persistence to a fresh page load. Mark which component decides the saved value.
+**How to verify** · If the previous value returns after reload, check for validation messages and a failed save before assuming the database lost data.
 
 [Back to Easy rooms](../README.md)

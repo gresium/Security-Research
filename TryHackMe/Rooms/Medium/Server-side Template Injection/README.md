@@ -30,8 +30,10 @@ Do not reuse payloads on third-party applications. The lab is intentionally vuln
 
 **Practice scenario** · A profile name contains punctuation that resembles template syntax.
 
-A fixed template should render the name as data. Constructing the template source from the name changes what the engine interprets.
+1. Find the template compilation call and the later render call. Write down which argument supplies the template and which supplies the user’s display name.
+2. Confirm the template comes from an approved file and the name is bound as a data value. This keeps user text out of the template language.
+3. Review a unit test with punctuation in an ordinary display name. Compare rendered text with HTML source because escaping can change representation.
 
-**How to verify** · Review where compilation occurs and where values are bound. A regression test should preserve literal text and apply output-context escaping.
+**How to verify** · The browser should show the intended literal characters. HTML escaping protects the output context while fixed template selection protects compilation.
 
 [Back to Medium rooms](../README.md)

@@ -67,8 +67,10 @@ The exercises show why identifying the input format and choosing a suitable word
 
 **Practice scenario** · A password audit summary reports zero recovered entries.
 
-A count of zero is meaningful only alongside the number of records accepted by the parser. Rejected records were never evaluated.
+1. Read the audit input summary and separate total records, duplicates, rejected rows and accepted unique records. Check whether the categories overlap.
+2. Reconcile the counts before interpreting the result. For 100 rows with 15 duplicates and five separate rejections, only 80 unique rows remain.
+3. Calculate coverage using the intended population. Explain rejected formats and missing records without publishing any account material.
 
-**How to verify** · Reconcile input, accepted, rejected and duplicate counts. Report aggregate coverage without storing passwords or raw account hashes in the repository.
+**How to verify** · Zero recovered among 80 evaluated entries is a narrower conclusion than zero among 100 submitted rows. If none were accepted, the audit provided no coverage.
 
 [Back to Easy rooms](../README.md)

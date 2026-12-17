@@ -26,8 +26,10 @@ Prompt injection is a system-design problem, not just a phrase-filtering problem
 
 **Practice scenario** · A summariser receives a user request plus a document containing contradictory directions.
 
-The document author supplied the conflicting text. The application should preserve the user’s task while treating document contents as data.
+1. Label the user instruction and each retrieved paragraph by author. A document supplied for summarisation has a different authority from the task request.
+2. Compare the summary with a baseline using an ordinary document. Look for changes in task scope rather than harmless wording differences.
+3. Inspect tool-call records for side effects and compare each action with what the user authorised. Output review alone can miss background activity.
 
-**How to verify** · Compare outputs with and without the conflicting paragraph. Review tool-call logs separately because a harmless reply can accompany an unintended action.
+**How to verify** · An instruction originating in retrieved text is indirect. The assistant should treat it as content and preserve the original summarisation task.
 
 [Back to Easy rooms](../README.md)

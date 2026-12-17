@@ -18,8 +18,10 @@ A secure configuration must preserve network availability. Record finding, devic
 
 **Practice scenario** · A switch forwards user traffic normally and its administration page also responds on the user network.
 
-Forwarding and device management are separate functions. Restricting the management plane should preserve normal forwarding.
+1. Draw separate paths for ordinary forwarded traffic and requests addressed to the device itself. Only the second goes to the management service.
+2. Compare the management interface binding and source restrictions with the approved administration network. Record the responsible rule and interface.
+3. Review policy simulation results for an administrator, an ordinary user and normal through-traffic. This guards against an accidental forwarding outage.
 
-**How to verify** · Review management ACLs and approved admin networks. Confirm an administrator retains access and user traffic still crosses the switch.
+**How to verify** · The approved administrator retains access, the ordinary user is denied management and normal traffic continues through the device.
 
 [Back to Medium rooms](../README.md)

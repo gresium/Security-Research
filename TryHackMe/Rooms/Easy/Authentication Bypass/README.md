@@ -24,8 +24,10 @@ Capture the unauthenticated request to a protected function, then the same reque
 
 **Practice scenario** · A failed login and a successful login both return 302.
 
-One Location leads back to sign-in. The other opens an account page. Both may issue cookies for anonymous state.
+1. Place the two saved login responses side by side. Read Location before looking at body length because both responses redirect.
+2. Locate the corresponding identity-provider events using the request IDs. Compare whether each event issued an authenticated principal or anonymous state.
+3. Match the next access decision to that principal. An application can set a cookie even for a visitor who never signed in.
 
-**How to verify** · Check the server-side identity attached to each session and the protected resource decision. Document the exact point where identity was established.
+**How to verify** · A redirect to sign-in plus an anonymous access decision indicates failure. If the server event is missing, the redirect alone is inconclusive.
 
 [Back to Easy rooms](../README.md)

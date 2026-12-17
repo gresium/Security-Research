@@ -20,10 +20,12 @@ When a browser opens an HTTPS site, first parse the URL and resolve its hostname
 
 ## Locating a page-load failure
 
-**Practice scenario** · The main document loads but the page has no styling.
+**Practice scenario** · Document 200 text/html · stylesheet 200 text/html · expected text/css
 
-Follow the stylesheet URL in the Network panel. A separate hostname may require its own DNS lookup and TLS session.
+1. Reload with the browser Network panel open and select CSS. Check the request URL first to confirm which stylesheet the page wanted.
+2. Inspect Content-Type and the first lines in Response. A login page can return 200 while containing no usable stylesheet.
+3. Review the redirect chain and the browser console. Compare the final URL with the stylesheet location in the original HTML.
 
-**How to verify** · A 404 points to the resource path. A 200 containing a login page points to an unexpected response body. Check Content-Type.
+**How to verify** · The browser received HTML where CSS was expected. If the body really is CSS, investigate the server’s MIME configuration before editing the stylesheet.
 
 [Back to Easy rooms](../README.md)

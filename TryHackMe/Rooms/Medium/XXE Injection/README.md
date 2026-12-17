@@ -33,8 +33,10 @@ XXE can read files or make server-side requests. Run the room’s proof only aga
 
 **Practice scenario** · An import job triggers an outbound lookup while parsing an XML document.
 
-The parser may be resolving an external resource. A separate schema validation step could also account for the lookup.
+1. Note the import job ID and mark parsing and schema validation as separate stages. Both can occur before business processing begins.
+2. Compare the DNS or proxy event time with those stage boundaries. Match the process identity because another job may share the same worker host.
+3. Review effective parser settings and how approved schemas are loaded locally. Confirm routine imports complete with unnecessary outbound access disabled.
 
-**How to verify** · Correlate the parser stage with egress telemetry. Verify external resource access is disabled where unnecessary and ordinary imports still succeed offline.
+**How to verify** · A lookup during validation may be a schema dependency. Distinguish attempted resolution from completed retrieval in the incident report.
 
 [Back to Medium rooms](../README.md)

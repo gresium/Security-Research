@@ -22,10 +22,12 @@ A useful triage order is: expected context → sender identity → request → l
 
 ## Why a signed message can mislead
 
-**Practice scenario** · A message displays Payroll and passes DKIM for news.example.
+**Practice scenario** · From payroll@example.org · DKIM pass for mailer.test · SPF pass for mailer.test
 
-A valid signature ties signed content to that signing domain. The display name is simply text.
+1. Open the original message headers and identify the From address. Ignore the friendly display name because it does not determine DMARC alignment.
+2. Find the receiving gateway’s Authentication-Results header. Copy the DKIM signing domain and the SPF envelope domain alongside their results.
+3. Compare each passing domain with the From domain. A pass authenticates the named domain, so the comparison is a separate decision.
 
-**How to verify** · Compare the visible From domain with the signing domain and check alignment in trusted receiver headers. Record Reply-To separately.
+**How to verify** · Neither pass aligns with example.org. If the gateway reports DMARC pass, check for a second aligned signature or a different trusted header before drawing a conclusion.
 
 [Back to Easy rooms](../README.md)

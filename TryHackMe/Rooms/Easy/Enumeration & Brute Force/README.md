@@ -24,8 +24,10 @@ Capture a baseline failed login and compare response text, length, status, and t
 
 **Practice scenario** · One account records 40 failures from a single corporate address.
 
-A shared gateway can hide several clients. An outdated saved password can also produce regular failures.
+1. Group the failures by account, device and minute. Keep a separate row for unknown devices because a shared address can represent many users.
+2. Calculate the time gaps between successive events. Fixed intervals often point to an automated retry, though they do not establish intent.
+3. Compare the first failure with password changes and scheduled service starts. Check whether a successful sign-in came from the same device.
 
-**How to verify** · Group by account, client identifier and time spacing. Compare successful sign-ins and lockouts before classifying the pattern.
+**How to verify** · A recurring client error after a password change supports stale configuration. Escalate unexplained successful access separately.
 
 [Back to Easy rooms](../README.md)

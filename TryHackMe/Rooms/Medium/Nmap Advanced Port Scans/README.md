@@ -80,8 +80,10 @@ Use the room’s requested verbosity or packet-trace options to explain what Nma
 
 **Practice scenario** · An archived report uses open or filtered for a port with no recorded response.
 
-The observation is compatible with an accepting service that stays silent and a device discarding traffic.
+1. Read the exact state and reason from the archived report. Preserve the combined wording because the observation cannot distinguish both alternatives.
+2. Compare the supplied packet timestamps with policy decisions from the same network segment. Establish whether any reply was visible to the recorder.
+3. Check the contemporaneous host listener inventory. A locally bound application and a path that permits access are independent properties.
 
-**How to verify** · Review host listener inventory and firewall records at the same timestamp. Keep the combined state if neither source resolves the ambiguity.
+**How to verify** · A local listener plus a firewall drop can explain both observations. Without time-matched records retain the uncertain state.
 
 [Back to Medium rooms](../README.md)

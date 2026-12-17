@@ -21,8 +21,10 @@ Preserve the input and note its source. Apply one operation at a time, using evi
 
 **Practice scenario** · The string 53476b3d contains hexadecimal digits.
 
-From Hex produces SGk= and From Base64 then yields Hi. Reversing the operations changes the bytes at the first stage.
+1. Paste 53476b3d into CyberChef as plain text. Drag From Hex into the recipe and check the four decoded bytes before adding another operation.
+2. Read the intermediate text SGk=. Its alphabet and trailing padding suggest Base64. Add From Base64 below From Hex.
+3. Verify the output by reversing the order with To Base64 followed by To Hex. Remove spaces when comparing hex strings.
 
-**How to verify** · Save intermediate output after each operation. Confirm the two final bytes are 48 69 in hex.
+**How to verify** · The output is Hi. If the first step produces unreadable bytes, check that you did not paste quotation marks or apply From Base64 first.
 
 [Back to Easy rooms](../README.md)

@@ -31,8 +31,10 @@ Record the baseline URL, changed parameter, response evidence, and the file or r
 
 **Practice scenario** · An application chooses a language file using a locale parameter.
 
-A safe design maps a small set of locale names to fixed resources. Passing a client string directly to a file loader gives that string a second meaning.
+1. Identify where the locale enters the supplied code and write down the supported language labels. A label describes a choice in the application.
+2. Trace the label to the resource map. Check that each allowed value selects a predetermined template and that the default is fixed.
+3. Read the unit tests for a valid locale, an absent preference and an unsupported locale. Compare which loader call, if any, each case produces.
 
-**How to verify** · Trace the locale through lookup and loading. Unknown locales should select a fixed fallback or fail before filesystem access.
+**How to verify** · Expected outcomes are an approved resource, a documented default or a controlled error. An invalid choice should never become a filesystem instruction.
 
 [Back to Medium rooms](../README.md)

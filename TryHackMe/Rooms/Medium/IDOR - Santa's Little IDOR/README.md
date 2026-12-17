@@ -49,8 +49,10 @@ For each test, note the authenticated identity, endpoint, object identifier befo
 
 **Practice scenario** · A parent account can see its own child record and a voucher assigned to that child.
 
-Account numbers, encoded IDs and voucher references all resolve to objects. The server must check the relationship between the signed-in parent and each object.
+1. Draw the account, child and voucher as three separate records. Connect each voucher to its child and each child to the authorised parent. The ID format changes how a record is located, not who owns it.
+2. Create a matrix with owning parent, unrelated parent and anonymous visitor as rows. Give viewing and redeeming separate columns because a voucher can already be spent.
+3. Compare the application’s recorded authorisation decisions with each cell. Look for the authenticated parent ID, the resolved child relationship and voucher state.
 
-**How to verify** · Build a permissions matrix for the owning parent, a different parent and an anonymous user. Include voucher redemption as a separate action from viewing.
+**How to verify** · An owning parent may see a spent voucher without being allowed to redeem it again. A role check on its own cannot capture that distinction.
 
 [Back to Medium rooms](../README.md)

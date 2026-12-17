@@ -27,8 +27,10 @@ Finish by translating the output into a security conclusion: what was discovered
 
 **Practice scenario** · A publisher distributes a package, a detached signature and a public key.
 
-Verification checks the package against the signature. Trust depends on independently identifying the publisher's public key.
+1. Identify the release version and platform from the package name. A signature for another build will not match even if both builds are legitimate.
+2. Compare the signing key fingerprint with an independently trusted publisher record. A key downloaded beside the package has no independent provenance.
+3. Use the publisher’s verification tool on the detached signature and that exact file. Record the verification result and the signing key fingerprint separately.
 
-**How to verify** · Compare the key fingerprint with a trusted release record. Record signature validity and key provenance separately.
+**How to verify** · A valid signature from an unverified key leaves the publisher uncertain. If verification fails, check the build and file integrity before trusting it.
 
 [Back to Easy rooms](../README.md)

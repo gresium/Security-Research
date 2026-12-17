@@ -39,8 +39,10 @@ TryHackMe publishes the task titles and learning objectives publicly, while the 
 
 **Practice scenario** · A callback arrives with a valid-looking authorisation code but a state value from a different browser session.
 
-The code and the browser transaction serve different purposes. A client using state for request binding must reject the mismatch.
+1. Find the transaction record created when sign-in began. Note its anonymised browser-session reference and initiation time without copying authorisation codes.
+2. Compare the callback’s state-validation event with that transaction. A valid-looking code does not establish that the same browser initiated the request.
+3. Follow the decision into the client’s session audit. A state mismatch should end the transaction before any authenticated application session is created.
 
-**How to verify** · Trace the initiating session, callback and token-exchange decision. Confirm rejection happens before a local session is established.
+**How to verify** · A recorded mismatch followed by rejection is expected. If another sign-in later succeeds, compare transaction IDs before treating it as part of the same flow.
 
 [Back to Medium rooms](../README.md)

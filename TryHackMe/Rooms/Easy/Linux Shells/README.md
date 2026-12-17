@@ -22,10 +22,12 @@ A shell parses tokens, expands variables and globs, then starts a built-in or ex
 
 ## Which shell expands the variable?
 
-**Practice scenario** · With `label=blue`, compare `echo '$label'` and `echo "$label"` in Bash.
+**Practice scenario** · label='blue sky'
 
-Single quotes preserve the dollar sign. Double quotes allow parameter expansion and keep the result together.
+1. Enter `label='blue sky'` in Bash. Keep the assignment in the same terminal because another shell may not inherit it.
+2. Run `printf '<%s>\n' "$label"`. Each pair of brackets marks one argument passed to printf.
+3. Repeat with `printf '<%s>\n' $label` and then `printf '<%s>\n' '$label'`. The first permits splitting and the second prevents expansion.
 
-**How to verify** · Repeat with a value containing two words. Use `printf '<%s>\n' "$label"` to make argument boundaries visible.
+**How to verify** · Expect one bracketed phrase, then two separate words, then the literal $label. If the middle result stays together, confirm you are using Bash with default IFS.
 
 [Back to Easy rooms](../README.md)

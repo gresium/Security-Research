@@ -34,8 +34,10 @@ This task is public-source research, not a technical attack. Do not call or mess
 
 **Practice scenario** · Two water stations share a street address across different years.
 
-A current listing supports the present occupant. A dated photo or directory entry can establish the earlier trading name.
+1. Sort the saved storefront images by capture date. A later upload date can make an older image look current.
+2. Compare fixed landmarks such as the doorway and neighbouring buildings. These establish location independently of the changing business sign.
+3. Match the earlier trading name and contact details to a second dated public business record. Keep the historical number out of public notes.
 
-**How to verify** · Make a timeline of sign text, storefront landmarks and source date. Require an independent historical match for the number before normalising its digits.
+**How to verify** · A current business listing establishes today’s occupant. If the earlier sign and directory disagree, preserve both dates instead of joining unrelated records.
 
 [Back to Easy rooms](../README.md)

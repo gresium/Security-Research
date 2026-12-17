@@ -21,8 +21,10 @@ Record cookies before login, after login, after privilege changes, and after log
 
 **Practice scenario** · A browser drops its cookie at logout but the session store still lists an active record.
 
-Clearing local state and revoking server-side authority are separate operations. A record may also remain for audit purposes.
+1. Locate the logout event and record its timestamp and anonymised session reference. The browser view alone cannot establish server state.
+2. Find the matching record in the session store and inspect revoked_at, expiry and any active-state flag. Retained records can be historical.
+3. Compare later server access decisions using that same reference. A new login should be distinguishable from the original session.
 
-**How to verify** · Check the revocation timestamp and subsequent access decisions. Verify that a new login receives a distinct session ID.
+**How to verify** · A denied decision after revocation supports effective logout. A retained row with no further evidence leaves enforcement unconfirmed.
 
 [Back to Easy rooms](../README.md)

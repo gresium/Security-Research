@@ -21,8 +21,10 @@ Capture alert ID, time, rule logic, host/account, and severity. Validate from ra
 
 **Practice scenario** · A queue contains a high-severity sign-in alert for a finance administrator.
 
-The analyst needs the affected account, device, event time and follow-on activity to decide whether funds or records are at risk.
+1. Open the sign-in event behind the alert. Copy the account, device, time and authentication outcome rather than repeating the severity label.
+2. Compare the device with previous approved activity. Review subsequent finance actions because the account’s business permissions determine potential impact.
+3. Write a handover with the confirmed sign-in, unresolved ownership question and requested check for the finance team.
 
-**How to verify** · Lead the handover with the confirmed event. Separate the unresolved question and name the team that can check it.
+**How to verify** · A useful escalation might say that a new device accessed finance at 09:10 and payment activity remains unverified. Avoid claiming payment fraud without transaction evidence.
 
 [Back to Easy rooms](../README.md)

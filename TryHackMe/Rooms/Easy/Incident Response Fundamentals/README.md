@@ -22,8 +22,10 @@ For each response phase, record time, owner, evidence, and approved action. Duri
 
 **Practice scenario** · An infected endpoint has been isolated and the malicious file removed.
 
-Isolation limits communication. Removal addresses one artifact. Neither establishes how access occurred or whether it persists.
+1. Write the containment time beside the last known malicious activity. Confirm whether telemetry continued after isolation so silence can be interpreted.
+2. Review the original entry point, affected identities and any persistence findings. Removing a single file addresses only one observed artifact.
+3. Compare the restored system with the trusted baseline. Assign an owner to monitor for recurrence after reconnection.
 
-**How to verify** · Define restoration criteria covering the entry point, affected identities, clean baseline and monitoring period. Record who approved reconnection.
+**How to verify** · Recovery requires evidence that the cause was addressed and normal service works. If telemetry stopped at isolation, restore visibility before declaring success.
 
 [Back to Easy rooms](../README.md)

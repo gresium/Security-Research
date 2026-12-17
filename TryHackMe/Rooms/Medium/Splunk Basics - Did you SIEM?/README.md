@@ -36,8 +36,10 @@ For each conclusion, retain the SPL query, time range, field extraction, raw eve
 
 **Practice scenario** · A search returns thousands of raw events but only a few contain the extracted client field.
 
-Splunk statistics grouped by a missing field can omit events. Check the dataset totals before relying on extracted values.
+1. In Splunk select the exercise time range and run `index=main | stats count AS total BY sourcetype`. Record both totals before adding a field filter.
+2. Inspect a raw event in each source. Substitute the actual extracted field name for client in `index=main | stats count AS total count(client) AS populated BY sourcetype`. The second count excludes missing values.
+3. Run `index=main | where isnull(client) | table _time sourcetype _raw` with the same substitution. Compare delimiters and key names on missing rows.
 
-**How to verify** · Run `index=main | stats count by sourcetype` and inspect one raw event per type. Compare total rows with count of the extracted field before joining timelines.
+**How to verify** · If 120 of 150 rows have a client, coverage is 80%. A different source format may need a separate extraction. Keep unrelated event types out of the denominator.
 
 [Back to Medium rooms](../README.md)

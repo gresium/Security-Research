@@ -19,10 +19,12 @@ Use `whoami` to identify the current account, `hostname` for the host, `ver` for
 
 ## A command resolves to the wrong file
 
-**Practice scenario** · Two folders contain a utility with the same filename.
+**Practice scenario** · Two installed copies of a program have the same filename
 
-In cmd.exe compare `where.exe utility.exe` with the expected installation directory. The current directory and search path both matter.
+1. Open Command Prompt and run `where.exe notepad.exe`. Record the full paths. The executable name alone loses its location.
+2. Run `echo %PATH%` and locate the matching directory. Compare the first result with the current directory shown by `cd`.
+3. Use File Explorer Properties → Details to compare version and publisher information for the file you actually located.
 
-**How to verify** · Record the full paths in order and inspect file properties before trusting a version label.
+**How to verify** · The number of paths varies by Windows installation. If the variable prints literally, check whether the terminal opened PowerShell instead of cmd.exe.
 
 [Back to Easy rooms](../README.md)

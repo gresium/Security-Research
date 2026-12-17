@@ -38,8 +38,10 @@ These categories often arise from architectural decisions and operational proces
 
 **Practice scenario** · The checkout UI limits purchases to two tickets while the mobile workflow uses a separate endpoint.
 
-The business rule belongs where reservations are committed. Separate channel checks can disagree or miss concurrent purchases.
+1. Define the invariant as total committed tickets per customer and event across both channels. The screen showing two available slots is only a view.
+2. Group confirmed reservations by customer and event. Add web and mobile quantities before comparing with the limit.
+3. Review where the total is enforced during the final reservation transaction. Independent checks on earlier screens may see stale totals.
 
-**How to verify** · Define the invariant per customer and event. Verify the combined number of committed bookings across channels never exceeds two.
+**How to verify** · Two web tickets plus one mobile ticket exceeds the limit by one. Cancelled reservations should be treated according to the documented business rule.
 
 [Back to Easy rooms](../README.md)

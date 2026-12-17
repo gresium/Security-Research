@@ -21,8 +21,10 @@ Record product/version and configuration, then compare with vendor advisory affe
 
 **Practice scenario** · A package banner resembles a version named in an advisory.
 
-Vendors sometimes backport fixes while retaining the upstream version number. The distribution revision can change the conclusion.
+1. Read the complete installed package revision from the asset inventory. Preserve distribution suffixes because they distinguish vendor builds.
+2. Compare it with the vendor's fixed release for the same distribution branch. Upstream version strings may omit backported fixes.
+3. Check whether the relevant component is installed and enabled. Keep package status separate from feature availability.
 
-**How to verify** · Compare installed package revision, vendor advisory and enabled component. Record unresolved prerequisites explicitly.
+**How to verify** · A vendor-confirmed fixed revision can clear a version-only alert. Missing build data means the result remains unverified.
 
 [Back to Easy rooms](../README.md)

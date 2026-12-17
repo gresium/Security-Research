@@ -73,8 +73,10 @@ Check the returned rows before submitting an answer. Keep the exact query and re
 
 **Practice scenario** · An order worth 40 has two line items. Joining orders to items produces two rows containing 40.
 
-SUM over the joined order total yields 80. The join changed the unit of analysis from orders to items.
+1. Write the joined rows as (order 7, line A, 40) and (order 7, line B, 40). Identify what one row represents before summing.
+2. Compute COUNT(*) and COUNT(DISTINCT order_id). Their difference reveals that one order contributes more than once.
+3. Aggregate items per order before joining to order totals. Repeat with two independent orders worth 40 each to catch incorrect deduplication by amount.
 
-**How to verify** · Check row counts and distinct order IDs before aggregating. Sum at order level or aggregate items per order first.
+**How to verify** · The original order contributes 40. Two separate orders contribute 80. SUM(DISTINCT amount) would incorrectly merge equal-valued orders.
 
 [Back to Easy rooms](../README.md)

@@ -19,10 +19,12 @@ At startup, firmware initializes hardware and selects a boot device; the bootloa
 
 ## Why more storage may leave a machine slow
 
-**Practice scenario** · A laptop has ample free disk space but pauses when switching applications.
+**Practice scenario** · Available RAM 180 MB · disk activity 98% · free storage 90 GB
 
-Compare available RAM, paging activity and disk latency during the pause. Memory pressure can push active pages to disk.
+1. Open Task Manager → Performance → Memory during the slowdown. Note available memory and committed memory at the same time.
+2. Open Resource Monitor → Memory. Compare hard faults per second with disk activity. A hard fault means a page had to be retrieved from storage.
+3. Close one unused memory-heavy program and repeat the same task. Compare response time and paging activity under the new workload.
 
-**How to verify** · Close one memory-heavy application and repeat the same workload. Compare latency alongside paging activity.
+**How to verify** · If both improve, memory pressure is plausible. If disk activity stays high, inspect the Disk tab for another workload before recommending hardware.
 
 [Back to Easy rooms](../README.md)

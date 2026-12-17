@@ -34,8 +34,10 @@ Record vantage point, privilege level, probe type, and target range. Host discov
 
 **Practice scenario** · An approved inventory lists a running server that a saved report marks down.
 
-The server may ignore the discovery traffic, or the observer may be on a different network segment.
+1. Record the inventory timestamp and the observation time in one timezone. A server can be running now but have been offline during collection.
+2. Match the device identifier and lease interval with the address in the saved report. A reassigned address can create an apparent contradiction.
+3. Compare host uptime with the network policy and firewall records for that interval. A functioning host can be deliberately silent to some traffic.
 
-**How to verify** · Compare the report timestamp with switch records, host telemetry and firewall decisions. Label silence as lack of response from that vantage point.
+**How to verify** · Report no response from the recorded observation point. Mark the host offline only if independent evidence supports that conclusion.
 
 [Back to Medium rooms](../README.md)

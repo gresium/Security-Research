@@ -19,8 +19,10 @@ Capture the revised topology, allowed-flow matrix, assumptions, and residual ris
 
 **Practice scenario** · A web tier can contact its database after segmentation but logins fail.
 
-Authentication may depend on an identity provider, DNS or accurate time. A diagram showing only business data flows misses supporting services.
+1. Start with a failed login timestamp and request ID. Identify the last successful step before the error so unrelated blocked traffic does not dominate the review.
+2. Compare the expected identity, DNS and time-service dependencies with the denied-flow records. Map each match to a source zone, destination and protocol.
+3. Model the narrow required permission and review two outcomes together, a working login and continued denial of unrelated cross-zone traffic.
 
-**How to verify** · Compare denied flows with a login timestamp. Add only the verified dependency to the flow matrix and test login plus the intended isolation.
+**How to verify** · If name resolution fails before an identity connection starts, fix the DNS dependency first. A working database path cannot prove that authentication dependencies are reachable.
 
 [Back to Medium rooms](../README.md)

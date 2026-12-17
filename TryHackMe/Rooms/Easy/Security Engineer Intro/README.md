@@ -21,8 +21,10 @@ For a proposed service, list users, data, entry points, and dependencies. Draw t
 
 **Practice scenario** · A team wants every privileged account to use MFA.
 
-An enrolment count can include accounts whose login policies still allow a single factor.
+1. Export the privileged identity inventory and remove duplicate assignments by account ID. One administrator can hold multiple roles.
+2. Compare each unique account with the effective login policy. Record enrolled, enforced and exempt separately.
+3. Calculate enforced accounts divided by all in-scope accounts. Include an owner and review date beside every exemption.
 
-**How to verify** · Measure enforced coverage against the privileged-account inventory. Assign an owner and expiry date to each exception.
+**How to verify** · If 20 accounts enrolled but only 18 require MFA, effective coverage is 90%. Reporting enrolment would conceal the gap.
 
 [Back to Easy rooms](../README.md)
