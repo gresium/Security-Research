@@ -13,3 +13,6 @@ This completed malware-analysis room introduces capa, a tool that identifies cap
 
 ## Defensive use
 Capa supports triage and prioritization. Keep signatures and rules current, preserve sample hashes, and never execute an unknown file on a production system.
+
+## Interpret capa results
+Record sample SHA-256 and file type, then run capa against the supplied executable. Review matched capabilities by namespace and inspect supporting rule/function information. Group observations (process, file, network, persistence) and distinguish code capability from observed execution. Correlate with strings, imports, sandbox traces, or disassembly. Report tool/rules version and architecture limitations. A capa match is evidence for triage, not a verdict that the file is malicious.
