@@ -14,3 +14,6 @@ This completed consolidation room connects the pre-security foundations: compute
 
 ## Takeaway
 Security analysis becomes more reliable when each observation is assigned to the right layer: device/OS, DNS/network, transport, HTTP, application, or data. A failure at one layer can resemble a failure at another, so verify each step.
+
+## End-to-end example
+When a browser opens an HTTPS site, first parse the URL and resolve its hostname through DNS. The client connects to the destination IP/port, negotiates TLS, and sends an HTTP request. The web server routes it to application logic, which may query a database; the response returns to the browser and may trigger more requests for scripts, images, or APIs. At each stage ask what can be observed, who is trusted, and what evidence confirms the transition. If the page fails, determine whether the issue is name resolution, transport, TLS validation, HTTP status, application logic, or client rendering.
