@@ -14,3 +14,6 @@ This completed room introduces cloud security risks and controls through the clo
 
 ## Takeaway
 Most cloud incidents result from identity or configuration mistakes at the customer-controlled layer. Verify effective permissions and exposure instead of relying on a product's secure-by-default marketing.
+
+## Cloud review checklist
+For each room scenario, identify account/subscription, identity, resource, data, network path, and audit source. Verify who can create or modify a resource, whether it is publicly reachable, and whether keys are stored in a managed secret store. Encryption settings do not compensate for public access or an over-privileged role. Map each issue to one responsible control owner, then specify how the change will be verified—effective permissions, access test, log event, or restore test.
