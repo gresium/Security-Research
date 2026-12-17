@@ -13,3 +13,6 @@ This completed room compares virtual machines and containers, showing how each p
 
 ## Notes
 For each room example, record the host, guest/container, kernel boundary, data persistence method, and network exposure. These details determine the practical impact of a compromise.
+
+## Inspect boundaries in the room
+For a VM, identify hypervisor, guest OS, virtual NIC, and disk image. For a container, identify image, running container, host kernel, mapped port, and mounted volume. Ask what persists after the container stops and what access a container process has to the host. A published port creates a path from host/network to the container; a bind mount may expose host files. Record these details for each scenario because the isolation boundary and failure impact differ between VM and container.
