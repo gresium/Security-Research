@@ -26,3 +26,9 @@ Use the room's provided web application and any source/artifacts exposed by its 
 ## Research boundary
 
 The room overview and lab setup are publicly visible, but its detailed tasks are subscription-gated on TryHackMe's page. This README therefore documents the verified objective and setup, rather than inventing task payloads or flags.
+
+## Practical analysis workflow
+
+Treat each scenario as a small risk assessment. Identify the asset, the actor, the action, and the security property at stake; then map the evidence to confidentiality, integrity, or availability. Distinguish a weakness from a threat and from the resulting business impact. State assumptions explicitly instead of treating every risk as equally likely.
+
+For each proposed control, name who owns it, how it reduces likelihood or impact, and what evidence would show that it works. Prefer layered controls: prevention, detection, response, and recovery. In a real assessment, record scope and authorization before testing, preserve evidence, and avoid collecting personal data that is not needed.
