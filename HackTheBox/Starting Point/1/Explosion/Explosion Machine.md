@@ -1,0 +1,50 @@
+# Explosion — Hack The Box
+
+## Lab details
+
+- **Platform:** Hack The Box
+- **Difficulty grouping:** Starting Point — numbered folder 1 (Very Easy)
+- **Focus:** Windows / RDP
+- **Status:** The source notes report the observations below; they were not independently reproduced in this review.
+
+## What the source records
+
+The note records Windows RPC/SMB ports and RDP on TCP/3389. It reports that an Administrator session was accepted without a password.
+
+## Concepts to understand
+
+RDP provides remote graphical access. Empty-password policy, account rights, network exposure, and Network Level Authentication are distinct controls. A remote interactive session as an administrator has high impact.
+
+## Evidence-led analysis notes
+
+A useful writeup separates what was observed from what was inferred. Record the service or application behavior that supports each finding, the identity and permissions under which it occurred, and the impact that follows. Preserve only the minimum evidence needed to explain the result. Use placeholders for lab addresses and redact secrets before publishing.
+
+The source files provide a narrative rather than a complete evidence package in several places. Where a scan transcript, screenshot, packet capture, application version, or session log is absent, this writeup does not invent one. The source-reported outcome should be checked against your own notes if you want to add more precise detail later.
+
+## Safe learning workflow
+
+Verify that RDP is exposed, identify the authentication boundary, and assess the account policy in the authorized lab. Keep evidence to the successful/failed authentication outcome; avoid exploring unrelated host data.
+
+Keep activity within the HTB target and the scope of the active lab. This writeup intentionally omits credentials, flag values, weaponized payloads, persistence actions, and copy-paste exploitation commands. It focuses on the reasoning behind the finding and how defenders can prevent the same class of failure.
+
+## Defensive implications
+
+Disable RDP when unnecessary; require unique strong credentials and MFA through an approved gateway; restrict sources to a management network; apply account lockout controls and monitor successful and failed logons.
+
+## Key learning outcomes
+
+After reviewing this lab, you should be able to:
+
+- Explain the service or application concept in plain language.
+- State what evidence supports the reported weakness and what evidence is still missing.
+- Describe how the weakness affects confidentiality, integrity, or availability.
+- Recommend a control that prevents the condition and a monitoring signal that could detect it.
+- Distinguish a confirmed result from a plausible but unverified step in an attack chain.
+
+## Gaps and verification notes
+
+The source gives a claimed successful blank-password connection and a flag, but no screenshot, event log, or session transcript was provided. Details are labeled as reported, not verified.
+
+## Personal notes
+
+_Add your own observations, evidence references, and corrections here._
