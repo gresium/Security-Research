@@ -16,3 +16,9 @@ AI changes the speed and scale of familiar threats and introduces model-specific
 
 ## Threat review checklist
 For each room example, identify the AI component, data input, user, output, and downstream action. Distinguish AI-enhanced social engineering (scale/personalization) from model-specific attacks such as prompt injection, data poisoning, or disclosure. Validate synthetic media through provenance and an independent channel rather than visual artifacts alone. For defensive AI use, keep a human reviewer, minimize supplied data, constrain tools, and preserve source evidence for generated conclusions.
+
+## Practical analysis workflow
+
+Map the AI feature's inputs, model or retrieval components, tools, and outputs before testing. Identify where untrusted text enters, which permissions the model receives, and what sensitive data or actions are reachable. Use the room's supplied examples to test one failure mode at a time, then document the prompt, system behavior, and impact.
+
+Assess both model behavior and the surrounding application controls. A refusal alone is not a security boundary; enforce authorization in deterministic code, scope tool permissions to the task, validate outputs before execution, and log tool calls. For every finding, state a practical mitigation and a regression test that demonstrates the blocked behavior.
