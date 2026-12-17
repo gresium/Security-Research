@@ -13,3 +13,6 @@ This completed room defines vulnerabilities and explains how to identify, assess
 
 ## Vocabulary
 A vulnerability is the weakness; a threat is the potential cause of harm; risk combines likelihood and impact. A CVE identifies a publicly catalogued issue but does not prove that a particular host is affected.
+
+## Verify a CVE candidate
+Record product/version and configuration, then compare with vendor advisory affected versions and prerequisites. Check for backported fixes or disabled vulnerable features. Validate with a non-destructive check from the room and preserve scanner output plus manual confirmation. Prioritize using exploitability, exposure, asset value, and compensating controls—not CVSS alone. After patching, rerun the identical check and verify the version/configuration changed.
