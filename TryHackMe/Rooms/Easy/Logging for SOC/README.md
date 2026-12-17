@@ -13,3 +13,6 @@ This completed room focuses on which logs security analysts need, how to collect
 
 ## Evidence
 Save the exact query, time range, source, and matching records. Redact secrets and follow data-retention policy.
+
+## Coverage and correlation
+Map each investigation question to a data source: identity logs for sign-ins, endpoint logs for process execution, DNS/proxy/firewall for network activity, and application logs for user actions. Verify timestamps, host identity, retention, and parser fields before querying. Correlate events into a timeline and note missing sources. Store query, time range, and event IDs so another analyst can reproduce the result. Log gaps are uncertainty, not proof of no activity.
