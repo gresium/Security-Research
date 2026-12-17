@@ -1,8 +1,8 @@
 # SQL Fundamentals
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [SQL Fundamentals](https://tryhackme.com/room/sqlfundamentals)  
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** SQL Fundamentals
 **Estimated time:** 120 minutes
 
 ## Overview
@@ -68,8 +68,3 @@ Use the function required by the question. Common examples include `COUNT(*)`, `
 ### 9. Conclusion
 
 Check the returned rows before submitting an answer. Keep the exact query and relevant output as evidence. Treat SQL modification statements as lab-only operations.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/sqlfundamentals)
-- [SQL tutorial: SELECT statements](https://www.w3schools.com/sql/sql_select.asp)
