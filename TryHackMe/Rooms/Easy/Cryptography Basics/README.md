@@ -13,3 +13,6 @@ This completed room introduces cryptographic goals and the difference between en
 
 ## Notes
 Record algorithm, key type, intended security property, and assumptions. Do not describe Base64 as encryption or a hash as encrypted data.
+
+## Verify the crypto operation
+For each room example, label plaintext, ciphertext/digest, algorithm, key, and intended property. Test a supplied hash with a checksum tool and compare the digest; do not try to decrypt it. For symmetric encryption, the same secret key is needed for decryption; for public-key examples, identify whether the operation is encryption or signing. If the task uses Base64, decode it as representation—not encryption. Secure key generation, storage, and rotation are part of the solution.
