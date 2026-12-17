@@ -13,3 +13,9 @@ This completed guided exercise uses a compact Python program to show how stateme
 
 ## Notes
 Store the final code or pseudocode alongside an explanation of each meaningful line. A reproducible trace demonstrates understanding more clearly than a copied answer.
+
+## Practical analysis workflow
+
+Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+
+When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
