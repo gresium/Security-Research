@@ -16,3 +16,6 @@ Linux terminal, Bash or the shell provided by the room, command help, environmen
 
 ## Key distinction
 A shell can be interactive or non-interactive. Security work often uses both: interactive shells for investigation and scripts for repeatable automation. Treat shell input as executable and quote untrusted values carefully.
+
+## Command execution details
+A shell parses tokens, expands variables and globs, then starts a built-in or external program. For example, `echo "$HOME"` expands a variable inside double quotes, while single quotes preserve the literal dollar sign. Use `command1 | command2` when the second command should process the first command's standard output; use `2>` to redirect error output separately. Check `echo $?` immediately after a command to inspect its exit status. When reading scripts, trace variables and the current directory before execution. A non-interactive shell may not load the same profile as an interactive terminal, so environment-dependent commands can behave differently.
