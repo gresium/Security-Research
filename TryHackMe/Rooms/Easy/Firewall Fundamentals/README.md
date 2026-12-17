@@ -13,3 +13,6 @@ This completed room introduces firewalls as controls that allow or deny traffic 
 
 ## Notes
 For each scenario, draw the intended traffic path and state which rule permits or blocks it. Verify both the positive case and the prohibited case.
+
+## Rule-review example
+For every rule, write source, destination, direction, protocol/port, action, owner, and purpose. Evaluate rule order and stateful return traffic. Test an allowed path and a prohibited path from the correct network segment. A failed connection may be due to routing, host firewall, or service state, so verify where it is blocked. Remove stale broad rules, document expiry, and monitor both accepted and denied traffic.
