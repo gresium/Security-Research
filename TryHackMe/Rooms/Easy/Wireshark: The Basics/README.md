@@ -1,8 +1,8 @@
 # Wireshark: The Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Wireshark: The Basics](https://tryhackme.com/room/wiresharkthebasics)  
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Wireshark: The Basics
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -64,8 +64,3 @@ For each answer, save the capture name, packet number or stream, field name, and
 - Right-click a packet and choose **Follow → TCP Stream** when a question requires the complete TCP conversation.
 - A display filter changes what is shown, not the underlying capture.
 - Packet colors are coloring rules; verify the decoded fields rather than inferring a protocol from color alone.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/wiresharkthebasics)
-- [Wireshark User’s Guide: Display Filters](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
