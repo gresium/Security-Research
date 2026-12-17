@@ -1,8 +1,8 @@
 # Linux Privilege Escalation
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Linux Privilege Escalation](https://tryhackme.com/room/linprivesc)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Linux Privilege Escalation
 
 ## Overview
 
@@ -26,9 +26,3 @@ The room provides an intentionally misconfigured Debian host for practicing Linu
 ## Notes
 
 Keep a record of the exact enumeration command, finding, proof of exploitability, and remediation. Avoid persistence or changes unrelated to the challenge.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/linprivesc)
-- [GTFOBins: Unix binaries that can be misused](https://gtfobins.github.io/)
-- [TryHackMe community walkthrough index](https://github.com/Cajac/TryHackMe-Writeups/blob/main/Walkthroughs/Medium/Linux_Privilege_Escalation.md)
