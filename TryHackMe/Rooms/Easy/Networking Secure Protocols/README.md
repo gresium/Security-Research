@@ -13,3 +13,6 @@ This completed room contrasts insecure plaintext protocols with secure alternati
 
 ## Notes
 Record the protocol, what it protects, what it does not protect, and the evidence visible in the room. “Encrypted” does not eliminate endpoint compromise, weak authentication, or authorization flaws.
+
+## Verify secure communication
+For HTTPS or another TLS service, inspect the negotiated protocol and certificate identity; confirm hostname match, issuer chain, and expiry. For SSH, verify the server host key rather than accepting a changed key blindly. Compare protected and plaintext examples from the room and state which fields remain visible (addresses, ports, timing) even when content is encrypted. A secure protocol can still be misconfigured or paired with weak authentication; record those residual risks separately.
