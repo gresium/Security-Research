@@ -25,3 +25,6 @@ This is primarily a guided learning room. Use the diagrams and interactive quest
 - Routers forward between IP networks; switches forward frames within a LAN.
 - TCP provides ordered, reliable delivery; UDP has lower overhead without TCP's delivery guarantees.
 - A port identifies a transport-layer service endpoint, not a physical connection.
+
+## Apply OSI/TCP-IP reasoning
+When a room symptom appears, classify it by layer. Name resolution is DNS/application support; addressing and routing operate at the network layer; TCP/UDP and ports identify transport; HTTP/SSH are application protocols. For a failed connection, check in order: target address, local configuration, route, port reachability, service response, and application behavior. Use `ipconfig`/`ip a`, `ping`, `traceroute`, and a targeted port check only as the room allows. A successful ping does not prove the application is healthy.
