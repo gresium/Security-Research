@@ -14,3 +14,6 @@ This completed room introduces a Security Information and Event Management platf
 
 ## Takeaway
 A SIEM centralizes evidence and supports detection; it does not automatically understand every event. Good data quality and analyst validation are essential.
+
+## Search and detection notes
+Check data source and field extraction before writing a query. Use a bounded time range, filter by host/user/event, then expand only if necessary. Open raw events to confirm parsed values and timezone. For a detection, define the behavior, required fields, threshold, expected false positives, and response. Validate the rule against both suspicious and normal events. Missing data or parser errors can create false negatives, so include data coverage in conclusions.
