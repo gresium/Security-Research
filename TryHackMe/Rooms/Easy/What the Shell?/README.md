@@ -1,6 +1,6 @@
 # What the Shell?
 
-**Difficulty:** Easy  
+**Difficulty:** Easy
 **Platform:** TryHackMe
 
 ## What the room teaches
@@ -22,7 +22,3 @@ How shells work and how to use bind and reverse connections in a deliberately vu
 5. Test basic commands such as `whoami`, `pwd`, and `id` to confirm the session and account context.
 6. When the task asks for a file or flag, locate only the room's target evidence; save the commands and output that justify your answer.
 7. Close the session and stop the target when finished. Never use callback commands on systems outside the authorized room.
-
-## Reference
-
-[TryHackMe: What the Shell?](https://tryhackme.com/room/whatthehell)
