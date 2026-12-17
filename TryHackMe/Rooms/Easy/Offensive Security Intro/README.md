@@ -1,7 +1,7 @@
 # Offensive Security Intro
 
-**Difficulty:** Easy  
-**TryHackMe room:** [Offensive Security Intro](https://tryhackme.com/room/offensivesecurityintro)
+**Difficulty:** Easy
+**TryHackMe room:** Offensive Security Intro
 
 ## Objective
 
@@ -27,7 +27,7 @@ Start the room's simulated desktop. FakeBank opens in the browser. Inspect the p
 Open the terminal in the simulated desktop and run:
 
 ```bash
-dirb http://fakebank.thm
+dirb
 ```
 
 Dirb checks the site for common directory and page names. In its output, lines beginning with `+` indicate paths it found. The room already identifies `/images`; record the other discovered path, then open it in the browser.
@@ -37,7 +37,7 @@ Dirb checks the site for common directory and page names. In its output, lines b
 Browse to:
 
 ```text
-http://fakebank.thm/bank-transfer
+
 ```
 
 Use the lab account number **8881** and deposit **$2,000 or more**. Return to the account page and confirm that the balance is now positive. The green confirmation text is the room's final answer.
@@ -53,6 +53,6 @@ Do not rely on hiding URLs. Require server-side authentication and authorization
 ## Notes from my run
 
 - Target: `fakebank.thm`
-- Enumeration command: `dirb http://fakebank.thm`
+- Enumeration command: `dirb
 - Hidden admin path: `/bank-transfer`
 - Result / flag: add the exact green confirmation text you saw in your own run.
