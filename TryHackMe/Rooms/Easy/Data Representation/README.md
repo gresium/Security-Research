@@ -13,3 +13,6 @@ This completed room explains how computers represent information using bits and 
 
 ## Verification
 Show the conversion steps and verify in a second direction. Leading zeros may be omitted in a number, but they matter when a fixed-width field or byte representation is expected.
+
+## Worked conversion checks
+For binary `101101`, assign place values from the right: (1·2^0 + 0·2^1 + 1·2^2 + 1·2^3 + 0·2^4 + 1·2^5). For hex, group bits into four from the right: `0010 1101` becomes `2D`. Convert back to verify. Keep byte width when the task expects a byte; leading zeros may be significant in fixed-width data. When an IP or memory value is shown in hex, determine whether it is a number, an address, or raw bytes before converting it.
