@@ -1,6 +1,6 @@
 # Hashing Basics
 
-**Difficulty:** Easy  
+**Difficulty:** Easy
 **Platform:** TryHackMe
 
 ## What the room teaches
@@ -22,7 +22,3 @@ Cryptographic hash functions, integrity verification, and password-hash concepts
 5. If the task asks you to recover a lab password, use the provided wordlist with the instructed tool. For John, the general pattern is `john --wordlist=<WORDLIST> <HASH_FILE>`, then `john --show <HASH_FILE>`.
 6. Explain why a password hash should be salted and processed with a password-hashing algorithm such as Argon2id, scrypt, bcrypt, or PBKDF2 rather than a fast general-purpose digest.
 7. Record the algorithm, input, output, and answer evidence for each task.
-
-## Reference
-
-[TryHackMe: Hashing Basics](https://tryhackme.com/room/hashingbasics)
