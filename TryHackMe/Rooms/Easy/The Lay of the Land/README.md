@@ -13,3 +13,6 @@ This completed room introduces host and network enumeration from an attacker's p
 
 ## Security perspective
 The same information helps defenders harden systems. Remove unnecessary services, restrict privileges, protect configuration secrets, and monitor unusual enumeration activity.
+
+## Enumeration record
+Start with current user, groups, hostname, OS, network interfaces, routes, listening services, processes, and installed software. Then inspect likely security-relevant files and scheduled tasks using the permissions available. For each command, note why it is relevant and what output supports the next step. Avoid dumping unrelated files or credentials. Separate confirmed weaknesses from leads and stop at the room objective. The same inventory helps defenders identify unnecessary services and excessive permissions.
