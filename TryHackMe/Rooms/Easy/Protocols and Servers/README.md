@@ -13,3 +13,6 @@ This completed room explains common application protocols and how servers provid
 
 ## Security takeaway
 Service inventory is the starting point for attack-surface management. Replace plaintext protocols, restrict unnecessary listeners, patch services, and enforce strong authentication and authorization.
+
+## Server-side interpretation
+When the room demonstrates a protocol, identify the client command, server listener, request sequence, and response. Check whether authentication occurs before encryption and whether the server exposes version or configuration details. Compare the service port with its actual banner. If a capture is provided, inspect the application data and note which credentials or commands are visible. The defensive conclusion should include shutting down unnecessary services and replacing plaintext protocols, not merely changing the port.
