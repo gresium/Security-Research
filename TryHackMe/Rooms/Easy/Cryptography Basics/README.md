@@ -16,3 +16,9 @@ Record algorithm, key type, intended security property, and assumptions. Do not 
 
 ## Verify the crypto operation
 For each room example, label plaintext, ciphertext/digest, algorithm, key, and intended property. Test a supplied hash with a checksum tool and compare the digest; do not try to decrypt it. For symmetric encryption, the same secret key is needed for decryption; for public-key examples, identify whether the operation is encryption or signing. If the task uses Base64, decode it as representation—not encryption. Secure key generation, storage, and rotation are part of the solution.
+
+## Practical analysis workflow
+
+Use the room's supplied target or sample only. Start with the default invocation and inspect the tool's help or room prompt to understand inputs, outputs, and safe scope. Change one option at a time and retain the exact command, selected file or host, and the output lines that support the answer. If results differ from expectations, validate the input path, permissions, target availability, and tool version before escalating options.
+
+Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
