@@ -1,8 +1,8 @@
 # Hammer
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Hammer](https://tryhackme.com/room/hammer)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Hammer
 
 ## Overview
 
@@ -28,9 +28,3 @@ Hammer is a one-task web challenge about bypassing authentication and achieving 
 ## Evidence log
 
 Keep a chronological record of ports, paths, request changes, response differences, token fields, and proof. A successful status code alone does not prove the bypass; confirm the authenticated role and the requested room objective.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/hammer)
-- [Independent detailed walkthrough](https://classroom.anir0y.in/post/thm-room-hammer/)
-- [Second independent walkthrough](https://afiqers.my/writeups/thm/hammer.html)
