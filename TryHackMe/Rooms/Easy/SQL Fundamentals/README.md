@@ -1,8 +1,40 @@
 # SQL Fundamentals
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** SQL Fundamentals
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does a joined report double the revenue?**
+
+## Evidence review
+
+1. Write down what one row means in each table. An order can have multiple items. Joining them changes the result to one row per matching item.
+2. Compare row count with distinct order count at each stage. Calculate the expected sum by hand on a tiny fixture containing repeated order values. Equal amounts can belong to different orders.
+
+## Why a total doubled
+
+> **Illustrative evidence** · An order worth 40 has two line items. Joining orders to items produces two rows containing 40.
+
+1. Write the joined rows as (order 7, line A, 40) and (order 7, line B, 40). Identify what one row represents before summing.
+2. Compute COUNT(*) and COUNT(DISTINCT order_id). Their difference reveals that one order contributes more than once.
+3. Aggregate items per order before joining to order totals. Repeat with two independent orders worth 40 each to catch incorrect deduplication by amount.
+
+**Interpretation** — The original order contributes 40. Two separate orders contribute 80. SUM(DISTINCT amount) would incorrectly merge equal-valued orders.
+
+## Assessment
+
+> **Potential impact** · An apparently valid query can overstate revenue and distort reconciliation.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Aggregate line items at order level before joining to order-level totals. |
+
+## Retest
+
+Use two orders worth 40 each with one containing two lines. The final revenue must remain 80.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 **Estimated time:** 120 minutes
 
 ## Overview
@@ -69,14 +101,6 @@ Use the function required by the question. Common examples include `COUNT(*)`, `
 
 Check the returned rows before submitting an answer. Keep the exact query and relevant output as evidence. Treat SQL modification statements as lab-only operations.
 
-## Why a total doubled
+</details>
 
-**Practice scenario** · An order worth 40 has two line items. Joining orders to items produces two rows containing 40.
-
-1. Write the joined rows as (order 7, line A, 40) and (order 7, line B, 40). Identify what one row represents before summing.
-2. Compute COUNT(*) and COUNT(DISTINCT order_id). Their difference reveals that one order contributes more than once.
-3. Aggregate items per order before joining to order totals. Repeat with two independent orders worth 40 each to catch incorrect deduplication by amount.
-
-**How to verify** · The original order contributes 40. Two separate orders contribute 80. SUM(DISTINCT amount) would incorrectly merge equal-valued orders.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

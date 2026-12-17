@@ -1,5 +1,40 @@
 # Content Discovery
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How many distinct resources does the saved report actually describe?**
+
+## Evidence review
+
+1. Group the existing responses by final destination, content type and stable page title. Exclude changing request identifiers when comparing templates.
+2. Compare the largest group with the application’s known error page and approved route manifest. Some applications return a single front end for every route.
+
+## When every path looks valid
+
+> **Illustrative evidence** · A saved report lists hundreds of pages returning 200 with nearly identical lengths.
+
+1. Group the existing report by status, response length and page title. Separate redirects before comparing returned page bodies.
+2. Compare each group with the saved fallback page after excluding changing timestamps. A common template can make different paths appear identical.
+3. Check the application route inventory for the remaining distinct page types. This links a response to a maintained resource.
+
+**Interpretation** — If 100 rows all render the same fallback template, report 100 responses and one observed template. Do not infer 100 pages.
+
+## Assessment
+
+> **Potential impact** · A large status-only inventory can conceal real configuration differences under hundreds of duplicate entries.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Maintain a route manifest and predictable missing-resource behaviour for each application type. |
+
+## Retest
+
+Compare a documented route with the application’s own missing-route fixture. Verify the returned status and content match the design.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed web-recon room searches for files, directories, and application resources that are not linked from the visible page. It shows how exposed backups, admin paths, and forgotten content reveal functionality or sensitive information.
 
@@ -20,14 +55,6 @@ Remove unused files, block directory listing, protect administrative routes, and
 ## Tuning enumeration
 Record the baseline response for a random nonexistent path first. If it returns the same status/body as a real page, account for a soft 404 using response length or content filters. Use a focused wordlist and a small number of threads; add extensions only when supported by the server/application. Validate each candidate manually, follow redirects, and inspect the page or file content. A 403 can reveal an existing path but does not prove a bypass. Stop after the room's intended discovery.
 
-## When every path looks valid
+</details>
 
-**Practice scenario** · A saved report lists hundreds of pages returning 200 with nearly identical lengths.
-
-1. Group the existing report by status, response length and page title. Separate redirects before comparing returned page bodies.
-2. Compare each group with the saved fallback page after excluding changing timestamps. A common template can make different paths appear identical.
-3. Check the application route inventory for the remaining distinct page types. This links a response to a maintained resource.
-
-**How to verify** · If 100 rows all render the same fallback template, report 100 responses and one observed template. Do not infer 100 pages.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

@@ -1,7 +1,39 @@
 # Networking Concepts
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which address changes at a router?**
+
+## Evidence review
+
+1. Expand Ethernet, IP and TCP in a captured frame. Assign the destination MAC to local delivery, the IP to the end host and the port to the application. Each belongs to a different layer.
+2. Use the subnet mask to decide whether the next hop is local. Compare the resulting next hop with the destination MAC. In ordinary routing without NAT the IP destination remains unchanged.
+
+## Choosing the next hop
+
+> **Illustrative evidence** · A host at 192.0.2.10/26 sends to 192.0.2.70.
+
+1. Convert /26 to 255.255.255.192. Subtract 192 from 256 to get blocks of 64 addresses. Write down the boundaries .0, .64, .128 and .192.
+2. Place .10 in the first block and .70 in the second. Since they differ, look up the route instead of expecting direct Ethernet delivery.
+3. In the outgoing frame compare Ethernet destination with IP destination. The router receives the frame so it can forward the packet.
+
+**Interpretation** — With a normal default route the frame goes to the gateway MAC while the IP packet still targets .70. A different next hop warrants checking the route table.
+
+## Assessment
+
+> **Potential impact** · Attributing a remote connection to the gateway because its MAC appears in the frame can direct containment at the wrong device.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Keep layer-specific identities and the capture location in network records. |
+
+## Retest
+
+Compare recordings on both sides of one router. Check changed link addresses and the decremented IP TTL.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## What the room teaches
 
@@ -29,14 +61,6 @@ This is primarily a guided learning room. Use the diagrams and interactive quest
 ## Apply OSI/TCP-IP reasoning
 When a room symptom appears, classify it by layer. Name resolution is DNS/application support; addressing and routing operate at the network layer; TCP/UDP and ports identify transport; HTTP/SSH are application protocols. For a failed connection, check in order: target address, local configuration, route, port reachability, service response, and application behavior. Use `ipconfig`/`ip a`, `ping`, `traceroute`, and a targeted port check only as the room allows. A successful ping does not prove the application is healthy.
 
-## Choosing the next hop
+</details>
 
-**Practice scenario** · A host at 192.0.2.10/26 sends to 192.0.2.70.
-
-1. Convert /26 to 255.255.255.192. Subtract 192 from 256 to get blocks of 64 addresses. Write down the boundaries .0, .64, .128 and .192.
-2. Place .10 in the first block and .70 in the second. Since they differ, look up the route instead of expecting direct Ethernet delivery.
-3. In the outgoing frame compare Ethernet destination with IP destination. The router receives the frame so it can forward the packet.
-
-**How to verify** · With a normal default route the frame goes to the gateway MAC while the IP packet still targets .70. A different next hop warrants checking the route table.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

@@ -1,8 +1,14 @@
 # Wireshark: The Basics
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Wireshark: The Basics
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How do you recover the exact frame that supports an answer?**
+
+## Evidence review
+
+1. Open Exercise.pcapng rather than the demonstration file. Record the total packet count before filtering. Select a frame and expand the protocol tree. Clicking a field highlights the corresponding bytes.
+2. Compare the frame number, TCP stream index and HTTP transaction link. A stream can hold several requests. Clear the display filter when following a reference to a packet excluded by the current view.
+
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -67,12 +73,25 @@ For each answer, save the capture name, packet number or stream, field name, and
 
 ## Why Follow Stream shows several answers
 
-**Practice scenario** · One TCP stream contains two HTTP/1.1 requests and two replies.
+> **Illustrative evidence** · One TCP stream contains two HTTP/1.1 requests and two replies.
 
 1. Open Exercise.pcapng and apply `http.request`. Select the request whose Host and URI match the question. Record its frame number and TCP stream.
 2. Expand Hypertext Transfer Protocol and look for the response frame reference. Remove the filter before navigating because replies lack request fields.
 3. Use Go → Go to Packet to open the linked frame. Check status and content type. Follow HTTP Stream only when you need the surrounding conversation.
 
-**How to verify** · If two requests share a stream, match both frame pairs independently. A missing body can indicate a HEAD response, a 304 or incomplete capture.
+**Interpretation** — If two requests share a stream, match both frame pairs independently. A missing body can indicate a HEAD response, a 304 or incomplete capture.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A screenshot of a stream without a frame reference can associate the wrong response with a request.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Record capture filename, request frame, response frame and decoded field together. |
+
+## Retest
+
+Reopen the unfiltered capture and navigate directly to both frame numbers. Confirm the transaction and field without relying on packet colour.
+
+[Back to Easy rooms](../)

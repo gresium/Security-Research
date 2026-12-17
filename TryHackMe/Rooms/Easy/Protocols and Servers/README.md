@@ -1,5 +1,40 @@
 # Protocols and Servers
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why did a mail server accept a message that never appeared in the inbox?**
+
+## Evidence review
+
+1. Separate the SMTP submission, relay, delivery and mailbox access stages. Capture the message identifier and each relay’s local queue identifier. Their values need not be identical.
+2. Follow the final queue disposition into the mailbox store. Compare the delivery folder with the client’s subscribed folders and its last sync time.
+
+## Mail accepted but missing from the inbox
+
+> **Illustrative evidence** · A mail log shows SMTP acceptance while a user sees an empty inbox.
+
+1. Copy the queue identifier from the receiving relay’s acceptance entry. One message can acquire another identifier as it moves between relays.
+2. Follow the next delivery event. Distinguish a deferred retry from a successful handoff and record any replacement queue ID.
+3. Compare the final delivery folder with the folders exposed by the user’s IMAP client. Quarantine may be outside the visible inbox.
+
+**Interpretation** — A 250 response at the first relay confirms acceptance there. Only the final store event supports a claim about mailbox placement.
+
+## Assessment
+
+> **Potential impact** · A delivery problem can be mistaken for a compromised account or client failure.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Retain searchable relay handoff and final mailbox disposition records. |
+
+## Retest
+
+Compare a delivered, deferred and quarantined test message. Each must have a distinct final state and supporting timestamp.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room explains common application protocols and how servers provide services over a network. It covers protocol purpose, client/server exchanges, and security risks when credentials or content are sent without protection.
 
@@ -17,14 +52,6 @@ Service inventory is the starting point for attack-surface management. Replace p
 ## Server-side interpretation
 When the room demonstrates a protocol, identify the client command, server listener, request sequence, and response. Check whether authentication occurs before encryption and whether the server exposes version or configuration details. Compare the service port with its actual banner. If a capture is provided, inspect the application data and note which credentials or commands are visible. The defensive conclusion should include shutting down unnecessary services and replacing plaintext protocols, not merely changing the port.
 
-## Mail accepted but missing from the inbox
+</details>
 
-**Practice scenario** · A mail log shows SMTP acceptance while a user sees an empty inbox.
-
-1. Copy the queue identifier from the receiving relay’s acceptance entry. One message can acquire another identifier as it moves between relays.
-2. Follow the next delivery event. Distinguish a deferred retry from a successful handoff and record any replacement queue ID.
-3. Compare the final delivery folder with the folders exposed by the user’s IMAP client. Quarantine may be outside the visible inbox.
-
-**How to verify** · A 250 response at the first relay confirms acceptance there. Only the final store event supports a claim about mailbox placement.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

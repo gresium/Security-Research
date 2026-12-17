@@ -1,5 +1,40 @@
 # Networking Secure Protocols
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Does the encrypted connection authenticate the intended host?**
+
+## Evidence review
+
+1. Open the certificate details of the recorded connection. Copy the requested hostname before reading the certificate so the offered identity does not influence the expectation.
+2. Compare the SAN entries, validity window and issuing chain separately. A trusted chain cannot compensate for a missing hostname. A handshake failure can occur before any HTTP request exists.
+
+## Encrypted traffic with a certificate warning
+
+> **Illustrative evidence** · A browser reaches a TLS endpoint whose certificate covers www.example.org while the requested name is api.example.org.
+
+1. Open the browser certificate viewer and copy the host portion of the requested URL. Leave out the port and path because neither belongs in a DNS name match.
+2. Expand Subject Alternative Name. Compare each DNS entry against api.example.org, including any applicable wildcard.
+3. Check the validity dates against the device clock and inspect the issuer chain separately. A certificate can pass both checks yet name the wrong host.
+
+**Interpretation** — A certificate covering only www.example.org fails the API name check. Keep verification enabled and correct the certificate or binding.
+
+## Assessment
+
+> **Potential impact** · Ignoring a name error removes assurance that the expected service received the data.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Bind the correct certificate to each service name and automate expiry monitoring. |
+
+## Retest
+
+Check the intended hostname and a deliberately unrelated certificate fixture. The latter must still fail validation.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room contrasts insecure plaintext protocols with secure alternatives and explains how encryption and authentication protect data in transit. It covers secure web, email, remote-access, and file-transfer protocols.
 
@@ -17,14 +52,6 @@ Record the protocol, what it protects, what it does not protect, and the evidenc
 ## Verify secure communication
 For HTTPS or another TLS service, inspect the negotiated protocol and certificate identity; confirm hostname match, issuer chain, and expiry. For SSH, verify the server host key rather than accepting a changed key blindly. Compare protected and plaintext examples from the room and state which fields remain visible (addresses, ports, timing) even when content is encrypted. A secure protocol can still be misconfigured or paired with weak authentication; record those residual risks separately.
 
-## Encrypted traffic with a certificate warning
+</details>
 
-**Practice scenario** · A browser reaches a TLS endpoint whose certificate covers www.example.org while the requested name is api.example.org.
-
-1. Open the browser certificate viewer and copy the host portion of the requested URL. Leave out the port and path because neither belongs in a DNS name match.
-2. Expand Subject Alternative Name. Compare each DNS entry against api.example.org, including any applicable wildcard.
-3. Check the validity dates against the device clock and inspect the issuer chain separately. A certificate can pass both checks yet name the wrong host.
-
-**How to verify** · A certificate covering only www.example.org fails the API name check. Keep verification enabled and correct the certificate or binding.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

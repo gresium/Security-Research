@@ -1,7 +1,39 @@
 # Nmap: The Basics
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What does a saved Nmap result establish?**
+
+## Evidence review
+
+1. Read the report date, observation point and transport before the port table. Record the number together with its protocol. TCP and UDP can use the same number independently.
+2. Compare state, reason and service label. A conventional port name is weaker evidence than the host’s current service inventory. Preserve any ambiguity in the original state.
+
+## Reading a port state
+
+> **Illustrative evidence** · A saved report labels a TCP port filtered and another closed.
+
+1. Read the transport and state columns together in the existing report. A TCP result cannot establish the state of UDP at the same number.
+2. Locate the reason field and compare it with the corresponding packet timestamp. A reset is a positive observation while silence has multiple explanations.
+3. Review firewall decisions at that timestamp from the same network segment. Distinguish an explicit deny from an unobserved response.
+
+**Interpretation** — Record closed only where the report supports it. Preserve filtered when policy or packet loss prevents a stronger conclusion.
+
+## Assessment
+
+> **Potential impact** · A guessed service identity can send remediation work to the wrong team.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Reconcile report labels with managed listener and software inventories before assigning ownership. |
+
+## Retest
+
+Check a known listener, a closed port and a deliberately filtered record. Each conclusion should cite its own supporting observation.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## What the room teaches
 
@@ -33,14 +65,6 @@ Only scan the target supplied by the room. Replace placeholders such as `<TARGET
 ## Scan sequence and result reading
 Start with a targeted scan of the room host and save output. Use `nmap -sC -sV TARGET` to run default scripts and version detection where allowed; use `-p-` only when the task requests all TCP ports. Interpret `open`, `closed`, and `filtered` distinctly. A service/version line is a lead for research, not proof of a vulnerability. After finding a service, choose a focused next step—documentation, a safe script, or manual connection—and keep the scan output as evidence.
 
-## Reading a port state
+</details>
 
-**Practice scenario** · A saved report labels a TCP port filtered and another closed.
-
-1. Read the transport and state columns together in the existing report. A TCP result cannot establish the state of UDP at the same number.
-2. Locate the reason field and compare it with the corresponding packet timestamp. A reset is a positive observation while silence has multiple explanations.
-3. Review firewall decisions at that timestamp from the same network segment. Distinguish an explicit deny from an unobserved response.
-
-**How to verify** · Record closed only where the report supports it. Preserve filtered when policy or packet loss prevents a stronger conclusion.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

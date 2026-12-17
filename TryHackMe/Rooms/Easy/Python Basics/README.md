@@ -1,5 +1,40 @@
 # Python Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How many times did the loop really run?**
+
+## Evidence review
+
+1. Write the initial state above a trace table. Give the loop variable and accumulator different columns. A loop can visit the right values and still compute the wrong total.
+2. Expand the range to a list before summing. Record the accumulator immediately after every iteration. Compare the final total with the built-in sum on the same range.
+
+## Why the last value is missing
+
+> **Illustrative evidence** · A loop over range(1, 4) produces three values.
+
+1. In Python evaluate `list(range(1, 4))`. Expanding the range exposes its actual members before any calculation.
+2. Set `total = 0`. For each value add it to total and write the new total in a second column. This separates the current item from accumulated state.
+3. Compare the last value with `sum(range(1, 4))`. Change only the stop value to 5 and predict the extra contribution.
+
+**Interpretation** — The totals are 1, 3 and 6. Including 4 raises the sum to 10. A total of 3 often means the accumulator was reset inside the loop.
+
+## Assessment
+
+> **Potential impact** · An exclusive endpoint can leave the last record out of a report without raising an error.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use explicit interval conventions and keep initialisation outside the loop. |
+
+## Retest
+
+Check an empty range, a one-item range and a boundary ending at four. Verify both iteration count and sum.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed programming room introduces Python syntax and the building blocks used in small automation scripts: variables, data types, input/output, conditionals, loops, functions, and collections.
 
@@ -18,14 +53,6 @@ Scripts often process files, network data, and credentials. Validate input, avoi
 ## Test each construct
 Use a tiny script to print variable values before and after a condition or loop. For a `for` loop, identify the iterable and number of iterations; for a `while` loop, identify the condition and the state change that guarantees termination. When reading input, convert it explicitly and handle invalid values. Use functions with parameters and return values to separate logic from output. Re-run with normal, boundary, and invalid inputs to validate behavior.
 
-## Why the last value is missing
+</details>
 
-**Practice scenario** · A loop over range(1, 4) produces three values.
-
-1. In Python evaluate `list(range(1, 4))`. Expanding the range exposes its actual members before any calculation.
-2. Set `total = 0`. For each value add it to total and write the new total in a second column. This separates the current item from accumulated state.
-3. Compare the last value with `sum(range(1, 4))`. Change only the stop value to 5 and predict the extra contribution.
-
-**How to verify** · The totals are 1, 3 and 6. Including 4 raises the sum to 10. A total of 3 often means the accumulator was reset inside the loop.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

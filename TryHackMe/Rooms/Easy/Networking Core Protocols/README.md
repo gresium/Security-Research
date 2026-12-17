@@ -1,7 +1,39 @@
 # Networking Core Protocols
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does a device have an IP address but no working website access?**
+
+## Evidence review
+
+1. In Wireshark group DHCP messages by transaction ID. Read the offered address and selected server, then check the final ACK. An offer alone does not confirm configuration.
+2. Compare the ACK’s subnet, default router and DNS options with the first DNS lookup and subsequent connection. Identify the earliest stage lacking a usable result.
+
+## Why DHCP succeeds while browsing fails
+
+> **Illustrative evidence** · A client has a lease and reaches its gateway but cannot resolve names.
+
+1. Open the DHCP ACK in the capture and expand the options. Record the assigned address, mask, router and DNS server separately. Each field answers a different part of the connectivity question.
+2. Apply `dns.flags.response == 0` and compare the destination of a conventional DNS query with option 6. A local stub or VPN can change the actual path.
+3. Match the transaction ID and endpoints to a reply. Read the response code before treating all failures alike.
+
+**Interpretation** — NXDOMAIN is a reply from a resolver. A timeout means no matching reply was seen within the observed window. Check capture location before assuming the server failed.
+
+## Assessment
+
+> **Potential impact** · An incorrect resolver option can interrupt every new lease even when address allocation looks healthy.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Validate DHCP option sets alongside address pools and monitor the whole name-resolution path. |
+
+## Retest
+
+Review a fresh lease, a DNS answer and a completed application request from the same client.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## What the room teaches
 
@@ -26,14 +58,6 @@ How common protocols support everyday network services and what their traffic te
 ## Protocol evidence
 For each protocol, note its purpose, transport, common port, message type, and whether it sends data in cleartext. In a packet capture, filter by host/port, then follow the relevant stream to see the request and response. Compare DNS query/answer, HTTP request/response, and email transfer behavior from the room. Do not infer protocol solely from port; alternate ports and tunnels exist. Explain what a defender could learn from the traffic and whether TLS protects the content.
 
-## Why DHCP succeeds while browsing fails
+</details>
 
-**Practice scenario** · A client has a lease and reaches its gateway but cannot resolve names.
-
-1. Open the DHCP ACK in the capture and expand the options. Record the assigned address, mask, router and DNS server separately. Each field answers a different part of the connectivity question.
-2. Apply `dns.flags.response == 0` and compare the destination of a conventional DNS query with option 6. A local stub or VPN can change the actual path.
-3. Match the transaction ID and endpoints to a reply. Read the response code before treating all failures alike.
-
-**How to verify** · NXDOMAIN is a reply from a resolver. A timeout means no matching reply was seen within the observed window. Check capture location before assuming the server failed.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

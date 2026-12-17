@@ -1,8 +1,40 @@
 # Nmap Basic Port Scans
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Nmap Basic Port Scans
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Did the TCP handshake complete?**
+
+## Evidence review
+
+1. In the saved trace find the opening SYN and record both ports. Follow the same stream rather than counting neighbouring packets from other clients.
+2. Check the sender of SYN-ACK, any final ACK and any reset. Mark the point at which the trace ends. Listener availability, established connection and completed application request are three distinct milestones.
+
+## Handshake evidence in a saved capture
+
+> **Illustrative evidence** · A report shows open but the trace ends with a reset.
+
+1. In the supplied trace expand the TCP flags of the opening packet. Note both endpoint ports so a nearby connection cannot be mistaken for this one.
+2. Follow the same stream to the SYN-ACK and identify the sender of the final reset. The order determines what the service had already acknowledged.
+3. Look for a normal ACK completing the handshake before counting established sessions. A SYN-ACK alone does not show application use.
+
+**Interpretation** — A client reset after SYN-ACK is consistent with an accepting listener. A server reset in direct response to the SYN tells a different story.
+
+## Assessment
+
+> **Potential impact** · A partial handshake can be misreported as a successful application session.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Record transport and application outcomes as separate log fields. |
+
+## Retest
+
+Compare a reset after SYN-ACK with a full connection carrying application data. Only the latter supports a claim about application activity.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -81,14 +113,6 @@ For each answer, retain the command, target IP, port/protocol, reported state, a
 
 Run scans only against the TryHackMe target assigned to this room. Do not reuse scan commands against systems outside the authorized lab.
 
-## Handshake evidence in a saved capture
+</details>
 
-**Practice scenario** · A report shows open but the trace ends with a reset.
-
-1. In the supplied trace expand the TCP flags of the opening packet. Note both endpoint ports so a nearby connection cannot be mistaken for this one.
-2. Follow the same stream to the SYN-ACK and identify the sender of the final reset. The order determines what the service had already acknowledged.
-3. Look for a normal ACK completing the handshake before counting established sessions. A SYN-ACK alone does not show application use.
-
-**How to verify** · A client reset after SYN-ACK is consistent with an accepting listener. A server reset in direct response to the SYN tells a different story.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

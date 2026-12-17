@@ -1,8 +1,14 @@
 # Tcpdump: The Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Tcpdump: The Basics](https://tryhackme.com/room/tcpdump)  
+[Easy rooms](../) · [TryHackMe room](https://tryhackme.com/room/tcpdump) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Is the evidence missing from the packet or just the display?**
+
+## Evidence review
+
+1. Read an offline file with `tcpdump -nn -tttt -r sample.pcap -c 5`. The options preserve numeric endpoints, show dates and cap the preview. Substitute the actual capture filename.
+2. Compare a selected packet’s original and captured sizes in the frame metadata. Check whether many packets stop at the same size. Repeated cutoffs support a capture-length limit.
+
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -84,12 +90,25 @@ For each answer, record the command, interface or file, filter expression, and p
 
 ## Checking a truncated packet
 
-**Practice scenario** · A saved capture reports 1,514 bytes on the wire and 96 bytes captured.
+> **Illustrative evidence** · A saved capture reports 1,514 bytes on the wire and 96 bytes captured.
 
 1. Read the saved capture with `tcpdump -nn -r sample.pcap -c 5`. Numeric output preserves the actual addresses and ports without local name substitutions.
 2. Select the same frame in Wireshark. Expand Frame and compare frame length with capture length. These describe different boundaries.
 3. Subtract 96 from 1,514. The difference is the number of bytes unavailable from this recorded frame.
 
-**How to verify** · 1,418 bytes were omitted. Increasing display verbosity cannot recover them. Check whether other frames stop at the same capture length.
+**Interpretation** — 1,418 bytes were omitted. Increasing display verbosity cannot recover them. Check whether other frames stop at the same capture length.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · Truncated packets can hide application data and lead to unsupported claims about what was transmitted.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Document capture settings and retain the minimum authorised data needed for the investigation. |
+
+## Retest
+
+Compare a known test frame’s original and recorded lengths. Confirm sensitive payload collection stays within the approved scope.
+
+[Back to Easy rooms](../)

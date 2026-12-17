@@ -1,5 +1,40 @@
 # JavaScript Essentials
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does adding five produce 105?**
+
+## Evidence review
+
+1. Read the field value in the console and inspect typeof before arithmetic. Browser form values often enter JavaScript as text even if they look numeric.
+2. Trace validation, conversion and calculation separately. Check for empty text before numeric conversion because an empty string becomes zero. Confirm the converted result is finite.
+
+## A total that reads 105
+
+> **Illustrative evidence** · A form supplies the string '10' and the code adds 5.
+
+1. In a local JavaScript console set `const value = '10'` and inspect `typeof value`. Quotation marks make this a string.
+2. Compare `value + 5` with `Number(value) + 5`. The operator sees different operand types even though the visible digits are unchanged.
+3. Check `Number('')` and `Number('abc')`. Reject blank text before converting and check Number.isFinite afterwards.
+
+**Interpretation** — The first pair produces '105' and 15. Blank input becomes zero while invalid letters produce NaN. Treating both as zero would hide invalid input.
+
+## Assessment
+
+> **Potential impact** · Implicit conversion can silently corrupt an invoice or score.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Define permitted numeric syntax and range on both client and server. Reject incomplete values explicitly. |
+
+## Retest
+
+Compare 10, zero, blank input and invalid text. Only valid numeric entries should reach the calculation.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room introduces JavaScript's role in browser-side interactivity and the language features used in web applications. It also builds security awareness around client-side state and user-controlled data.
 
@@ -17,14 +52,6 @@ Capture short code fragments and explain each operation. Separate a browser-side
 ## Trace values from input to DOM
 In the browser console, inspect the value's type and source before testing it. Follow event listeners from user action into functions, then identify where the result updates the DOM. Compare safe text insertion with HTML interpretation; inserting untrusted strings as markup can create XSS. Validate that important decisions are repeated server-side because a user can modify JavaScript in their own browser. Use the room's browser tools and avoid executing unknown code from the page.
 
-## A total that reads 105
+</details>
 
-**Practice scenario** · A form supplies the string '10' and the code adds 5.
-
-1. In a local JavaScript console set `const value = '10'` and inspect `typeof value`. Quotation marks make this a string.
-2. Compare `value + 5` with `Number(value) + 5`. The operator sees different operand types even though the visible digits are unchanged.
-3. Check `Number('')` and `Number('abc')`. Reject blank text before converting and check Number.isFinite afterwards.
-
-**How to verify** · The first pair produces '105' and 15. Blank input becomes zero while invalid letters produce NaN. Treating both as zero would hide invalid input.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)
