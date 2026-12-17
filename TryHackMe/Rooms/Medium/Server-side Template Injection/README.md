@@ -1,30 +1,27 @@
 # Server-side Template Injection
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed room teaches how to identify server-side template evaluation, determine the relevant template engine, and follow the room's proof-of-concept chain safely. The root cause is untrusted input being interpreted as template syntax instead of displayed as data.
 
-## What the room teaches
+## Tools
+Browser, Burp Suite Repeater, and the room's template-rendering application.
 
-detecting and safely proving server-side template evaluation. Explores template injection caused by rendering untrusted input as a server-side template. It covers detection, impact, and why templates must separate data from executable expressions.
+## Walkthrough
 
+### 1. Locate a candidate input
+Find a field reflected into a rendered page, such as a greeting or profile value. Capture a normal request and confirm how the submitted value appears in the response.
 
-## Tools and how to use them
+### 2. Test for evaluation
+Send the room's harmless arithmetic expression in the suspected field. If the server returns the computed result rather than the expression itself, the input is likely evaluated. If it is printed literally, test another context only when the task provides a reason.
 
-browser, Burp Repeater, lab template-rendering app.
+### 3. Fingerprint the engine
+Use the task's engine-identification expressions and compare output/error behavior. Keep requests small and change one syntax element at a time. Avoid inferring an engine from a generic server error.
 
-## Room workflow
+### 4. Follow the practical impact chain
+Use the room's engine-specific steps only against the attached target. Progress from harmless evaluation to the exact requested proof; inspect the response and stop once the evidence is obtained.
 
-1. Identify an input reflected into a rendered page (greeting, name, or template field) and record a normal response.
-2. Submit the room's harmless arithmetic test string for the suspected template engine; check whether it is evaluated or printed literally.
-3. Use the task's engine-identification examples and compare output to determine the template syntax.
-4. Follow the room's escalation steps only against the provided app; stop once the requested proof is collected.
-5. Record input, response, engine clue, and impact.
-6. Defend by treating user input as data, using safe rendering APIs, sandboxing templates, and removing unnecessary template capabilities.
+### 5. Document and remediate
+Save the original request, test expression, response, engine clue, and impact. Developers should render untrusted values as data, use safe APIs, sandbox templates, and remove unnecessary engine capabilities. Output encoding alone may not prevent template evaluation if the input is evaluated before rendering.
 
-## Notes to keep
-
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/serversidetemplateinjection)
+## Scope
+Do not reuse payloads on third-party applications. The lab is intentionally vulnerable; production systems require written authorization.
