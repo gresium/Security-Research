@@ -16,3 +16,6 @@ Browser, browser developer tools, Burp Suite Proxy/Repeater, and the Juice Shop 
 
 ## Safe practice
 Juice Shop is deliberately vulnerable. Keep experiments inside the provided instance and avoid applying challenge payloads to real services.
+
+## Challenge verification
+For each challenge, read the objective and map it to a feature and vulnerability class. Capture the relevant request in Burp, establish normal behavior, then modify a single parameter or state. Confirm completion using the room scoreboard and preserve the request/response that proves the flaw. Explain the root cause, not just the challenge name. Match mitigations to the issue: authorization checks for access control, parameterization for injection, output encoding for XSS, and secure session handling for authentication flaws.
