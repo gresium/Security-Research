@@ -13,3 +13,6 @@ This completed room introduces FlareVM as a Windows environment configured for m
 
 ## Safety
 Revert snapshots and preserve hashes. The VM includes powerful analysis tools but should remain isolated from sensitive host data.
+
+## Select tools by question
+For a suspicious executable, start with hash/file type/metadata/strings. Use PE inspection to understand sections/imports; use disassembly for static control flow; use a debugger or sandbox only for a specific runtime question. Capture network traffic in an isolated lab/simulator. Record tool version and sample hash for each output. Revert snapshots and do not connect the sample to the public internet. Report observed behavior separately from inferred capability.
