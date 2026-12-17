@@ -1,8 +1,8 @@
 # Nmap Basic Port Scans
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Nmap Basic Port Scans](https://tryhackme.com/room/nmap02)  
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Nmap Basic Port Scans
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -80,8 +80,3 @@ For each answer, retain the command, target IP, port/protocol, reported state, a
 ## Room scope
 
 Run scans only against the TryHackMe target assigned to this room. Do not reuse scan commands against systems outside the authorized lab.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/nmap02)
-- [Nmap Reference Guide: Port Scanning Basics](https://nmap.org/book/man-port-scanning-basics.html)
