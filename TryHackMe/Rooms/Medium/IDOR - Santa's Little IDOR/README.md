@@ -1,8 +1,8 @@
 # IDOR — Santa’s Little IDOR
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe Advent of Cyber 2025  
-**Official room:** [IDOR — Santa’s Little IDOR](https://tryhackme.com/room/idor-aoc2025-zl6MywQid9)
+**Difficulty:** Medium
+**Platform:** TryHackMe Advent of Cyber 2025
+**Official room:** IDOR — Santa’s Little IDOR
 
 ## Overview
 
@@ -44,9 +44,3 @@ The official bonus recommends Burp Intruder for iterating candidate values again
 ## What to record
 
 For each test, note the authenticated identity, endpoint, object identifier before and after, response difference, and whether unauthorized data or an action was exposed. The remediation is an authorization check on every object access, based on the authenticated user and object ownership; random IDs alone are not a fix.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/idor-aoc2025-zl6MywQid9)
-- [OWASP: Insecure Direct Object Reference Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)
-- [Independent room walkthrough](https://kevinovitz.github.io/TryHackMe_Writeups/idor-aoc2025-zl6MywQid9/idor-aoc2025-zl6MywQid9/)
