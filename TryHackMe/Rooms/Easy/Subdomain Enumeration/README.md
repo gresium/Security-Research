@@ -16,3 +16,6 @@ Passive DNS and certificate-transparency sources, search engines, DNS resolvers,
 
 ## Evidence
 Keep candidate name, discovery source, resolution, HTTP response, and confidence. Subdomain enumeration is asset discovery, not authorization to attack every resolved host.
+
+## Validate candidate subdomains
+Resolve candidates and record A/AAAA/CNAME data, then request the site with the correct Host header or hostname. A DNS answer alone does not prove the web service belongs to the target. Check for wildcard DNS by resolving a random name, and compare its response with discovered names. Note certificate names and redirects, but treat them as evidence to correlate. Keep passive and active discoveries labeled separately and do not test out-of-scope third parties.
