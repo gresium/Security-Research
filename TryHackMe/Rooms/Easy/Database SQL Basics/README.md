@@ -14,3 +14,6 @@ This completed room introduces relational databases, tables, rows, columns, and 
 
 ## Verification
 Predict the expected rows before executing a query, inspect the result, and explain each clause. SQL syntax varies slightly by database engine, so use the room's dialect.
+
+## Query construction details
+Write each query in stages: select columns, choose a table, add one WHERE condition, then add sorting or grouping. Use parentheses when combining AND/OR. For an UPDATE or DELETE, preview the matching rows with a SELECT using the same WHERE clause first; missing conditions can alter every row. In application code, bind user values as parameters rather than concatenating strings. Record expected row count and actual result so the query's effect is clear.
