@@ -14,3 +14,6 @@ This completed room introduces a repeatable way to identify, analyze, evaluate, 
 
 ## Reporting
 Use a risk statement format: because of a condition, a threat may cause an impact to an asset. This keeps the discussion tied to action rather than vague labels.
+
+## Risk statement method
+Write each scenario as “Because [condition], [threat/event] may cause [impact] to [asset].” Estimate likelihood and impact from evidence, note uncertainty, then compare with the organization's tolerance. Select treatment—mitigate, avoid, transfer, or accept—with an accountable owner. Document residual risk after controls and a review date. Reassess after architecture changes, new exploits, incidents, or changes in asset value.
