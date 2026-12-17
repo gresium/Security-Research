@@ -1,8 +1,8 @@
 # SSRF
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [SSRF](https://tryhackme.com/room/ssrfhr)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** SSRF
 
 ## Room objective
 
@@ -12,14 +12,14 @@ Use a deliberately vulnerable HRMS web application to understand basic, blind, o
 
 1. Start the TryHackMe lab machine and wait 2–3 minutes for setup.
 2. Add the room machine IP to the AttackBox hosts file as `<MACHINE_IP> hrms.thm` (Linux: `/etc/hosts`; Windows: `C:\Windows\System32\drivers\etc\hosts`).
-3. Browse to `http://hrms.thm`.
+3. Browse to `
 4. Use a browser and, where useful, Burp Suite to inspect the query parameters and response. All requests stay inside this lab.
 
 ## Task-by-task workflow
 
 ### Task 1 — Introduction
 
-Deploy the VM, configure the hostname, and confirm that `http://hrms.thm` loads.
+Deploy the VM, configure the hostname, and confirm that ` loads.
 
 ### Task 2 — Anatomy of SSRF
 
@@ -51,7 +51,3 @@ Follow the remaining task text in the room for the additional exercise/review, t
 - An out-of-band callback can prove the server reached a destination even when the response is hidden.
 - A timing difference can be a signal, but repeat and compare the room's baseline before concluding.
 - Defenses include strict URL allowlists, validation after DNS resolution, redirect checks, and outbound network restrictions.
-
-## Source
-
-[Official TryHackMe room and lab setup](https://tryhackme.com/room/ssrfhr)
