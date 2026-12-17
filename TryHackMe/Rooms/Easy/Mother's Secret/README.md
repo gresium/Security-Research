@@ -1,8 +1,8 @@
 # Mother's Secret
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Mother's Secret](https://tryhackme.com/room/codeanalysis)
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Mother's Secret
 
 ## Room objective
 
@@ -18,7 +18,7 @@ Use the room's provided web application and any source/artifacts exposed by its 
 
 1. Start the AttackBox or connect your own machine to the TryHackMe VPN.
 2. Start the Nostromo lab machine and wait for it to finish booting.
-3. Copy the machine IP shown by TryHackMe and browse to `http://<MACHINE_IP>`.
+3. Copy the machine IP shown by TryHackMe and browse to `
 4. Map the visible application routes and capture normal requests before testing.
 5. When a task provides source code, trace user-controlled input to the sensitive operation, then reproduce the behavior only against this lab. Record both the code path and the HTTP evidence.
 6. Submit answers based on the supplied task evidence. Keep the test within the Nostromo machine and stop it when finished.
@@ -26,8 +26,3 @@ Use the room's provided web application and any source/artifacts exposed by its 
 ## Research boundary
 
 The room overview and lab setup are publicly visible, but its detailed tasks are subscription-gated on TryHackMe's page. This README therefore documents the verified objective and setup, rather than inventing task payloads or flags.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/codeanalysis)
-- [TryHackMe DevSecOps path context](https://tryhackme.com/path/outline/devsecops)
