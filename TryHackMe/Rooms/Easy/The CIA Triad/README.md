@@ -13,3 +13,6 @@ This completed room applies Confidentiality, Integrity, and Availability to syst
 
 ## Security notes
 CIA is a classification aid, not a complete risk assessment. Consider authenticity, accountability, privacy, and safety where the scenario requires them. State the affected goal and evidence rather than labeling every incident “a CIA breach.”
+
+## Scenario analysis
+For each incident, identify the asset first, then ask whether information was disclosed, altered, or unavailable. Map disclosure to confidentiality, alteration to integrity, and destruction/denial to availability. Many incidents affect more than one property: ransomware can deny availability and alter data, while a data theft can compromise confidentiality. Select a control that directly addresses the failure and explain residual risk; backups aid recovery but do not prevent disclosure.
