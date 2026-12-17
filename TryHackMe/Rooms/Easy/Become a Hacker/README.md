@@ -13,3 +13,6 @@ This completed introductory room presents ethical hacking as a structured, autho
 
 ## Takeaway
 Ethical hacking is defined by permission and careful scope, not by the tool used. A useful finding is reproducible, minimally intrusive, and paired with a clear fix.
+
+## Professional workflow notes
+Before touching a system, write the authorization and scope. Form a question for each tool: what host/service or behavior are you trying to verify? Collect minimal evidence, validate findings manually, and stop once the agreed proof is reached. A public-facing system is not permission to test it. At the end, report impact in plain language, steps to reproduce in the authorized lab, remediation, and residual risk. Preserve timestamps and remove temporary changes if required.
