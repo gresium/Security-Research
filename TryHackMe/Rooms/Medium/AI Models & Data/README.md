@@ -1,30 +1,15 @@
 # AI Models & Data
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed room examines the model lifecycle and the role of data in AI security: collection, labeling, training, storage, deployment, and inference. It develops an understanding of data-related risks and how model behavior can be affected.
 
-## What the room teaches
+## Walkthrough
+1. **Map the lifecycle.** Identify training, validation, and inference data; model artifacts; users; and deployment components in the room scenario.
+2. **Trace provenance and permissions.** Ask where the dataset came from, whether it may be used for this purpose, who can modify it, and how versions are tracked.
+3. **Assess data quality and poisoning.** Look for malicious or biased examples that could change model behavior. Distinguish ordinary label error from deliberate manipulation and consider how evaluation data might reveal it.
+4. **Consider privacy leakage.** Determine whether sensitive records are included in training or prompts and whether outputs could reveal them. Minimize data and restrict access.
+5. **Protect artifacts.** Secure model weights, training code, datasets, and API credentials; verify integrity and limit who can deploy a model.
+6. **Evaluate before release and monitor after.** Test expected and adversarial inputs, track drift, log model/version and prompt context safely, and establish rollback procedures.
 
-AI model lifecycle, training data, privacy, and security risks. Explores how AI models are trained and how data affects their behavior and security. It introduces model and data risks relevant to building and using AI systems.
-
-
-## Tools and how to use them
-
-room's model/data examples and guided interface.
-
-## Room workflow
-
-1. Identify the model type, training/inference data, users, and deployment context in each task.
-2. Trace how data is collected, labeled, trained, stored, and sent at inference time.
-3. Assess the room's examples for data poisoning, privacy leakage, bias, extraction, or insecure model artifacts.
-4. Use only the provided dataset/model interface to demonstrate the requested risk; avoid uploading private data.
-5. Map mitigations to the lifecycle stage: provenance/validation, access controls, privacy filtering, evaluation, monitoring, and secure storage.
-6. Record which evidence supports the risk and what remains uncertain.
-
-## Notes to keep
-
-Record each task, the exact command/action, result, and evidence. Keep investigations and testing within the TryHackMe environment.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/aimodelsdata)
+## Notes
+For each risk, state lifecycle stage, data/model asset, attacker influence, observable evidence, impact, and mitigation. Do not upload private data to an unapproved external model.
