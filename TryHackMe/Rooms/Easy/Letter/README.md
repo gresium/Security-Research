@@ -1,8 +1,8 @@
 # Letter
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Letter](https://tryhackme.com/room/letter)
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Letter
 
 ## Room objective
 
@@ -31,8 +31,3 @@ Flag format: `THM{Name_Surname_age}`, with only the first letter of the name and
 ## Common trap
 
 The envelope's damaged handwriting can resemble another number. Resolve the postal code using the address and story context, then confirm with a French postal reference; do not rely on visual resemblance alone.
-
-## Sources
-
-- [Official TryHackMe room and flag format](https://tryhackme.com/room/letter)
-- [Room artifact walkthrough and clue cross-check](https://dev.to/w1hi4/tryhackme-writeup-the-letter-full-osint-walkthrough-1bhc)
