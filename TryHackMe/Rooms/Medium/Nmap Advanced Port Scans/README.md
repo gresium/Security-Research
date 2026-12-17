@@ -1,8 +1,8 @@
 # Nmap Advanced Port Scans
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [Nmap Advanced Port Scans](https://tryhackme.com/room/nmap03)  
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** Nmap Advanced Port Scans
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -75,8 +75,3 @@ Use the room’s requested verbosity or packet-trace options to explain what Nma
 - `open|filtered` is ambiguous; it does not confirm a listening service.
 - An ACK scan’s “unfiltered” result says the probe was not blocked, not that the port is open.
 - Keep all advanced probes inside the assigned TryHackMe lab.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/nmap03)
-- [Nmap Reference Guide: Port Scanning Techniques](https://nmap.org/book/man-port-scanning-techniques.html)
