@@ -13,3 +13,6 @@ This completed hardware introduction explains how the processor, memory, storage
 
 ## Security connection
 Hardware supports the security controls above it: firmware updates, secure boot, encryption keys, and trusted execution features. Physical access can bypass many software assumptions, so device handling and disk encryption are part of a complete security posture.
+
+## Trace a program from power-on
+At startup, firmware initializes hardware and selects a boot device; the bootloader starts the OS kernel; the OS launches services and user applications. When an application opens a file, the OS checks permissions and reads data from storage into memory. The CPU executes instructions using registers/cache and RAM, while storage retains data after shutdown. Use this sequence to classify room examples: a corrupt file is a storage/filesystem issue, a process crash is runtime state, and a missing device can involve firmware, driver, or hardware. Security features such as Secure Boot and disk encryption protect different stages and should not be conflated.
