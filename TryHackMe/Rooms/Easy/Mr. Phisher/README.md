@@ -1,8 +1,13 @@
 # Mr. Phisher
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Mr. Phisher
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How does the Mr. Phisher document convert numbers into readable text?**
+
+## Evidence review
+
+1. Inspect the supplied archive listing and identify the macro-enabled document. Keep execution disabled. Read the extracted VBA as text and locate the array declaration and the loop that consumes it.
+2. Write out the actual loop bounds, the index used to retrieve each number and the operation before character conversion. Work the first three entries by hand before comparing with a local calculation. An index error changes every later character.
 
 ## Overview
 
@@ -75,12 +80,25 @@ Treat unexpected macro-enabled Office documents as untrusted. Keep macros disabl
 
 ## Checking the XOR index by hand
 
-**Practice scenario** · Suppose a VBA array starts at zero and contains 65, 67, 65. Each element is XORed with its index.
+> **Illustrative evidence** · Suppose a VBA array starts at zero and contains 65, 67, 65. Each element is XORed with its index.
 
 1. Read the VBA loop bounds without enabling the macro. Make three columns for index, stored value and decoded value. Here the first index is zero.
 2. Apply XOR row by row. In binary, 67 is 01000011 and 1 is 00000001. Only the last bit changes, giving 01000010 or 66.
 3. Convert each decoded number to a character. In Python check the example with `[chr(v ^ i) for i, v in enumerate([65, 67, 65])]`. The caret is XOR.
 
-**How to verify** · The result is A, B, C. If the actual document behaves differently, check whether the loop index or a separate counter supplies the key.
+**Interpretation** — The result is A, B, C. If the actual document behaves differently, check whether the loop index or a separate counter supplies the key.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · Opening an active document for convenience can run code before the evidence has been inspected.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use a static analysis workflow in isolation and keep active content disabled. Record the document hash and source location of the relevant macro. |
+
+## Retest
+
+Check the first and last decoded characters against hand calculations. Confirm no Office process executed the macro.
+
+[Back to Easy rooms](../)

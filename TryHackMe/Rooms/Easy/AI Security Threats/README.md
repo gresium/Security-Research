@@ -1,6 +1,6 @@
 # AI Security Threats
 
-[TryHackMe room](https://tryhackme.com/room/aisecuritythreats) · Easy · AI security assessment · [Back to Easy rooms](../README.md)
+[TryHackMe room](https://tryhackme.com/room/aisecuritythreats) · Easy · AI security assessment · [Back to Easy rooms](../)
 
 **Review question** — What can an analyst prove from an AI assistant’s reply, a suspicious email and a single firewall event?
 
@@ -193,4 +193,4 @@ A confidentiality finding needs a verified disclosure and an explanation of who 
 
 ---
 
-[Official exercise and source material](https://tryhackme.com/room/aisecuritythreats) · [MITRE ATLAS](https://atlas.mitre.org/) · [Easy room index](../README.md)
+[Official exercise and source material](https://tryhackme.com/room/aisecuritythreats) · [MITRE ATLAS](https://atlas.mitre.org/) · [Easy room index](../)

@@ -1,8 +1,13 @@
 # Letter
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Letter
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How do the envelope, newspaper and French note constrain one another?**
+
+## Evidence review
+
+1. Create three separate transcriptions from the archive. Preserve original spellings and use brackets for uncertain characters. Translate the note only after keeping the original wording.
+2. Compare the envelope location with the publication town and the date described in the letter. Resolve ambiguous digits using the street and time period. A newspaper’s publication city need not be the destination.
 
 ## Room objective
 
@@ -34,12 +39,25 @@ The envelope's damaged handwriting can resemble another number. Resolve the post
 
 ## Reading a damaged postal code
 
-**Practice scenario** · A handwritten digit has two plausible readings and the clipping refers to a nearby town.
+> **Illustrative evidence** · A handwritten digit has two plausible readings and the clipping refers to a nearby town.
 
 1. Transcribe visible address characters into a working copy. Use brackets around uncertain digits so the first guess does not silently become a fact.
 2. Compare each possible postal code with the municipality and street. Keep the clipping’s publication town in a separate column.
 3. Use the handwritten note to constrain the date and compare against period-appropriate postal information. Modern boundaries can differ.
 
-**How to verify** · Prefer the reading supported by independent address and date evidence. A visual resemblance without a matching street remains uncertain.
+**Interpretation** — Prefer the reading supported by independent address and date evidence. A visual resemblance without a matching street remains uncertain.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A single mistaken digit or date can join records belonging to different people.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Require independent support for the location and time before associating the artefacts. Keep personal answers private. |
+
+## Retest
+
+Read the evidence under each plausible transcription. Document which alternative conflicts with a dated source and why.
+
+[Back to Easy rooms](../)

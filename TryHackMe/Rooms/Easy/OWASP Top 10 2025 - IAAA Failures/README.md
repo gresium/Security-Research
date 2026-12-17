@@ -1,5 +1,40 @@
 # OWASP Top 10 2025: IAAA Failures
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Can a refund be traced to one authorised employee?**
+
+## Evidence review
+
+1. Separate identity, authentication, authorisation and accountability. Assign the actor, proof of sign-in, permission decision and transaction history to those four columns.
+2. Join the refund ID to the sign-in and approval records. A shared support name can identify a team without identifying the person who approved the amount.
+
+## Separating identity, permission and accountability
+
+> **Illustrative evidence** · A shared support account can approve refunds and the log records only support.
+
+1. Find the refund event and identify what the log actually records. A shared username identifies a group account rather than a particular employee.
+2. Compare the permission used with the staff member’s assigned role. Authentication and permission to approve a refund answer different questions.
+3. Trace the refund transaction ID through sign-in, approval and ledger records. Record any point where individual attribution disappears.
+
+**Interpretation** — A defensible audit trail links a named actor to the approved amount and decision. A shared account alone cannot supply that evidence.
+
+## Assessment
+
+> **Potential impact** · Shared identities can conceal unapproved transactions and frustrate investigations.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use individual authentication, scoped approval rights and tamper-resistant transaction records. |
+
+## Retest
+
+Review a permitted refund and a denial. Both must identify the actor, affected transaction, decision and time without exposing payment secrets.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed room covers the OWASP Top 10 2025 categories connected to Identity, Authentication, Authorisation, and Accountability: A01 Broken Access Control, A07 Authentication Failures, and A09 Logging & Alerting Failures. Its practical challenges demonstrate how failures at these layers can expose other users' data or hide malicious activity.
@@ -37,14 +72,6 @@ Perform the permitted room actions and inspect the available records or response
 
 Authorization must be enforced server-side for each object and action. Authentication should use robust credential and session controls. Logging should record meaningful events, protect log integrity, and feed alerts for high-risk activity. The room connects these controls: identify the actor, verify the identity, authorize the action, and preserve evidence of what occurred.
 
-## Separating identity, permission and accountability
+</details>
 
-**Practice scenario** · A shared support account can approve refunds and the log records only support.
-
-1. Find the refund event and identify what the log actually records. A shared username identifies a group account rather than a particular employee.
-2. Compare the permission used with the staff member’s assigned role. Authentication and permission to approve a refund answer different questions.
-3. Trace the refund transaction ID through sign-in, approval and ledger records. Record any point where individual attribution disappears.
-
-**How to verify** · A defensible audit trail links a named actor to the approved amount and decision. A shared account alone cannot supply that evidence.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

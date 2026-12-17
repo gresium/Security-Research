@@ -1,8 +1,39 @@
 # Mother's Secret
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Mother's Secret
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where does MU-TH-UR enforce the operator’s role?**
+
+## Evidence review
+
+1. Compare the Nostromo interface’s visible options with the supplied source. Identify the branch that controls what the operator sees and note the identity source it uses.
+2. Trace the corresponding operation to its server-side permission decision. Match the action name with an existing audit event. Separate hiding a control from preventing an unapproved operation.
+
+## Tracing a Nostromo decision
+
+> **Illustrative evidence** · The MU-TH-UR interface hides a function after a role change.
+
+1. Locate the hidden control in the supplied interface code. Record the role condition that decides whether the user sees it.
+2. Trace the associated application action to the server handler. Identify where the server obtains the identity used in its permission decision.
+3. Compare that decision with existing application audit events for the role. A hidden control only documents presentation behaviour.
+
+**Interpretation** — If server enforcement cannot be verified, document the UI restriction and the remaining evidence gap separately.
+
+## Assessment
+
+> **Potential impact** · Interface-only restrictions can give the crew a false impression that sensitive ship functions are protected.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use centrally enforced permissions on each operation and record the acting identity and result. |
+
+## Retest
+
+Review authorised and unauthorised role fixtures at the server boundary. Denied cases must leave ship state unchanged.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Room objective
 
@@ -27,14 +58,6 @@ Use the room's provided web application and any source/artifacts exposed by its 
 
 The room overview and lab setup are publicly visible, but its detailed tasks are subscription-gated on TryHackMe's page. This README therefore documents the verified objective and setup, rather than inventing task payloads or flags.
 
-## Tracing a Nostromo decision
+</details>
 
-**Practice scenario** · The MU-TH-UR interface hides a function after a role change.
-
-1. Locate the hidden control in the supplied interface code. Record the role condition that decides whether the user sees it.
-2. Trace the associated application action to the server handler. Identify where the server obtains the identity used in its permission decision.
-3. Compare that decision with existing application audit events for the role. A hidden control only documents presentation behaviour.
-
-**How to verify** · If server enforcement cannot be verified, document the UI restriction and the remaining evidence gap separately.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

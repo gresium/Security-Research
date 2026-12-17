@@ -1,5 +1,40 @@
 # OWASP Top 10 2025: Insecure Data Handling
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where does private form data survive a failed request?**
+
+## Evidence review
+
+1. Trace one synthetic marker through parsing, validation, exception creation, logging and the response. A generic browser error can coexist with a complete copy in server logs.
+2. Compare the structured event, error collector and trace export. Redaction in a dashboard does not remove data already stored upstream.
+
+## Sensitive data in a validation error
+
+> **Illustrative evidence** · A failed request returns a generic message but the application log stores the entire submitted form.
+
+1. Choose a synthetic marker for a sensitive field in the application’s validation fixture. A fake value can be searched safely across test outputs.
+2. Follow the validation failure through the response serializer, exception handler and structured logger. Each component can create another copy.
+3. Inspect the collected test logs, error reports and trace exports. Confirm the marker is absent while the request ID and error category remain.
+
+**Interpretation** — A generic browser message protects only that response. If the marker remains in logs, redact it before serialisation and verify the exported copy again.
+
+## Assessment
+
+> **Potential impact** · Sensitive fields may reach a wider support audience and be retained beyond the intended period.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Exclude private values before serialising diagnostic events. Keep a correlation ID and safe error category. |
+
+## Retest
+
+Review a failed test request across every destination. The marker must be absent and the failure must remain traceable.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed room covers three OWASP Top 10 2025 categories tied to application behavior and user input: A04 Cryptographic Failures, A05 Injection, and A08 Software or Data Integrity Failures. It combines explanations with practical exploitation in the supplied VM.
@@ -30,14 +65,6 @@ For each category, record the vulnerable input or trust boundary, the baseline a
 
 Use parameterized queries and safe APIs for injection prevention. Protect data in transit and at rest with well-managed cryptography. Verify software and data provenance, signatures, and integrity before use. Apply defense in depth and retest the same practical path after mitigation.
 
-## Sensitive data in a validation error
+</details>
 
-**Practice scenario** · A failed request returns a generic message but the application log stores the entire submitted form.
-
-1. Choose a synthetic marker for a sensitive field in the application’s validation fixture. A fake value can be searched safely across test outputs.
-2. Follow the validation failure through the response serializer, exception handler and structured logger. Each component can create another copy.
-3. Inspect the collected test logs, error reports and trace exports. Confirm the marker is absent while the request ID and error category remain.
-
-**How to verify** · A generic browser message protects only that response. If the marker remains in logs, redact it before serialisation and verify the exported copy again.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

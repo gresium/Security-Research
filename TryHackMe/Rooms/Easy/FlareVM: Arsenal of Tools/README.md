@@ -1,5 +1,40 @@
 # FlareVM: Arsenal of Tools
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does a large Windows sample show very few strings?**
+
+## Evidence review
+
+1. Record the digest before comparing tool output in the isolated VM. Open the static metadata and note the PE architecture, sections and resource sizes.
+2. Compare ASCII and UTF-16 string views. Check where readable material occurs in relation to resources and executable sections. A large embedded image can explain size without adding many strings.
+
+## A Windows executable has no obvious strings
+
+> **Illustrative evidence** · A static viewer shows very few readable strings despite a large file size.
+
+1. Verify that the static tools opened the same file by comparing its digest. Similar names are insufficient when multiple samples exist.
+2. Compare ASCII and UTF-16 strings. Windows programs often store readable text in a representation that an ASCII-only view misses.
+3. Review the PE resource sizes, section layout and import summary. Large resources can explain file size independently of executable code.
+
+**Interpretation** — Document which view revealed text. Sparse results alone cannot determine whether the file is packed or malicious.
+
+## Assessment
+
+> **Potential impact** · Mistaking a sparse strings view for proof of packing can bias later analysis.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Preserve tool settings, file hashes and supporting PE features when documenting a hypothesis. |
+
+## Retest
+
+Compare a benign resource-heavy executable with a text-rich fixture. Verify that the difference is explained by file structure.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room introduces FlareVM as a Windows environment configured for malware analysis and reverse engineering. It surveys the tool categories and demonstrates how to locate utilities for static analysis, debugging, and network inspection.
 
@@ -17,14 +52,6 @@ Revert snapshots and preserve hashes. The VM includes powerful analysis tools bu
 ## Select tools by question
 For a suspicious executable, start with hash/file type/metadata/strings. Use PE inspection to understand sections/imports; use disassembly for static control flow; use a debugger or sandbox only for a specific runtime question. Capture network traffic in an isolated lab/simulator. Record tool version and sample hash for each output. Revert snapshots and do not connect the sample to the public internet. Report observed behavior separately from inferred capability.
 
-## A Windows executable has no obvious strings
+</details>
 
-**Practice scenario** · A static viewer shows very few readable strings despite a large file size.
-
-1. Verify that the static tools opened the same file by comparing its digest. Similar names are insufficient when multiple samples exist.
-2. Compare ASCII and UTF-16 strings. Windows programs often store readable text in a representation that an ASCII-only view misses.
-3. Review the PE resource sizes, section layout and import summary. Large resources can explain file size independently of executable code.
-
-**How to verify** · Document which view revealed text. Sparse results alone cannot determine whether the file is packed or malicious.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

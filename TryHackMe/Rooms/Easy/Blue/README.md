@@ -1,5 +1,40 @@
 # Blue
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Does the Windows inventory establish exposure to MS17-010?**
+
+## Evidence review
+
+1. Identify Windows edition, build and installed servicing revision from the exercise inventory. A visible SMB service alone cannot establish vulnerability or patch status.
+2. Compare the build with the managed update history, including superseding cumulative updates. Check the effective SMB protocol configuration and pending restart state independently.
+
+## Verifying remediation on a legacy Windows host
+
+> **Illustrative evidence** · An inventory lists SMB on a Windows machine associated with the Blue exercise.
+
+1. Read the Windows edition, build and installed update list from the supplied host inventory. A service label cannot identify an installed fix.
+2. Match that build to the organisation’s MS17-010 remediation record. Account for superseding cumulative updates when the original update number is absent.
+3. Check the effective SMB settings and required restart status. Compare legacy dependencies with the migration plan before retiring older protocols.
+
+**Interpretation** — The evidence should state patch status and protocol status separately. An active SMB listener is compatible with a patched machine.
+
+## Assessment
+
+> **Potential impact** · An unsupported SMB configuration can expose shared business resources, while version-only conclusions may misdirect remediation.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Apply the supported update baseline, retire unnecessary legacy protocol support and restrict access to required clients. |
+
+## Retest
+
+Confirm installed and running build after maintenance. Verify required file sharing still works and obsolete versions are disabled.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed Windows target demonstrates how an exposed, unpatched SMB service can lead to remote access through MS17-010 (EternalBlue), followed by privilege escalation, credential recovery, and host-file investigation. The room is a full exploit chain: recon → exploit selection → session handling → credential cracking → evidence collection.
@@ -58,14 +93,6 @@ The attack depended on an obsolete, vulnerable SMB implementation being reachabl
 
 Nmap output, module and option selection, proof of the established and elevated sessions, the hash-cracking result, and the locations of the three markers. Do not store recovered credentials in public notes.
 
-## Verifying remediation on a legacy Windows host
+</details>
 
-**Practice scenario** · An inventory lists SMB on a Windows machine associated with the Blue exercise.
-
-1. Read the Windows edition, build and installed update list from the supplied host inventory. A service label cannot identify an installed fix.
-2. Match that build to the organisation’s MS17-010 remediation record. Account for superseding cumulative updates when the original update number is absent.
-3. Check the effective SMB settings and required restart status. Compare legacy dependencies with the migration plan before retiring older protocols.
-
-**How to verify** · The evidence should state patch status and protocol status separately. An active SMB listener is compatible with a patched machine.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

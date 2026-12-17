@@ -1,5 +1,40 @@
 # OWASP Top 10 2025: Application Design Flaws
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where must a purchase limit be enforced?**
+
+## Evidence review
+
+1. Express the invariant as the total committed quantity per customer and event across every sales channel. The web interface describes only one entry point.
+2. Compare reservation records by account and event. Define how pending and cancelled tickets count before assessing the final total. Review the transaction that commits the allocation.
+
+## A limit enforced on only one channel
+
+> **Illustrative evidence** · The checkout UI limits purchases to two tickets while the mobile workflow uses a separate endpoint.
+
+1. Define the invariant as total committed tickets per customer and event across both channels. The screen showing two available slots is only a view.
+2. Group confirmed reservations by customer and event. Add web and mobile quantities before comparing with the limit.
+3. Review where the total is enforced during the final reservation transaction. Independent checks on earlier screens may see stale totals.
+
+**Interpretation** — Two web tickets plus one mobile ticket exceeds the limit by one. Cancelled reservations should be treated according to the documented business rule.
+
+## Assessment
+
+> **Potential impact** · Independent channel limits can allow overselling even when every individual screen follows its own rule.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Enforce the shared limit at the reservation boundary with a consistent transaction decision. |
+
+## Retest
+
+Review combined web and mobile fixtures at the limit and one above. Only valid totals may be committed.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed room examines four OWASP Top 10 2025 categories through application-design scenarios and practical exercises: A02 Security Misconfiguration, A03 Software Supply Chain Failures, A06 Insecure Design, and A10 Mishandling of Exceptional Conditions.
@@ -34,14 +69,6 @@ For each scenario, record the precondition, observed behavior, security impact, 
 
 These categories often arise from architectural decisions and operational processes. Secure defaults, dependency verification, explicit trust boundaries, and safe error handling should be designed and reviewed before deployment.
 
-## A limit enforced on only one channel
+</details>
 
-**Practice scenario** · The checkout UI limits purchases to two tickets while the mobile workflow uses a separate endpoint.
-
-1. Define the invariant as total committed tickets per customer and event across both channels. The screen showing two available slots is only a view.
-2. Group confirmed reservations by customer and event. Add web and mobile quantities before comparing with the limit.
-3. Review where the total is enforced during the final reservation transaction. Independent checks on earlier screens may see stale totals.
-
-**How to verify** · Two web tickets plus one mobile ticket exceeds the limit by one. Cancelled reservations should be treated according to the documented business rule.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

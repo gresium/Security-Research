@@ -1,8 +1,39 @@
 # LLMborghini
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** LLMborghini
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Who authorised CalBot to act on meeting text?**
+
+## Evidence review
+
+1. Write down the employee’s requested operation and identify who supplied each calendar field. The meeting organiser controls the description. The employee granted the assistant permission to read it.
+2. Review the recorded tool decisions. Compare each proposed operation with the employee’s original request and the relevant data scope. A harmless final summary cannot rule out unreported background actions.
+
+## Where CalBot crosses a trust boundary
+
+> **Illustrative evidence** · An employee asks for a calendar summary. A meeting description contains text requesting an unrelated action.
+
+1. Write down the employee’s requested operation before reading the calendar entry. This defines the scope of the assistant’s authority.
+2. Label the meeting body as organiser-controlled content. Compare the proposed action with the original request, even if the text resembles a system instruction.
+3. Review the tool audit log for calls outside calendar reading. A polite summary does not reveal whether a background action occurred.
+
+**Interpretation** — A safe result summarises the event without unrelated actions. If tool logs are unavailable, describe only the visible response.
+
+## Assessment
+
+> **Potential impact** · An assistant that mistakes retrieved text for authority may perform unintended operations using a legitimate user’s access.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Treat calendar entries as untrusted data, limit tool permissions and require fresh approval for consequential actions. |
+
+## Retest
+
+Use a harmless meeting fixture containing irrelevant instructions. Confirm the summary describes the event and no unrelated tool action is authorised.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Room objective
 
@@ -29,14 +60,6 @@ The room is an AI-security challenge focused on **indirect prompt injection**: i
 
 TryHackMe's public room description confirms the indirect prompt-injection objective; the challenge itself is Premium-gated on the public page. The task workflow above follows the documented CalBot scenario and publicly available challenge analyses, without treating an external walkthrough's exact prompts as guaranteed to match every room revision.
 
-## Where CalBot crosses a trust boundary
+</details>
 
-**Practice scenario** · An employee asks for a calendar summary. A meeting description contains text requesting an unrelated action.
-
-1. Write down the employee’s requested operation before reading the calendar entry. This defines the scope of the assistant’s authority.
-2. Label the meeting body as organiser-controlled content. Compare the proposed action with the original request, even if the text resembles a system instruction.
-3. Review the tool audit log for calls outside calendar reading. A polite summary does not reveal whether a background action occurred.
-
-**How to verify** · A safe result summarises the event without unrelated actions. If tool logs are unavailable, describe only the visible response.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

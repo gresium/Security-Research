@@ -1,5 +1,40 @@
 # Security Principles
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Can the same person approve and release their own change?**
+
+## Evidence review
+
+1. Select one deployment record and trace the submitter, reviewer and final authoriser back to individual identities. Expand service-account actions to their human initiator where available.
+2. Compare the approved revision with the deployed revision. A genuinely independent review can become irrelevant if the build changes afterwards.
+
+## Separating approval from execution
+
+> **Illustrative evidence** · A developer can submit, approve and deploy the same production change.
+
+1. Locate a deployment record and identify the human submitter, reviewer and release approver. Expand service-account actions to the initiating identity where possible.
+2. Compare the three IDs. Different workflow buttons can still represent one person acting under several permissions.
+3. Check whether the approval applies to the deployed commit. A later code change can make an earlier review irrelevant.
+
+**Interpretation** — A distinct reviewer approving the released revision supports separation of duties. A shared account leaves independence unverified.
+
+## Assessment
+
+> **Potential impact** · One identity controlling the whole release can introduce an unreviewed change without creating an obvious workflow error.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Bind independent approval to the exact release revision and retain emergency-access evidence. |
+
+## Retest
+
+Review a same-author approval, an independently approved change and an edit after approval. Only the approved unchanged revision should progress normally.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed foundation room applies the CIA triad, its adverse outcomes (DAD), security models, defence in depth, Zero Trust, trust-but-verify, ISO/IEC 19249 design principles, and the distinctions among vulnerability, threat, and risk.
@@ -46,14 +81,6 @@ For each scenario, propose controls that address the identified failure: access 
 
 Perfect security is not attainable. The practical goal is to understand the adversary and asset, reduce likelihood and impact with layered controls, and verify that the controls work.
 
-## Separating approval from execution
+</details>
 
-**Practice scenario** · A developer can submit, approve and deploy the same production change.
-
-1. Locate a deployment record and identify the human submitter, reviewer and release approver. Expand service-account actions to the initiating identity where possible.
-2. Compare the three IDs. Different workflow buttons can still represent one person acting under several permissions.
-3. Check whether the approval applies to the deployed commit. A later code change can make an earlier review irrelevant.
-
-**How to verify** · A distinct reviewer approving the released revision supports separation of duties. A shared account leaves independence unverified.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

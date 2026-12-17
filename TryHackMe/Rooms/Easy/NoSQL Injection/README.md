@@ -1,5 +1,40 @@
 # NoSQL Injection
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What happens when a field expected to contain text becomes an object?**
+
+## Evidence review
+
+1. Read the API contract for the name field and identify required type, length and nullability. JSON syntax validity says nothing about the application’s intended data shape.
+2. Follow the validation result into a mock database driver. Confirm that the application constructs its own query structure and passes only accepted scalar data.
+
+## When a field changes type
+
+> **Illustrative evidence** · An API expects a string account name but the JSON parser accepts a nested object.
+
+1. Read the API schema for the account-name field. Write down the permitted JSON type and whether missing values are allowed.
+2. Inspect the validation boundary between the JSON parser and the database layer. Successful parsing establishes syntax only.
+3. In the unit-test report compare an ordinary string with object, array and null fixtures. Check the mock driver’s call count for rejected inputs.
+
+**Interpretation** — A rejected input should produce a validation error and zero database calls. A later driver error indicates validation occurred too late.
+
+## Assessment
+
+> **Potential impact** · Unexpected structured input can change the meaning of a database operation if passed through unchanged.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Validate the schema before database access and keep query structure under application control. |
+
+## Retest
+
+Use string, object, array and null fixtures. Check both response category and database call count. Invalid shapes should produce zero calls.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed MongoDB-focused room starts with document databases and query behavior, then demonstrates how unsafe user input can alter a query. Practical exercises cover operator injection, authentication bypass, and extracting data from the deliberately vulnerable application.
@@ -37,14 +72,6 @@ Once the room demonstrates a query path, use the task's response behavior to enu
 
 The weakness is not “MongoDB is insecure”; it is unsafe construction of database queries from untrusted values. Enforce expected input types and schemas, reject operator objects where a scalar is required, build queries with safe APIs, and limit the database account's permissions. Hash and salt stored passwords with an appropriate password-hashing algorithm rather than relying on reversible storage.
 
-## When a field changes type
+</details>
 
-**Practice scenario** · An API expects a string account name but the JSON parser accepts a nested object.
-
-1. Read the API schema for the account-name field. Write down the permitted JSON type and whether missing values are allowed.
-2. Inspect the validation boundary between the JSON parser and the database layer. Successful parsing establishes syntax only.
-3. In the unit-test report compare an ordinary string with object, array and null fixtures. Check the mock driver’s call count for rejected inputs.
-
-**How to verify** · A rejected input should produce a validation error and zero database calls. A later driver error indicates validation occurred too late.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

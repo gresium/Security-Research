@@ -1,5 +1,40 @@
 # LDAP Injection
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does a legitimate surname break directory lookup?**
+
+## Evidence review
+
+1. Identify whether the value becomes a search filter value or part of a distinguished name. The two LDAP syntaxes have different rules for literal characters.
+2. Review the application’s chosen directory library and corresponding unit fixtures. Check that literal punctuation is preserved in the user-visible record while the directory API receives correctly handled values.
+
+## LDAP filter value or directory name?
+
+> **Illustrative evidence** · An employee surname contains parentheses and a directory search fails.
+
+1. Locate the directory API call in the supplied code. Determine whether the surname forms a search value or part of a distinguished name.
+2. Check which library routine handles that context. Filter values and directory names follow different escaping rules.
+3. Use the application’s unit tests with an ordinary surname and one containing parentheses. Compare the resulting record IDs with the fixture directory.
+
+**Interpretation** — The intended literal name should resolve without a parse error. An empty result also warrants checking spelling, search base and test data.
+
+## Assessment
+
+> **Potential impact** · A name may cause a failed lookup or an unintended selection when application data is interpreted as directory syntax.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use context-appropriate directory APIs with correctly typed values and minimal directory access. |
+
+## Retest
+
+Compare ordinary, accented and parenthesised surnames in a fixture directory. Each should return only the intended record.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed room moves from LDAP directory structure and search filters to injection fundamentals, exploitation, blind inference, and automation. The target is a deliberately vulnerable web application backed by LDAP.
@@ -42,14 +77,6 @@ Build a bounded script that sends the tested request, checks the known response 
 
 Injection occurs when untrusted input changes the structure of a directory filter. Use safe LDAP APIs and filter escaping, validate expected data types, avoid constructing filters through string concatenation, and ensure the application account has only the directory permissions it requires.
 
-## LDAP filter value or directory name?
+</details>
 
-**Practice scenario** · An employee surname contains parentheses and a directory search fails.
-
-1. Locate the directory API call in the supplied code. Determine whether the surname forms a search value or part of a distinguished name.
-2. Check which library routine handles that context. Filter values and directory names follow different escaping rules.
-3. Use the application’s unit tests with an ordinary surname and one containing parentheses. Compare the resulting record IDs with the fixture directory.
-
-**How to verify** · The intended literal name should resolve without a parse error. An empty result also warrants checking spelling, search base and test data.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

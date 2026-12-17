@@ -1,8 +1,13 @@
 # Water Bottle
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Water Bottle
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which station occupied the Boni Avenue location before 2014?**
+
+## Evidence review
+
+1. Order the supplied public storefront clues by capture date. Keep later publication dates separate. Compare fixed architectural landmarks before interpreting signage.
+2. Match the earlier trading name with a second dated business listing for that location. Normalise spacing and country prefix only after confirming that the listing refers to the historical business.
 
 ## Room objective
 
@@ -32,12 +37,25 @@ This task is public-source research, not a technical attack. Do not call or mess
 
 ## Which business occupied the address in 2014?
 
-**Practice scenario** · Two water stations share a street address across different years.
+> **Illustrative evidence** · Two water stations share a street address across different years.
 
 1. Sort the saved storefront images by capture date. A later upload date can make an older image look current.
 2. Compare fixed landmarks such as the doorway and neighbouring buildings. These establish location independently of the changing business sign.
 3. Match the earlier trading name and contact details to a second dated public business record. Keep the historical number out of public notes.
 
-**How to verify** · A current business listing establishes today’s occupant. If the earlier sign and directory disagree, preserve both dates instead of joining unrelated records.
+**Interpretation** — A current business listing establishes today’s occupant. If the earlier sign and directory disagree, preserve both dates instead of joining unrelated records.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · Combining the old business name with the current tenant’s contact details can misidentify an unrelated party.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Keep source dates and observed tenant together and restrict publication of contact details. |
+
+## Retest
+
+A second reviewer should be able to place each sign in the correct period and explain why the newer listing does not answer the historical question.
+
+[Back to Easy rooms](../)

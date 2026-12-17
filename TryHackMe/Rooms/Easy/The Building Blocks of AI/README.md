@@ -1,5 +1,40 @@
 # The Building Blocks of AI
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why can 96% accuracy hide a completely ineffective detector?**
+
+## Evidence review
+
+1. Identify the input features, training labels and prediction target. Separate supervised classification from unsupervised grouping. The presence of historical labels changes how performance can be measured.
+2. Build a confusion matrix using actual classes as rows. Calculate malicious recall from all truly malicious events and precision from the alerts generated. A zero prediction count needs explicit handling.
+
+## Accuracy on an imbalanced dataset
+
+> **Illustrative evidence** · A classifier labels all 100 messages benign. Only four were actually malicious.
+
+1. Draw a two-by-two table with actual classes as rows and predictions as columns. Enter four malicious and 96 benign messages in the predicted-benign column.
+2. Read off 96 true negatives, four false negatives and zero positive predictions. Calculate accuracy as 96 divided by 100.
+3. Calculate malicious recall as zero divided by four. For precision the denominator is zero because no positive predictions were made.
+
+**Interpretation** — Accuracy is 96% and malicious recall is 0%. If software reports precision as zero, note the convention used for the zero denominator.
+
+## Assessment
+
+> **Potential impact** · A detector can appear highly accurate while missing every rare event that matters to the analyst.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Publish class-level recall, false positives and review workload alongside total accuracy. |
+
+## Retest
+
+Compare a majority-only baseline with a candidate model on held-out data. Document both missed threats and analyst workload.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed introductory room explains AI and machine learning, the categories of learning algorithms, neural networks and deep learning, and how large language models fit into the broader picture. It is the entry point for the TryHackMe AI Security path and includes guided interactions with the room's AI agents.
@@ -37,14 +72,6 @@ Relate data quality and model behavior to security: contaminated training data c
 
 Keep definitions for AI, ML, deep learning, neural network, model, training data, token, and LLM. For each example, write the input, what the model learns or processes, and the output. This makes later threat analysis easier.
 
-## Accuracy on an imbalanced dataset
+</details>
 
-**Practice scenario** · A classifier labels all 100 messages benign. Only four were actually malicious.
-
-1. Draw a two-by-two table with actual classes as rows and predictions as columns. Enter four malicious and 96 benign messages in the predicted-benign column.
-2. Read off 96 true negatives, four false negatives and zero positive predictions. Calculate accuracy as 96 divided by 100.
-3. Calculate malicious recall as zero divided by four. For precision the denominator is zero because no positive predictions were made.
-
-**How to verify** · Accuracy is 96% and malicious recall is 0%. If software reports precision as zero, note the convention used for the zero denominator.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

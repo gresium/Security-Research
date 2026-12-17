@@ -1,5 +1,14 @@
 # Windows PowerShell
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does the order of PowerShell pipeline commands matter?**
+
+## Evidence review
+
+1. Read the output of Get-Member on a process object. Identify a numeric property, a display name and a method. The pipeline normally passes objects rather than the printed table.
+2. Follow the object type after sorting, selecting properties and formatting. Formatting belongs at the end because later commands otherwise receive formatting instructions instead of process records.
+
 ## Room summary
 
 This completed beginner room introduces PowerShell as both an interactive shell and scripting language. It progresses through basic syntax and cmdlets, filesystem tasks, object pipelines, system and network information, real-time analysis, and scripting.
@@ -47,12 +56,25 @@ PowerShell is useful for administration, automation, and security investigation.
 
 ## Why sorting after formatting fails
 
-**Practice scenario** · A PowerShell pipeline formats process output before sorting it by CPU.
+> **Illustrative evidence** · A PowerShell pipeline formats process output before sorting it by CPU.
 
 1. Run `Get-Process | Select-Object -First 1 | Get-Member` in PowerShell. Locate the CPU property before adding any display commands.
 2. Run `Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU`. Sort before selecting five so the ranking considers all processes.
 3. Append Format-Table only after sorting and selection. Formatting converts objects into display instructions and changes what later commands receive.
 
-**How to verify** · The CPU column shows accumulated processor seconds. For current utilisation compare a time-based counter instead of interpreting these values as percentages.
+**Interpretation** — The CPU column shows accumulated processor seconds. For current utilisation compare a time-based counter instead of interpreting these values as percentages.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A monitoring script may silently sort the wrong data and report an inaccurate top-process list.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Preserve typed data until the final display or structured export. Label cumulative CPU time accurately. |
+
+## Retest
+
+Compare numeric values 2 and 10 in both console and exported results. Verify numeric ordering and consistent units.
+
+[Back to Easy rooms](../)

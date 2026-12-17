@@ -1,5 +1,40 @@
 # John the Ripper: The Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What does a zero-result password audit tell the reviewer?**
+
+## Evidence review
+
+1. Read the aggregate audit summary without copying passwords or hash material. Identify submitted rows, duplicates, parser rejections and unique accepted records.
+2. Check whether the categories overlap before calculating coverage. Compare the accepted population with the intended account inventory. A completed task can still have evaluated only part of the input.
+
+## Interpreting an empty audit result
+
+> **Illustrative evidence** · A password audit summary reports zero recovered entries.
+
+1. Read the audit input summary and separate total records, duplicates, rejected rows and accepted unique records. Check whether the categories overlap.
+2. Reconcile the counts before interpreting the result. For 100 rows with 15 duplicates and five separate rejections, only 80 unique rows remain.
+3. Calculate coverage using the intended population. Explain rejected formats and missing records without publishing any account material.
+
+**Interpretation** — Zero recovered among 80 evaluated entries is a narrower conclusion than zero among 100 submitted rows. If none were accepted, the audit provided no coverage.
+
+## Assessment
+
+> **Potential impact** · A zero-result summary can create false assurance if formats were rejected or accounts were omitted.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Report coverage explicitly, protect audit material and prioritise modern password storage and MFA. |
+
+## Retest
+
+Reconcile a synthetic inventory with known duplicates and unsupported records. Confirm the report differentiates no coverage from no findings.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed tool room progresses from hash terminology and setup to cracking basic hashes, Windows authentication hashes, Linux shadow hashes, single-crack mode, custom rules, password-protected ZIP/RAR archives, and SSH private keys.
@@ -63,14 +98,6 @@ Use the corresponding converter available in the lab for the archive or key type
 
 The exercises show why identifying the input format and choosing a suitable wordlist/rule are essential. Cracking success depends on password predictability, hash design, and available compute. Defenses include long unique passwords, salted adaptive password hashing, protecting private keys with strong passphrases, and MFA.
 
-## Interpreting an empty audit result
+</details>
 
-**Practice scenario** · A password audit summary reports zero recovered entries.
-
-1. Read the audit input summary and separate total records, duplicates, rejected rows and accepted unique records. Check whether the categories overlap.
-2. Reconcile the counts before interpreting the result. For 100 rows with 15 duplicates and five separate rejections, only 80 unique rows remain.
-3. Calculate coverage using the intended population. Explain rejected formats and missing records without publishing any account material.
-
-**How to verify** · Zero recovered among 80 evaluated entries is a narrower conclusion than zero among 100 submitted rows. If none were accepted, the audit provided no coverage.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)
