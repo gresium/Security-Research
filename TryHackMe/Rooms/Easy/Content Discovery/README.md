@@ -16,3 +16,6 @@ Browser, page source and developer tools, `gobuster` or `ffuf` when the lab prov
 
 ## Defensive lessons
 Remove unused files, block directory listing, protect administrative routes, and ensure backups/configuration artifacts cannot be downloaded. Monitor enumeration patterns and apply rate controls without relying on them as the sole defense.
+
+## Tuning enumeration
+Record the baseline response for a random nonexistent path first. If it returns the same status/body as a real page, account for a soft 404 using response length or content filters. Use a focused wordlist and a small number of threads; add extensions only when supported by the server/application. Validate each candidate manually, follow redirects, and inspect the page or file content. A 403 can reveal an existing path but does not prove a bypass. Stop after the room's intended discovery.
