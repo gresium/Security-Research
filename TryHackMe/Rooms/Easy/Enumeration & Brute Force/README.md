@@ -1,5 +1,40 @@
 # Enumeration & Brute Force
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Do repeated failures represent one client or several?**
+
+## Evidence review
+
+1. Group failed authentication events by account, minute, device and outcome. Preserve unknown device values because a gateway can represent many users.
+2. Compare timing with scheduled clients and recent password changes. Review later successful activity independently. A fixed retry interval is a clue about automation and does not establish intent.
+
+## Interpreting repeated login failures
+
+> **Illustrative evidence** · One account records 40 failures from a single corporate address.
+
+1. Group the failures by account, device and minute. Keep a separate row for unknown devices because a shared address can represent many users.
+2. Calculate the time gaps between successive events. Fixed intervals often point to an automated retry, though they do not establish intent.
+3. Compare the first failure with password changes and scheduled service starts. Check whether a successful sign-in came from the same device.
+
+**Interpretation** — A recurring client error after a password change supports stale configuration. Escalate unexplained successful access separately.
+
+## Assessment
+
+> **Potential impact** · An account lockout can interrupt legitimate work while a successful unauthorised event is missed in the volume.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Combine throttling and MFA with device-aware monitoring and an alert for unusual successful activity. |
+
+## Retest
+
+Review recorded fixtures for an outdated client and an unexpected successful sign-in. The analyst should see different evidence and dispositions.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room explores account enumeration and password-guessing risks in login workflows. It shows how inconsistent responses can reveal valid usernames and why weak rate controls make password attacks more practical.
 
@@ -20,14 +55,6 @@ Never use credential-guessing against accounts or services outside the lab. Keep
 ## Compare authentication signals
 Capture a baseline failed login and compare response text, length, status, and timing for the room's candidate usernames. A single difference can be noise, so repeat a small controlled sample. Configure Intruder only with the room-provided list and stop after the task's condition. Confirm any valid account through a normal login and check session state. Use uniform errors, rate limits, MFA, and monitoring to reduce enumeration and guessing risk.
 
-## Interpreting repeated login failures
+</details>
 
-**Practice scenario** · One account records 40 failures from a single corporate address.
-
-1. Group the failures by account, device and minute. Keep a separate row for unknown devices because a shared address can represent many users.
-2. Calculate the time gaps between successive events. Fixed intervals often point to an automated retry, though they do not establish intent.
-3. Compare the first failure with password changes and scheduled service starts. Check whether a successful sign-in came from the same device.
-
-**How to verify** · A recurring client error after a password change supports stale configuration. Escalate unexplained successful access separately.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

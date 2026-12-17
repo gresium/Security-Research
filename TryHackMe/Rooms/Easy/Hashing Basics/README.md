@@ -1,7 +1,39 @@
 # Hashing Basics
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Does a changed digest mean a file was tampered with?**
+
+## Evidence review
+
+1. Record the hash algorithm and digest immediately after acquiring a file. Hash a working copy before any editor or text conversion touches it.
+2. When hashes differ, compare lengths and the first differing byte. Inspect final newlines, byte order marks and text encoding before attributing intent.
+
+## Two identical-looking files hash differently
+
+> **Illustrative evidence** · One text file ends in LF and another in CRLF.
+
+1. In Python compare `b'Hi\n'.hex()` and `b'Hi\r\n'.hex()`. The extra 0d is a carriage return that ordinary text viewers can hide.
+2. Import hashlib and calculate `hashlib.sha256(b'Hi\n').hexdigest()`. Repeat using the CRLF bytes. Keep the encoding fixed.
+3. Compare the byte lengths and digests. The hash covers every byte including the final line ending.
+
+**Interpretation** — The files are three and four bytes long and their digests differ. A digest mismatch establishes different bytes without identifying the cause.
+
+## Assessment
+
+> **Potential impact** · A text-mode transfer can invalidate a signature or break evidence continuity without changing visible words.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Preserve originals byte for byte and perform transformations only on documented working copies. |
+
+## Retest
+
+Verify an exact copy against the original. Convert line endings in a disposable example and document the byte difference.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## What the room teaches
 
@@ -32,14 +64,6 @@ Use the room's supplied target or sample only. Start with the default invocation
 
 Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
 
-## Two identical-looking files hash differently
+</details>
 
-**Practice scenario** · One text file ends in LF and another in CRLF.
-
-1. In Python compare `b'Hi\n'.hex()` and `b'Hi\r\n'.hex()`. The extra 0d is a carriage return that ordinary text viewers can hide.
-2. Import hashlib and calculate `hashlib.sha256(b'Hi\n').hexdigest()`. Repeat using the CRLF bytes. Keep the encoding fixed.
-3. Compare the byte lengths and digests. The hash covers every byte including the final line ending.
-
-**How to verify** · The files are three and four bytes long and their digests differ. A digest mismatch establishes different bytes without identifying the cause.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

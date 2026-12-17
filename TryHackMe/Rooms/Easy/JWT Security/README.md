@@ -1,5 +1,40 @@
 # JWT Security
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why would a validly signed token still be unacceptable?**
+
+## Evidence review
+
+1. Read the receiving service’s configured issuer and accepted audiences. Treat those as authoritative requirements independent of any incoming claims.
+2. Compare the redacted verification results for signature, issuer, audience, expiry and permitted algorithm. An identity token and API access token can refer to the same user while serving different purposes.
+
+## A readable token with an invalid audience
+
+> **Illustrative evidence** · A decoded JWT shows a valid-looking subject and an audience of billing. The receiving API handles inventory.
+
+1. Read the inventory service’s expected audience from its configuration. Determine whether it accepts a single identifier or an approved list.
+2. Compare the redacted aud claim with that configuration. A valid issuer can issue credentials for several services.
+3. Check the verifier’s decision for signature, issuer, audience and expiry independently. Decoding the payload does not perform those checks.
+
+**Interpretation** — A billing-only audience should be rejected by inventory. Record the mismatch category without copying a live token.
+
+## Assessment
+
+> **Potential impact** · Accepting credentials meant for another service can cross an application trust boundary.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use a maintained verifier with explicit issuer, audience, algorithm and lifetime requirements. |
+
+## Retest
+
+Run the verifier’s signed test fixtures for correct audience, different audience and expiry. Only the appropriate current fixture should pass.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room examines JSON Web Tokens, their structure, signing, validation, and common implementation errors. It shows how token claims affect application identity and why a token must be verified rather than merely decoded.
 
@@ -20,14 +55,6 @@ A decoded token is not proof of a valid identity. The signature and claims must 
 ## Token test checklist
 Decode header and payload locally; record algorithm, issuer, audience, subject, expiry, and any role claim. Do not share live tokens. Modify a claim only in the room token and test whether signature verification blocks the change. Check for algorithm confusion or weak key handling only as taught in the task. Confirm the server's accepted role via a protected endpoint, not by reading the token's payload. Recommend a trusted library, fixed algorithm allowlist, strict claim validation, short lifetime, and secure key rotation.
 
-## A readable token with an invalid audience
+</details>
 
-**Practice scenario** · A decoded JWT shows a valid-looking subject and an audience of billing. The receiving API handles inventory.
-
-1. Read the inventory service’s expected audience from its configuration. Determine whether it accepts a single identifier or an approved list.
-2. Compare the redacted aud claim with that configuration. A valid issuer can issue credentials for several services.
-3. Check the verifier’s decision for signature, issuer, audience and expiry independently. Decoding the payload does not perform those checks.
-
-**How to verify** · A billing-only audience should be rejected by inventory. Record the mismatch category without copying a live token.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

@@ -1,5 +1,40 @@
 # Upload Vulnerabilities
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**At which point was an uploaded file made available?**
+
+## Evidence review
+
+1. Follow one file ID from receipt through validation, quarantine, storage and publication. Record the time and outcome of each stage rather than relying on the last response.
+2. Compare the submitted extension and declared media type with the trusted parser result. A failed parser can indicate corruption, unsupported content or type mismatch.
+
+## A file with conflicting type signals
+
+> **Illustrative evidence** · An uploaded image has a .png name and image/png metadata but fails the image parser.
+
+1. Compare the filename suffix, declared content type and parser result in separate columns. The first two values can originate from the same client.
+2. Inspect the validation log for the first parser failure. Distinguish a truncated upload from an unsupported or mismatched format.
+3. Follow the object ID through quarantine and publication records. A failed validation should prevent public availability.
+
+**Interpretation** — A parser error supports rejection, not a malware diagnosis. If publication occurred first, review the order of operations in the upload pipeline.
+
+## Assessment
+
+> **Potential impact** · Publishing before validation can expose other users to a file that policy later rejects.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Store incoming files outside executable paths, validate them before release and restrict access to pending content. |
+
+## Retest
+
+Compare a harmless valid image, a truncated copy and an unsupported type. Only the valid fixture should become available.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room examines risks in file-upload features, including weak extension/content checks, unsafe storage paths, and server-side execution. It practices analyzing the request and verifying the effect in a controlled application.
 
@@ -20,14 +55,6 @@ Keep the original and modified request and the exact server response. Do not upl
 ## Validate upload behavior
 Capture a normal upload request, including multipart filename, content type, and body. Test the room's permitted variations one at a time and note server acceptance. Then locate how the app serves the file: inline display, download, or executable path. A renamed extension alone does not prove execution. Report the actual effect and recommend server-generated filenames, content/signature validation, storage outside web root, no-execute permissions, size limits, and authorization.
 
-## A file with conflicting type signals
+</details>
 
-**Practice scenario** · An uploaded image has a .png name and image/png metadata but fails the image parser.
-
-1. Compare the filename suffix, declared content type and parser result in separate columns. The first two values can originate from the same client.
-2. Inspect the validation log for the first parser failure. Distinguish a truncated upload from an unsupported or mismatched format.
-3. Follow the object ID through quarantine and publication records. A failed validation should prevent public availability.
-
-**How to verify** · A parser error supports rejection, not a malware diagnosis. If publication occurred first, review the order of operations in the upload pipeline.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

@@ -1,7 +1,16 @@
 # Confidential
 
+[Easy rooms](../) · [TryHackMe room](https://tryhackme.com/room/confidential) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Did redaction actually remove the QR code?**
+
+## Evidence review
+
+1. Compare the page shown by a PDF renderer with the image objects listed by pdfimages. A rectangle can cover an image without changing its stored pixels.
+2. Match the extracted image to the correct page using its number, size and visual landmarks. Compare the exact region beneath the cover. QR error correction can sometimes decode a damaged symbol, so decoding alone is weaker evidence.
+
 **Completed · Easy · Digital forensics**  
-[TryHackMe room](https://tryhackme.com/room/confidential) · [Easy rooms](../README.md)
+[TryHackMe room](https://tryhackme.com/room/confidential) · [Easy rooms](../)
 
 ## Investigation question
 
@@ -80,3 +89,18 @@ A reviewer receives a PDF and a screenshot of the same page. The screenshot show
 ## Preventing the disclosure
 
 Apply a PDF redaction operation that removes the underlying content. Save a separate sanitised copy and reopen that exact file. Repeat text extraction and image inspection, then review annotations and attachments. A visual check alone would have missed the issue demonstrated here.
+
+## Assessment
+
+> **Potential impact** · Information thought to be removed remains recoverable from the distributed file.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Apply true content redaction and sanitise embedded material, annotations and attachments. |
+
+## Retest
+
+Inspect a clean exported copy using both visual rendering and object extraction. The original covered pixels must no longer exist in distributed objects.
+
+[Back to Easy rooms](../)

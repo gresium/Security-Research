@@ -1,5 +1,40 @@
 # Cryptography Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What protection remains if the key sits beside the archive?**
+
+## Evidence review
+
+1. Draw the data path from plaintext to encrypted storage and back. Mark every point where an identity can obtain the file, a usable key or the recovered plaintext.
+2. Compare effective group access to each component. A wrapped key has a further authorisation boundary. Check whether the same account can also unwrap it.
+
+## What encryption alone leaves open
+
+> **Illustrative evidence** · An encrypted archive is stored beside its decryption key in the same shared folder.
+
+1. List the users who can read the archive. Expand group membership because inherited grants also count.
+2. Make a second list for the decryption key. Take the intersection to identify users who could obtain both components.
+3. Review where the key is unlocked and whether a separate authorisation step is required. A wrapped key can have additional protection.
+
+**Interpretation** — If the same broad group can read the archive and an unprotected key, separate key custody. Verify that an authorised recovery still works.
+
+## Assessment
+
+> **Potential impact** · A shared folder can collapse the separation between protected data and decryption authority.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Keep key custody separate from ordinary storage and restrict decryption to approved workloads. |
+
+## Retest
+
+Verify that an archive reader cannot obtain protected plaintext while an authorised recovery operation still works.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room introduces cryptographic goals and the difference between encoding, hashing, encryption, and digital signatures. It uses basic tools and examples to show how keys and algorithms protect information.
 
@@ -23,14 +58,6 @@ Use the room's supplied target or sample only. Start with the default invocation
 
 Finish by translating the output into a security conclusion: what was discovered, what evidence supports it, and what action should follow. Do not treat a tool result as proof by itself; manually verify the relevant finding and record limitations such as false positives, incomplete coverage, or missing telemetry.
 
-## What encryption alone leaves open
+</details>
 
-**Practice scenario** · An encrypted archive is stored beside its decryption key in the same shared folder.
-
-1. List the users who can read the archive. Expand group membership because inherited grants also count.
-2. Make a second list for the decryption key. Take the intersection to identify users who could obtain both components.
-3. Review where the key is unlocked and whether a separate authorisation step is required. A wrapped key can have additional protection.
-
-**How to verify** · If the same broad group can read the archive and an unprotected key, separate key custody. Verify that an authorised recovery still works.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

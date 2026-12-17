@@ -1,8 +1,40 @@
 # SQLMap: The Basics
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** SQLMap: The Basics
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Did the database actually cause the recorded delay?**
+
+## Evidence review
+
+1. Match each existing report entry with application tracing by request reference. Compare queue wait, backend execution, database duration and total latency.
+2. Inspect the corresponding database access code for separate binding of data values. Slow responses across unrelated handlers may come from shared infrastructure.
+
+## Assessing an automated database finding
+
+> **Illustrative evidence** · A saved report cites slow responses as evidence of a database issue.
+
+1. Match slow responses in the saved report with request IDs from the application log. Keep the start time and duration for each layer.
+2. Compare database time, queue time and total request time. A delay before the query begins has a different cause from a long-running query.
+3. Review the corresponding database calls for typed parameter binding. Use code evidence to assess whether untrusted text can alter query structure.
+
+**Interpretation** — If queue time accounts for the delay across unrelated routes, the timing observation alone does not establish a database flaw.
+
+## Assessment
+
+> **Potential impact** · Incorrectly attributing a queue delay to database query handling can leave the true performance problem unresolved.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Separate timing diagnostics from code review and use typed parameter binding for database values. |
+
+## Retest
+
+Compare test traces for a queue delay and a slow database operation. Confirm the monitoring view identifies the actual slow component.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 **Estimated time:** 45 minutes
 
 ## Overview
@@ -59,14 +91,6 @@ If the task specifically requests data, scope extraction to the named database, 
 
 Record the request, parameter, exact command, detection result, and output that supports the answer. The defensive fix is parameterized queries/prepared statements, least-privileged database accounts, and avoiding detailed database errors in user-facing responses.
 
-## Assessing an automated database finding
+</details>
 
-**Practice scenario** · A saved report cites slow responses as evidence of a database issue.
-
-1. Match slow responses in the saved report with request IDs from the application log. Keep the start time and duration for each layer.
-2. Compare database time, queue time and total request time. A delay before the query begins has a different cause from a long-running query.
-3. Review the corresponding database calls for typed parameter binding. Use code evidence to assess whether untrusted text can alter query structure.
-
-**How to verify** · If queue time accounts for the delay across unrelated routes, the timing observation alone does not establish a database flaw.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

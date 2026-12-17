@@ -1,8 +1,40 @@
 # Gobuster: The Basics
 
-**Difficulty:** Easy
-**Platform:** TryHackMe
-**Official room:** Gobuster: The Basics
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Do identical redirects represent distinct pages?**
+
+## Evidence review
+
+1. Read the saved results and separate the initial status from the final destination. Compare scheme, host and path after any application-wide rewrite.
+2. Group by the recorded Location and examine the documented redirect policy. A global canonical-host rule can apply before application routes are evaluated.
+
+## Counting redirects accurately
+
+> **Illustrative evidence** · A directory report shows many 301 responses leading to the same destination.
+
+1. Read the saved report and separate each status code from its redirect destination. The original path and final page are different observations.
+2. Group by Location and count unique destinations. A single canonical-host rule can generate hundreds of redirects.
+3. Compare the largest group with the server’s configured redirect rules. Check whether the rule executes before application routing.
+
+**Interpretation** — Many redirects to one destination can reflect one policy. The number of distinct application routes remains unknown without routing evidence.
+
+## Assessment
+
+> **Potential impact** · A report can count one redirect policy as hundreds of distinct resources.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Reconcile the report against the approved route inventory and classify common redirects separately. |
+
+## Retest
+
+Compare existing documentation for a real route and a fallback under the same redirect. The inventory should retain only supported resources.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -85,14 +117,6 @@ Compare response codes and sizes with a random or known-invalid host if the task
 
 Keep the mode, URL/domain, wordlist, options, and validated result for each answer. Use modest scan settings and remain within the assigned room scope.
 
-## Counting redirects accurately
+</details>
 
-**Practice scenario** · A directory report shows many 301 responses leading to the same destination.
-
-1. Read the saved report and separate each status code from its redirect destination. The original path and final page are different observations.
-2. Group by Location and count unique destinations. A single canonical-host rule can generate hundreds of redirects.
-3. Compare the largest group with the server’s configured redirect rules. Check whether the rule executes before application routing.
-
-**How to verify** · Many redirects to one destination can reflect one policy. The number of distinct application routes remains unknown without routing evidence.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

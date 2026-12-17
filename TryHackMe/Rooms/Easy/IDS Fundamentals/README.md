@@ -1,5 +1,40 @@
 # IDS Fundamentals
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Do thirty alerts mean thirty incidents?**
+
+## Evidence review
+
+1. Open the earliest alert and copy signature identifier, flow reference, endpoint pair and timestamp. Check what the rule actually matches before judging the event.
+2. Group the remaining alerts by conversation and time. Compare the flow duration with an independent application event. Retransmissions and repeated content can produce repeated matches.
+
+## One alert or one incident?
+
+> **Illustrative evidence** · A signature fires 30 times during one file transfer.
+
+1. Choose one alert and copy the signature ID, flow identifier and timestamp. Use these three fields to group related packet events.
+2. Count unique flows and compare their durations. Repeated matches inside one flow often describe a single transfer.
+3. Check endpoint or application records for transfer completion. A network signature alone cannot establish what happened to the file.
+
+**Interpretation** — Thirty hits in one flow support thirty matches. They do not establish thirty transfers or infections.
+
+## Assessment
+
+> **Potential impact** · Unnecessary duplicate incidents make genuinely distinct affected hosts harder to see.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Group related hits while keeping original references and preserving new victims as distinct entities. |
+
+## Retest
+
+Use one repeated flow and a second independent host. Confirm the dashboard groups the first without hiding the second.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room introduces intrusion detection systems, their data sources, signatures, anomalies, alerts, and the distinction between detection and prevention.
 
@@ -17,14 +52,6 @@ Record alert evidence, confidence, impact, and next investigative step. Effectiv
 ## Alert triage procedure
 Start with rule name, sensor location, timestamp, source/destination, protocol, severity, and evidence packet/event. Check whether the sensor saw an attempted connection or a completed action. Correlate with endpoint and authentication logs, then classify true positive, false positive, or inconclusive. Document why. Tune signatures only after confirming benign patterns, and preserve coverage for similar malicious behavior. IDS alerts are leads; validate impact before escalating.
 
-## One alert or one incident?
+</details>
 
-**Practice scenario** · A signature fires 30 times during one file transfer.
-
-1. Choose one alert and copy the signature ID, flow identifier and timestamp. Use these three fields to group related packet events.
-2. Count unique flows and compare their durations. Repeated matches inside one flow often describe a single transfer.
-3. Check endpoint or application records for transfer completion. A network signature alone cannot establish what happened to the file.
-
-**How to verify** · Thirty hits in one flow support thirty matches. They do not establish thirty transfers or infections.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

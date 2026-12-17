@@ -1,5 +1,14 @@
 # CAPA: The Basics
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What does a CAPA rule match establish?**
+
+## Evidence review
+
+1. Open the supplied static report and locate one capability, its namespace and the matching function location. The top-level category can aggregate several low-level features.
+2. Inspect the rule explanation and compare it with existing isolated execution logs. A library routine included in a binary may never execute in the recorded run.
+
 ## Room objective
 This completed malware-analysis room introduces capa, a tool that identifies capabilities in executable files by matching code features to rules. It helps analysts form hypotheses about behavior without executing the sample.
 
@@ -19,12 +28,25 @@ Record sample SHA-256 and file type, then run capa against the supplied executab
 
 ## A capability match without execution
 
-**Practice scenario** · A static report identifies file creation and HTTP communication in a sample.
+> **Illustrative evidence** · A static report identifies file creation and HTTP communication in a sample.
 
 1. Open the saved CAPA report and select one capability. Record the rule name and matching function address so the finding can be revisited.
 2. Inspect the lower-level features behind that rule. Shared library code can satisfy a rule without being used by the main program.
 3. Compare each predicted behaviour with existing sandbox events. Match file paths or network destinations rather than relying on the category alone.
 
-**How to verify** · Mark a matching file event observed. Keep HTTP communication as a possible capability if no corresponding traffic was captured.
+**Interpretation** — Mark a matching file event observed. Keep HTTP communication as a possible capability if no corresponding traffic was captured.
 
-[Back to Easy rooms](../README.md)
+## Assessment
+
+> **Potential impact** · Treating static capability as observed behaviour can enlarge an incident scope without evidence.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Track inferred and observed behaviours separately and reference the corresponding rule or event. |
+
+## Retest
+
+Choose one match supported by runtime telemetry and one without it. Each must retain the correct confidence level.
+
+[Back to Easy rooms](../)

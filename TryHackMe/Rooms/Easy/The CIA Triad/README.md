@@ -1,5 +1,40 @@
 # The CIA Triad
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which part of the CIA triad failed first?**
+
+## Evidence review
+
+1. Break the grade-portal incident into reads, changes and service interruptions. Identify the protected asset and expected property for each. The same incident can affect several properties.
+2. Match account access records to confidentiality, revision history to integrity and service checks to availability. Keep the time and population affected by each separate.
+
+## Three failures in one grade system
+
+> **Illustrative evidence** · A student sees another grade, a mark changes without approval and the portal goes offline.
+
+1. Split the report into three events. Identify who saw the record, who changed it and when the portal stopped responding. Each event needs its own evidence.
+2. Compare the viewer with the enrolment list for confidentiality. Compare the old and new marks with the approval trail for integrity.
+3. Use availability monitoring to measure downtime. A denied login for one student alone does not establish a service outage.
+
+**Interpretation** — The relevant controls are record-level access, approved revisions and service recovery. A backup can restore a mark but cannot undo a disclosure.
+
+## Assessment
+
+> **Potential impact** · A single label can hide disclosure even after the original grade has been restored.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Apply record-level access, independent approval of changes and tested recovery for service failure. |
+
+## Retest
+
+Verify that each control addresses its own event. Restoring a backup cannot undo earlier disclosure.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room applies Confidentiality, Integrity, and Availability to systems and data. The CIA triad is a way to describe security goals and evaluate how an incident or control affects an organization.
 
@@ -17,14 +52,6 @@ CIA is a classification aid, not a complete risk assessment. Consider authentici
 ## Scenario analysis
 For each incident, identify the asset first, then ask whether information was disclosed, altered, or unavailable. Map disclosure to confidentiality, alteration to integrity, and destruction/denial to availability. Many incidents affect more than one property: ransomware can deny availability and alter data, while a data theft can compromise confidentiality. Select a control that directly addresses the failure and explain residual risk; backups aid recovery but do not prevent disclosure.
 
-## Three failures in one grade system
+</details>
 
-**Practice scenario** · A student sees another grade, a mark changes without approval and the portal goes offline.
-
-1. Split the report into three events. Identify who saw the record, who changed it and when the portal stopped responding. Each event needs its own evidence.
-2. Compare the viewer with the enrolment list for confidentiality. Compare the old and new marks with the approval trail for integrity.
-3. Use availability monitoring to measure downtime. A denied login for one student alone does not establish a service outage.
-
-**How to verify** · The relevant controls are record-level access, approved revisions and service recovery. A backup can restore a mark but cannot undo a disclosure.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

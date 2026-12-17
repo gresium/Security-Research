@@ -1,5 +1,40 @@
 # Burp Suite: Other Modules
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where do two encoded responses first differ?**
+
+## Evidence review
+
+1. In the saved messages isolate the same field and retain its original bytes. Compare the length and character set before selecting a transformation.
+2. Use Comparer for the initial byte difference and Decoder for the known encoding. Compare the decoded structure after each operation so an unrelated timestamp is not mistaken for a business change.
+
+## Comparing two opaque values
+
+> **Illustrative evidence** · Two saved responses differ throughout a long encoded field.
+
+1. Load two redacted, saved response fields into Comparer. Use the byte view first so whitespace and line endings remain visible.
+2. In Decoder apply the same known encoding reversal to both copies. Save the intermediate values because transformations can obscure the original difference.
+3. Compare the decoded field names, lengths and values. A time field can change on every response while the business data remains identical.
+
+**Interpretation** — If only the timestamp differs, the original encoded difference is explained. If decoding fails on one side, check padding and truncation first.
+
+## Assessment
+
+> **Potential impact** · A visual difference in opaque text can be reported as a security issue without any difference in authority or data.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Compare stable fields and retain an auditable record of transformations with sensitive values removed. |
+
+## Retest
+
+Use two redacted records differing only in timestamp. The comparison should identify exactly that field.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room surveys Burp Suite modules beyond the core Proxy/Repeater loop and shows how specialized features support authorized web testing.
 
@@ -17,14 +52,6 @@ Burp modules work best when paired with a clear hypothesis. Capture and understa
 ## Choose the right Burp feature
 Use Decoder for known encoding transformations, Comparer to isolate differences between two responses, and Sequencer to assess randomness of session tokens where the room provides samples. Read scanner findings as leads and validate them in Repeater. Keep the target in scope and limit automated requests. For each module, record input, settings, output, and what conclusion it supports; do not report tool output without reproducing the behavior.
 
-## Comparing two opaque values
+</details>
 
-**Practice scenario** · Two saved responses differ throughout a long encoded field.
-
-1. Load two redacted, saved response fields into Comparer. Use the byte view first so whitespace and line endings remain visible.
-2. In Decoder apply the same known encoding reversal to both copies. Save the intermediate values because transformations can obscure the original difference.
-3. Compare the decoded field names, lengths and values. A time field can change on every response while the business data remains identical.
-
-**How to verify** · If only the timestamp differs, the original encoded difference is explained. If decoding fails on one side, check padding and truncation first.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)

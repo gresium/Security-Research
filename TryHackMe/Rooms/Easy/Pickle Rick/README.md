@@ -1,5 +1,40 @@
 # Pickle Rick
 
+[Easy rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which clues actually confirm an ingredient?**
+
+## Evidence review
+
+1. Create one evidence entry for each of the three ingredient objectives. Record where a clue appeared and what it implied. A mention of an ingredient may only describe another stage.
+2. Compare the saved artefacts with the room’s completion indicators. Distinguish web content, a file reference and a confirmed item. Keep exact answers private.
+
+## Sorting the ingredient clues
+
+> **Illustrative evidence** · A clue mentions an ingredient while a separate lab screen shows its contents.
+
+1. Create three rows corresponding to the requested ingredients. Give each row a clue, a confirming source and a confirmation state.
+2. Label each existing screenshot as a hint or direct evidence. A filename mentioning an ingredient may only point to another part of the exercise.
+3. Match duplicate references before counting completed items. Store the answers privately and keep the public explanation focused on evidence.
+
+**Interpretation** — Two references to the same ingredient fill one row. An empty confirmation column shows exactly which conclusion still needs support.
+
+## Assessment
+
+> **Potential impact** · Treating clues as confirmed results can hide a missing objective and leave the underlying access boundary unexplained.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Describe which component should prevent unintended exposure of internal files and separate application content from private material. |
+
+## Retest
+
+Check that public content remains available while authorised regression fixtures cannot retrieve protected records through ordinary public views.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed beginner CTF combines web reconnaissance, service enumeration, clue gathering, and command execution on an intentionally vulnerable Linux target. The objective is to follow evidence from the public website to the host and retrieve the room's ingredients.
 
@@ -18,14 +53,6 @@ Remove debug/secret comments, protect credentials, validate commands server-side
 ## Investigation evidence chain
 Start with Nmap output, then inspect the website source and common discovery files for clues. Use those clues to choose a small directory wordlist rather than brute-forcing blindly. Validate discovered paths in the browser. Once the room's command-execution input is located, test with harmless host-identification commands first, then use the provided clues to locate only the requested ingredients. Verify the user context and privilege path before retrieving the final item. The chain should show which evidence led to each next action.
 
-## Sorting the ingredient clues
+</details>
 
-**Practice scenario** · A clue mentions an ingredient while a separate lab screen shows its contents.
-
-1. Create three rows corresponding to the requested ingredients. Give each row a clue, a confirming source and a confirmation state.
-2. Label each existing screenshot as a hint or direct evidence. A filename mentioning an ingredient may only point to another part of the exercise.
-3. Match duplicate references before counting completed items. Store the answers privately and keep the public explanation focused on evidence.
-
-**How to verify** · Two references to the same ingredient fill one row. An empty confirmation column shows exactly which conclusion still needs support.
-
-[Back to Easy rooms](../README.md)
+[Back to Easy rooms](../)
