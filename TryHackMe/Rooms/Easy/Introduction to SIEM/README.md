@@ -17,3 +17,9 @@ A SIEM centralizes evidence and supports detection; it does not automatically un
 
 ## Search and detection notes
 Check data source and field extraction before writing a query. Use a bounded time range, filter by host/user/event, then expand only if necessary. Open raw events to confirm parsed values and timezone. For a detection, define the behavior, required fields, threshold, expected false positives, and response. Validate the rule against both suspicious and normal events. Missing data or parser errors can create false negatives, so include data coverage in conclusions.
+
+## Practical analysis workflow
+
+Preserve the original artifact and work on a copy where possible. Record its filename, size, source, and any hash the task asks you to calculate. Before searching content, determine the artifact type and identify the relevant time range, user, host, or process. Use the room's tool to filter for a concrete indicator, then pivot to surrounding records to establish context.
+
+Keep a short evidence table with timestamp, source, observation, and interpretation. Separate facts directly present in the artifact from hypotheses. Correlate independent evidence before attributing an action, and note gaps such as missing logs or clock skew. Do not alter the provided evidence during analysis.
