@@ -17,3 +17,9 @@ Scripts often process files, network data, and credentials. Validate input, avoi
 
 ## Test each construct
 Use a tiny script to print variable values before and after a condition or loop. For a `for` loop, identify the iterable and number of iterations; for a `while` loop, identify the condition and the state change that guarantees termination. When reading input, convert it explicitly and handle invalid values. Use functions with parameters and return values to separate logic from output. Re-run with normal, boundary, and invalid inputs to validate behavior.
+
+## Practical analysis workflow
+
+Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+
+When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
