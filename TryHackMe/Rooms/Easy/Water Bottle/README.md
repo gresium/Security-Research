@@ -1,8 +1,8 @@
 # Water Bottle
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Water Bottle](https://tryhackme.com/room/waterbottle)
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Water Bottle
 
 ## Room objective
 
@@ -29,7 +29,3 @@ The requested flag format is `THM{lowercase_stationname_12digitnumber}`.
 ## Scope and reliability
 
 This task is public-source research, not a technical attack. Do not call or message unrelated numbers. A map pin alone does not prove a historical tenant; corroborate the business identity and contact number.
-
-## Source
-
-[Official TryHackMe room](https://tryhackme.com/room/waterbottle)
