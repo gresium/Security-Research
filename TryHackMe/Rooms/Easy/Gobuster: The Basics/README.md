@@ -1,8 +1,8 @@
 # Gobuster: The Basics
 
-**Difficulty:** Easy  
-**Platform:** TryHackMe  
-**Official room:** [Gobuster: The Basics](https://tryhackme.com/room/gobusterthebasics)  
+**Difficulty:** Easy
+**Platform:** TryHackMe
+**Official room:** Gobuster: The Basics
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -50,13 +50,13 @@ Gobuster has separate modes. Choose the mode to match the task rather than reusi
 Use the room’s target and wordlist:
 
 ```bash
-gobuster dir -u http://<TARGET> -w <WORDLIST>
+gobuster dir -u  -w <WORDLIST>
 ```
 
 Add extensions only when the exercise asks, for example `-x php,txt`. Review status codes, response lengths, and redirects. A hit is a candidate: validate it in a browser or with:
 
 ```bash
-curl -i http://<TARGET>/<DISCOVERED_PATH>
+curl -i
 ```
 
 If many nonexistent paths return the same response, establish that baseline before deciding how to filter results.
@@ -76,7 +76,7 @@ Check that the lab’s DNS setup resolves the domain correctly. Record discovere
 Test candidate Host headers against the room’s web server:
 
 ```bash
-gobuster vhost -u http://<DOMAIN> -w <WORDLIST>
+gobuster vhost -u  -w <WORDLIST>
 ```
 
 Compare response codes and sizes with a random or known-invalid host if the task directs you to establish a baseline. A virtual host is selected by the HTTP Host header and may not have a separate DNS record.
@@ -84,8 +84,3 @@ Compare response codes and sizes with a random or known-invalid host if the task
 ### 7. Conclusion
 
 Keep the mode, URL/domain, wordlist, options, and validated result for each answer. Use modest scan settings and remain within the assigned room scope.
-
-## Sources
-
-- [Official TryHackMe room](https://tryhackme.com/room/gobusterthebasics)
-- [Gobuster project documentation](https://github.com/OJ/gobuster)
