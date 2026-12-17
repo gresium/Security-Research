@@ -17,3 +17,9 @@ Run containers as non-root where possible, minimize capabilities, avoid mounting
 
 ## Useful command checks
 Use `docker image ls` to inspect local images, `docker ps -a` for containers, `docker inspect NAME` for ports and mounts, and `docker logs NAME` for application output. When running a lab container, review its image and port mapping before starting it. A mapping like host port to container port can expose the service beyond the container; check the bound host interface. Use `docker stop` before removal, and inspect mounts before deleting anything because persistent data may live outside the container layer.
+
+## Practical analysis workflow
+
+Reproduce each task in a small script or console expression and inspect both the value and its type. Trace input through the relevant statements, noting where coercion, scope, control flow, or a function call changes the result. For debugging, reduce the example to the smallest failing case, add a print or debugger breakpoint, and rerun it.
+
+When you write a fix, explain the underlying rule instead of only recording the final output. Test a normal input, a boundary value, and an invalid input. Keep secrets and environment-specific paths out of committed examples, and make sure snippets are clearly marked as illustrative when the room's exact answer depends on its provided files.
