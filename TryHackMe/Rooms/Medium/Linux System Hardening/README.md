@@ -1,30 +1,15 @@
 # Linux System Hardening
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe
+## Room objective
+This completed defensive room reviews practical configuration choices for reducing Linux attack surface: accounts and authentication, privilege boundaries, exposed services, file permissions, updates, firewalling, and auditability.
 
-## What the room teaches
+## Baseline and hardening workflow
+1. **Inventory the host.** Record distribution/version, user and group list, listening services, package/update status, firewall state, and relevant log configuration using the room's commands.
+2. **Secure identities.** Remove or disable unnecessary accounts, enforce strong authentication, restrict SSH access, and review sudoers for broad or passwordless privilege. Check configuration with the room's validation method before applying changes.
+3. **Reduce exposure.** Identify services that are not business-required and disable them in the lab. Restrict management access to approved networks and use secure protocols.
+4. **Review permissions.** Check ownership and mode on sensitive files and directories. Ensure secrets and configuration files are readable only by required users; do not apply broad recursive permission changes.
+5. **Patch and monitor.** Apply the room's update process, verify package versions, enable relevant logs, and ensure logs are protected and retained.
+6. **Verify after each change.** Re-check the service, account, permission, or firewall state and note any operational effect.
 
-Linux hardening controls for accounts, services, permissions, and logging. Covers security configuration for Linux systems, including reducing unnecessary exposure and strengthening access controls. It connects system administration choices to practical defense.
-
-
-## Tools and how to use them
-
-Linux lab shell and configuration files specified by the room.
-
-## Room workflow
-
-1. Inspect the host baseline using the room's commands; record OS, users, listening services, and relevant configuration.
-2. Review account authentication and privilege settings; identify default/unused accounts or overly broad sudo access.
-3. Check service exposure, file permissions, updates, firewall, and logging against the lesson's checklist.
-4. Apply only the room-requested configuration changes in the lab, one at a time, and verify the result.
-5. Assess whether each change affects required service availability.
-6. Record finding, hardening action, and verification evidence.
-
-## Notes to keep
-
-Record each task, exact command/request, result, and evidence. Use only the room's assigned environment and stop after collecting the requested proof.
-
-## Reference
-
-[Official TryHackMe room](https://tryhackme.com/room/linuxsystemhardening)
+## Deliverable
+For each finding, record the starting configuration, risk, exact hardening action, verification command/output, and rollback consideration. Hardening is a balance of reducing exposure while keeping required services available.
