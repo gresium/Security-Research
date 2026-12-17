@@ -29,3 +29,6 @@ A beginner lab on host discovery, port scanning, and reading Nmap's output. The 
 - Service/version detection is a best-effort fingerprint, not proof of the exact software build.
 
 Only scan the target supplied by the room. Replace placeholders such as `<TARGET_IP>` and `<PORTS>` with the room's values.
+
+## Scan sequence and result reading
+Start with a targeted scan of the room host and save output. Use `nmap -sC -sV TARGET` to run default scripts and version detection where allowed; use `-p-` only when the task requests all TCP ports. Interpret `open`, `closed`, and `filtered` distinctly. A service/version line is a lead for research, not proof of a vulnerability. After finding a service, choose a focused next step—documentation, a safe script, or manual connection—and keep the scan output as evidence.
