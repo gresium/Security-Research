@@ -1,8 +1,8 @@
 # File Inclusion, Path Traversal
 
-**Difficulty:** Medium  
-**Platform:** TryHackMe  
-**Official room:** [File Inclusion, Path Traversal](https://tryhackme.com/room/filepathtraversal)
+**Difficulty:** Medium
+**Platform:** TryHackMe
+**Official room:** File Inclusion, Path Traversal
 
 ## Room objective
 
@@ -10,7 +10,7 @@ A deployable web lab teaching file-inclusion and traversal flaws, PHP wrappers, 
 
 ## Environment and tools
 
-Start the lab machine, wait about three minutes, then visit `http://<MACHINE_IP>` from the AttackBox or a VPN-connected machine. Use a browser and Burp Suite/OWASP ZAP to inspect the page-selection request and change one parameter at a time.
+Start the lab machine, wait about three minutes, then visit ` from the AttackBox or a VPN-connected machine. Use a browser and Burp Suite/OWASP ZAP to inspect the page-selection request and change one parameter at a time.
 
 ## Official task sequence
 
@@ -27,7 +27,3 @@ Start the lab machine, wait about three minutes, then visit `http://<MACHINE_IP>
 ## Evidence and safe handling
 
 For each task, keep the URL/parameter, the supplied test value, the response evidence, and whether the result was file disclosure or code execution. Do not use these techniques outside the assigned TryHackMe VM. Defenses include fixed server-side file mappings, canonicalized path checks, allowlisted templates, least-privilege file access, and disabling unnecessary wrappers.
-
-## Source
-
-[Official TryHackMe room and task list](https://tryhackme.com/room/filepathtraversal)
