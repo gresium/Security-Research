@@ -14,3 +14,6 @@ This completed room introduces the incident-response lifecycle: preparation, det
 
 ## Notes
 Distinguish containment from eradication and recovery. A host being disconnected is not proof that the adversary has been removed from the environment.
+
+## Preserve decision history
+For each response phase, record time, owner, evidence, and approved action. During detection, separate confirmed facts from hypotheses; during containment, note business impact and proof that the action worked. Eradication removes root cause, while recovery restores trusted service—one does not imply the other. Before restoring systems, validate backups and credentials. The post-incident review should assign corrective actions with owners and due dates.
