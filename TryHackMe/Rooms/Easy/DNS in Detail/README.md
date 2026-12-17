@@ -13,3 +13,6 @@ This completed room explains how DNS translates names into records and how resol
 
 ## Security notes
 DNS results can support reconnaissance, email configuration review, and service discovery. Validate important conclusions against authoritative data and other evidence. Misconfigured records can expose forgotten services, while TXT records and DNSSEC behavior should be interpreted in their specific context.
+
+## Query examples
+Use `nslookup example.com` for a basic resolver query and `dig example.com A` or `dig example.com MX` for a specific record type. Read the answer section separately from the authority/additional sections. For a CNAME, follow the alias to its target and then inspect the target's address records. A TXT answer may contain SPF or domain-verification data; do not treat every TXT value as executable or trusted. For reverse lookup, query a PTR record but verify the hostname independently. Save resolver and TTL information, because cached answers can differ from the authoritative zone after a recent change.
