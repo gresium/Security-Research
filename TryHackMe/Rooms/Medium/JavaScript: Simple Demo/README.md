@@ -1,5 +1,14 @@
 # JavaScript: Simple Demo
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does the guessing game reject the correct number?**
+
+## Evidence review
+
+1. Open the requested guess_v file and locate target generation, input collection and the comparison. Compare adjacent versions rather than using the last script to explain an earlier task.
+2. Pause before the comparison. Record both operand types and whether the target was generated once per round or again inside the loop. Prompt input, cancellation and invalid numeric text are different states.
+
 ## Room objective
 This completed Pre Security exercise builds a number-guessing game through successive scripts, `guess_v1.js` to `guess_v4.js`. The learning focus is reading and running JavaScript, tracking variables, functions, conditions, loops, user input, and random-number logic.
 
@@ -35,12 +44,25 @@ The successive versions are the lesson: compare them to see how functionality is
 
 ## Debugging the guessing game
 
-**Practice scenario** · The player enters 7 and the hidden number is 7, but strict equality fails.
+> **Illustrative evidence** · The player enters 7 and the hidden number is 7, but strict equality fails.
 
 1. Open the guess_v file named in the task. Locate input collection and pause before the equality comparison. Note where the random target was assigned.
 2. Inspect the types of both operands. In a JavaScript console compare `'7' === 7` and `Number('7') === 7`. Strict equality considers the type as well as the value.
 3. Handle null and blank text before conversion. Step through a second guess and confirm the target remains unchanged within that round.
 
-**How to verify** · The two comparisons return false and true. If both operands already have numeric type, check whether the target is being regenerated inside the loop.
+**Interpretation** — The two comparisons return false and true. If both operands already have numeric type, check whether the target is being regenerated inside the loop.
 
-[Back to Medium rooms](../README.md)
+## Assessment
+
+> **Potential impact** · A type mismatch or changing target makes the game appear random even when the player supplied the intended value.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Convert validated input once and keep the target fixed for the round. Give cancellation its own exit path. |
+
+## Retest
+
+Use a known target in a local test. Compare the exact answer, one below, one above, blank input and cancellation. Check the number of guesses consumed.
+
+[Back to Medium rooms](../)

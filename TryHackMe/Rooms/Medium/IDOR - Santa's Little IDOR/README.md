@@ -1,8 +1,39 @@
 # IDOR — Santa’s Little IDOR
 
-**Difficulty:** Medium
-**Platform:** TryHackMe Advent of Cyber 2025
-**Official room:** IDOR — Santa’s Little IDOR
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which parent is authorised to use the voucher?**
+
+## Evidence review
+
+1. Draw three records from the seasonal exercise, the parent account, the child and the voucher. Mark the owner relationship separately from how each identifier is represented. Encoding or hashing changes appearance without establishing entitlement.
+2. Read the server decision for viewing a child record separately from redeeming a voucher. A parent might retain permission to view an already spent voucher. Document both ownership and current redemption state.
+
+## One ownership rule across four ID formats
+
+> **Illustrative evidence** · A parent account can see its own child record and a voucher assigned to that child.
+
+1. Draw the account, child and voucher as three separate records. Connect each voucher to its child and each child to the authorised parent. The ID format changes how a record is located, not who owns it.
+2. Create a matrix with owning parent, unrelated parent and anonymous visitor as rows. Give viewing and redeeming separate columns because a voucher can already be spent.
+3. Compare the application’s recorded authorisation decisions with each cell. Look for the authenticated parent ID, the resolved child relationship and voucher state.
+
+**Interpretation** — An owning parent may see a spent voucher without being allowed to redeem it again. A role check on its own cannot capture that distinction.
+
+## Assessment
+
+> **Potential impact** · Checking only the authenticated role can expose another family’s records or approve a reward outside the intended account.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Resolve object ownership on the server and check both the parent relationship and voucher state before committing redemption. |
+
+## Retest
+
+Use owning parent, unrelated parent and anonymous fixtures against valid and spent vouchers. Only an eligible owner may redeem an unused voucher once.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Overview
 
@@ -45,14 +76,6 @@ The official bonus recommends Burp Intruder for iterating candidate values again
 
 For each test, note the authenticated identity, endpoint, object identifier before and after, response difference, and whether unauthorized data or an action was exposed. The remediation is an authorization check on every object access, based on the authenticated user and object ownership; random IDs alone are not a fix.
 
-## One ownership rule across four ID formats
+</details>
 
-**Practice scenario** · A parent account can see its own child record and a voucher assigned to that child.
-
-1. Draw the account, child and voucher as three separate records. Connect each voucher to its child and each child to the authorised parent. The ID format changes how a record is located, not who owns it.
-2. Create a matrix with owning parent, unrelated parent and anonymous visitor as rows. Give viewing and redeeming separate columns because a voucher can already be spent.
-3. Compare the application’s recorded authorisation decisions with each cell. Look for the authenticated parent ID, the resolved child relationship and voucher state.
-
-**How to verify** · An owning parent may see a spent voucher without being allowed to redeem it again. A role check on its own cannot capture that distinction.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

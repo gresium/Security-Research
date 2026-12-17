@@ -1,5 +1,40 @@
 # Protocols and Servers 2
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**How much can an observer still see after transport encryption?**
+
+## Evidence review
+
+1. In the supplied captures align sessions at connection establishment. Compare roles, direction and elapsed time. Absolute timestamps differ between sessions.
+2. Inspect decoded protocol fields before and after encryption begins. Record which application information is readable and which metadata remains visible. Check whether the analyst environment has supplied decryption material.
+
+## What remains visible after encryption?
+
+> **Illustrative evidence** · Two lab captures show similar sessions. One exposes commands and the other shows encrypted records.
+
+1. Align the two captures at connection establishment. Use relative time and endpoint roles because absolute timestamps differ between sessions.
+2. Compare the first application exchange. Note which protocol fields Wireshark can parse and redact any personal content before recording observations.
+3. In the encrypted session separate handshake metadata from application data. Record packet lengths and direction without inferring the exact request from them.
+
+**Interpretation** — Encrypted records can still reveal timing and endpoints. If readable application data appears, check whether the capture environment supplied decryption keys.
+
+## Assessment
+
+> **Potential impact** · Plaintext transport can expose private content while encrypted traffic can still reveal communication timing and endpoints.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use authenticated encryption for sensitive traffic and disable unnecessary plaintext fallback. |
+
+## Retest
+
+Review the protected fixture without decryption keys. Confirm application content is unavailable to a passive observer while the authorised client still functions.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room demonstrates the risks of cleartext protocols, packet sniffing, man-in-the-middle positioning, and password attacks, then compares them with TLS and SSH protections.
 
@@ -26,14 +61,6 @@ Use only the lab service and the supplied wordlist or candidate material. Captur
 ## Security takeaways
 Replace plaintext services, enforce TLS with proper certificate validation, use SSH for administration, and protect credentials with MFA and rate controls. Encryption prevents passive reading; authentication and endpoint security remain necessary.
 
-## What remains visible after encryption?
+</details>
 
-**Practice scenario** · Two lab captures show similar sessions. One exposes commands and the other shows encrypted records.
-
-1. Align the two captures at connection establishment. Use relative time and endpoint roles because absolute timestamps differ between sessions.
-2. Compare the first application exchange. Note which protocol fields Wireshark can parse and redact any personal content before recording observations.
-3. In the encrypted session separate handshake metadata from application data. Record packet lengths and direction without inferring the exact request from them.
-
-**How to verify** · Encrypted records can still reveal timing and endpoints. If readable application data appears, check whether the capture environment supplied decryption keys.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

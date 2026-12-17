@@ -1,5 +1,40 @@
 # Race Conditions
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Did the program use the same file it checked?**
+
+## Evidence review
+
+1. Read the supplied C source in walk, run and sprint side by side. For each program write down the file reference used during validation and the reference later used for the operation. A path is a name resolved by the filesystem. A descriptor refers to an opened object.
+2. Mark the exact point at which each decision becomes binding. Compare the identity and permissions associated with validation and use. A second resolution of a name may refer to a different object. The booking example below illustrates the same stale-decision problem without file operations.
+
+## Why a final balance can hide a race
+
+> **Illustrative evidence** · Two workers read one remaining seat. Both approve a booking and each writes zero.
+
+1. Make two columns for worker A and worker B. Enter a read of one available seat in both columns before recording either write. This captures the shared starting state.
+2. Write each booking confirmation on its own row and then each assignment of zero. Count confirmed records separately from the remaining-seat field.
+3. Compare that sequence with a transaction that reserves a seat only when capacity remains and creates a confirmation only on success. The check and change must be indivisible.
+
+**Interpretation** — The faulty sequence creates two confirmations while showing zero remaining. The same principle explains why a file check must refer to the same object later used in walk, run and sprint.
+
+## Assessment
+
+> **Potential impact** · A privileged operation may affect an object outside the original authorisation decision if the checked identity is no longer the one used.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use an appropriately restricted open operation, validate the opened object and retain the same descriptor. Minimise the period of elevated privilege. |
+
+## Retest
+
+Review each corrected program against object-identity invariants. Confirm that disallowed file types are rejected and that errors release resources without a partial write.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed Linux challenge contains three independent SUID programs in the `walk`, `run`, and `sprint` directories. Each demonstrates a check-then-use timing flaw that can cause privileged code to operate on a path or file that changes after validation.
 
@@ -26,14 +61,6 @@ Read the corresponding protected flag only after the challenge program grants ac
 ## Defensive lesson
 Avoid privileged check-then-use logic on attacker-controlled paths. Use file descriptors and atomic operations, drop privileges as early as possible, and ensure the validated object is the same object later used.
 
-## Why a final balance can hide a race
+</details>
 
-**Practice scenario** · Two workers read one remaining seat. Both approve a booking and each writes zero.
-
-1. Make two columns for worker A and worker B. Enter a read of one available seat in both columns before recording either write. This captures the shared starting state.
-2. Write each booking confirmation on its own row and then each assignment of zero. Count confirmed records separately from the remaining-seat field.
-3. Compare that sequence with a transaction that reserves a seat only when capacity remains and creates a confirmation only on success. The check and change must be indivisible.
-
-**How to verify** · The faulty sequence creates two confirmations while showing zero remaining. The same principle explains why a file check must refer to the same object later used in walk, run and sprint.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

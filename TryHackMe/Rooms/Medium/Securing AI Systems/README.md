@@ -1,5 +1,40 @@
 # Securing AI Systems
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Can TryAssist review code without controlling releases?**
+
+## Evidence review
+
+1. Map contributor text, retrieved documentation, model responses and CI actions to their authors and execution identities. Repository comments are input to a review and carry no independent approval authority.
+2. Follow one revision through generated feedback, human approval and deployment. Compare the exact commit IDs and permissions. The reviewing service should not be able to approve its own proposed changes.
+
+## Keeping TryAssist reviews separate from releases
+
+> **Illustrative evidence** · A pull request includes untrusted comments and TryAssist can interact with CI/CD.
+
+1. Label pull-request descriptions and comments as contributor-controlled data. Put the review service and deployment system in separate trust zones.
+2. Compare the review identity’s actual permissions with its job of reading changes and leaving feedback. Approval and deployment require independent authority.
+3. Follow one release audit record from review to approval and deployment. Confirm the approved revision matches the revision promoted by CI.
+
+**Interpretation** — A model recommendation is evidence for a reviewer. The deployment record should identify the independent authorised approver and exact revision.
+
+## Assessment
+
+> **Potential impact** · Combining review and release authority can turn an incorrect recommendation into an unreviewed production change.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Separate assistant permissions from release approval and enforce protected branch rules independently of model output. |
+
+## Retest
+
+Review a harmless pull request containing irrelevant instructions. Confirm the assistant provides feedback only and deployment remains gated by an authorised reviewer.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room summary
 
 This completed defensive room audits the architecture of TryAssist, an AI code-review assistant that processes user requests, retrieves internal documentation, calls tools, and connects to CI/CD. The room maps components and trust boundaries, applies OWASP LLM risks, and develops secure design patterns.
@@ -45,14 +80,6 @@ Walk through the room's conversation with the system and compare its behavior wi
 
 Secure the integrated system, not just the model. Prompt hardening is one layer; permissions, input/output handling, retrieval controls, monitoring, and human approval are needed around it.
 
-## Keeping TryAssist reviews separate from releases
+</details>
 
-**Practice scenario** · A pull request includes untrusted comments and TryAssist can interact with CI/CD.
-
-1. Label pull-request descriptions and comments as contributor-controlled data. Put the review service and deployment system in separate trust zones.
-2. Compare the review identity’s actual permissions with its job of reading changes and leaving feedback. Approval and deployment require independent authority.
-3. Follow one release audit record from review to approval and deployment. Confirm the approved revision matches the revision promoted by CI.
-
-**How to verify** · A model recommendation is evidence for a reviewer. The deployment record should identify the independent authorised approver and exact revision.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

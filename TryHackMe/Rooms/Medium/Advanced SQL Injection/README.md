@@ -1,8 +1,39 @@
 # Advanced SQL Injection
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** Advanced SQL Injection
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which parts of the SQL statement are controlled by application code?**
+
+## Evidence review
+
+1. Mark the report’s value positions, identifiers and sort direction separately. A customer ID represents data. A column name determines query structure.
+2. Review the final driver call. Verify the customer ID is supplied separately and trace each supported sort label to a fixed application-selected expression. Check the default path as carefully as the normal one.
+
+## Why parameter binding covers only part of a query
+
+> **Illustrative evidence** · A report binds the customer ID but builds the sort column from a request field.
+
+1. Mark every dynamic part of the report query. Separate the customer value from column names and sort direction because they have different grammatical roles.
+2. Check that the customer ID uses a bound parameter. Trace each allowed sort label to a constant column expression chosen by the application.
+3. Read the tests for an approved label, an unknown label and a missing direction. Confirm the fallback is fixed and documented.
+
+**Interpretation** — A bound customer value protects one position. The sort expression still needs its own controlled mapping to prevent unexpected query structure.
+
+## Assessment
+
+> **Potential impact** · A report can bind customer data correctly yet allow unintended changes to its sort structure.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Bind values through the database driver and map supported identifiers and directions to fixed expressions. |
+
+## Retest
+
+Compare every permitted sort option with an unknown label and missing direction. Confirm the SQL structure stays within the defined set.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Overview
 
@@ -29,14 +60,6 @@ This room builds on SQL injection fundamentals with second-order injection, filt
 
 Save the request, parameter, test condition, response or callback evidence, and database context. For second-order cases, record both where the input was stored and where it was later used.
 
-## Why parameter binding covers only part of a query
+</details>
 
-**Practice scenario** · A report binds the customer ID but builds the sort column from a request field.
-
-1. Mark every dynamic part of the report query. Separate the customer value from column names and sort direction because they have different grammatical roles.
-2. Check that the customer ID uses a bound parameter. Trace each allowed sort label to a constant column expression chosen by the application.
-3. Read the tests for an approved label, an unknown label and a missing direction. Confirm the fallback is fixed and documented.
-
-**How to verify** · A bound customer value protects one position. The sort expression still needs its own controlled mapping to prevent unexpected query structure.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

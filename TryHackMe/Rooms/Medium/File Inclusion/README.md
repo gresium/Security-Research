@@ -1,8 +1,39 @@
 # File Inclusion
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** File Inclusion
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Who decides which language file the server loads?**
+
+## Evidence review
+
+1. Read the supplied application code from the language preference to the final resource loader. Identify the point where a simple locale becomes a file reference.
+2. Compare the approved language catalogue with the mapping used by the renderer. A missing preference should lead to a documented default. An unrecognised value should never become an arbitrary loader instruction.
+
+## File selection versus file interpretation
+
+> **Illustrative evidence** · An application chooses a language file using a locale parameter.
+
+1. Identify where the locale enters the supplied code and write down the supported language labels. A label describes a choice in the application.
+2. Trace the label to the resource map. Check that each allowed value selects a predetermined template and that the default is fixed.
+3. Read the unit tests for a valid locale, an absent preference and an unsupported locale. Compare which loader call, if any, each case produces.
+
+**Interpretation** — Expected outcomes are an approved resource, a documented default or a controlled error. An invalid choice should never become a filesystem instruction.
+
+## Assessment
+
+> **Potential impact** · Allowing input to determine a server-side resource outside the catalogue can expose unrelated application content.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Map permitted locale labels to fixed templates and keep private files outside the rendering path. |
+
+## Retest
+
+Check supported, unknown and absent locales through unit fixtures. Inspect the resource actually selected, including the fallback.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Overview
 
@@ -27,14 +58,6 @@ The room introduces local file inclusion (LFI), remote file inclusion (RFI), and
 
 Record the baseline URL, changed parameter, response evidence, and the file or resource accessed. A reflected input string is not enough to establish file inclusion; verify that the server actually returned content from the selected resource.
 
-## File selection versus file interpretation
+</details>
 
-**Practice scenario** · An application chooses a language file using a locale parameter.
-
-1. Identify where the locale enters the supplied code and write down the supported language labels. A label describes a choice in the application.
-2. Trace the label to the resource map. Check that each allowed value selects a predetermined template and that the default is fixed.
-3. Read the unit tests for a valid locale, an absent preference and an unsupported locale. Compare which loader call, if any, each case produces.
-
-**How to verify** · Expected outcomes are an approved resource, a documented default or a controlled error. An invalid choice should never become a filesystem instruction.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

@@ -1,8 +1,40 @@
 # Nmap Post Port Scans
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** Nmap Post Port Scans
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which component returned the observed service version?**
+
+## Evidence review
+
+1. Map the endpoint in the saved report to its documented network role. Identify any load balancer, proxy or TLS termination component between the client and application.
+2. Compare the banner with the edge package inventory and the application build manifest independently. Check for rolling updates where versions legitimately overlap.
+
+## Reconciling a service fingerprint
+
+> **Illustrative evidence** · A service report identifies a web server version that differs from the application inventory.
+
+1. Map the reported endpoint to the load balancer or reverse proxy in the deployment diagram. This identifies the component that actually returned the banner.
+2. Compare the observed version with the edge package inventory first. Then record the backend runtime version in a different column.
+3. Use the release manifest and deployment time to reconcile version differences. A rolling update may leave several builds active temporarily.
+
+**Interpretation** — Attribute each version to the component supported by evidence. A proxy banner cannot establish the backend framework version.
+
+## Assessment
+
+> **Potential impact** · A version observed on a proxy can be incorrectly assigned to every backend, wasting remediation effort.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Track edge software and application releases as distinct assets with separate maintenance owners. |
+
+## Retest
+
+Compare a known proxy upgrade with an unchanged backend release. Only the matching component’s version record should change.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -72,14 +104,6 @@ Answer from the service/version, OS, traceroute, script, or saved-output evidenc
 
 Run scans and scripts only against the assigned TryHackMe machine. Do not apply NSE scripts to unrelated systems.
 
-## Reconciling a service fingerprint
+</details>
 
-**Practice scenario** · A service report identifies a web server version that differs from the application inventory.
-
-1. Map the reported endpoint to the load balancer or reverse proxy in the deployment diagram. This identifies the component that actually returned the banner.
-2. Compare the observed version with the edge package inventory first. Then record the backend runtime version in a different column.
-3. Use the release manifest and deployment time to reconcile version differences. A rolling update may leave several builds active temporarily.
-
-**How to verify** · Attribute each version to the component supported by evidence. A proxy banner cannot establish the backend framework version.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

@@ -1,8 +1,39 @@
 # SSRF
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** SSRF
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which system retrieved the preview content?**
+
+## Evidence review
+
+1. Distinguish the browser’s request to create a preview from the separate worker job that obtains the content. Capture the job ID, executing service identity and destination policy result.
+2. Match the job with the egress proxy transaction. Verify the final destination decision after any redirects. Shared egress addresses alone cannot identify one worker.
+
+## Who fetched the preview?
+
+> **Illustrative evidence** · A user opens a link preview and a remote access log lists the application’s outbound gateway.
+
+1. Open the application preview event and record its job ID. The browser request creates a job that may execute later under a different identity.
+2. Find the worker event for that job and compare the destination and time with the egress proxy record. A shared gateway IP is weak attribution on its own.
+3. Review how the worker validates destination policy across redirects. The final network destination can differ from the submitted address.
+
+**Interpretation** — A matching job and proxy transaction support server-side retrieval. If only a gateway address is available, keep the initiating process uncertain.
+
+## Assessment
+
+> **Potential impact** · An overly privileged preview service can access network resources unavailable to ordinary users.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Restrict destinations and egress at the worker boundary, reapply policy across redirects and isolate preview processing from private services. |
+
+## Retest
+
+Review approved and rejected destination fixtures in a mocked transport. Confirm rejected decisions make no outbound connection.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Room objective
 
@@ -52,14 +83,6 @@ Follow the remaining task text in the room for the additional exercise/review, t
 - A timing difference can be a signal, but repeat and compare the room's baseline before concluding.
 - Defenses include strict URL allowlists, validation after DNS resolution, redirect checks, and outbound network restrictions.
 
-## Who fetched the preview?
+</details>
 
-**Practice scenario** · A user opens a link preview and a remote access log lists the application’s outbound gateway.
-
-1. Open the application preview event and record its job ID. The browser request creates a job that may execute later under a different identity.
-2. Find the worker event for that job and compare the destination and time with the egress proxy record. A shared gateway IP is weak attribution on its own.
-3. Review how the worker validates destination policy across redirects. The final network destination can differ from the submitted address.
-
-**How to verify** · A matching job and proxy transaction support server-side retrieval. If only a gateway address is available, keep the initiating process uncertain.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

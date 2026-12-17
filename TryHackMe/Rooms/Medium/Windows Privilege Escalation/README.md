@@ -1,5 +1,40 @@
 # Windows Privilege Escalation
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which permissions matter for a Windows service installation?**
+
+## Evidence review
+
+1. Read the service’s configured account and application path from the managed configuration. Separate executable files, approved update locations and writable runtime data.
+2. Inspect the effective access report for each directory. Identify the group responsible for inherited Modify rights. Distinguish normal service startup needs from installation and update needs.
+
+## A service account and a writable folder
+
+> **Illustrative evidence** · A Windows service runs under a privileged identity while its application folder grants Modify to ordinary users.
+
+1. Read the service’s Log On identity and documented installation path from the managed inventory. Keep the executable and runtime data directories separate.
+2. Open the recorded effective permissions report for the folder. Identify which group supplies Modify and whether the rule is inherited.
+3. Compare the rights required for normal startup with those required for software updates. An update account may need permissions ordinary users do not.
+
+**Interpretation** — Constrain modification of application files while preserving required data writes. Confirm both service startup and the approved update process in a pilot.
+
+## Assessment
+
+> **Potential impact** · Broad change rights on files trusted by a privileged service can undermine the service boundary.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Restrict software changes to the authorised update process. Grant the running service only necessary data access. |
+
+## Retest
+
+Validate normal startup, a managed update and an ordinary user’s effective access in a pilot. The first two must work without ordinary software modification rights.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room teaches a disciplined Windows enumeration workflow for finding misconfigurations that can elevate a low-privileged account. The objective is to prove the relevant privilege boundary in the lab and explain the underlying configuration weakness.
 
@@ -26,14 +61,6 @@ Record pre-escalation identity, misconfiguration evidence, action, post-escalati
 ## Defensive controls
 Patch Windows, restrict service/task modification rights, remove stored credentials, use least privilege, and audit privileged token assignment.
 
-## A service account and a writable folder
+</details>
 
-**Practice scenario** · A Windows service runs under a privileged identity while its application folder grants Modify to ordinary users.
-
-1. Read the service’s Log On identity and documented installation path from the managed inventory. Keep the executable and runtime data directories separate.
-2. Open the recorded effective permissions report for the folder. Identify which group supplies Modify and whether the rule is inherited.
-3. Compare the rights required for normal startup with those required for software updates. An update account may need permissions ordinary users do not.
-
-**How to verify** · Constrain modification of application files while preserving required data writes. Confirm both service startup and the approved update process in a pilot.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

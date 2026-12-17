@@ -1,8 +1,39 @@
 # Prototype Pollution
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** Prototype Pollution
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where did an unexpected JavaScript option come from?**
+
+## Evidence review
+
+1. Read the expected configuration keys from the application schema. Compare an object’s own properties with the values returned by normal lookup. JavaScript can consult a prototype when a key is absent.
+2. Trace where defaults are applied and which settings influence permissions. A missing flag should reach an explicit safe default even when another object supplies inherited data.
+
+## Why an absent option appears enabled
+
+> **Illustrative evidence** · An options object has no own property called enabled but reading it returns true.
+
+1. Inspect `Object.keys(options)` in the supplied JavaScript example. It lists the object’s own enumerable keys, which can differ from values accessible through lookup.
+2. Compare `Object.hasOwn(options, 'enabled')` with `options.enabled`. Record the ownership result separately from the resolved value.
+3. Review the code that assigns defaults. Sensitive options should come from explicitly validated properties or a safe default rather than an inherited value.
+
+**Interpretation** — False for ownership and true for lookup indicates that the property was inherited in an ordinary object. A missing key should not grant permission.
+
+## Assessment
+
+> **Potential impact** · A permission decision based on inherited state can unexpectedly affect unrelated requests.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Validate accepted keys, require ownership for sensitive fields and supply explicit defaults from trusted configuration. |
+
+## Retest
+
+Use independent objects with missing, false and true own properties. Confirm inherited values never grant a sensitive permission.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Room objective
 
@@ -31,14 +62,6 @@ Explore JavaScript prototype pollution in a vulnerable social-media application.
 
 Prototype pollution is a root cause, not necessarily the final impact. Document the polluted property, affected object, reachable sink, and demonstrated consequence (XSS, property injection, or denial of service).
 
-## Why an absent option appears enabled
+</details>
 
-**Practice scenario** · An options object has no own property called enabled but reading it returns true.
-
-1. Inspect `Object.keys(options)` in the supplied JavaScript example. It lists the object’s own enumerable keys, which can differ from values accessible through lookup.
-2. Compare `Object.hasOwn(options, 'enabled')` with `options.enabled`. Record the ownership result separately from the resolved value.
-3. Review the code that assigns defaults. Sensitive options should come from explicitly validated properties or a safe default rather than an inherited value.
-
-**How to verify** · False for ownership and true for lookup indicates that the property was inherited in an ordinary object. A missing key should not grant permission.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

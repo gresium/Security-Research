@@ -1,8 +1,13 @@
 # Active Directory Basics
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** Active Directory Basics
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does a user have access without direct group membership?**
+
+## Evidence review
+
+1. Draw the membership chain from user to departmental group to resource group. Preserve each intermediate relationship. A direct membership list does not show the whole effective token.
+2. Compare the resource group with the share and NTFS permission reports. Check the logon time against the latest group change. An existing token can predate the current directory membership.
 
 ## Overview
 
@@ -32,12 +37,25 @@ For each question, identify whether it asks for a directory object, a management
 
 ## Why direct membership looks empty
 
-**Practice scenario** · A user can read a share despite being absent from its access group’s direct member list.
+> **Illustrative evidence** · A user can read a share despite being absent from its access group’s direct member list.
 
 1. Start with the user’s direct groups. Trace each parent membership until reaching the group named on the resource. Preserve the intermediate names to explain inherited access.
 2. Compare the share permission with the NTFS effective access result for that user. A remote operation must satisfy both layers.
 3. Check whether group membership changed after the current logon token was issued. Review a fresh access decision after normal policy propagation.
 
-**How to verify** · No direct membership can coexist with legitimate nested access. If the two permission layers disagree, record which one limits the requested operation.
+**Interpretation** — No direct membership can coexist with legitimate nested access. If the two permission layers disagree, record which one limits the requested operation.
 
-[Back to Medium rooms](../README.md)
+## Assessment
+
+> **Potential impact** · Nested permissions can outlast a role change or give broader access than the resource owner expected.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Assign access through documented resource groups and include nested membership in periodic reviews. |
+
+## Retest
+
+Compare current effective access after token renewal for an authorised member and a transferred employee. Verify both share and filesystem decisions.
+
+[Back to Medium rooms](../)

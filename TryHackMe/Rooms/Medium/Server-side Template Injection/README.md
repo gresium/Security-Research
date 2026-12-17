@@ -1,5 +1,40 @@
 # Server-side Template Injection
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Is the application rendering a value or compiling it as a template?**
+
+## Evidence review
+
+1. Locate the call that chooses or compiles a template in the supplied source. Identify the origin of the template text separately from the origin of the user’s display name.
+2. Follow the value to the render call. Confirm that it remains a data argument. HTML encoding affects the rendered document, while template construction determines what the server interprets earlier.
+
+## Template source or template data?
+
+> **Illustrative evidence** · A profile name contains punctuation that resembles template syntax.
+
+1. Find the template compilation call and the later render call. Write down which argument supplies the template and which supplies the user’s display name.
+2. Confirm the template comes from an approved file and the name is bound as a data value. This keeps user text out of the template language.
+3. Review a unit test with punctuation in an ordinary display name. Compare rendered text with HTML source because escaping can change representation.
+
+**Interpretation** — The browser should show the intended literal characters. HTML escaping protects the output context while fixed template selection protects compilation.
+
+## Assessment
+
+> **Potential impact** · If user data determines template source, ordinary text can change server-side rendering behaviour.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Keep templates fixed and trusted. Bind user values as data and apply encoding for the intended output context. |
+
+## Retest
+
+Use ordinary names containing punctuation and non-ASCII text. Check literal display, expected HTML escaping and an unchanged template identifier.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room teaches how to identify server-side template evaluation, determine the relevant template engine, and follow the room's proof-of-concept chain safely. The root cause is untrusted input being interpreted as template syntax instead of displayed as data.
 
@@ -26,14 +61,6 @@ Save the original request, test expression, response, engine clue, and impact. D
 ## Scope
 Do not reuse payloads on third-party applications. The lab is intentionally vulnerable; production systems require written authorization.
 
-## Template source or template data?
+</details>
 
-**Practice scenario** · A profile name contains punctuation that resembles template syntax.
-
-1. Find the template compilation call and the later render call. Write down which argument supplies the template and which supplies the user’s display name.
-2. Confirm the template comes from an approved file and the name is bound as a data value. This keeps user text out of the template language.
-3. Review a unit test with punctuation in an ordinary display name. Compare rendered text with HTML source because escaping can change representation.
-
-**How to verify** · The browser should show the intended literal characters. HTML escaping protects the output context while fixed template selection protects compilation.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

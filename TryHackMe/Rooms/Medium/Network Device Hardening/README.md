@@ -1,5 +1,40 @@
 # Network Device Hardening
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why should the management plane have its own access policy?**
+
+## Evidence review
+
+1. Separate traffic forwarded through the switch from traffic addressed to its administration services. These reach different components and can be governed independently.
+2. Read the management interface binding, approved administrator networks and applied policy. Match the saved decision to the interface and direction on which it was evaluated.
+
+## Separating management from ordinary traffic
+
+> **Illustrative evidence** · A switch forwards user traffic normally and its administration page also responds on the user network.
+
+1. Draw separate paths for ordinary forwarded traffic and requests addressed to the device itself. Only the second goes to the management service.
+2. Compare the management interface binding and source restrictions with the approved administration network. Record the responsible rule and interface.
+3. Review policy simulation results for an administrator, an ordinary user and normal through-traffic. This guards against an accidental forwarding outage.
+
+**Interpretation** — The approved administrator retains access, the ordinary user is denied management and normal traffic continues through the device.
+
+## Assessment
+
+> **Potential impact** · Ordinary network users could reach sensitive administration functions even when user traffic segmentation works correctly.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Restrict management to approved paths, require individual administrator identities and retain a recovery route. |
+
+## Retest
+
+Review policy results for a permitted administrator, an ordinary user and normal through-traffic. Only management access should become more restrictive.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 ## Room objective
 This completed room hardens routers, switches, firewalls, and network management planes. It focuses on reducing exposed administration, securing configuration and protocols, and limiting the impact of compromised network infrastructure.
 
@@ -14,14 +49,6 @@ This completed room hardens routers, switches, firewalls, and network management
 ## Notes
 A secure configuration must preserve network availability. Record finding, device, setting, risk, change, and verification rather than applying a blanket template to every device.
 
-## Separating management from ordinary traffic
+</details>
 
-**Practice scenario** · A switch forwards user traffic normally and its administration page also responds on the user network.
-
-1. Draw separate paths for ordinary forwarded traffic and requests addressed to the device itself. Only the second goes to the management service.
-2. Compare the management interface binding and source restrictions with the approved administration network. Record the responsible rule and interface.
-3. Review policy simulation results for an administrator, an ordinary user and normal through-traffic. This guards against an accidental forwarding outage.
-
-**How to verify** · The approved administrator retains access, the ordinary user is denied management and normal traffic continues through the device.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

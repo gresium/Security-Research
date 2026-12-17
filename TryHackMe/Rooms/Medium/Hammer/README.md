@@ -1,8 +1,39 @@
 # Hammer
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** Hammer
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Where does Hammer’s account recovery end and role enforcement begin?**
+
+## Evidence review
+
+1. Arrange the saved recovery events around the account identifier. Identify when recovery was approved, when a new login was established and when an application action first required a privileged role.
+2. Compare the account’s stored role at issuance with the role recorded by the issuer and the action-level authorisation decision. A correct recovery process does not itself grant administrative authority.
+
+## Separating recovery from privilege
+
+> **Illustrative evidence** · A password reset completes and a new session receives a token with a role claim.
+
+1. Place the reset completion, new login and first protected action in timestamp order. Use an anonymised account ID to join the records.
+2. Compare the role stored at the time of issuance with the role recorded by the issuer. Current roles may have changed since the incident.
+3. Check the permission required by the protected action and the decision recorded by the server. Recovery and authorisation should be independently enforced.
+
+**Interpretation** — A correct reset followed by a wrong role points to an issuance or mapping problem. A correct role with an inappropriate allow decision points to enforcement.
+
+## Assessment
+
+> **Potential impact** · If recovery and privilege assignment share an unchecked state transition, an ordinary account may receive excessive permissions.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Keep identity recovery independent from role updates and enforce action permissions using authoritative server state. |
+
+## Retest
+
+Check that recovery preserves an ordinary user’s existing role, invalidates obsolete recovery state and produces an auditable decision for a restricted operation.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Overview
 
@@ -29,14 +60,6 @@ Hammer is a one-task web challenge about bypassing authentication and achieving 
 
 Keep a chronological record of ports, paths, request changes, response differences, token fields, and proof. A successful status code alone does not prove the bypass; confirm the authenticated role and the requested room objective.
 
-## Separating recovery from privilege
+</details>
 
-**Practice scenario** · A password reset completes and a new session receives a token with a role claim.
-
-1. Place the reset completion, new login and first protected action in timestamp order. Use an anonymised account ID to join the records.
-2. Compare the role stored at the time of issuance with the role recorded by the issuer. Current roles may have changed since the incident.
-3. Check the permission required by the protected action and the decision recorded by the server. Recovery and authorisation should be independently enforced.
-
-**How to verify** · A correct reset followed by a wrong role points to an issuance or mapping problem. A correct role with an inappropriate allow decision points to enforcement.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

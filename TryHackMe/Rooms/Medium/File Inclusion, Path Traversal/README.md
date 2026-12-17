@@ -1,8 +1,39 @@
 # File Inclusion, Path Traversal
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** File Inclusion, Path Traversal
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why does a shared path prefix fail as a directory boundary?**
+
+## Evidence review
+
+1. Write the permitted root and resolved candidate as lists of directory names. The component docs has a different identity from docs-old despite the shared first characters.
+2. Review canonicalisation, link policy and the actual file open as distinct operations. A correct comparison of strings is insufficient if the object can change between validation and use.
+
+## A misleading directory prefix
+
+> **Illustrative evidence** · The allowed directory is /srv/docs and the resolved file belongs to /srv/docs-old.
+
+1. Split the paths into directory components. The allowed location ends with docs while the comparison location ends with docs-old. A character prefix treats those names as equivalent.
+2. Compare the resolved path against the permitted root using the platform’s path-aware containment operation. Resolve links under the application’s documented policy.
+3. Review unit cases for the root itself, a legitimate child, a sibling and a symbolic link. Check whether the same validated resource is used at open time.
+
+**Interpretation** — The sibling must fall outside the permitted directory. A prefix-only check would incorrectly accept it because both names share the same first characters.
+
+## Assessment
+
+> **Potential impact** · The application may return a neighbouring department’s content outside the approved directory.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use path-aware containment and root-relative file operations that enforce the intended link policy on the object actually opened. |
+
+## Retest
+
+Cover the root, an authorised child, a sibling with a similar name and a link fixture. Confirm only allowed objects are returned.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Room objective
 
@@ -28,14 +59,6 @@ Start the lab machine, wait about three minutes, then visit the assigned applica
 
 For each task, keep the URL/parameter, the supplied test value, the response evidence, and whether the result was file disclosure or code execution. Do not use these techniques outside the assigned TryHackMe VM. Defenses include fixed server-side file mappings, canonicalized path checks, allowlisted templates, least-privilege file access, and disabling unnecessary wrappers.
 
-## A misleading directory prefix
+</details>
 
-**Practice scenario** · The allowed directory is /srv/docs and the resolved file belongs to /srv/docs-old.
-
-1. Split the paths into directory components. The allowed location ends with docs while the comparison location ends with docs-old. A character prefix treats those names as equivalent.
-2. Compare the resolved path against the permitted root using the platform’s path-aware containment operation. Resolve links under the application’s documented policy.
-3. Review unit cases for the root itself, a legitimate child, a sibling and a symbolic link. Check whether the same validated resource is used at open time.
-
-**How to verify** · The sibling must fall outside the permitted directory. A prefix-only check would incorrectly accept it because both names share the same first characters.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

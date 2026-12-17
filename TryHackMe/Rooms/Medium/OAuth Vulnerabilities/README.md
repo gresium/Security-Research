@@ -1,8 +1,39 @@
 # OAuth Vulnerabilities
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** OAuth Vulnerabilities
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Which OAuth transaction does the callback belong to?**
+
+## Evidence review
+
+1. Open the redacted login timeline. Pair the initial client request with the callback using its transaction reference, expected issuer and browser-session binding. Keep codes and tokens out of evidence.
+2. Review state validation, redirect matching and PKCE verification as separate controls. State links browser activity, while PKCE binds code redemption to the initiating client’s proof. A successful result at one step cannot stand in for the others.
+
+## Which OAuth check failed?
+
+> **Illustrative evidence** · A callback arrives with a valid-looking authorisation code but a state value from a different browser session.
+
+1. Find the transaction record created when sign-in began. Note its anonymised browser-session reference and initiation time without copying authorisation codes.
+2. Compare the callback’s state-validation event with that transaction. A valid-looking code does not establish that the same browser initiated the request.
+3. Follow the decision into the client’s session audit. A state mismatch should end the transaction before any authenticated application session is created.
+
+**Interpretation** — A recorded mismatch followed by rejection is expected. If another sign-in later succeeds, compare transaction IDs before treating it as part of the same flow.
+
+## Assessment
+
+> **Potential impact** · Accepting a callback under the wrong browser transaction can associate a user with an unintended identity.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Use a maintained OAuth client with exact registered redirects, transaction binding and enforced PKCE where applicable. |
+
+## Retest
+
+Review valid, mismatched, expired and already consumed transaction fixtures. Only the correct current transaction should establish one local session.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
 
 ## Room objective
 
@@ -35,14 +66,6 @@ Use exact redirect URI matching, validate `state`, prefer modern authorization-c
 
 TryHackMe publishes the task titles and learning objectives publicly, while the detailed exercise text is Premium-gated. The steps above follow those task titles and the normal OAuth evidence flow; use the room's current instructions for exact parameters and payloads.
 
-## Which OAuth check failed?
+</details>
 
-**Practice scenario** · A callback arrives with a valid-looking authorisation code but a state value from a different browser session.
-
-1. Find the transaction record created when sign-in began. Note its anonymised browser-session reference and initiation time without copying authorisation codes.
-2. Compare the callback’s state-validation event with that transaction. A valid-looking code does not establish that the same browser initiated the request.
-3. Follow the decision into the client’s session audit. A state mismatch should end the transaction before any authenticated application session is created.
-
-**How to verify** · A recorded mismatch followed by rejection is expected. If another sign-in later succeeds, compare transaction IDs before treating it as part of the same flow.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

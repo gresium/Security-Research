@@ -1,8 +1,40 @@
 # Nmap Advanced Port Scans
 
-**Difficulty:** Medium
-**Platform:** TryHackMe
-**Official room:** Nmap Advanced Port Scans
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**What can an ambiguous port state support?**
+
+## Evidence review
+
+1. Read the exact combined state and reason from the archived report. Preserve uncertainty when the tool cannot distinguish several explanations for the same observation.
+2. Compare the saved traffic with host listener records and firewall outcomes for the same transport and time. Local presence of a listener does not imply network accessibility.
+
+## Reading an ambiguous state
+
+> **Illustrative evidence** · An archived report uses open or filtered for a port with no recorded response.
+
+1. Read the exact state and reason from the archived report. Preserve the combined wording because the observation cannot distinguish both alternatives.
+2. Compare the supplied packet timestamps with policy decisions from the same network segment. Establish whether any reply was visible to the recorder.
+3. Check the contemporaneous host listener inventory. A locally bound application and a path that permits access are independent properties.
+
+**Interpretation** — A local listener plus a firewall drop can explain both observations. Without time-matched records retain the uncertain state.
+
+## Assessment
+
+> **Potential impact** · Forcing an uncertain observation into open or closed can distort compliance reporting.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Keep local service state, policy decision and observed reachability in separate inventory fields. |
+
+## Retest
+
+Review an example with a listener behind a deny policy. The report should preserve both facts without inventing a successful connection.
+
+<details>
+<summary><strong>Room notes and original walkthrough</strong></summary>
+
 **Estimated time:** 60 minutes
 
 ## Overview
@@ -76,14 +108,6 @@ Use the room’s requested verbosity or packet-trace options to explain what Nma
 - An ACK scan’s “unfiltered” result says the probe was not blocked, not that the port is open.
 - Keep all advanced probes inside the assigned TryHackMe lab.
 
-## Reading an ambiguous state
+</details>
 
-**Practice scenario** · An archived report uses open or filtered for a port with no recorded response.
-
-1. Read the exact state and reason from the archived report. Preserve the combined wording because the observation cannot distinguish both alternatives.
-2. Compare the supplied packet timestamps with policy decisions from the same network segment. Establish whether any reply was visible to the recorder.
-3. Check the contemporaneous host listener inventory. A locally bound application and a path that permits access are independent properties.
-
-**How to verify** · A local listener plus a firewall drop can explain both observations. Without time-matched records retain the uncertain state.
-
-[Back to Medium rooms](../README.md)
+[Back to Medium rooms](../)

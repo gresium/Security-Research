@@ -1,5 +1,14 @@
 # Splunk Basics - Did you SIEM?
 
+[Medium rooms](../) · [Evidence review](#evidence-review) · [Assessment](#assessment) · [Retest](#retest)
+
+**Why do the two Splunk datasets tell different stories?**
+
+## Evidence review
+
+1. In Search & Reporting select the room’s time range and run `index=main`. Open one raw event from each dataset. Compare source, sourcetype, host and _time. A field appearing in raw text is not necessarily available as a searchable field.
+2. In the event actions choose Extract Fields if a required field is missing. Select the appropriate source format, highlight the value and preview matches on several events. Inspect one missing and one populated example before aggregating. Use event time to order the Best Festival Company timeline.
+
 ## Investigation objective
 This completed Advent of Cyber investigation uses pre-ingested logs to reconstruct how ransomware reached the Best Festival Company. The work centres on Splunk Search & Reporting, custom field extraction, and building a timeline from two datasets.
 
@@ -34,12 +43,25 @@ For each conclusion, retain the SPL query, time range, field extraction, raw eve
 
 ## Why the two datasets disagree
 
-**Practice scenario** · A search returns thousands of raw events but only a few contain the extracted client field.
+> **Illustrative evidence** · A search returns thousands of raw events but only a few contain the extracted client field.
 
 1. In Splunk select the exercise time range and run `index=main | stats count AS total BY sourcetype`. Record both totals before adding a field filter.
 2. Inspect a raw event in each source. Substitute the actual extracted field name for client in `index=main | stats count AS total count(client) AS populated BY sourcetype`. The second count excludes missing values.
 3. Run `index=main | where isnull(client) | table _time sourcetype _raw` with the same substitution. Compare delimiters and key names on missing rows.
 
-**How to verify** · If 120 of 150 rows have a client, coverage is 80%. A different source format may need a separate extraction. Keep unrelated event types out of the denominator.
+**Interpretation** — If 120 of 150 rows have a client, coverage is 80%. A different source format may need a separate extraction. Keep unrelated event types out of the denominator.
 
-[Back to Medium rooms](../README.md)
+## Assessment
+
+> **Potential impact** · An extraction matching only one source can remove key activity from a timeline and misidentify the first affected host.
+
+| Report field | Assessment |
+| --- | --- |
+| Evidence status | Illustrative assessment. A confirmed finding requires the corresponding room evidence. |
+| Recommended change | Scope field extractions to the correct format. Measure field coverage before correlating distinct datasets. |
+
+## Retest
+
+Compare raw event counts with populated field counts for each relevant source. Verify that a known event remains present after each filtering stage.
+
+[Back to Medium rooms](../)
