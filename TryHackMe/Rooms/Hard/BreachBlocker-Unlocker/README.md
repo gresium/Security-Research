@@ -680,7 +680,7 @@ ts=[threading.Thread(target=worker) for _ in range(15)]
 | Flag | Value |
 |------|-------|
 | CODE_FLAG    | `THM{eggsposed_source_code}` |
-| HOPFLIX_FLAG | `THM{__________}` *(insert recovered value)* |
+| HOPFLIX_FLAG | `THMfluffier_things_season_4}` *(insert recovered value)* |
 | BANK_FLAG    | `THM{neggative_balance}` |
 
 ---
