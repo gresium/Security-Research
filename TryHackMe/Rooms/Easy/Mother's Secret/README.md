@@ -61,3 +61,11 @@ The room overview and lab setup are publicly visible, but its detailed tasks are
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

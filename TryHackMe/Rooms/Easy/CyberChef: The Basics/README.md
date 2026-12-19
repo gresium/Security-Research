@@ -50,3 +50,11 @@ Preserve the input and note its source. Apply one operation at a time, using evi
 Apply the inverse transformations in reverse order and confirm that the original bytes return.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

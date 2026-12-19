@@ -58,3 +58,11 @@ Capture a normal state-changing request and identify which credentials the brows
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

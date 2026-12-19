@@ -55,3 +55,11 @@ Record product/version and configuration, then compare with vendor advisory affe
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

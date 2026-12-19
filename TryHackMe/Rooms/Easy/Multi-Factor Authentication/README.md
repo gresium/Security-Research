@@ -55,3 +55,11 @@ Test enrollment, login, factor change, lost-device recovery, and account reset a
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

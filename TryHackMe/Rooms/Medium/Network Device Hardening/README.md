@@ -52,3 +52,11 @@ A secure configuration must preserve network availability. Record finding, devic
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

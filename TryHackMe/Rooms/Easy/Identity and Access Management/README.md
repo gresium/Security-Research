@@ -53,3 +53,11 @@ For a scenario, record user, role, resource, requested action, policy decision, 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

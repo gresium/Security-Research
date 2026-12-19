@@ -169,4 +169,8 @@ This project demonstrates a practical, enterprise-ready approach to secure file 
 
 ---
 
-**Author** : Gresa Hisa
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

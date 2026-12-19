@@ -55,3 +55,11 @@ For a proposed service, list users, data, entry points, and dependencies. Draw t
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

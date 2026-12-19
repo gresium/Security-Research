@@ -278,3 +278,11 @@ The `-p` option sends the selected entry to standard output. This lets you read 
 | GET Bandits’ control server | `10.10.13.37` | Recovered orders |
 
 The lab machine address identifies the Ubuntu environment. The control server address comes from the recovered note. Keeping those sources separate prevents the VM address from being reported as a finding.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

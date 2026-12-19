@@ -55,3 +55,11 @@ Use Developer Tools Network to capture page navigation, form submission, and API
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

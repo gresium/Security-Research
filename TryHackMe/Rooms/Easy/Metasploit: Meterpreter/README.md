@@ -56,3 +56,11 @@ List sessions before interacting and use the exact session ID. Record target hos
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

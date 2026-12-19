@@ -52,3 +52,11 @@ Report finding, evidence, confidence, impact, and remediation. SAST can find ris
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

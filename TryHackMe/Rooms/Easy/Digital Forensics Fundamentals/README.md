@@ -55,3 +55,11 @@ Record acquisition source, examiner, timestamp, and tool/version. Hash the origi
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

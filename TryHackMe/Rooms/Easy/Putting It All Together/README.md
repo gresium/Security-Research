@@ -56,3 +56,11 @@ When a browser opens an HTTPS site, first parse the URL and resolve its hostname
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

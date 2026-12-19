@@ -39,3 +39,11 @@ and continued path progression.
 
 ## Writeups
 Writeups will be added here as hard challenges are attempted and completed.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

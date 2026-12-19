@@ -53,3 +53,11 @@ For each issue, record stage, security activity, owner, evidence, and verificati
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

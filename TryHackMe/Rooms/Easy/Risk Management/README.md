@@ -56,3 +56,11 @@ Write each scenario as “Because [condition], [threat/event] may cause [impact]
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

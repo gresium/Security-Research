@@ -65,3 +65,11 @@ room dashboard, event timeline, alert details.
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

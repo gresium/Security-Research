@@ -102,3 +102,11 @@ Treat unexpected macro-enabled Office documents as untrusted. Keep macros disabl
 Check the first and last decoded characters against hand calculations. Confirm no Office process executed the macro.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

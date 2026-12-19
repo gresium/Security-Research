@@ -55,3 +55,11 @@ For each incident, identify the asset first, then ask whether information was di
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

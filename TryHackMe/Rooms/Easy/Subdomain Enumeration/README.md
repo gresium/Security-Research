@@ -58,3 +58,11 @@ Resolve candidates and record A/AAAA/CNAME data, then request the site with the 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

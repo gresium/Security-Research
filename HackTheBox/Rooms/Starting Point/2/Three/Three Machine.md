@@ -40,3 +40,11 @@ The existing writeup is narrative-only; raw scan captures, screenshots, and sess
 ## Personal notes
 
 _Add your own sanitized observations here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

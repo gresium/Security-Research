@@ -86,3 +86,11 @@ Follow the remaining task text in the room for the additional exercise/review, t
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

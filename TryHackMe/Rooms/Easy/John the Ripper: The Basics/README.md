@@ -101,3 +101,11 @@ The exercises show why identifying the input format and choosing a suitable word
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -104,3 +104,11 @@ Check the returned rows before submitting an answer. Keep the exact query and re
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

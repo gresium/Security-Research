@@ -56,3 +56,11 @@ Start with Nmap output, then inspect the website source and common discovery fil
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

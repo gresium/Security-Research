@@ -55,3 +55,11 @@ At startup, firmware initializes hardware and selects a boot device; the bootloa
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

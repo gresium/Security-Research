@@ -104,3 +104,11 @@ Apply a PDF redaction operation that removes the underlying content. Save a sepa
 Inspect a clean exported copy using both visual rendering and object extraction. The original covered pixels must no longer exist in distributed objects.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

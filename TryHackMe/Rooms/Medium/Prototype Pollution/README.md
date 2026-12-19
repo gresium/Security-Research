@@ -65,3 +65,11 @@ Prototype pollution is a root cause, not necessarily the final impact. Document 
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

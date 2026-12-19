@@ -61,3 +61,11 @@ The envelope's damaged handwriting can resemble another number. Resolve the post
 Read the evidence under each plausible transcription. Document which alternative conflicts with a dated source and why.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

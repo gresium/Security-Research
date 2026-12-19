@@ -36,3 +36,11 @@ technique and actually applying it under pressure becomes clear here.
 
 ## Writeups
 Writeups and notes for completed rooms will be added here as challenges are completed.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

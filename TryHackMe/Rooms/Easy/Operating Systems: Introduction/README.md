@@ -55,3 +55,11 @@ For a running application, trace the chain: executable stored on disk → OS loa
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

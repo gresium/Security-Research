@@ -206,3 +206,11 @@ sudo systemctl restart sshd
 This investigation confirms a large-scale external SSH brute-force attack. The attacker used an automated botnet with a large username dictionary, targeting primarily `root` for privileged access. No internal accounts were compromised. The attack is classified as high-severity due to its volume and direct targeting of the root account.
 
 The analysis demonstrates proficiency in log forensics, bash scripting, SSH threat analysis, and security hardening methodology.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

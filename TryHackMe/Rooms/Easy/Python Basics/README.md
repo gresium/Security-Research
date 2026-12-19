@@ -56,3 +56,11 @@ Use a tiny script to print variable values before and after a condition or loop.
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

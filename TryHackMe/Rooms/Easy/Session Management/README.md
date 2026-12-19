@@ -55,3 +55,11 @@ Record cookies before login, after login, after privilege changes, and after log
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

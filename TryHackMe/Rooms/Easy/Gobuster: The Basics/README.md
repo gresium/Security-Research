@@ -120,3 +120,11 @@ Keep the mode, URL/domain, wordlist, options, and validated result for each answ
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

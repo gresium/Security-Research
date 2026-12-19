@@ -55,3 +55,11 @@ For each room scenario, state the device's primary function, data sensitivity, n
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

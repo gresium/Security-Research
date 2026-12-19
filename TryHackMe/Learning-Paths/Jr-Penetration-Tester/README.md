@@ -114,3 +114,11 @@ document as you go — is exactly how professional engagements run.
 Privilege escalation on both Linux and Windows became a particular strength, 
 as did web application exploitation. The Burp Suite coverage is genuinely deep 
 and transfers directly to real-world web app testing.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

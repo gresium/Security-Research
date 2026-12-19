@@ -58,3 +58,11 @@ Capture a baseline failed login and compare response text, length, status, and t
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

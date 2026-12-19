@@ -48,3 +48,11 @@ The source gives a claimed successful blank-password connection and a flag, but 
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

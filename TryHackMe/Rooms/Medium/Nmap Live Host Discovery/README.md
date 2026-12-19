@@ -68,3 +68,11 @@ Record vantage point, privilege level, probe type, and target range. Host discov
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

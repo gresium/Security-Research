@@ -61,3 +61,11 @@ For each protocol, note its purpose, transport, common port, message type, and w
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -80,3 +80,11 @@ Injection occurs when untrusted input changes the structure of a directory filte
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

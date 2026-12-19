@@ -127,3 +127,11 @@ Complete the final confirmation and check that the room progress reaches 100%.
 Use synthetic records with distinguishable values. Confirm the correct row appears in the permitted response and no unrelated records appear in validation errors.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

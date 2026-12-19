@@ -61,3 +61,11 @@ Keep a record of the exact enumeration command, finding, proof of exploitability
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

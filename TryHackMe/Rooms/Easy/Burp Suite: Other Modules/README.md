@@ -55,3 +55,11 @@ Use Decoder for known encoding transformations, Comparer to isolate differences 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

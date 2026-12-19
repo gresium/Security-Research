@@ -86,3 +86,11 @@ For each answer, save the command and the output that proves it. In particular, 
 Use a scratch list with two apples and one pear. Confirm whether the intended output contains three requests or two distinct items.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

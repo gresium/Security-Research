@@ -64,3 +64,11 @@ The application lets untrusted input select a server-side resource. Replace raw 
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

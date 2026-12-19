@@ -48,3 +48,11 @@ The source contains a runnable exploitation walkthrough and private-address samp
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -56,3 +56,11 @@ Use `docker image ls` to inspect local images, `docker ps -a` for containers, `d
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

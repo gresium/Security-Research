@@ -48,3 +48,11 @@ Two Preignition files make overlapping claims. Neither source proves broad post-
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

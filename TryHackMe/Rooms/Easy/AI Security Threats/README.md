@@ -194,3 +194,11 @@ A confidentiality finding needs a verified disclosure and an explanation of who 
 ---
 
 [Official exercise and source material](https://tryhackme.com/room/aisecuritythreats) · [MITRE ATLAS](https://atlas.mitre.org/) · [Easy room index](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

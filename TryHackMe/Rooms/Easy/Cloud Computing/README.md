@@ -55,3 +55,11 @@ For each service in the room, list controls owned by the provider and customer. 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

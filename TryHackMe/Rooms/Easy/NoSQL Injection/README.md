@@ -75,3 +75,11 @@ The weakness is not “MongoDB is insecure”; it is unsafe construction of data
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

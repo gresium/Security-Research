@@ -59,3 +59,11 @@ For each question, identify whether it asks for a directory object, a management
 Compare current effective access after token renewal for an authorised member and a transferred employee. Verify both share and filesystem decisions.
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

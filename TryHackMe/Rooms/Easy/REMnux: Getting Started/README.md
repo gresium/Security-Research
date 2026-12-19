@@ -50,3 +50,11 @@ Before handling a sample, confirm VM snapshot, network isolation, and shared-fol
 Compare harmless fixtures with known internal formats and misleading filenames. Confirm the review follows structure rather than suffix.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

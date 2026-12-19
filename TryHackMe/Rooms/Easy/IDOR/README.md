@@ -58,3 +58,11 @@ Use two room accounts to establish which record belongs to each user. Capture ac
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

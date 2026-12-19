@@ -51,3 +51,11 @@ For each captured exchange, start at the request line, then inspect Host, method
 Compare valid and rejected submissions. Verify the first response and the value returned on a fresh read.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

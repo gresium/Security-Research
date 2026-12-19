@@ -52,3 +52,11 @@ For each risk, state lifecycle stage, data/model asset, attacker influence, obse
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

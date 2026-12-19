@@ -53,3 +53,11 @@ A useful model links each threat to a component, data flow, impact, and testable
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

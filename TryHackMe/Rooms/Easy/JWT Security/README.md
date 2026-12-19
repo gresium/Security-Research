@@ -58,3 +58,11 @@ Decode header and payload locally; record algorithm, issuer, audience, subject, 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

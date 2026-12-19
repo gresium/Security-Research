@@ -59,3 +59,11 @@ This task is public-source research, not a technical attack. Do not call or mess
 A second reviewer should be able to place each sign in the correct period and explain why the newer listing does not answer the historical question.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

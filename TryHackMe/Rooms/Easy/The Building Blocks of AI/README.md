@@ -75,3 +75,11 @@ Keep definitions for AI, ML, deep learning, neural network, model, training data
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

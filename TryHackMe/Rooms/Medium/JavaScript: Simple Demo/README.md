@@ -66,3 +66,11 @@ The successive versions are the lesson: compare them to see how functionality is
 Use a known target in a local test. Compare the exact answer, one below, one above, blank input and cancellation. Check the number of guesses consumed.
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

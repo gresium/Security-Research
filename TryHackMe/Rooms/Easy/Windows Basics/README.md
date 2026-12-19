@@ -55,3 +55,11 @@ Use File Explorer to compare a user's profile with system-wide locations; do not
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

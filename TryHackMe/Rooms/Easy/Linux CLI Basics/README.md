@@ -56,3 +56,11 @@ Use `pwd` before relative paths; `ls -la` to include hidden entries; `file sampl
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

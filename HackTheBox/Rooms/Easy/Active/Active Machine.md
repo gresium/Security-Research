@@ -48,3 +48,11 @@ The DOCX/MD sources duplicate each other and contain live credentials, a hash fo
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

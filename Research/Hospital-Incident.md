@@ -102,3 +102,11 @@ The first priority is to determine whether care was interrupted. The hospital ca
 - [ ] The incident lead has assigned an owner and due date to each unresolved issue.
 
 These are proposed checks. I have not verified their completion.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

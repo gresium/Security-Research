@@ -92,3 +92,11 @@ what logs they check, and what alerts they set gave direct insight into what att
 to evade. Understanding the full picture — both red and blue — makes for a more effective 
 and well-rounded penetration tester. The MITRE ATT&CK framework introduced here became 
 a recurring reference point in every path that followed.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

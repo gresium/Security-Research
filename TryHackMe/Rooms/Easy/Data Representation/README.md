@@ -55,3 +55,11 @@ For binary `101101`, assign place values from the right: (1·2^0 + 0·2^1 + 1·2
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

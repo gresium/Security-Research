@@ -58,3 +58,11 @@ Capture a normal upload request, including multipart filename, content type, and
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

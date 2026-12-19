@@ -48,3 +48,11 @@ The source contains contradictory hypothetical password examples and a claimed f
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

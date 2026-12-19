@@ -116,3 +116,11 @@ Run scans only against the TryHackMe target assigned to this room. Do not reuse 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

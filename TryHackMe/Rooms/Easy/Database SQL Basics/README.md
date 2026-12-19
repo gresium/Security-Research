@@ -56,3 +56,11 @@ Write each query in stages: select columns, choose a table, add one WHERE condit
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

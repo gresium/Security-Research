@@ -72,3 +72,11 @@ These categories often arise from architectural decisions and operational proces
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

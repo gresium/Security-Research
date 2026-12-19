@@ -164,3 +164,11 @@ The reconnaissance assessment confirms that securedefense.ch is hardened, minima
 - Nmap network scanning
 - Recon-ng automation
 - Attack surface analysis
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

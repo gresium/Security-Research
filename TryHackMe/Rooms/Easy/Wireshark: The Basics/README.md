@@ -95,3 +95,11 @@ For each answer, save the capture name, packet number or stream, field name, and
 Reopen the unfiltered capture and navigate directly to both frame numbers. Confirm the transaction and field without relying on packet colour.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

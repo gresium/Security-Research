@@ -111,3 +111,11 @@ Use the room’s requested verbosity or packet-trace options to explain what Nma
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

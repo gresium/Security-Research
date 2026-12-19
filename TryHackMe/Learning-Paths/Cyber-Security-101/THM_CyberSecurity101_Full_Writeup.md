@@ -1607,3 +1607,11 @@ The offensive and defensive sections mirror each other deliberately. Understandi
 ---
 
 *Writeup by [gresium](https://tryhackme.com/p/gresium) | TryHackMe — Cyber Security 101 Path*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -55,3 +55,11 @@ Use `whoami` to identify the current account, `hostname` for the host, `ver` for
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

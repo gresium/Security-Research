@@ -64,3 +64,11 @@ Replace plaintext services, enforce TLS with proper certificate validation, use 
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

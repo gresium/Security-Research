@@ -61,3 +61,11 @@ Finish by translating the output into a security conclusion: what was discovered
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

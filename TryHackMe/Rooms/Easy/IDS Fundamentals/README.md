@@ -55,3 +55,11 @@ Start with rule name, sensor location, timestamp, source/destination, protocol, 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

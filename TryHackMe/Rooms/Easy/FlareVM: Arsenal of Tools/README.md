@@ -55,3 +55,11 @@ For a suspicious executable, start with hash/file type/metadata/strings. Use PE 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

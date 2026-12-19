@@ -68,3 +68,11 @@ Use parameterized queries and safe APIs for injection prevention. Protect data i
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

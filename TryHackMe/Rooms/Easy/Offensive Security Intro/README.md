@@ -82,3 +82,11 @@ Do not rely on hiding URLs. Require server-side authentication and authorization
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

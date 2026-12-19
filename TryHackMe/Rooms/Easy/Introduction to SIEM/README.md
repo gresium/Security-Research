@@ -56,3 +56,11 @@ Check data source and field extraction before writing a query. Use a bounded tim
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

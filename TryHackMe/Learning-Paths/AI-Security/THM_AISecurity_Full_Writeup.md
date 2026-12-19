@@ -2413,3 +2413,11 @@ All of Section 3 assumes you got past Section 4 — a backdoored model changes t
 ---
 
 *Writeup by [gresium](https://tryhackme.com/p/gresium) | TryHackMe — AI Security Path*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

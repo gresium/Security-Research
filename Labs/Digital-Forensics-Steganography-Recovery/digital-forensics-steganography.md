@@ -143,3 +143,11 @@ On small NTFS volumes (VHDX, USB drives):
 ## Conclusion
 
 The stego image was successfully created with embedded hidden text and placed on a controlled NTFS virtual disk. After deletion, forensic analysis confirmed the file was not recoverable using standard techniques. This is a realistic DFIR outcome — deleted files are not always recoverable, particularly on small NTFS volumes or virtual disks. The investigation successfully demonstrates the full forensic chain from embedding to recovery attempt.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

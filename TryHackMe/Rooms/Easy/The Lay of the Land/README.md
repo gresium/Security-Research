@@ -55,3 +55,11 @@ Start with current user, groups, hostname, OS, network interfaces, routes, liste
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -96,3 +96,11 @@ Nmap output, module and option selection, proof of the established and elevated 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -84,3 +84,11 @@ Perfect security is not attainable. The practical goal is to understand the adve
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

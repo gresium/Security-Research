@@ -55,3 +55,11 @@ For a VM, identify hypervisor, guest OS, virtual NIC, and disk image. For a cont
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

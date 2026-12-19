@@ -55,3 +55,11 @@ When connecting remotely, distinguish the SSH client on the AttackBox from the W
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

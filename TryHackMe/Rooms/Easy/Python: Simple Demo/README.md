@@ -52,3 +52,11 @@ Store the final code or pseudocode alongside an explanation of each meaningful l
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

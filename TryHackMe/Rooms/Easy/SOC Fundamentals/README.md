@@ -55,3 +55,11 @@ Capture alert ID, time, rule logic, host/account, and severity. Validate from ra
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

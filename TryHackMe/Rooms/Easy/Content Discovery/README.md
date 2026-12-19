@@ -58,3 +58,11 @@ Record the baseline response for a random nonexistent path first. If it returns 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

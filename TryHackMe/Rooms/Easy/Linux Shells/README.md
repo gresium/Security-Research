@@ -58,3 +58,11 @@ A shell parses tokens, expands variables and globs, then starts a built-in or ex
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -58,3 +58,11 @@ Capture the unauthenticated request to a protected function, then the same reque
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

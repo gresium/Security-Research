@@ -56,3 +56,11 @@ Search for the service/vulnerability, read the module description, and verify af
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -56,3 +56,11 @@ For each room scenario, identify account/subscription, identity, resource, data,
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

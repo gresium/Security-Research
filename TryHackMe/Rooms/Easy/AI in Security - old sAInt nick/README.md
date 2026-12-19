@@ -55,3 +55,11 @@ Before prompting, identify what data is safe to share and remove credentials, pe
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

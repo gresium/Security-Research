@@ -48,3 +48,11 @@ The source has no recorded scan output and includes incomplete placeholders. It 
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

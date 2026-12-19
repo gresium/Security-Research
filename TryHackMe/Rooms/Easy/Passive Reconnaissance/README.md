@@ -58,3 +58,11 @@ For each public-data pivot, record exact domain/query, source, date, and result.
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

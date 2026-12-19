@@ -64,3 +64,11 @@ Patch Windows, restrict service/task modification rights, remove stored credenti
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

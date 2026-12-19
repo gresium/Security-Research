@@ -79,3 +79,11 @@ For each test, note the authenticated identity, endpoint, object identifier befo
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

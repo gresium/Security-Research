@@ -55,3 +55,11 @@ For every rule, write source, destination, direction, protocol/port, action, own
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

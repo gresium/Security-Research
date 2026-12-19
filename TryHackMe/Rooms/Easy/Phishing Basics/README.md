@@ -58,3 +58,11 @@ A useful triage order is: expected context → sender identity → request → l
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

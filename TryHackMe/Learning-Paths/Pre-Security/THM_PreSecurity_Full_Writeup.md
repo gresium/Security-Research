@@ -800,3 +800,11 @@ DNS (Section 3) sits on top of the networking concepts from Section 2 — it's j
 
 
 *Writeup by [gresium](https://tryhackme.com/p/gresium) | TryHackMe — Pre Security Path*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

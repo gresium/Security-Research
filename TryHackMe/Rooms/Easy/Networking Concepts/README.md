@@ -64,3 +64,11 @@ When a room symptom appears, classify it by layer. Name resolution is DNS/applic
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

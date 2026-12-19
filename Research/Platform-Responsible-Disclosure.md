@@ -70,3 +70,11 @@ I marked both findings as patched based on my follow-up checks of the affected f
 ## Disclosure boundaries
 
 I have omitted the platform’s identity, screenshots, account identifiers and technical reproduction steps from this write-up. I did not access, extract or compromise third-party data. I neither requested nor received compensation.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

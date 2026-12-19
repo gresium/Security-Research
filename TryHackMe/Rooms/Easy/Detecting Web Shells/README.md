@@ -116,3 +116,11 @@ Keep uploads outside executable web directories, give the web account only the w
 Upload an inert fixture in staging. Confirm that it is served as data, ordinary images still render and the write appears in the file audit log.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

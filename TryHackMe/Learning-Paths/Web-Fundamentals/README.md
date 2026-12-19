@@ -110,3 +110,11 @@ the server, and every assumption a developer makes about what a user will send
 is a potential vulnerability. Burp Suite went from a tool to a natural extension of 
 the testing workflow. LFI log poisoning and SSRF to cloud metadata were particular 
 highlights — both techniques appear frequently in real CTFs and red team engagements.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

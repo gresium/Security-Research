@@ -50,3 +50,11 @@ AI can accelerate search and summarization but may omit context or hallucinate. 
 Remove the process record from a training example. The revised summary must retain file creation while withdrawing execution and personal attribution.
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

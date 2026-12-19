@@ -118,3 +118,11 @@ relevant: as more organisations consume open-source dependencies without proper 
 the attack surface expands upstream of the application itself. DevSecOps is not just 
 a defensive skill — it is essential offensive knowledge for any penetration tester 
 working against modern cloud-native environments.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

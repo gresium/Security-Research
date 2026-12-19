@@ -55,3 +55,11 @@ For HTTPS or another TLS service, inspect the negotiated protocol and certificat
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

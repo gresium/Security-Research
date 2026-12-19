@@ -57,3 +57,11 @@ For every suspicious message in the room, preserve the message before classifyin
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -42,3 +42,11 @@ The source does not include the original HTTP exchange, captured response, or ev
 ## Personal notes
 
 _Add sanitized observations here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

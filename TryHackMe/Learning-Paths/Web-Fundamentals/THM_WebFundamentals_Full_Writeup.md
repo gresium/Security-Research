@@ -537,3 +537,11 @@ Upload vulnerabilities connect directly to shell delivery — the payload genera
 ---
 
 *Writeup by [gresium](https://tryhackme.com/p/gresium) | TryHackMe — Web Fundamentals Path*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

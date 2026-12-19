@@ -1002,3 +1002,11 @@ Source code security (Section 2) feeds into pipeline security (also Section 2) â
 ---
 
 *Writeup by [gresium](https://tryhackme.com/p/gresium) | TryHackMe â€” DevSecOps Path*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

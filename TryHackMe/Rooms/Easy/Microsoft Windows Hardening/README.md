@@ -80,3 +80,11 @@ Check Windows Update status, install or confirm the room's required updates, and
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -55,3 +55,11 @@ Map each investigation question to a data source: identity logs for sign-ins, en
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

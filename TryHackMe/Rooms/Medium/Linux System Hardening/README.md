@@ -52,3 +52,11 @@ For each finding, record the starting configuration, risk, exact hardening actio
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

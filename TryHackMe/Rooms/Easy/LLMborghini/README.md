@@ -63,3 +63,11 @@ TryHackMe's public room description confirms the indirect prompt-injection objec
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

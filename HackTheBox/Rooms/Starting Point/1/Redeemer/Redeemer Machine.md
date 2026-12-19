@@ -48,3 +48,11 @@ The source includes extensive generic configuration examples and risky data-modi
 ## Personal notes
 
 _Add your own observations, evidence references, and corrections here._
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

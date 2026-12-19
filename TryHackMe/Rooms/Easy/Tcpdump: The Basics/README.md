@@ -112,3 +112,11 @@ For each answer, record the command, interface or file, filter expression, and p
 Compare a known test frame’s original and recorded lengths. Confirm sensitive payload collection stays within the approved scope.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

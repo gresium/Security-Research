@@ -51,3 +51,11 @@ Open Developer Tools → Network, reload the room page, and inspect the first do
 Compare response fixtures for two roles alongside the rendered page. A restricted field must be absent from the unauthorised response.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

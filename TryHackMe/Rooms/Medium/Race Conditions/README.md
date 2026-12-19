@@ -64,3 +64,11 @@ Avoid privileged check-then-use logic on attacker-controlled paths. Use file des
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

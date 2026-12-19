@@ -112,3 +112,11 @@ immediately suggests that slightly modified payloads might bypass it. An MFA imp
 that relies on SMS opens the door to SIM swapping. Understanding defensive architecture 
 at this level directly improves the quality of offensive work — because you understand 
 not just how to exploit something, but *why* that weakness exists.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

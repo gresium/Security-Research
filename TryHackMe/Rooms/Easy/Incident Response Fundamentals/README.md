@@ -56,3 +56,11 @@ For each response phase, record time, owner, evidence, and approved action. Duri
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

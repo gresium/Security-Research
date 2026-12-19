@@ -1045,3 +1045,11 @@ Threat modelling (Section 2) feeds directly into secure architecture design (Sec
 ---
 
 *Writeup by [gresium](https://tryhackme.com/p/gresium) | TryHackMe — Security Engineer Path*
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

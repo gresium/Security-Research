@@ -55,3 +55,11 @@ In the browser console, inspect the value's type and source before testing it. F
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

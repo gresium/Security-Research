@@ -60,3 +60,11 @@ Prompt injection is a system-design problem, not just a phrase-filtering problem
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

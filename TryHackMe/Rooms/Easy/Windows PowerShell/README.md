@@ -78,3 +78,11 @@ PowerShell is useful for administration, automation, and security investigation.
 Compare numeric values 2 and 10 in both console and exported results. Verify numeric ordering and consistent units.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -56,3 +56,11 @@ Send a captured in-scope request to Repeater, duplicate the baseline tab, then c
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

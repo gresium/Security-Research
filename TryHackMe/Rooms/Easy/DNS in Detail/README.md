@@ -55,3 +55,11 @@ Use `nslookup example.com` for a basic resolver query and `dig example.com A` or
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

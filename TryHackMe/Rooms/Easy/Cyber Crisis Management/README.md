@@ -56,3 +56,11 @@ During the scenario, maintain a time-stamped situation report: confirmed facts, 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

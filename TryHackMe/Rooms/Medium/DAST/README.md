@@ -52,3 +52,11 @@ DAST observes runtime behavior but may miss unauthenticated routes, business-log
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -75,3 +75,11 @@ Authorization must be enforced server-side for each object and action. Authentic
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

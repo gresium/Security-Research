@@ -63,3 +63,11 @@ XXE can read files or make server-side requests. Run the room’s proof only aga
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

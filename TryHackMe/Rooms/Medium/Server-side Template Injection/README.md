@@ -64,3 +64,11 @@ Do not reuse payloads on third-party applications. The lab is intentionally vuln
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

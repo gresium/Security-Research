@@ -82,3 +82,11 @@ the TCP handshake explains why port scans work. Understanding DNS explains why s
 enumeration is possible. Understanding Linux file permissions explains every privilege 
 escalation technique on a Linux system. This path is not optional preparation — it is the 
 mental model that makes everything else click.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

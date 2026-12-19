@@ -154,3 +154,11 @@ downloaded from a public repository can achieve arbitrary code execution the
 moment it is loaded, with no indication to the developer that anything is wrong. 
 AI security is not a niche specialisation — it is becoming a core competency 
 for any penetration tester working in modern environments.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

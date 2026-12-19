@@ -76,3 +76,11 @@ Describe the vulnerability, preconditions, reproducible evidence, impact, and co
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -107,3 +107,11 @@ Run scans and scripts only against the assigned TryHackMe machine. Do not apply 
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

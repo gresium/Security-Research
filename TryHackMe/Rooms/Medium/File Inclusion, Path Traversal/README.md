@@ -62,3 +62,11 @@ For each task, keep the URL/parameter, the supplied test value, the response evi
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

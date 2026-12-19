@@ -55,3 +55,11 @@ Before touching a system, write the authorization and scope. Form a question for
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

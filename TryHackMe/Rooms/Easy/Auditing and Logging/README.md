@@ -55,3 +55,11 @@ For each important event, verify actor, action, target, timestamp/timezone, outc
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

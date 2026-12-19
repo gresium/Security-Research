@@ -163,3 +163,11 @@ POST response to `/4dm1n/login` leaks sensitive data on failed authentication. N
 ## Conclusion
 
 All key objectives were met. Reconnaissance, enumeration, manual inspection, and traffic interception successfully identified multiple misconfigurations and extracted four flags. The assessment confirms the application is insecure with unauthorized access pathways and information leakage across multiple attack vectors.
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

@@ -65,3 +65,11 @@ For each conclusion, retain the SPL query, time range, field extraction, raw eve
 Compare raw event counts with populated field counts for each relevant source. Verify that a known event remains present after each filtering stage.
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

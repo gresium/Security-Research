@@ -78,3 +78,11 @@ Every challenge is approached with the same structured process:
 - Build consistency on Medium difficulty
 - Begin Hard challenges as skill level develops
 - Use every completed room as documented evidence of practical capability
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

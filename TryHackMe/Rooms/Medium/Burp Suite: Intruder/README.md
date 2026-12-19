@@ -65,3 +65,11 @@ An unusual status code or response length is a lead, not proof. Compare it with 
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

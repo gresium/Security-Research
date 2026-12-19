@@ -55,3 +55,11 @@ When the room demonstrates a protocol, identify the client command, server liste
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

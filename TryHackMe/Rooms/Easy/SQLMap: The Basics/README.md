@@ -94,3 +94,11 @@ Record the request, parameter, exact command, detection result, and output that 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

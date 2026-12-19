@@ -55,3 +55,11 @@ Choose a narrow initial time range around the alert, then expand it to identify 
 </details>
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

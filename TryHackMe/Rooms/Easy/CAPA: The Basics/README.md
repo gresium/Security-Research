@@ -50,3 +50,11 @@ Record sample SHA-256 and file type, then run capa against the supplied executab
 Choose one match supported by runtime telemetry and one without it. Each must retain the correct confidence level.
 
 [Back to Easy rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>

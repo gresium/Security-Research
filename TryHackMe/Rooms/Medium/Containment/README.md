@@ -52,3 +52,11 @@ Document action, scope, time, owner, rationale, side effects, and verification. 
 </details>
 
 [Back to Medium rooms](../)
+
+---
+
+<div align="center">
+
+**Author / Gresa Hisa**
+
+</div>
