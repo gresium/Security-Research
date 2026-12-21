@@ -21,6 +21,6 @@ Everything here was done in legal lab environments, on platforms that allow it, 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>
