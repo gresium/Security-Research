@@ -13,9 +13,9 @@
 | Year | Progress | Folder |
 |---:|---:|---|
 | 2025 | 24 / 24 completed | [Advent-Cyber-2025](Advent-Cyber-2025/README.md) |
-| 2026 | 18 / 24 completed | [Advent-Cyber-2026](Advent-Cyber-2026/README.md) |
+| 2026 | 24 / 24 completed | [Advent-Cyber-2026](Advent-Cyber-2026/README.md) |
 
-Each year has a separate folder, its own day-by-day Markdown files, and an index. Each write-up is named after its room, with hyphens instead of spaces, for example `Shells-Bells.md` or `Living-Off-the-Land.md`.
+Each year has a separate folder and an index. Each room has its own folder, named after the room with hyphens instead of spaces, for example `Shells-Bells/Shells-Bells.md` or `Homemade/Homemade.md`.
 
 ---
 
