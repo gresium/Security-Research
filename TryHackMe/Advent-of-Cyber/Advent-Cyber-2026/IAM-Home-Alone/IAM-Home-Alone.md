@@ -188,11 +188,11 @@ All five components were unlocked.
 
 | File | Run it as | What it does |
 |---|---|---|
-| [`01-read-vault.sh`](scripts/01-read-vault.sh) | `PowerPlantAuditRole` | Reads the four vault files |
-| [`02-unlock-plant.sh`](scripts/02-unlock-plant.sh) | `PowerPlantOpsRole` | Invokes `PowerPlantUnlock` with the access code |
-| [`full-chain.sh`](scripts/full-chain.sh) | Starting IAM user | The whole path from the CLI, including both role switches |
+| [`IAM-read-vault.sh`](IAM-read-vault.sh) | `PowerPlantAuditRole` | Reads the four vault files |
+| [`IAM-unlock-plant.sh`](IAM-unlock-plant.sh) | `PowerPlantOpsRole` | Invokes `PowerPlantUnlock` with the access code |
+| [`IAM-full-chain.sh`](IAM-full-chain.sh) | Starting IAM user | The whole path from the CLI, including both role switches |
 
-The first two contain the commands I ran in CloudShell. I did the role switches in the console, so `full-chain.sh` is an equivalent, not a log of my session.
+The first two contain the commands I ran in CloudShell. I did the role switches in the console, so `IAM-full-chain.sh` is an equivalent, not a log of my session.
 
 ## Answers
 

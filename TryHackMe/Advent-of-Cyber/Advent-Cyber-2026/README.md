@@ -36,6 +36,10 @@ This folder contains one file for each completed room, named after the room. Eac
 | 16 | Footprints in the Snow | Log analysis and SSH brute-force investigation | [Log analysis and SSH brute force investigation](Log-analysis-and-SSH-brute-force-investigation/Log-analysis-and-SSH-brute-force-investigation.md) |
 | 17 | Operation Blackout | Digital forensics | [Unwrap Digital Evidence](Unwrap-Digital-Evidence/Unwrap-Digital-Evidence.md) |
 | 18 | Homemade | Living Off the Land (LOtL) | [Living Off the Land](Living-Off-the-Land/Living-Off-the-Land.md) |
+| 19 | Battle Plan | Scope and authorized security testing | [Scope Is the Line](Scope-Is-the-Line/Scope-Is-the-Line.md) |
+| 20 | Casing the Joint | Network reconnaissance and port knocking | [Casing the Joint](Casing-the-Joint-Day/Casing-the-Joint-Day.md) |
+| 21 | Top of the Stairs | Linux privilege escalation | [Top of the Stairs](Top-of-the-Stairs/Top-of-the-Stairs.md) |
+| 23 | IAM Home Alone | AWS IAM and cloud security | [IAM Home Alone](IAM-Home-Alone/IAM-Home-Alone.md) |
 
 ---
 
