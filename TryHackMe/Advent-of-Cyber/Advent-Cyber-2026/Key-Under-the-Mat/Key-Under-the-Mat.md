@@ -37,6 +37,6 @@ A unique password protects accounts from password reuse, and MFA can stop a stol
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

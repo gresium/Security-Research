@@ -42,6 +42,6 @@ Using unique passwords, MFA, careful download habits, and a password manager tog
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

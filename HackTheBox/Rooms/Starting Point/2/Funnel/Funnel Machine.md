@@ -45,6 +45,6 @@ _Add your own sanitized observations here._
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

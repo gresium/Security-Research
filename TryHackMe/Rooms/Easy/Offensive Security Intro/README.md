@@ -87,6 +87,6 @@ Do not rely on hiding URLs. Require server-side authentication and authorization
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -73,6 +73,6 @@ Record vantage point, privilege level, probe type, and target range. Host discov
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -58,6 +58,6 @@ Capture the revised topology, allowed-flow matrix, assumptions, and residual ris
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

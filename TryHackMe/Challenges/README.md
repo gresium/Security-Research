@@ -83,6 +83,6 @@ Every challenge is approached with the same structured process:
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

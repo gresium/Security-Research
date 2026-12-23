@@ -61,6 +61,6 @@ Write each scenario as “Because [condition], [threat/event] may cause [impact]
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

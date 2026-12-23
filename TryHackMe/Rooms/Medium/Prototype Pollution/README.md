@@ -70,6 +70,6 @@ Prototype pollution is a root cause, not necessarily the final impact. Document 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

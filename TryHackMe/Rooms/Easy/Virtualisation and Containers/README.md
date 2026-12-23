@@ -60,6 +60,6 @@ For a VM, identify hypervisor, guest OS, virtual NIC, and disk image. For a cont
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

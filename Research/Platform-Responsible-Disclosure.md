@@ -75,6 +75,6 @@ I have omitted the platform’s identity, screenshots, account identifiers and t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

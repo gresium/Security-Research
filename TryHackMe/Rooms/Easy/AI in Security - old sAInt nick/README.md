@@ -60,6 +60,6 @@ Before prompting, identify what data is safe to share and remove credentials, pe
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

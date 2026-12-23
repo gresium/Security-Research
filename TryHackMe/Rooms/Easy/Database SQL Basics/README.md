@@ -61,6 +61,6 @@ Write each query in stages: select columns, choose a table, add one WHERE condit
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

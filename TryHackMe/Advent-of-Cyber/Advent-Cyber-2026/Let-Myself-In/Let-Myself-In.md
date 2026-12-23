@@ -41,6 +41,6 @@ SQL injection occurs when untrusted input is allowed to alter a query's structur
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -63,6 +63,6 @@ Resolve candidates and record A/AAAA/CNAME data, then request the site with the 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

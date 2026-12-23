@@ -71,6 +71,6 @@ Use a known target in a local test. Compare the exact answer, one below, one abo
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

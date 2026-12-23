@@ -1007,6 +1007,6 @@ Source code security (Section 2) feeds into pipeline security (also Section 2) â
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

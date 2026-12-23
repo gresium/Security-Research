@@ -68,6 +68,6 @@ Save the request, parameter, test condition, response or callback evidence, and 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

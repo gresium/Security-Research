@@ -87,6 +87,6 @@ mental model that makes everything else click.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

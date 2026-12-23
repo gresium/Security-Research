@@ -63,6 +63,6 @@ Capture a normal upload request, including multipart filename, content type, and
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

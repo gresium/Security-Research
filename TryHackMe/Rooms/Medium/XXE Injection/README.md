@@ -68,6 +68,6 @@ XXE can read files or make server-side requests. Run the room’s proof only aga
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

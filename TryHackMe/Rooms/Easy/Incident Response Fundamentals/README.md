@@ -61,6 +61,6 @@ For each response phase, record time, owner, evidence, and approved action. Duri
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

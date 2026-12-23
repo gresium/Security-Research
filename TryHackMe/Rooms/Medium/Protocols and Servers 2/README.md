@@ -69,6 +69,6 @@ Replace plaintext services, enforce TLS with proper certificate validation, use 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

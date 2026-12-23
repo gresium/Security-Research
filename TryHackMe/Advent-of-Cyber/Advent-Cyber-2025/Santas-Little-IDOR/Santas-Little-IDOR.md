@@ -33,6 +33,6 @@ IDOR is easier to investigate when I connect each result to the evidence that pr
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

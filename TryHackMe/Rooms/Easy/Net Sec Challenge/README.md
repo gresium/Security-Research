@@ -60,6 +60,6 @@ For each prompt, determine whether it asks for a subnet, address, port, protocol
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -33,6 +33,6 @@ An IDOR is an authorization failure. The server needs to verify access to the sp
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

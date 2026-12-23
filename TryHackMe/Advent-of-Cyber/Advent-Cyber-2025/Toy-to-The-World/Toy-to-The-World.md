@@ -31,6 +31,6 @@ Race conditions is easier to investigate when I connect each result to the evide
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

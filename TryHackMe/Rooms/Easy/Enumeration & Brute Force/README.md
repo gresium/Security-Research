@@ -63,6 +63,6 @@ Capture a baseline failed login and compare response text, length, status, and t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

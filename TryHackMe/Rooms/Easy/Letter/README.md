@@ -66,6 +66,6 @@ Read the evidence under each plausible transcription. Document which alternative
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

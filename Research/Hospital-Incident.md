@@ -107,6 +107,6 @@ These are proposed checks. I have not verified their completion.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

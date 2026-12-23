@@ -66,6 +66,6 @@ For each protocol, note its purpose, transport, common port, message type, and w
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

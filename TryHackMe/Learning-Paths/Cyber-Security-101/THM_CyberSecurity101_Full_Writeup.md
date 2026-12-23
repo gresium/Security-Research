@@ -1612,6 +1612,6 @@ The offensive and defensive sections mirror each other deliberately. Understandi
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -60,6 +60,6 @@ Record acquisition source, examiner, timestamp, and tool/version. Hash the origi
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

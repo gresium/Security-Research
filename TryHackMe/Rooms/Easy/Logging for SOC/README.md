@@ -60,6 +60,6 @@ Map each investigation question to a data source: identity logs for sign-ins, en
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

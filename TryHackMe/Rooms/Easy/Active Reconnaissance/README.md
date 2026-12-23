@@ -63,6 +63,6 @@ Before a probe, write down the question it answers: is the host reachable, which
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

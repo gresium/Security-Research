@@ -60,6 +60,6 @@ For a proposed service, list users, data, entry points, and dependencies. Draw t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

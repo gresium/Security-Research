@@ -57,6 +57,6 @@ For each risk, state lifecycle stage, data/model asset, attacker influence, obse
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

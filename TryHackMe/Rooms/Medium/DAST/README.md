@@ -57,6 +57,6 @@ DAST observes runtime behavior but may miss unauthenticated routes, business-log
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

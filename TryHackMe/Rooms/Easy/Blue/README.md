@@ -101,6 +101,6 @@ Nmap output, module and option selection, proof of the established and elevated 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -64,6 +64,6 @@ A second reviewer should be able to place each sign in the correct period and ex
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

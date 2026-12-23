@@ -69,6 +69,6 @@ The application lets untrusted input select a server-side resource. Replace raw 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

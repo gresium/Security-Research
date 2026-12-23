@@ -58,6 +58,6 @@ For a scenario, record user, role, resource, requested action, policy decision, 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

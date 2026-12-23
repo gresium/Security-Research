@@ -66,6 +66,6 @@ Finish by translating the output into a security conclusion: what was discovered
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

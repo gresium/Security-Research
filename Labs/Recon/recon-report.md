@@ -169,6 +169,6 @@ The reconnaissance assessment confirms that securedefense.ch is hardened, minima
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

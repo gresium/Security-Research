@@ -69,6 +69,6 @@ Do not reuse payloads on third-party applications. The lab is intentionally vuln
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

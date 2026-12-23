@@ -74,6 +74,6 @@ TryHackMe publishes the task titles and learning objectives publicly, while the 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

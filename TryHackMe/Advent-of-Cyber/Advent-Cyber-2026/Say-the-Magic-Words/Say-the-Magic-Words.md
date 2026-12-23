@@ -37,6 +37,6 @@ A prompt is not an authorization system. The application must enforce permission
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

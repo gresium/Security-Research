@@ -60,6 +60,6 @@ For a running application, trace the chain: executable stored on disk → OS loa
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

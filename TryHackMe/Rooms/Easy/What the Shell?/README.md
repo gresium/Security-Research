@@ -66,6 +66,6 @@ In the room's authorized target, first identify the service and port involved, t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

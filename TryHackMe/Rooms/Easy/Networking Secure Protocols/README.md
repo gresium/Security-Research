@@ -60,6 +60,6 @@ For HTTPS or another TLS service, inspect the negotiated protocol and certificat
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

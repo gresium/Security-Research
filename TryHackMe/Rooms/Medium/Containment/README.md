@@ -57,6 +57,6 @@ Document action, scope, time, owner, rationale, side effects, and verification. 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

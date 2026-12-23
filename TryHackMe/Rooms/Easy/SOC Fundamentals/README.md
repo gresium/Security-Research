@@ -60,6 +60,6 @@ Capture alert ID, time, rule logic, host/account, and severity. Validate from ra
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

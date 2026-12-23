@@ -60,6 +60,6 @@ In the browser console, inspect the value's type and source before testing it. F
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

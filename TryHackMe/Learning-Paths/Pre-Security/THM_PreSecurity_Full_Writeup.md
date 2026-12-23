@@ -805,6 +805,6 @@ DNS (Section 3) sits on top of the networking concepts from Section 2 — it's j
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -61,6 +61,6 @@ Check data source and field extraction before writing a query. Use a bounded tim
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

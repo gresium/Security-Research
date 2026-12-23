@@ -61,6 +61,6 @@ Start with Nmap output, then inspect the website source and common discovery fil
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

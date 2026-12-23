@@ -83,6 +83,6 @@ Compare numeric values 2 and 10 in both console and exported results. Verify num
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -36,6 +36,6 @@ A hidden URL is not access control. Sensitive configuration should not be placed
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

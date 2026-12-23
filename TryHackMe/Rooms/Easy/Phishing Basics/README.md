@@ -63,6 +63,6 @@ A useful triage order is: expected context → sender identity → request → l
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

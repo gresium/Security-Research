@@ -80,6 +80,6 @@ Authorization must be enforced server-side for each object and action. Authentic
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

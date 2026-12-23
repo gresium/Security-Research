@@ -66,6 +66,6 @@ Record the baseline URL, changed parameter, response evidence, and the file or r
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

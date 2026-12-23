@@ -70,6 +70,6 @@ room dashboard, event timeline, alert details.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

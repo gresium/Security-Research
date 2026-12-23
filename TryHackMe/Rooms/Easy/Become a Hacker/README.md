@@ -60,6 +60,6 @@ Before touching a system, write the authorization and scope. Form a question for
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

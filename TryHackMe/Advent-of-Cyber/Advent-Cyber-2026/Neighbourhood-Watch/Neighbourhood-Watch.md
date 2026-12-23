@@ -50,6 +50,6 @@ A good SOC hand-off tells the next analyst what happened, when it happened, and 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

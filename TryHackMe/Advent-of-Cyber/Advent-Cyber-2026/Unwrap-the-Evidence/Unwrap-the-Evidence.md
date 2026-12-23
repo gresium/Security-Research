@@ -283,6 +283,6 @@ The lab machine address identifies the Ubuntu environment. The control server ad
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

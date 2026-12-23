@@ -6,6 +6,6 @@ No hard challenge writeups were in the current HTB tree. Add each challenge in i
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

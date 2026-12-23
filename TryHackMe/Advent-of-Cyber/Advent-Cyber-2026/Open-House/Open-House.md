@@ -41,6 +41,6 @@ OSINT uses information that is already public. A staff listing, an unlinked docu
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -34,6 +34,6 @@ The shell is a way to inspect a system, not just a place to launch tools. Knowin
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

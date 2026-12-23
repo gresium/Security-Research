@@ -69,6 +69,6 @@ Avoid privileged check-then-use logic on attacker-controlled paths. Use file des
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

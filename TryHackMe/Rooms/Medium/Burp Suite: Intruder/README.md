@@ -70,6 +70,6 @@ An unusual status code or response length is a lead, not proof. Compare it with 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

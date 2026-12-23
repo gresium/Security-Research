@@ -61,6 +61,6 @@ For each room scenario, identify account/subscription, identity, resource, data,
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

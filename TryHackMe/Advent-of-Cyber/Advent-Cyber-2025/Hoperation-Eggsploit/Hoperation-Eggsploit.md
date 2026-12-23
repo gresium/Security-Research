@@ -33,6 +33,6 @@ Exploitation with cURL is easier to investigate when I connect each result to th
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

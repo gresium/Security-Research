@@ -57,6 +57,6 @@ Report finding, evidence, confidence, impact, and remediation. SAST can find ris
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

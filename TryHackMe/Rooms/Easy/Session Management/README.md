@@ -60,6 +60,6 @@ Record cookies before login, after login, after privilege changes, and after log
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -119,6 +119,6 @@ and transfers directly to real-world web app testing.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -124,6 +124,6 @@ The useful result was not simply that Hydra made many attempts. I had to trace t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

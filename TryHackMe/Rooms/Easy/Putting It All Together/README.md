@@ -61,6 +61,6 @@ When a browser opens an HTTPS site, first parse the URL and resolve its hostname
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

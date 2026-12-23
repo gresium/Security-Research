@@ -66,6 +66,6 @@ The room overview and lab setup are publicly visible, but its detailed tasks are
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

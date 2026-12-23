@@ -64,6 +64,6 @@ Compare current effective access after token renewal for an authorised member an
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

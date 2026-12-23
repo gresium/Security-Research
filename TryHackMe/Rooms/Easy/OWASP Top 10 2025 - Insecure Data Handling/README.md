@@ -73,6 +73,6 @@ Use parameterized queries and safe APIs for injection prevention. Protect data i
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

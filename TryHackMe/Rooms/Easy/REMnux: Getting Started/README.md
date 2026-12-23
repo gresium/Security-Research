@@ -55,6 +55,6 @@ Compare harmless fixtures with known internal formats and misleading filenames. 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

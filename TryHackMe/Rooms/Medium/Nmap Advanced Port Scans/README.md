@@ -116,6 +116,6 @@ Use the room’s requested verbosity or packet-trace options to explain what Nma
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -60,6 +60,6 @@ Test enrollment, login, factor change, lost-device recovery, and account reset a
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

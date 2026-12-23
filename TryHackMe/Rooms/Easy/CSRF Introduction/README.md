@@ -63,6 +63,6 @@ Capture a normal state-changing request and identify which credentials the brows
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

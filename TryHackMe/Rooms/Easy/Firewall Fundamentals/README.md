@@ -60,6 +60,6 @@ For every rule, write source, destination, direction, protocol/port, action, own
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

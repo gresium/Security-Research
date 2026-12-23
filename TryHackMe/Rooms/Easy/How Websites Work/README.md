@@ -56,6 +56,6 @@ Compare response fixtures for two roles alongside the rendered page. A restricte
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

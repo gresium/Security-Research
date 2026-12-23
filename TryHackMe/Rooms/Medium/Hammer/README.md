@@ -68,6 +68,6 @@ Keep a chronological record of ports, paths, request changes, response differenc
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

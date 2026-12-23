@@ -61,6 +61,6 @@ During the scenario, maintain a time-stamped situation report: confirmed facts, 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -60,6 +60,6 @@ Run the same basic task—identify the current user, list files, and print a var
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

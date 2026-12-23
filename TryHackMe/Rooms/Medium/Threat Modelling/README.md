@@ -58,6 +58,6 @@ A useful model links each threat to a component, data flow, impact, and testable
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -66,6 +66,6 @@ Correlate observations by timestamp, endpoint, and protocol. Explain what a resu
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -117,6 +117,6 @@ Compare a known test frame’s original and recorded lengths. Confirm sensitive 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

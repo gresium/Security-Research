@@ -77,6 +77,6 @@ These categories often arise from architectural decisions and operational proces
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

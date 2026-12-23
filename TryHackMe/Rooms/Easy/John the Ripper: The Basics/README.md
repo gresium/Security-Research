@@ -106,6 +106,6 @@ The exercises show why identifying the input format and choosing a suitable word
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

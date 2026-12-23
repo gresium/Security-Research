@@ -199,6 +199,6 @@ A confidentiality finding needs a verified disclosure and an explanation of who 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

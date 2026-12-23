@@ -148,6 +148,6 @@ The stego image was successfully created with embedded hidden text and placed on
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -61,6 +61,6 @@ List sessions before interacting and use the exact session ID. Record target hos
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

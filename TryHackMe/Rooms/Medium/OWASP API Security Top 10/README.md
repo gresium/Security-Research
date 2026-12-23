@@ -67,6 +67,6 @@ The OWASP API Top 10 is an awareness taxonomy, not a complete penetration-testin
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

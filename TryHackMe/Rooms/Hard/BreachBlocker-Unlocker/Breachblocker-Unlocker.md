@@ -687,6 +687,6 @@ ts=[threading.Thread(target=worker) for _ in range(15)]
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

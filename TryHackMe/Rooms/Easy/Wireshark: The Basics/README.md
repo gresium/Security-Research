@@ -100,6 +100,6 @@ Reopen the unfiltered capture and navigate directly to both frame numbers. Confi
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

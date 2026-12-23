@@ -117,6 +117,6 @@ not just how to exploit something, but *why* that weakness exists.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -61,6 +61,6 @@ Send a captured in-scope request to Repeater, duplicate the baseline tab, then c
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

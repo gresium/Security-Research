@@ -69,6 +69,6 @@ Patch Windows, restrict service/task modification rights, remove stored credenti
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

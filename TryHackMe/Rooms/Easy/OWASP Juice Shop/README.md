@@ -63,6 +63,6 @@ For each challenge, read the objective and map it to a feature and vulnerability
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

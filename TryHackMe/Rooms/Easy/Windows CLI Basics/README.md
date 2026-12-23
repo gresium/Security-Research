@@ -60,6 +60,6 @@ Use `whoami` to identify the current account, `hostname` for the host, `ver` for
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

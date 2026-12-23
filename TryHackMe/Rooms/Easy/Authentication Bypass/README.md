@@ -63,6 +63,6 @@ Capture the unauthenticated request to a protected function, then the same reque
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

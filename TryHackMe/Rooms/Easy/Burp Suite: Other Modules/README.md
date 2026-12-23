@@ -60,6 +60,6 @@ Use Decoder for known encoding transformations, Comparer to isolate differences 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

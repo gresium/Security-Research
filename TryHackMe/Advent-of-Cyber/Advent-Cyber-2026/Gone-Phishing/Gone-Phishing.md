@@ -33,6 +33,6 @@ Phishing aims to influence a person's decision. I should slow down when a messag
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

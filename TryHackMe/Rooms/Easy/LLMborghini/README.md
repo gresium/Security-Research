@@ -68,6 +68,6 @@ TryHackMe's public room description confirms the indirect prompt-injection objec
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

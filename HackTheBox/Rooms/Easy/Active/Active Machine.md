@@ -53,6 +53,6 @@ _Add your own observations, evidence references, and corrections here._
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

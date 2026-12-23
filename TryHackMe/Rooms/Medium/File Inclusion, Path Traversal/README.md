@@ -67,6 +67,6 @@ For each task, keep the URL/parameter, the supplied test value, the response evi
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

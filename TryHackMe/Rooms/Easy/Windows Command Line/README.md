@@ -60,6 +60,6 @@ When connecting remotely, distinguish the SSH client on the AttackBox from the W
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

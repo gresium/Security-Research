@@ -61,6 +61,6 @@ Use `docker image ls` to inspect local images, `docker ps -a` for containers, `d
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

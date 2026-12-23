@@ -57,6 +57,6 @@ A secure configuration must preserve network availability. Record finding, devic
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

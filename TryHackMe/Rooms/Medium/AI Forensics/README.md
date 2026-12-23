@@ -55,6 +55,6 @@ Remove the process record from a training example. The revised summary must reta
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

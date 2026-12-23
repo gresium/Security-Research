@@ -37,6 +37,6 @@ A race condition depends on timing and shared state. Critical operations should 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

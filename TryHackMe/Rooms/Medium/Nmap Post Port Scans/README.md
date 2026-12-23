@@ -112,6 +112,6 @@ Run scans and scripts only against the assigned TryHackMe machine. Do not apply 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

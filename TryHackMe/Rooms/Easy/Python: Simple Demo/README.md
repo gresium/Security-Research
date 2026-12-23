@@ -57,6 +57,6 @@ Store the final code or pseudocode alongside an explanation of each meaningful l
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

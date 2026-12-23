@@ -33,6 +33,6 @@ AI can help summarise and explore a problem, but it can also produce incorrect d
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

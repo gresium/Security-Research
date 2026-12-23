@@ -69,6 +69,6 @@ The packet list helps me find a request; Follow HTTP Stream helps me understand 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

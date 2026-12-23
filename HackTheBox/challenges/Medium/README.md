@@ -6,6 +6,6 @@ No medium challenge writeups were in the current HTB tree. Add each challenge in
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

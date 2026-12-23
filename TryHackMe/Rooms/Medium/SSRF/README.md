@@ -91,6 +91,6 @@ Follow the remaining task text in the room for the additional exercise/review, t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -60,6 +60,6 @@ At startup, firmware initializes hardware and selects a boot device; the bootloa
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

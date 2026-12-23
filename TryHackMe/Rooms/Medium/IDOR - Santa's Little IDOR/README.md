@@ -84,6 +84,6 @@ For each test, note the authenticated identity, endpoint, object identifier befo
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

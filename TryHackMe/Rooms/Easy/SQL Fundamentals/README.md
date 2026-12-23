@@ -109,6 +109,6 @@ Check the returned rows before submitting an answer. Keep the exact query and re
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

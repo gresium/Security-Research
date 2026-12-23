@@ -66,6 +66,6 @@ Keep a record of the exact enumeration command, finding, proof of exploitability
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

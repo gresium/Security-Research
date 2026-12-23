@@ -62,6 +62,6 @@ For every suspicious message in the room, preserve the message before classifyin
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

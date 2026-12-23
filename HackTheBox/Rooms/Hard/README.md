@@ -6,6 +6,6 @@ No hard HTB machine writeups were present in the current repository. Add each ma
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

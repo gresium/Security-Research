@@ -63,6 +63,6 @@ A shell parses tokens, expands variables and globs, then starts a built-in or ex
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

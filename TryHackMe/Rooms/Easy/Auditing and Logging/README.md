@@ -60,6 +60,6 @@ For each important event, verify actor, action, target, timestamp/timezone, outc
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

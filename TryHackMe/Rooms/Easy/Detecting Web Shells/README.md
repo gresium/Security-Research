@@ -121,6 +121,6 @@ Upload an inert fixture in staging. Confirm that it is served as data, ordinary 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

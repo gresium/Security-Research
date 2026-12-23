@@ -115,6 +115,6 @@ highlights — both techniques appear frequently in real CTFs and red team engag
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

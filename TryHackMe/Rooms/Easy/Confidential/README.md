@@ -109,6 +109,6 @@ Inspect a clean exported copy using both visual rendering and object extraction.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

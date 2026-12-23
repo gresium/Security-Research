@@ -63,6 +63,6 @@ First confirm the room service, port, login fields, and failure message with one
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

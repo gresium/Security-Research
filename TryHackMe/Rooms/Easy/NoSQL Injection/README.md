@@ -80,6 +80,6 @@ The weakness is not “MongoDB is insecure”; it is unsafe construction of data
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -85,6 +85,6 @@ Check Windows Update status, install or confirm the room's required updates, and
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

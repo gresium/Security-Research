@@ -132,6 +132,6 @@ Use synthetic records with distinguishable values. Confirm the correct row appea
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

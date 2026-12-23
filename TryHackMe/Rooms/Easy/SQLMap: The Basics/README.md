@@ -99,6 +99,6 @@ Record the request, parameter, exact command, detection result, and output that 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

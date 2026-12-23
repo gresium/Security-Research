@@ -211,6 +211,6 @@ The analysis demonstrates proficiency in log forensics, bash scripting, SSH thre
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

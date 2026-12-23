@@ -55,6 +55,6 @@ Apply the inverse transformations in reverse order and confirm that the original
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

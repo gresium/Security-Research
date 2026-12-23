@@ -60,6 +60,6 @@ Inspect the string's character set and shape: Base64 commonly uses a restricted 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

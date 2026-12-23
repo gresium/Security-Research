@@ -60,6 +60,6 @@ For binary `101101`, assign place values from the right: (1·2^0 + 0·2^1 + 1·2
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

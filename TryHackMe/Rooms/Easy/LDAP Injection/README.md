@@ -85,6 +85,6 @@ Injection occurs when untrusted input changes the structure of a directory filte
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -63,6 +63,6 @@ Decode header and payload locally; record algorithm, issuer, audience, subject, 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

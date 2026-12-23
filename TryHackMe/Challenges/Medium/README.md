@@ -41,6 +41,6 @@ Writeups and notes for completed rooms will be added here as challenges are comp
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -60,6 +60,6 @@ For a suspicious executable, start with hash/file type/metadata/strings. Use PE 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

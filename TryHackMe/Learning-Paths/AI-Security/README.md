@@ -159,6 +159,6 @@ for any penetration tester working in modern environments.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

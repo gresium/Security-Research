@@ -65,6 +65,6 @@ Prompt injection is a system-design problem, not just a phrase-filtering problem
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

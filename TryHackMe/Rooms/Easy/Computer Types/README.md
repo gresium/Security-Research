@@ -60,6 +60,6 @@ For each room scenario, state the device's primary function, data sensitivity, n
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -33,6 +33,6 @@ A website is more than the screen rendered in the browser. The source and networ
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

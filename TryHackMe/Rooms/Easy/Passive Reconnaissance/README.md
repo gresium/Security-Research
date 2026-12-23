@@ -63,6 +63,6 @@ For each public-data pivot, record exact domain/query, source, date, and result.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

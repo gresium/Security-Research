@@ -57,6 +57,6 @@ For each finding, record the starting configuration, risk, exact hardening actio
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

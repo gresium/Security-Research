@@ -88,6 +88,6 @@ Secure the integrated system, not just the model. Prompt hardening is one layer;
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

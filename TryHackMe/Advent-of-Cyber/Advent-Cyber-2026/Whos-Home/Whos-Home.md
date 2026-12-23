@@ -36,6 +36,6 @@ Filtering by event ID makes a large Security log manageable. Current account sta
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

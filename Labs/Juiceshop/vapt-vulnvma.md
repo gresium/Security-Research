@@ -168,6 +168,6 @@ All key objectives were met. Reconnaissance, enumeration, manual inspection, and
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

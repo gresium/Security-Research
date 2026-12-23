@@ -21,6 +21,6 @@ Each year has a separate folder and an index. Each room has its own folder, name
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

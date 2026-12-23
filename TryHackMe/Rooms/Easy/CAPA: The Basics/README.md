@@ -55,6 +55,6 @@ Choose one match supported by runtime telemetry and one without it. Each must re
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

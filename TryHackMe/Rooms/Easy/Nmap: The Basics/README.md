@@ -73,6 +73,6 @@ Start with a targeted scan of the room host and save output. Use `nmap -sC -sV T
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

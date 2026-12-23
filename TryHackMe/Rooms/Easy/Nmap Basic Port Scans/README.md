@@ -121,6 +121,6 @@ Run scans only against the TryHackMe target assigned to this room. Do not reuse 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -1050,6 +1050,6 @@ Threat modelling (Section 2) feeds directly into secure architecture design (Sec
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

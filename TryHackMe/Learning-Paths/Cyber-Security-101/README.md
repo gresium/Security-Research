@@ -97,6 +97,6 @@ a recurring reference point in every path that followed.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

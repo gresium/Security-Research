@@ -91,6 +91,6 @@ Use a scratch list with two apples and one pear. Confirm whether the intended ou
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

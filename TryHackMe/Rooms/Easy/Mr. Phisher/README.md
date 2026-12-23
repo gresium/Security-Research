@@ -107,6 +107,6 @@ Check the first and last decoded characters against hand calculations. Confirm n
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

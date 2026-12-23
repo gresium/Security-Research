@@ -80,6 +80,6 @@ Keep definitions for AI, ML, deep learning, neural network, model, training data
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

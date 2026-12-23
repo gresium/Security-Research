@@ -60,6 +60,6 @@ Use Developer Tools Network to capture page navigation, form submission, and API
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

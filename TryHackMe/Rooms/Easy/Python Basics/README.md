@@ -61,6 +61,6 @@ Use a tiny script to print variable values before and after a condition or loop.
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

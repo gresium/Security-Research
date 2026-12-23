@@ -60,6 +60,6 @@ For each service in the room, list controls owned by the provider and customer. 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

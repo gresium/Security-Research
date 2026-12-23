@@ -60,6 +60,6 @@ Use File Explorer to compare a user's profile with system-wide locations; do not
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

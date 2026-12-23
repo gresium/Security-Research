@@ -60,6 +60,6 @@ Record product/version and configuration, then compare with vendor advisory affe
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

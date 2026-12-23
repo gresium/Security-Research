@@ -61,6 +61,6 @@ Search for the service/vulnerability, read the module description, and verify af
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

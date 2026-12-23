@@ -60,6 +60,6 @@ Start with rule name, sensor location, timestamp, source/destination, protocol, 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

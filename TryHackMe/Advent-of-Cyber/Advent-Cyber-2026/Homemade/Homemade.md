@@ -325,6 +325,6 @@ These are the visible room answer checkpoints, not flags or credentials. Tasks 1
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

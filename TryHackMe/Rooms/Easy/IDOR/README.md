@@ -63,6 +63,6 @@ Use two room accounts to establish which record belongs to each user. Capture ac
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

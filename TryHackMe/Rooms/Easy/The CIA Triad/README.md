@@ -60,6 +60,6 @@ For each incident, identify the asset first, then ask whether information was di
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

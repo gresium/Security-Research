@@ -58,6 +58,6 @@ For each issue, record stage, security activity, owner, evidence, and verificati
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

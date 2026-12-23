@@ -60,6 +60,6 @@ Start with current user, groups, hostname, OS, network interfaces, routes, liste
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -125,6 +125,6 @@ Keep the mode, URL/domain, wordlist, options, and validated result for each answ
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

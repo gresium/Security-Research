@@ -2418,6 +2418,6 @@ All of Section 3 assumes you got past Section 4 — a backdoored model changes t
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

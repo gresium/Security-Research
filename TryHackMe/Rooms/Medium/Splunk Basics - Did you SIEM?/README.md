@@ -70,6 +70,6 @@ Compare raw event counts with populated field counts for each relevant source. V
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -69,6 +69,6 @@ When a room symptom appears, classify it by layer. Name resolution is DNS/applic
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -56,6 +56,6 @@ Compare valid and rejected submissions. Verify the first response and the value 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -89,6 +89,6 @@ Perfect security is not attainable. The practical goal is to understand the adve
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

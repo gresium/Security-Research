@@ -81,6 +81,6 @@ Describe the vulnerability, preconditions, reproducible evidence, impact, and co
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

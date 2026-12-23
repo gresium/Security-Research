@@ -34,6 +34,6 @@ Malware analysis is easier to investigate when I connect each result to the evid
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

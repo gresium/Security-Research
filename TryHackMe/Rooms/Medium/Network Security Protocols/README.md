@@ -57,6 +57,6 @@ Preserve the packet filter and exact evidence. Do not include real credentials i
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

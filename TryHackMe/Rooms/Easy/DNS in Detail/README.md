@@ -60,6 +60,6 @@ Use `nslookup example.com` for a basic resolver query and `dig example.com A` or
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

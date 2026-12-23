@@ -60,6 +60,6 @@ Choose a narrow initial time range around the alert, then expand it to identify 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

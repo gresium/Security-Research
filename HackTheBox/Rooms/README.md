@@ -6,6 +6,6 @@ Machine writeups are grouped by difficulty. Starting Point is kept together in o
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -63,6 +63,6 @@ Record the baseline response for a random nonexistent path first. If it returns 
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

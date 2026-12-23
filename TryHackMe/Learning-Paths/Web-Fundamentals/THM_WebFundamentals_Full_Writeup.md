@@ -542,6 +542,6 @@ Upload vulnerabilities connect directly to shell delivery — the payload genera
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

@@ -60,6 +60,6 @@ When the room demonstrates a protocol, identify the client command, server liste
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

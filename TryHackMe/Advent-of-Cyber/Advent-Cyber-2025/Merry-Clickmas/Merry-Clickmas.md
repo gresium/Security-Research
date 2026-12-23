@@ -29,6 +29,6 @@ Phishing is easier to investigate when I connect each result to the evidence tha
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>

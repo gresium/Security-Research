@@ -61,6 +61,6 @@ Use `pwd` before relative paths; `ls -la` to include hidden entries; `file sampl
 
 <div align="center">
 
-**Author / Gresa Hisa**
+**Author | Gresa Hisa**
 
 </div>
