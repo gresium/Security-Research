@@ -1,8 +1,5 @@
-<img src="assets/banner.svg" width="100%" align="top" alt="Advent of Cyber 2025">
-<img src="assets/title.svg" width="100%" align="top" alt="TryHackMe Advent of Cyber 2025, 24 / 24 rooms completed">
-<img src="assets/about.svg" width="100%" align="top" alt="About these notes: This folder contains one folder for each completed room, named after the room. Each write-up explains the lab objective, the steps and commands used, what the output showed, and the resulting answer or flag where it was recorded. Examples and commands are for the authorized TryHackMe lab environment. Lab-only passwords, tokens, and cloud credentials are intentionally left out.">
-<img src="assets/writeups.svg" width="100%" align="top" alt="Write-ups">
-<img src="assets/table-head.svg" width="100%" align="top" alt="Day, Room, Topic">
+<p>
+<a href="README.md"><img src="assets/top.svg" width="100%" align="top" alt="TryHackMe Advent of Cyber 2025, 24 / 24 rooms completed"></a>
 <a href="Shells-Bells/Shells-Bells.md"><img src="assets/day-01.svg" width="100%" align="top" alt="Day 1: Shells Bells - Linux CLI"></a>
 <a href="Merry-Clickmas/Merry-Clickmas.md"><img src="assets/day-02.svg" width="100%" align="top" alt="Day 2: Merry Clickmas - Phishing"></a>
 <a href="Did-you-SIEM/Did-you-SIEM.md"><img src="assets/day-03.svg" width="100%" align="top" alt="Day 3: Did you SIEM? - Splunk for Log Analysis"></a>
@@ -27,4 +24,5 @@
 <a href="Command-Carol/Command-Carol.md"><img src="assets/day-22.svg" width="100%" align="top" alt="Day 22: Command &amp; Carol - Detecting C2 with RITA"></a>
 <a href="S3cret-Santa/S3cret-Santa.md"><img src="assets/day-23.svg" width="100%" align="top" alt="Day 23: S3cret Santa - Cloud Enumeration"></a>
 <a href="Hoperation-Eggsploit/Hoperation-Eggsploit.md"><img src="assets/day-24.svg" width="100%" align="top" alt="Day 24: Hoperation Eggsploit - Web Hacking with cURL"></a>
-<img src="assets/footer.svg" width="100%" align="top" alt="Author / Gresa Hisa">
+<a href="README.md"><img src="assets/footer.svg" width="100%" align="top" alt="Author | Gresa Hisa"></a>
+</p>

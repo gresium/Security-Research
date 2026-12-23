@@ -1,8 +1,5 @@
-<img src="assets/banner.svg" width="100%" align="top" alt="Advent of Cyber 2026">
-<img src="assets/title.svg" width="100%" align="top" alt="TryHackMe Advent of Cyber 2026, 24 / 24 rooms completed">
-<img src="assets/about.svg" width="100%" align="top" alt="About these notes: This folder contains one folder for each completed room, named after the room. Each write-up explains the lab objective, the steps and commands used, what the output showed, and the resulting answer or flag where it was recorded. Examples and commands are for the authorized TryHackMe lab environment.">
-<img src="assets/writeups.svg" width="100%" align="top" alt="Write-ups">
-<img src="assets/table-head.svg" width="100%" align="top" alt="Day, Room, Topic">
+<p>
+<a href="README.md"><img src="assets/top.svg" width="100%" align="top" alt="TryHackMe Advent of Cyber 2026, 24 / 24 rooms completed"></a>
 <a href="Whos-Home/Whos-Home.md"><img src="assets/day-01.svg" width="100%" align="top" alt="Day 1: Who&#x27;s Home? - Windows user accounts and event logs"></a>
 <a href="Key-Under-the-Mat/Key-Under-the-Mat.md"><img src="assets/day-02.svg" width="100%" align="top" alt="Day 2: Key Under the Mat - Password security"></a>
 <a href="Gone-Phishing/Gone-Phishing.md"><img src="assets/day-03.svg" width="100%" align="top" alt="Day 3: Gone Phishing - Phishing awareness"></a>
@@ -24,7 +21,8 @@
 <a href="Battle-Plan/Battle-Plan.md"><img src="assets/day-19.svg" width="100%" align="top" alt="Day 19: Battle Plan - Scope and authorized security testing"></a>
 <a href="Casing-the-Joint/Casing-the-Joint.md"><img src="assets/day-20.svg" width="100%" align="top" alt="Day 20: Casing the Joint - Network reconnaissance and port knocking"></a>
 <a href="Top-of-the-Stairs/Top-of-the-Stairs.md"><img src="assets/day-21.svg" width="100%" align="top" alt="Day 21: Top of the Stairs - Linux privilege escalation"></a>
-<img src="assets/day-22.svg" width="100%" align="top" alt="Day 22: Booby-Trapped Invite - AI security">
+<a href="README.md"><img src="assets/day-22.svg" width="100%" align="top" alt="Day 22: Booby-Trapped Invite - AI security"></a>
 <a href="IAM-Home-Alone/IAM-Home-Alone.md"><img src="assets/day-23.svg" width="100%" align="top" alt="Day 23: IAM Home Alone - AWS IAM and cloud security"></a>
-<img src="assets/day-24.svg" width="100%" align="top" alt="Day 24: Merry Christmas, Ya Filthy Animal - Capstone">
-<img src="assets/footer.svg" width="100%" align="top" alt="Author / Gresa Hisa">
+<a href="README.md"><img src="assets/day-24.svg" width="100%" align="top" alt="Day 24: Merry Christmas, Ya Filthy Animal - Capstone"></a>
+<a href="README.md"><img src="assets/footer.svg" width="100%" align="top" alt="Author | Gresa Hisa"></a>
+</p>
